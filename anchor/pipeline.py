@@ -296,6 +296,49 @@ def can_make(profile: Profile, queue_dir: Path | None = None, catalog_path: Path
 
 
 # ------------------------------------------------------------------------- make
+def preflight(profile: Profile, brief: dict) -> list[str]:
+    """What is wrong with a brief before a second of audio is rendered ([] = render it): the prompt
+    inside its budget, the tempo inside the lane's own range, the words in the shape the lane sings
+    (chants for techno, short bars for rap, the title in them for the lyric check), and the tools
+    the steps after the render need (ffmpeg, the title font, the art drawn from the audio)."""
+    import shutil as _sh
+    from . import songbook, songbook_club
+    from .brief import CAPTION_BUDGET
+    out = []
+    lane = profile.lane(brief["lane"])
+    cap = brief.get("caption") or ""
+    if not cap or len(cap) >= CAPTION_BUDGET:
+        out.append(f"prompt {len(cap)} characters (budget {CAPTION_BUDGET})")
+    if not lane.bpm[0] <= int(brief["bpm"]) <= lane.bpm[1]:
+        out.append(f"{brief['bpm']} BPM outside {lane.name}'s {lane.bpm[0]} to {lane.bpm[1]}")
+    if not str(brief.get("title") or "").strip():
+        out.append("no title")
+    sheet = brief.get("lyrics") or ""
+    bars = [x for x in sheet.splitlines() if x.strip() and not x.strip().startswith("[")]
+    if brief.get("arrangement") == "club":
+        if "[Verse" in sheet or songbook_club.sung_words(sheet) > 40:
+            out.append(f"a techno song is chants only ({songbook_club.sung_words(sheet)} sung words)")
+    elif brief.get("arrangement") == "song" and lane.voice == "rap" and bars:
+        longest = max(songbook.syllables(x) for x in bars)
+        if longest > 10:
+            out.append(f"a rap bar of {longest} syllables (at most 10)")
+    if bars and brief.get("arrangement") in ("club", "song"):
+        said = set(re.findall(r"[a-z']+", sheet.lower()))
+        name = [w for w in re.findall(r"[a-z']+", str(brief["title"]).lower()) if len(w) > 2]
+        if name and not set(name) <= said:
+            out.append("the title is not in the words (the lyric check listens for it)")
+    if not _sh.which("ffmpeg"):
+        out.append("ffmpeg is missing")
+    try:
+        from .config import FONTS
+        if not (FONTS / "Anton.ttf").exists():
+            out.append("the title font is missing")
+        from . import soundart  # noqa: F401 - the art is drawn from the audio
+    except Exception as exc:  # noqa: BLE001
+        out.append(f"art tools: {type(exc).__name__}: {exc}")
+    return out
+
+
 def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None = None,
          art_mode: str | None = None, retries: int = 1, catalog_path: Path = CATALOG_PATH,
          queue_dir: Path | None = None, use_queue: bool = True, deadline: float | None = None,
@@ -348,6 +391,14 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             brief["seed"] = seed_from("anchor-audio", day, attempt, salt) % 2_000_000_000
         log(f"brief: {brief['title']!r} | {brief['lane_name']} | {brief['bpm']} BPM | {brief['key']} | "
             f"{brief['family_name']} | seed {brief['seed']} | take {attempt + 1} of {takes}")
+        # everything that can be known before the render is checked before it (Anchit, 2026-11-29:
+        # "ensure first song creation follows all checks before rendering itself"): a brief that
+        # would fail later costs seconds here, not a 40 minute render
+        wrong = preflight(profile, brief)
+        if wrong:
+            log(f"preflight: take {attempt + 1} not rendered: {'; '.join(wrong)}")
+            attempts_log.append({"attempt": attempt, "title": brief["title"], "preflight": wrong})
+            continue
         raw, stats = engine.generate(brief, out_dir / f"gen-{attempt}")
         stats_audio = analyze(decode(raw))
         raw, stats_audio = to_tempo(raw, stats_audio, brief, stats.get("engine"))
@@ -582,8 +633,12 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
         # used, as long as it is no look-alike (THUMB_MIN_DISTANCE; the look-alikes of 11-21 were 35).
         fit = [t for t in tries if t["distance"] >= COVER_MIN_DISTANCE and t["thumb_distance"] >= THUMB_MIN_DISTANCE]
         if not fit:
-            raise QualityError(f"no original art in {ART_TRIES} draws: cover {dist:.0f} to {twin}, thumbnail {tdist:.0f} to {ttwin}")
-        best = max(fit, key=lambda t: (t["thumb_distance"], t["distance"]))
+            # nothing after the render stops a finished song (Anchit, 2026-11-29: "ensure that all
+            # checks will never fail during or after song rendering"): the most different draw of
+            # all is used and the ledger says how close it came
+            fit = tries
+            log(f"art: no draw cleared both limits in {ART_TRIES}; using the most different one")
+        best = max(fit, key=lambda t: (min(t["distance"], t["thumb_distance"]), t["thumb_distance"], t["distance"]))
         art, dist, twin, tdist, ttwin = draw(best["variant"])
         best["ok"] = True
         log(f"art: variant {best['variant']} used, the furthest thumbnail of {ART_TRIES} draws "

@@ -26,7 +26,7 @@ def test_the_169_frame_stands_the_hologram_in_the_songs_own_art(tmp_path):
     """2026-11-21: the stage behind the hologram is the song's own art (dimmed most under the
     title), and the song sets which side the hologram stands on, so no two thumbnails match."""
     for title in ("Crossing The Threshold", "Sky Belongs To Nobody", "Spin Or Fall", "Project Mayhem"):
-        brief = {"title": title, "bpm": 150}
+        brief = {"title": title, "bpm": 150, "thumb_style": "hologram"}   # the hologram design, asked for by name
         out = video.frame_169(_art(tmp_path), brief, "Industrial Hard Techno", "ANCHOR", tmp_path / "f.jpg", "#ff3b1f")
         a = np.asarray(Image.open(out).convert("RGB")).astype(int)
         assert a.shape == (1080, 1920, 3)
