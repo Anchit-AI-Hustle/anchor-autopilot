@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-11-24",
-    "title": "Jump The Last Train",
-    "finished_at": "2026-11-29T19:29:37Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46299839977",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-11-29T20:33:00Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46301202688"
   },
   "next_post_at": "2026-11-25T17:30:00Z",
   "streak": 2,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-11-29T19:29:37Z",
+  "updated_at": "2026-11-29T20:33:00Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
