@@ -28,6 +28,7 @@ env:
   ACESTEP_CPP_REF: c9045e270c3145a288579fee4f298286e03aa881
   HF_REPO: Serveurperso/ACE-Step-1.5-GGUF
   MAC_MODEL_FILES: >-
+    acestep-v15-xl-sft-Q8_0.gguf:5305828704
     acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768
     acestep-5Hz-lm-4B-Q8_0.gguf:4457323648
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960

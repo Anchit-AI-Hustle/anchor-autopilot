@@ -207,8 +207,9 @@ def test_make_on_the_command_line_exits_3_and_writes_why(tmp_path, monkeypatch):
 def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_profile, monkeypatch):
     music = fast_profile.music
     mac, cpu, plain = renderer_settings(music, "mac"), renderer_settings(music, "cpu"), renderer_settings(music, "")
-    assert mac["dit_model"] == "acestep-v15-xl-sftturbo50-Q8_0" and mac["lm_model"] == "acestep-5Hz-lm-4B-Q8_0"
-    assert mac["steps"] == 8 and mac["takes"] == 6 and mac["best_of"] == 1   # 2026-11-09: the first passing take ships
+    # 2026-11-29: the Mac renders the full XL SFT with guidance, the model that follows the genre prompt
+    assert mac["dit_model"] == "acestep-v15-xl-sft-Q8_0" and mac["lm_model"] == "acestep-5Hz-lm-4B-Q8_0"
+    assert mac["steps"] == 40 and mac["guidance"] == 6.0 and mac["takes"] == 6 and mac["best_of"] == 1
     # 2026-11-28: measured 5.8x less DiT time a take on the CPU than the 2B SFT at 32 steps
     assert cpu["dit_model"] == "acestep-v15-xl-sftturbo50-Q8_0" and cpu["steps"] == 8 and cpu["guidance"] == 1.0
     assert cpu["lm_model"] == "acestep-5Hz-lm-0.6B-Q8_0" and cpu["takes"] == 4 and cpu["best_of"] == 1
@@ -219,7 +220,7 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
     assert pipeline.take_plan(fast_profile, retries=1) == (6, 1)
     from anchor.music import one_engine
     eng = one_engine(music, "acestep_cpp")
-    assert eng.dit_model == "acestep-v15-xl-sftturbo50-Q8_0.gguf" and eng.steps == 8 and eng.shift == 3.0
+    assert eng.dit_model == "acestep-v15-xl-sft-Q8_0.gguf" and eng.steps == 40 and eng.guidance == 6.0 and eng.shift == 3.0
 
 
 def test_the_workflow_picks_the_mac_only_when_it_is_awake():
