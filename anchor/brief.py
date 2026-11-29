@@ -121,6 +121,11 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
                              prefer=_cinematic_ready())
     if duration_wanted:
         duration_s = max(60, min(int(profile.music.get("max_duration_s", 300)), int(duration_wanted)))
+    # the tempo follows what the song is about, inside its genre's own range (Anchit, 2026-11-29:
+    # "ensure appropriate and apt bpm for each song as per its respective theme and genre"): a
+    # defiant song sits at the top of the lane, a tender one at the bottom
+    if song is not None and not bpm_wanted:
+        bpm = themed_bpm(lane, song, bpm)
     theme = None
     # the chant lanes (hard tech, psy) sing the club cut: a few lines, instrumental drops
     # (Anchit, 2026-11-15: "all songs dont need to have constant lyrics throughout the song")
@@ -137,7 +142,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     sound = pick_palette(profile, rng("anchor-sound", *seed_key), past, group=lane.group or "", lane=lane)
     r_state = r.getstate()
     style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s, shape=shape,
-                          story="" if song else theme.idea, sound=sound,
+                          story=theme_line(song.about) if song else theme.idea, sound=sound,
                           vocals=("Vocals: none, instrumental" if instrumental else
                                   (songbook_club.club_vocals_line(song) if club else
                                    songbook_club.rap_vocals_line(rap_vocals(lane, song)) if lane.voice == "rap"
@@ -147,7 +152,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         # the caption's budget (1560): the club vocals line gives up words of the voice first
         r.setstate(r_state)
         style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s,
-                              shape=shape, story="", sound=sound,
+                              shape=shape, story=theme_line(song.about), sound=sound,
                               vocals=songbook_club.club_vocals_line(song, room=max(8, 44 - (len(style["caption"]) - 1555))))
     used_titles = [d.get("title", "") for d in history] + list(profile.artist["existing_titles"])
     # a name the singer could not say clearly on an earlier take is not tried again for this song
@@ -190,6 +195,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         "lane": lane.id,
         "lane_name": lane.name,
         "theme": song.id if song else theme.id,
+        "theme_line": theme_line(song.about) if song else theme.idea,
         "sound": sound,
         "theme_name": song.title if song else theme.name,
         "theme_idea": song.about if song else theme.idea,
@@ -363,6 +369,44 @@ RAP_MASTERING = "club master, rap loud and clear over a tight low end, not boomy
 # the lanes of artist/lanes.toml: the channel's "lead and chords loud over the drums" argued with
 # "kick up front" in the same sentence, and the songs came out 66 to 90 percent low end (2026-11-29)
 CLUB_MASTERING = "club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy"
+
+
+# how hard a song of each kind drives, 0 (the bottom of its lane's tempo) to 1 (the top)
+ENERGY = {"defiance": 0.9, "drive": 0.85, "escape": 0.7, "awakening": 0.6, "ritual": 0.55, "truth": 0.5,
+          "inner-demons": 0.4, "devotion": 0.2}
+FORM_ENERGY = {"revolt": 0.1, "celebration": 0.1, "confession": -0.15, "letter": -0.15}
+
+
+def energy(song) -> float:
+    """How hard the song drives, from what it is about (its family) and how it is told (its form)."""
+    return max(0.0, min(1.0, ENERGY.get(getattr(song, "family", ""), 0.5) + FORM_ENERGY.get(getattr(song, "form", ""), 0.0)))
+
+
+def themed_bpm(lane: Lane, song, drawn: int) -> int:
+    """The song's tempo inside the lane's range: its energy sets where, the day's draw moves it by
+    one either way so two songs of one kind are not the same number."""
+    lo, hi = lane.bpm
+    return max(lo, min(hi, round(lo + energy(song) * (hi - lo)) + (int(drawn) % 3) - 1))
+
+
+def theme_line(about: str, room: int = 72) -> str:
+    """What the song is about, for the prompt: its first whole clause that fits, never a sentence
+    cut mid-thought ("about I stop saving my strength for some later day and push heart")."""
+    text = " ".join(str(about or "").split())
+    if len(text) <= room:
+        return text.rstrip(".")
+    best = ""
+    for i, ch in enumerate(text[:room + 1]):
+        if ch in ",;:." and i >= 24:
+            best = text[:i]
+    if not best:
+        # one long clause: its words up to the room, never ending on a joining word
+        words = text[:room].rsplit(" ", 1)[0].split()
+        while len(words) > 4 and words[-1].strip(",").lower() in {"a", "an", "and", "the", "with", "of", "to", "for", "my", "that", "in",
+                                                                    "on", "who", "is", "are", "i", "we", "his", "her", "their", "your", "but", "or", "as", "at", "from", "into"}:
+            words.pop()
+        best = " ".join(words)
+    return best.rstrip(",;:. ")
 
 
 def rap_span(bpm: int) -> str:

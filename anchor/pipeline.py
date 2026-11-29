@@ -313,6 +313,9 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
         out.append(f"{brief['bpm']} BPM outside {lane.name}'s {lane.bpm[0]} to {lane.bpm[1]}")
     if not str(brief.get("title") or "").strip():
         out.append("no title")
+    # every song is about something (Anchit, 2026-11-29: "ensure each song has a proper theme")
+    if "theme" in brief and not (str(brief.get("theme") or "").strip() and str(brief.get("theme_line") or "").strip()):
+        out.append("no theme")
     sheet = brief.get("lyrics") or ""
     bars = [x for x in sheet.splitlines() if x.strip() and not x.strip().startswith("[")]
     if brief.get("arrangement") == "club":
