@@ -7,8 +7,77 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-11-28T08:22:23Z",
+  "updated_at": "2026-11-29T16:07:57Z",
   "drops": [
+    {
+      "id": "2026-11-29",
+      "date": "2026-11-29",
+      "title": "Kickflip On The Kick",
+      "lane": "warehouse",
+      "lane_name": "Warehouse Techno",
+      "bpm": 170,
+      "key": "A minor",
+      "family": "chrome",
+      "family_name": "Chrome",
+      "duration_s": 214,
+      "short_s": 45,
+      "cover": "covers/2026-11-29.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-29/ANCHOR-2026-11-29-kickflip-on-the-kick.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-11-29",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-11-29-kickflip-on-the-kick-full-916.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-29/ANCHOR-2026-11-29-kickflip-on-the-kick-short.mp4",
+      "youtube_url": "https://youtu.be/jWhE0gaA0SU",
+      "buffer_post_id": "jWhE0gaA0SU",
+      "status": "public",
+      "post_at": "2026-11-29T16:07:39Z",
+      "qc": {
+        "bpm_est": 170.0,
+        "lufs": -14.05,
+        "warnings": [
+          "mended 7 short gap(s) with the bar before"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-11-29T16:04:39Z",
+      "genre_line": "Warehouse Techno",
+      "style_line": "Warehouse Techno, Raw Techno, Hard Techno, Hypnotic Techno",
+      "error": null,
+      "accent": "#d7e0ea",
+      "caption": "warehouse techno, big rumbling kick with a long concrete room tail, rumbling bass bouncing between the kicks, raw stabs and claps in warehouse room reverb, metal hits, hypnotic, short chanted hook. The raw techno of big concrete rooms, loud, simple and relentless. Mood: hypnotic and raw, the room filling up, ending in one big roar, about boards, ramps and tricks landing on the beat. Feel: raw, hypnotic and relentless, a big room losing itself, never dark. 168 BPM, straight four-on-the-floor that never stops, a rumbling kick tail filling the room, the bass bouncing between the kicks, claps on two and four, a new layer every 8 bars. Instruments: dry pounding kick, snare rolls, shaker loop in the room, deep saturated off-beat bass, short metallic pluck playing a stab riff that answers the kick over minor stabs; snare rolls into drops intro, warehouse room reverb build, metal clangs breakdown. Vocals: soulful male vocal, warm and a little raspy, natural English, short emotional lines in the quiet parts, a hardcore MC shouting heavy hype bars in the builds, the crowd chanting the title. Production: Big room, kick huge and dry, rumble mono, stabs and claps in a concrete reverb, chants close; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; filtered kick alone, no sub bass yet, snare rolls into drops far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, snare rolls into drops last, a smooth fade out. Special moment: a raw stab answers the chant in the final drop.",
+      "seed": 1161388119,
+      "visual_world": "neon wire",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 8,
+        "render_s": 538.4,
+        "threads": 10,
+        "model": "acestep-v15-xl-sftturbo50-Q8_0.gguf",
+        "guidance": 1.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-29/ANCHOR-2026-11-29-kickflip-on-the-kick-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-29/ANCHOR-2026-11-29-kickflip-on-the-kick-full-916.mp4",
+      "hook": null,
+      "lyrics": null,
+      "youtube_full_url": "https://youtu.be/jWhE0gaA0SU",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=NLR4jY9d78I",
+      "buffer_short_post_id": "6b0c4dd829c771e720b85d0f",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "skate-park",
+      "sound": {
+        "lead": "short metallic pluck",
+        "bass": "deep saturated off-beat bass",
+        "drums": "dry pounding kick, snare rolls, shaker loop in the room",
+        "melody": "a stab riff that answers the kick",
+        "chords": "minor stabs"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
     {
       "id": "2026-11-28-4",
       "date": "2026-11-28",
@@ -28,7 +97,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-28-4/ANCHOR-2026-11-28-move-before-thunder-short.mp4",
       "youtube_url": "https://youtu.be/ayXJQW17EpU",
       "buffer_post_id": "ayXJQW17EpU",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-28T08:22:12Z",
       "qc": {
         "bpm_est": 165.0,
@@ -64,7 +133,7 @@
       "youtube_via": "youtube_api",
       "youtube_short_url": "https://youtu.be/lvTOHjiJzRY",
       "buffer_short_post_id": "lvTOHjiJzRY",
-      "short_status": "public",
+      "short_status": "sent",
       "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "move-before-thunder",
@@ -97,7 +166,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-28-2/ANCHOR-2026-11-28-melt-the-hours-short.mp4",
       "youtube_url": "https://youtu.be/0tkgr7SaqJs",
       "buffer_post_id": "0tkgr7SaqJs",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-28T08:22:01Z",
       "qc": {
         "bpm_est": 186.0,
@@ -167,7 +236,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-28/ANCHOR-2026-11-28-push-past-the-red-short.mp4",
       "youtube_url": "https://youtu.be/tPFBb2bThZw",
       "buffer_post_id": "tPFBb2bThZw",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-28T08:21:48Z",
       "qc": {
         "bpm_est": 165.0,
@@ -7224,7 +7293,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-11-29T12:14:27Z",
+    "checked_at": "2026-11-29T16:07:58Z",
     "total": 38,
     "postable": 27,
     "families": 15,
@@ -10821,6 +10890,14 @@
       {
         "id": "hardtechrap",
         "name": "Industrial Hard Rap"
+      },
+      {
+        "id": "allgenres",
+        "name": "Multi-Genre Techno"
+      },
+      {
+        "id": "allgenresrap",
+        "name": "Multi-Genre Techno Rap"
       }
     ]
   },
