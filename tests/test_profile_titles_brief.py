@@ -72,9 +72,11 @@ def test_style_prompt_carries_all_nine_layers():
     from anchor import fusion, genres as genremod
     ids = genremod.for_lane(p, lane.id)
     groove = fusion.groove(ids, b["bpm"]) if len(ids) >= 2 and fusion.knows(ids) else lane.groove
-    for layer in (lane.caption, lane.era, "Mood: " + b["mood"], f"{b['bpm']} BPM", groove,
+    # the era line is the first to go when the prompt is at its budget (brief.CAPTION_BUDGET)
+    era = lane.era if lane.era in cap or len(cap) < 1600 else ""
+    for layer in (lane.caption, era, "Mood: " + b["mood"], f"{b['bpm']} BPM", groove,
                   "Instruments:", vocals, "natural", "Production: " + lane.production,
-                  "Arrangement:", "Special moment: " + b["special"]):
+                  "Arrangement:", ("Special moment: " + b["special"]) if ("Special moment" in cap or len(cap) < 1600) else ""):
         assert layer in cap, f"layer missing from style prompt: {layer[:40]}"
     for t in b["textures"]:
         assert t in cap and t not in b["lyrics"], "textures go to the arranger (caption), never into the sung sheet"

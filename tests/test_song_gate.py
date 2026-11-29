@@ -113,7 +113,9 @@ def test_with_every_take_held_the_best_one_is_published(fast_profile, site_dir, 
     """Anchit, 2026-11-21: "ensure all songs like Sky Belongs To Nobody etc are published"."""
     _gate_on(monkeypatch)
     monkeypatch.setenv("ANCHOR_SHIP_BEST_HELD", "1")
-    monkeypatch.setattr(pipeline, "gate_take", _fail)
+    # a near miss (within a quarter of the spread of Anchit's songs): a take clearly off his sound
+    # is not published as "the best held" since #112 (pipeline.near_miss)
+    monkeypatch.setattr(pipeline, "gate_take", lambda *_, **__: _verdict(dict(SUNO_LIKE, melody_share=0.78)))
     meta = pipeline.make(fast_profile, "2026-10-25", tmp_path / "d", engine_name="fixture", art_mode="procedural",
                          catalog_path=site_dir / "data" / "catalog.json", retries=1)
     tries = meta["qc"]["attempts"]
