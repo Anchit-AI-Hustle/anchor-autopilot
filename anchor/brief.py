@@ -210,6 +210,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         "family": family.id,
         "family_name": family.name,
         "caption": style["caption"],
+        "engine_caption": style.get("engine_caption", ""),
         "lyrics": lyrics,
         "arrangement": "instrumental" if instrumental else "club" if club else ("song" if song is not None else "chant"),
         "vocal_style": (song.voice if song else
@@ -365,6 +366,7 @@ def lane_negative(profile: Profile, lane: Lane) -> str:
 
 
 CAPTION_BUDGET = 1700
+ENGINE_CAPTION_MAX = 512       # ACE-Step 1.5 inference docs: caption, max 512 characters
 RAP_MASTERING = "club master, rap loud and clear over a tight low end, not boomy"
 # the lanes of artist/lanes.toml: the channel's "lead and chords loud over the drums" argued with
 # "kick up front" in the same sentence, and the songs came out 66 to 90 percent low end (2026-11-29)
@@ -516,7 +518,29 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             break
         layers[drop] = ""
         caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
-    return {"caption": caption, "lyrics": structure(duration_s, textures, shape),
+    # what the engine reads: ACE-Step 1.5 takes a caption of at most 512 characters (its inference
+    # docs) and was trained on short ones; the nine layers above ran to 1,700 and the voice, the
+    # production and the arrangement sat past where it listens. The same facts, shortest first.
+    voice_line = layers[5]
+    if "chanted hook only" in voice_line:
+        who = "female" if "female" in voice_line else "male"
+        voice_short = f"{who} voice, short chanted hook only, no verses, instrumental intro and drops"
+    elif lane.voice == "rap":
+        voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", rap in short clipped bars on the beat, the title chanted as the hook"
+    else:
+        voice_short = songbook.short(voice_line.replace("Vocals: ", ""), 90)
+    mix_short = "rap loud and clear, tight low end, not boomy" if lane.voice == "rap" else "tight low end, clear mids and highs, not boomy"
+    parts = [lane.caption, f"{bpm} BPM", voice_short, lane.feel or music["feel"],
+             f"about {story}" if story else "", mix_short, f"{t0}, {t1}"]
+    for drop in (None, 6, 3, 4):                    # textures go first, then the feel, then the theme
+        if drop is not None:
+            parts[drop] = ""
+        engine_caption = ". ".join(x.rstrip(".") for x in parts if x) + "."
+        if len(engine_caption) <= ENGINE_CAPTION_MAX:
+            break
+    else:
+        engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
+    return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
             "textures": list(textures), "mood": mood, "special": special}
 
 
