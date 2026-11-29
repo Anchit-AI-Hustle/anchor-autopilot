@@ -131,7 +131,8 @@ def test_no_new_thumbnail_repeats_one_already_out():
     for a in new:
         for b in thumbs:
             if a != b:
-                assert cover_distance(a, b) >= COVER_MIN_DISTANCE, (a.stem, b.stem)
+                # a thumbnail is the song's own art inside one layout: no two may look alike
+                assert cover_distance(a, b) >= pipeline.THUMB_MIN_DISTANCE, (a.stem, b.stem)
 
 
 def test_a_redrawn_thumbnail_is_set_on_youtube_once(tmp_path):
@@ -161,3 +162,14 @@ def test_every_queued_thumbnail_fix_has_its_full_size_frame():
         full = ROOT / fx["image"]
         assert full.exists(), fx
         assert Image.open(full).size == (1280, 720)
+
+
+def test_a_finished_song_is_not_lost_to_the_thumbnail_layout():
+    """2026-11-29: a finished song was thrown away with covers at 88 to 97 (new art) because its
+    thumbnail, the same art inside the one fixed layout, reached only 58 to 80 against 130 earlier
+    thumbnails. The cover must clear the limit; of the draws that do, the one whose thumbnail is
+    furthest from every other is used, unless even that one is a look-alike."""
+    src = Path(pipeline.__file__).read_text()
+    assert 20 < pipeline.THUMB_MIN_DISTANCE < COVER_MIN_DISTANCE
+    assert 't["distance"] >= COVER_MIN_DISTANCE and t["thumb_distance"] >= THUMB_MIN_DISTANCE' in src
+    assert 'max(fit, key=lambda t: (t["thumb_distance"], t["distance"]))' in src
