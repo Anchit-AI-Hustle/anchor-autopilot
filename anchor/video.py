@@ -282,6 +282,11 @@ def frame_169(cover: Path, brief: dict, lane_phrase: str, artist: str, out: Path
     emitter, the title and genre line glowing on the left. Set for a phone: YouTube shows it
     at about 170 px tall, so the title is big and nothing smaller than 80 px goes on it."""
     from PIL import ImageDraw, ImageFont
+    # the design changes from post to post (anchor/thumbstyles.py, 2026-11-29: every thumbnail was
+    # this one hologram design and the channel page looked like one picture repeated)
+    if brief.get("thumb_style") != "hologram":
+        from . import thumbstyles
+        return thumbstyles.render(cover, brief["title"], lane_phrase, out, thumbstyles.style_for(brief), flip=mirror_layout(brief))
     W2, H2 = 1920, 1080
     art_size, ax, ay = 760, 1080, 90
     ex, ey = ax + art_size // 2, 1000
