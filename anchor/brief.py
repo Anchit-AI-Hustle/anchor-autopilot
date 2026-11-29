@@ -467,7 +467,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     ]
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
     # the caption's budget (1700): the era line goes first, the sound and the rhythm never
-    for drop in (1, 8, 2):
+    for drop in (1, 8, 7):
         if len(caption) < CAPTION_BUDGET:
             break
         layers[drop] = ""
