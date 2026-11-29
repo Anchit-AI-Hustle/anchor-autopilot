@@ -67,15 +67,15 @@ def test_measured_tempo_overrides_requested_bpm(fast_profile, site_dir, tmp_path
         def generate(self, brief, out_dir):
             out_dir.mkdir(parents=True, exist_ok=True)
             wav = out_dir / "off.wav"
-            write_wav(wav, synth_techno(float(brief["duration_s"]), 150, 9))  # model "chose" 150
+            write_wav(wav, synth_techno(float(brief["duration_s"]), 172, 9))  # model "chose" 172
             return wav, {"engine": "fixture", "total_s": 0.0}
     monkeypatch.setattr(pl, "get_engine", lambda *a, **k: OffTempo())
     brief = pl.make_brief(fast_profile, "2026-09-23", [])
-    assert abs(brief["bpm"] - 150) > 1, "pick a date whose brief asks for a tempo other than 150"
+    assert abs(brief["bpm"] - 172) > 1, "pick a date whose brief asks for a tempo other than 172"
     meta = pl.make(fast_profile, "2026-09-23", tmp_path / "d", art_mode="procedural",
                    catalog_path=site_dir / "data" / "catalog.json")
-    assert meta["brief"]["bpm"] == 150 and meta["brief"]["bpm_requested"] == brief["bpm"]
-    assert "BPM" not in meta["brief"]["description"] and "150 bpm techno" in meta["brief"]["tags"]
+    assert meta["brief"]["bpm"] == 172 and meta["brief"]["bpm_requested"] == brief["bpm"]
+    assert "BPM" not in meta["brief"]["description"] and "172 bpm techno" in meta["brief"]["tags"]
 
 
 def test_dry_run_publish_never_calls_buffer(fast_profile, tmp_path, monkeypatch, site_dir):
