@@ -1006,3 +1006,193 @@ prompt = "A man seen from behind walking the last block home with the sun rising
 part = "Outro"
 hook = false
 prompt = "The shop window in full morning sun, empty now, a faint warm glow lingering on the glass as the street wakes up around it, fast handheld drift, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+# Added 2026-11-29 with the songbook refill
+[[boards]]
+id = "applause-is-borrowed"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind walking off a small stage into a narrow corridor, the roar of applause behind her, warm golden stage light fading on her back as the corridor goes cool, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A crowd seen from behind clapping and cheering with their hands high toward a small stage in golden light, a woman small in frame at the microphone, dust floating in the beams, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind standing alone on a quiet street at golden hour outside the venue, the noise fading behind her, the last light draining off the low rooftops along the empty road, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A woman seen from behind handing a bright jacket back to someone at a doorway and walking out into the warm evening light, the cheering of the room behind the door growing faint, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind singing on a tiny stage in a half empty room, the few people there turned away with their backs to her, talking and laughing among themselves, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind singing toward a bare brick wall with her head tilted back, the room ignoring her, golden light falling through a dusty window across her shoulders, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind walking out of the venue across a basketball court at dusk with a light step, the streetlights flickering on around the court one by one, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of a neighbourhood at golden hour, a basketball court and low rooftops crowded with water tanks, a woman seen from behind walking through the middle of it all alone, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A crowd seen from behind applauding as the house lights come up in a small hall, a woman small in frame on the stage giving a quick bow and then turning away toward the side door, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "An empty stage with a single microphone stand in a beam of golden light, dust floating slowly in the air, the rows in front of it empty and quiet, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A woman seen from behind on stage clapping back toward a crowd that is clapping for her, the whole room bathed in warm golden stage light, everyone on their feet, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A woman seen from behind stepping out of a back door into the golden evening, leaving a jacket hanging on the door handle behind her, the street warm and open ahead, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "heckler-in-my-head"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A man seen from behind stepping onto a small open mic stage in a crowded room, a shadowy figure at the back with folded arms, warm golden light on the stage, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A shadowy figure seen from behind slouched at the back of the room with arms folded, leaning toward the little stage, the audience between them laughing and talking, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind walking home alone in the rain past a row of closed shutters at night, his head down, a shadowy figure following a few steps behind him, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind at the open mic turning around under the spotlight to look toward the back of the room, the microphone lowered at his side, the crowd going quiet, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A man seen from behind pointing toward the back of the room with the microphone in his other hand, the whole crowd twisting round to look and bursting out laughing, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "The crowd at the open mic seen from behind jumping and laughing as the beat drops, hands in the air, golden light flashing over the room and the little stage, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind walking down from the stage toward the shadowy figure at the back, the crowd parting for him and laughing as he goes, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind taking a microphone out of the shadowy figure's hand and spinning it round in his own, the crowd cheering behind him in warm light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A shadowy figure seen from behind sliding down low in a chair in the corner of the room, smaller and smaller, the stage glowing bright beyond the heads of the crowd, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A man seen from behind rapping on the open mic stage with his whole body, the crowd bouncing in golden light, an empty chair standing alone at the back of the room, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "The back corner of the room now empty, a single spotlight sweeping across the bare wall where the shadowy figure stood, the crowd still clapping toward the bright little stage, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A man seen from behind walking out onto an empty basketball court at night with both arms raised, the streetlights buzzing on, nobody following him, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "drop-the-ballast"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A hot air balloon basket sitting on the grass of a neighbourhood field at golden hour, the burner roaring a column of fire up into the balloon, a crew seen from behind climbing in, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Sandbags hanging on ropes from the rim of a balloon basket, the basket straining against the ground in golden light, friends seen from behind crowded inside and laughing, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind hurling a sandbag over the side of the basket, the balloon lifting a few inches off the grass as the crew screams with joy, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young man seen from behind tossing another sandbag out laughing as the balloon rises past the rooftops and water tanks at golden hour, neighbours waving up from below, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A hot air balloon rising over a neighbourhood at golden hour, the crew seen from behind leaning over the edge of the basket and waving, sandbags tumbling down below them, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A sandbag dropping from the basket and thumping into the dust of a basketball court far below, people on the court looking up as the balloon shrinks into the sky, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The view over the shoulders of the crew in the basket, water tanks and rooftops and a basketball court spread out far below in golden light, a river shining at the edge of town, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Wind blowing the caps off the heads of the crew seen from behind in the basket, everyone laughing and grabbing at them, the burner flaring above, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The last sandbags tumbling out of an almost empty basket as the balloon climbs toward the setting sun, the crew seen from behind with their arms around each other, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The crew seen from behind with arms raised in the basket as the balloon soars high over the neighbourhood toward a golden sunset, the town tiny below, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Sandbags lying scattered in the grass of the empty field where the balloon took off, a frayed rope trailing across the grass, the evening light going pink, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A hot air balloon small against a golden sky above the neighbourhood rooftops, drifting higher and higher as the first streetlights come on far below, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"

@@ -948,3 +948,191 @@ Me
 Caught myself glowing
 Keep it
 """
+
+# Added 2026-11-29 (songbook refill to 14 unused: every title checked free on MusicBrainz, iTunes and Deezer)
+[[songs]]
+id = "applause-is-borrowed"
+title = "Applause Is Borrowed"
+family = "truth"
+form = "argument"
+model = "B"
+groups = ["hiphop"]
+voice = "warm raspy female singer rapper, calm half time bars that argue both sides, a soulful sung chorus"
+about = "the roar of the crowd feels like proof that I am worth something, until the lights come up and I learn applause was only ever borrowed"
+lyrics = """
+[Intro]
+I walk off the stage in a coat made of clapping, it's warm for a minute or two
+By the stairs it's gone, and the cold comes in, and it's only me and the truth
+
+[Verse 1]
+I live for the roar when the hands go up and come out of the dark
+Every clap is a brick in the house I build inside of my heart
+So I chase it, I chase it, bigger rooms and louder crowds
+'Cause the second it stops, there's a quiet that pulls me down
+My ego says, "Look at them, this is the proof that you shine"
+My gut says, "It's weather, it's lovely, but it isn't mine"
+One of them lives in the spotlight, one of them lives in the deep
+One wants me up there every night, one wants me home asleep
+Is it love when they cheer, or a mirror as long as I glow?
+If I fell off the stage, would they catch me, or turn and go?
+I've been drinking the noise like a river I thought was mine
+But a river of noise runs dry, and I'm thirsty every time
+
+[Chorus]
+Applause is borrowed, I give it back at the door
+It's thunder for a minute, then it isn't anymore
+What I own is the work in a room with no light
+What I own is the song that I sing when it's quiet at night
+So clap if you want to, I'm grateful, it's true
+But applause is borrowed, and I'm not, and neither are you
+
+[Verse 2]
+There's a night I sang to nine, and nobody turned to the stage
+They were laughing with their backs to me, I felt the panic and rage
+My ego said, "Stop, you're nothing without the noise"
+My gut said, "Then sing it for nothing, find out if you've got a voice"
+So I closed my eyes and sang it to the wall like a friend
+And it was the best I ever sang it, start to end
+Nobody clapped, not a hand, just the chatter and the hum
+And I walked out lighter, like I'd found where I'm from
+'Cause what they can't give, they can't take, it lives in the breath
+In the hours in the room with the door shut, nobody left
+My ego still loves it, the roar, and I won't lie
+But I know what it is now, a storm passing over the sky
+
+[Drop]
+Give it back
+
+[Chorus]
+Applause is borrowed, I give it back at the door
+It's thunder for a minute, then it isn't anymore
+What I own is the work in a room with no light
+What I own is the song that I sing when it's quiet at night
+So clap if you want to, I'm grateful, it's true
+But applause is borrowed, and I'm not, and neither are you
+
+[Bridge]
+No crowd
+No lights
+No hands
+Just the song
+Still mine
+All along
+
+[Final Chorus]
+Applause is borrowed, so I give it back with a smile
+It's thunder for a minute, and I love it for a while
+What I own is the work in a room with no light
+What I own is the song that I sing when it's quiet at night
+So clap if you want to, I'll clap for you too
+'Cause applause is borrowed, but what we are is true
+
+[Outro]
+I walk off the stage in a coat made of clapping, and I leave it there by the door
+And I walk out the back in my own skin, and it's warmer, it's mine, and it's more
+"""
+
+[[songs]]
+id = "heckler-in-my-head"
+title = "Heckler In My Head"
+family = "inner-demons"
+form = "revolt"
+model = "A"
+groups = ["hiphop"]
+voice = "nimble deadpan male baritone rapper with a battle rap sneer, clipped confident bars in the half time pocket, crowd laughs and ad libs between the lines"
+about = "every move I make, a heckler in my head boos and laughs, so one night at the open mic I turn around and roast him in front of the room until he goes quiet"
+lyrics = """
+[Intro]
+Every time I step up there's a voice at the back of the room, and the room is my head
+
+[Verse 1]
+Every time that I stand up, he's there at the back with his arms folded, going boo
+Every move that I make, he says sit down, you're nothing, they're laughing at you
+He's been heckling me since I was small, he heckles me loud and he heckles me through
+Every chance, every crush, every song, he's the voice going, who, you?
+I used to go quiet and sit down, I would slip out the side and go home
+He would cackle all the way in the rain, and I never said, leave me alone
+He's got all my mistakes on a list, and he reads them out loud like a poem
+And the worst of it, he sounds just like me, got my face and my voice, he's my own
+So tonight at the open mic, when he starts with the boo, I turn round to the dark
+And I say, "Yo, you at the back in my head with the folded up arms, let's start"
+
+[Hook]
+Heckler in my head, sit down, I got this
+
+[Drop]
+Sit down
+
+[Verse 2]
+You've been booing since I could stand, and look at you, still at the back, badly dressed
+You've got one joke and you've told it for years, and I'm sorry, it's not even your best
+Call me nobody, buddy, you live in my skull like a pigeon stuck in a nest
+You heckle the stage but you never once stood on it, never got it off your chest
+The room starts to laugh, and I'm laughing, and he's going red, and he's lost all his lines
+A heckler is loud in the dark, but he crumbles the moment you look in his eyes
+He was never the crowd, only fear with a microphone stuck to its mouth
+I grab it right off him and spin it around, and I'm rapping instead of the doubt
+Now he's quiet, he sits on his hands in the corner and slides down low in his seat
+I'm on, and I'm loud, and I'm landing on every last beat with both of my feet
+
+[Hook]
+Shh, heckler in my head
+
+[Outro]
+Hey, you at the back
+Not a word?
+Good
+Goodnight
+"""
+
+[[songs]]
+id = "drop-the-ballast"
+title = "Drop The Ballast"
+family = "escape"
+form = "celebration"
+model = "A"
+groups = ["hiphop"]
+voice = "bubbly high female rapper with a sunny laugh, bouncing clipped bars in the half time pocket, the hook sung like a crew on a rooftop"
+about = "a whole crew climbs into the basket of a hot air balloon at golden hour, and to rise we throw out every sandbag we carried, one heavy thing at a time"
+lyrics = """
+[Intro]
+Basket on the grass and a fire in the sky, and the whole crew climbing in
+
+[Verse 1]
+We're tied to the grass in a basket of sand by a rope and a stake and a knot
+Overhead the balloon is a sun full of fire, begging to go, but it's not
+We stacked it with sandbags, a bag for each worry, each one as heavy as rock
+The burner roars loud and it drowns every voice, but the basket stays locked
+My girl grabs the bag that says, what will they think, and she throws it with all her might
+We lift by an inch, and we scream, and the grass gets a gap, and the gap's full of light
+My boy grabs the one that says, someday, not now, and he chucks it, laughing, goodnight
+We rise to the roofs, and the people below us are waving, so tiny and bright
+I'm holding my own, it's the heaviest bag, it's the one with the word on it, fear
+I kiss it goodbye and I drop it, and listen, you hear it go thump, way down there
+
+[Hook]
+Drop the ballast and watch us fly
+
+[Drop]
+Throw it, throw it
+
+[Verse 2]
+Over the rooftops, the water tanks, wires, the court where we play every day
+Every street we know is a line on a map, and the map's blowing away
+There's a wind off the river that's stealing the caps off our heads and the grey
+We're laughing so hard that the burner looks jealous, it roars like it's leading the way
+And we throw out the grudges, we throw out the doubt, we throw out the shame from the night
+And the bag full of everyone's plans for us, watch how it falls out of sight
+The basket is empty of all that was heavy, just us, and we're laughing and light
+The sun going down is a coin on the edge, and we're climbing to catch it in flight
+If you're stuck on the ground in a basket of sand, calling it safety, then see
+Every bag has a name, and the name isn't you, so drop the ballast, fly with me
+
+[Hook]
+What are you holding? Drop the ballast
+
+[Outro]
+Look down
+That's where we were
+Look up
+"""

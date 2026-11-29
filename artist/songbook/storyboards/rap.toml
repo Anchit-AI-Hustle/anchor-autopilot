@@ -1069,3 +1069,193 @@ prompt = "The empty library at dawn, glitter on the marble, paper planes scatter
 part = "Outro"
 hook = false
 prompt = "A woman seen from behind strolling out of the library doors into the morning street with a swagger in her walk, the crowd following close behind her, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+# Added 2026-11-29 with the songbook refill
+[[boards]]
+id = "hunger-arrives"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A young man seen from behind sitting hunched on a concrete step at the back of a warehouse rave, brushing crumbs off his palms, red light spilling through the doorway beside him, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young man seen from behind standing in the darkest corner of a warehouse with his hood up, watching a crowd gather in a tight circle under a single white light, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind stepping into the middle of a rap cypher in a warehouse with a microphone in her hand, the ring of people around her going still in the haze, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "The woman in the cypher seen from behind spitting hard into the microphone, the crowd around her erupting with arms in the air, red strobes flashing through the smoke, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The young man seen from behind at the back of the room with one hand pressed to his stomach, the cypher roaring in front of him in red light, his shoulders rising with each breath, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A crowd around the cypher seen from behind jumping on the beat, arms flung up into the white strobes, the warehouse floor shaking and dust falling from the beams, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind walking alone through the rain under a concrete flyover at night, rapping to himself, his breath steaming in the orange streetlight, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind stumbling off a small stage in a nearly empty room, then getting up and climbing straight back on, a single bulb swinging above him, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind stepping into the same warehouse cypher a year later, thinner and sharper, the microphone in his hand and the ring of people closing around him, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The young man seen from behind rapping in the middle of the cypher as the crowd explodes around him, red and white strobes cutting through the smoke and hands reaching toward him, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A concrete rooftop with water tanks at dawn, a young man seen from behind looking out over the waking city and the flyovers, one hand resting on his stomach, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of the city waking under the flyovers at sunrise, a small figure seen from behind walking back toward the warehouse with quick steps, pigeons lifting off the wires, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "your-name-goes-up"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind standing in a packed warehouse crowd looking up at a towering speaker stack, sweat on her neck, red haze and smoke hanging over every head, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A lone figure seen from behind sitting on the floor of a dark room by a window at night with knees pulled up, the lights of the city small and far away outside the glass, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Two friends seen from behind sitting on a curb under a concrete flyover at night, one with an arm around the other's shoulders, orange streetlights blurred overhead, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "The woman seen from behind climbing onto a speaker cabinet above the crowd and cupping her hands around her mouth, thousands of hands rising toward her in red and white strobes, smoke rolling over the room, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A huge warehouse crowd seen from behind shouting together with fists raised as the drop hits, bursts of red light flaring over their heads like beacons in the smoke, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Red flares lifting into the smoke above a roaring crowd, the whole warehouse lit up crimson, the woman seen from behind standing on top of a speaker stack with one arm thrust high in the air, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A lone figure seen from behind in a dim room watching rain run down a window at night, a crack running across the ceiling above them, the room still and blue, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The woman seen from behind with her palm pressed flat against a vibrating speaker cabinet and her head bowed, the roar of the crowd and the bass shaking dust off the top of the stack, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A window high in a dark block of flats at night, a figure seen from behind pushing it open, the distant glow and sound of a crowd drifting in across the rooftops and water tanks, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The warehouse crowd seen from behind chanting with their arms raised toward the woman, small and far ahead on top of a speaker stack, conducting them with both arms, red strobes and smoke swirling over every head, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A lone figure seen from behind standing at an open window at dawn, the city waking below with flyovers and rooftops, shoulders lifting with a deep breath of the cold air, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A warehouse door opening at sunrise and a figure in a hood seen from behind walking in toward the crowd, the woman on the speaker stack far ahead turning toward the light from the door, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "rain-never-cancels"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Heavy rain streaming down a window at five in the morning, the grey city and a concrete flyover blurred beyond the glass, a figure seen from behind sitting up slowly in the dark room, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young man seen from behind turning away from a rain streaked window toward the dark wall of a small room, grey dawn light on his shoulders, the rain hammering on the glass, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "An old man seen from behind running laps on an empty outdoor track in hammering rain at dawn, no hood, his thin shoulders soaked, the floodlights blurred and the flyover beyond the fence, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Running shoes splashing down into a deep puddle at the edge of the track as a young man seen from behind sets off into the rain, water spraying up around his ankles in the grey light, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young man seen from behind sprinting along a flooded street under a concrete flyover in pouring rain, spray kicking up behind every stride, the streetlights blurring gold in the downpour, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Feet pounding through puddles on the track in time with the kick, water exploding up in sheets of white spray under the floodlights, rain slanting hard across the frame, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind running across a wet rooftop past rusted water tanks in driving sleet at dawn, his breath steaming, the grey city and the flyovers spread out below, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind standing alone on a white line across the wet track in a sudden storm, the other runners small in the distance with their hoods up, drifting away through the gate, lightning over the flyover, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The young man seen from behind breaking away from the white line into the storm, rain sheeting across the empty track ahead of him, the old man small at the far fence with one arm raised, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young man seen from behind running through a wall of rain with both arms spread wide, the track flooded silver under the floodlights and the storm clouds splitting over the city behind the flyover, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A young man seen from behind standing in an open doorway at dawn, looking out at heavy rain pouring over the rooftops and water tanks, rolling his shoulders loose before he steps out, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of a rain soaked city at sunrise under the flyovers, a small figure seen from behind running alone along the wet empty road, puddles catching the first gold light, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"

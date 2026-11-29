@@ -959,3 +959,160 @@ Louder
 Loud in their library
 Ha
 """
+
+# Added 2026-11-29 (songbook refill to 14 unused: every title checked free on MusicBrainz, iTunes and Deezer)
+[[songs]]
+id = "hunger-arrives"
+title = "Hunger Arrives"
+family = "awakening"
+form = "story"
+model = "A"
+groups = ["rap"]
+voice = "lean hungry male baritone rapper, clipped confident bars locked in the half time pocket, a low growl on the hook"
+about = "I lived on crumbs and called it enough until the night a woman at the cypher tore the room open, and a hunger arrived in my gut that never left"
+lyrics = """
+[Intro]
+I was full on crumbs and I called it a feast, till the night that it came
+
+[Verse 1]
+Living on crumbs and I call it a meal, I say thanks for the scraps that are thrown
+Got a corner they gave me, I call it a palace, a step is my throne
+Don't want the front and don't want the mic, I don't want a thing of my own
+I'm a ghost at the back of the room, I'm fine with the low and the known
+Then a woman steps up to the cypher one night and the room goes still in the light
+She spits like a furnace, each bar is a match, every word has a bite
+She is hungry, you hear it, a growl in her chest, every line is a fight
+And a dog in my gut pulls hard at its chain, and it barks at me all through the night
+It's hunger, real hunger, the kind that you feel in your teeth, and it thrives
+It moves in that night, and it stays in my ribs from the day it arrives
+
+[Hook]
+Can you feel it in your gut? Hunger arrives
+
+[Drop]
+Feed it
+
+[Verse 2]
+Now I can't get to sleep, there's a growl in the dark and it chews on my brain
+I write bars on my wrist and I shout them out loud to the street in the rain
+Every no is a bone that it cracks and it swallows, then asks me again
+When I stumble it licks at the cut and it tells me the meal is the pain
+A year goes by hungry, I'm thinner and sharper, the corner I hid in is clear
+And I step to the cypher, the same room, the mic in my hand, and I'm here
+And my knees want to fold and my mouth wants to close and the ghost at the back is near
+But the hunger is louder than fear, and it opens my mouth, and they hear
+I spit like I'm starving, I spit like a furnace, the room goes still, then it's live
+Are you full yet? I laugh, there's no full, only hunger, and hunger arrives
+
+[Hook]
+Never full, never fed, the hunger arrives
+
+[Outro]
+Feel that, low in your gut?
+That ain't empty
+That's the hunger, and it's yours now
+"""
+
+[[songs]]
+id = "your-name-goes-up"
+title = "Your Name Goes Up"
+family = "devotion"
+form = "letter"
+model = "A"
+groups = ["rap"]
+voice = "clear bright female rapper with a tender rasp, clipped confident letter bars in the half time pocket, the hook chanted back by the crowd"
+about = "a letter in bars to my oldest friend who has gone quiet and far away, telling them that every night at the drop I scream their name and the whole room lifts it"
+lyrics = """
+[Intro]
+This one's for you, wherever you are tonight
+
+[Verse 1]
+I'm writing you this from the floor of the rave, with the sweat on my neck and the smoke
+Heard you haven't been out of your room in a month, heard you don't laugh at a joke
+Heard your voice the last time that we talked, it was low, like a string that just broke
+I know that hole, you dragged me out of the same one the year that I choked
+You were loud when I wasn't, you laughed when I couldn't, you never once left my side
+You'd be first through the door and you'd drag me in by the sleeve to the light inside
+Every night that I doubted, you sat on the curb, talking me down from the ride
+So tonight I'm in the middle of thousands, and no, I'm not letting it slide
+When the drop comes, I climb on a speaker and scream at the room, I scream your name
+They throw it right back like a flare in the dark, the whole room lit with the flame
+
+[Hook]
+When the drop hits, your name goes up
+
+[Drop]
+Your name
+
+[Verse 2]
+I know where you are, it's a long way from here, and the dark has a grip on the door
+And I know you've been counting the cracks in the ceiling and wondering what you're for
+I'm putting it plain in a letter of bars, 'cause you never read letters before
+You're the reason I'm standing up here, you're the floor underneath every floor
+I can't fix what you're carrying, I know that, I'm only a voice in the cold
+But a voice can be a hand on your back, it can be the one thing you hold
+When you're down, I'll be loud, I'll be louder, I'll turn every echo to gold
+Till you walk through the door with the grin that you had, and you're loud, and you're bold
+Tonight when it drops, if you're up on your own and the window is all of your light
+Turn it up, you'll hear strangers, a whole room of them, shouting your name through the night
+
+[Hook]
+Every night, every drop, your name goes up
+
+[Outro]
+Hear that, wherever you are?
+That's your name in the air
+Come home
+"""
+
+[[songs]]
+id = "rain-never-cancels"
+title = "Rain Never Cancels"
+family = "drive"
+form = "revolt"
+model = "A"
+groups = ["rap"]
+voice = "hoarse broad chested male rapper with a runner's breath, clipped confident bars in the half time pocket, the hook barked out at the start line"
+about = "a voice in my head cancels every morning because of the weather, until an old man running laps in a storm teaches me that rain never cancels anything"
+lyrics = """
+[Intro]
+Five in the morning and it's pouring, and the voice in my head says stay
+
+[Verse 1]
+A voice in my head, every morning at five it whispers, the sky's too grey
+It says sleep, it says wait, nobody trains in a sky that is falling this way
+For years I believed it, I rolled to the wall and I gave it the day
+All my plans went as soft as the mud, and the rain washed them away
+One morning I see an old man on the track running laps in the hammering rain
+No hood and no hurry, just breath and his feet, every lap, again and again
+He shouts as he passes, the rain in his grin, and he puts it to me nice and plain
+If the rain stops you once, it will stop you for life, so run, and laugh at the pain
+Next morning I'm out in a puddle, I'm soaked to the bone in a minute
+The voice in my head is still talking, but listen, the rain doesn't care, so I'm in it
+
+[Hook]
+Rain never cancels, so I show up soaked
+
+[Drop]
+Run it
+
+[Verse 2]
+Now it's three hundred mornings of drizzle and thunder and sleet and the cold
+My lungs are a bellows, my legs are two hammers, I run it the way I was told
+Every excuse is a puddle I splash through, they're shallow and dirty and old
+The voice in my head is a mumble, so quiet, it's lost every bit of its hold
+Then the race day comes and the sky splits open like it's looking for a fight
+The others turn back at the gate in their hoods, they were built for the sun and the light
+I'm out on the line in the rain and I'm grinning, I'm built for this weather, it's right
+I trained in the worst of the storm, so the storm is a friend, and I hold it tight
+So go on, stay in and bargain with clouds, go on and beg for the sun
+I'm out here soaked to the bone with my breath like a train, and I'm already done
+
+[Hook]
+Rain never cancels, and neither do I
+
+[Outro]
+Look outside
+It's pouring
+Good
+"""
