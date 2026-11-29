@@ -1,30 +1,32 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-11-29T16:35:56Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46282484869"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-11-29-2",
+    "title": "Hand In The Haze",
+    "finished_at": "2026-11-29T17:47:34Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46285252824",
+    "error": null
   },
   "next_post_at": "2026-11-30T17:30:00Z",
-  "streak": 1,
+  "streak": 2,
   "totals": {
-    "drops": 120
+    "drops": 121
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-11-29T16:35:56Z",
+  "updated_at": "2026-11-29T17:47:34Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
     "steps": 8,
     "model": "acestep-v15-xl-sftturbo50-Q8_0.gguf",
     "guidance": 1.0,
-    "lm_ms": 114454,
-    "ref_audio": "ANCHOR-legacy-kindness-needs-truth.mp3",
-    "dit_ms": 99419,
-    "vae_ms": 65469,
-    "total_s": 538.4
+    "lm_ms": 43681,
+    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
+    "dit_ms": 30146,
+    "vae_ms": 42955,
+    "total_s": 197.5
   }
 }
