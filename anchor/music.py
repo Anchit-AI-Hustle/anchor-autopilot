@@ -149,7 +149,9 @@ class AceStepCpp:
 
     def request(self, brief: dict) -> dict:
         req = {
-            "caption": brief["caption"],
+            # the short caption the model was trained to read (brief.ENGINE_CAPTION_MAX); the long
+            # nine-layer one stays in the brief for the ledger and the planner's negative list
+            "caption": brief.get("engine_caption") or brief["caption"],
             "lyrics": brief.get("lyrics") or structure(float(brief["duration_s"])),
             "bpm": int(brief["bpm"]),
             "duration": float(brief["duration_s"]),

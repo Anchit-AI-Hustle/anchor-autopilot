@@ -309,6 +309,10 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
     cap = brief.get("caption") or ""
     if not cap or len(cap) >= CAPTION_BUDGET:
         out.append(f"prompt {len(cap)} characters (budget {CAPTION_BUDGET})")
+    from .brief import ENGINE_CAPTION_MAX
+    eng = brief.get("engine_caption")
+    if eng is not None and not 0 < len(eng) <= ENGINE_CAPTION_MAX:
+        out.append(f"engine prompt {len(eng)} characters (the model reads at most {ENGINE_CAPTION_MAX})")
     if not lane.bpm[0] <= int(brief["bpm"]) <= lane.bpm[1]:
         out.append(f"{brief['bpm']} BPM outside {lane.name}'s {lane.bpm[0]} to {lane.bpm[1]}")
     if not str(brief.get("title") or "").strip():
