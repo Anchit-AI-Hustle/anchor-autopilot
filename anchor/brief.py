@@ -137,7 +137,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     sound = pick_palette(profile, rng("anchor-sound", *seed_key), past, group=lane.group or "", lane=lane)
     r_state = r.getstate()
     style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s, shape=shape,
-                          story=songbook.short(song.about, 100) if song else theme.idea, sound=sound,
+                          story="" if song else theme.idea, sound=sound,
                           vocals=("Vocals: none, instrumental" if instrumental else
                                   (songbook_club.club_vocals_line(song) if club else
                                    songbook_club.rap_vocals_line(rap_vocals(lane, song)) if lane.voice == "rap"
@@ -147,7 +147,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         # the caption's budget (1560): the club vocals line gives up words of the voice first
         r.setstate(r_state)
         style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s,
-                              shape=shape, story=songbook.short(song.about, 100), sound=sound,
+                              shape=shape, story="", sound=sound,
                               vocals=songbook_club.club_vocals_line(song, room=max(8, 44 - (len(style["caption"]) - 1555))))
     used_titles = [d.get("title", "") for d in history] + list(profile.artist["existing_titles"])
     # a name the singer could not say clearly on an earlier take is not tried again for this song
@@ -358,7 +358,11 @@ def lane_negative(profile: Profile, lane: Lane) -> str:
     return ", ".join(out)
 
 
-RAP_MASTERING = "club master, rap loud and clear, sub audible on phones"
+CAPTION_BUDGET = 1700
+RAP_MASTERING = "club master, rap loud and clear over a tight low end, not boomy"
+# the lanes of artist/lanes.toml: the channel's "lead and chords loud over the drums" argued with
+# "kick up front" in the same sentence, and the songs came out 66 to 90 percent low end (2026-11-29)
+CLUB_MASTERING = "club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy"
 
 
 def rap_vocals(lane: Lane, song) -> str:
@@ -430,13 +434,18 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     singer = r.choice(voice.get("singers") or ["warm natural human vocal"])
     rapper = r.choice(voice.get("rappers") or ["natural human rapper"])
     t0, t1, t2 = textures
+    # a lane of two or more genres: who plays which part of the bar is worked out, one genre per
+    # part (anchor/fusion.py), not written by hand per lane
+    from . import fusion, genres as genremod
+    ids = genremod.for_lane(profile, lane.id) if lane.feel else []
+    groove = fusion.groove(ids, bpm) if len(ids) >= 2 and fusion.knows(ids) else lane.groove
     layers = [
         lane.caption,                                                   # 1 genre + core sound
         lane.era,                                                       # 2 era / sonic world
         f"Mood: {mood}{f', about {story}' if story else ''}. Feel: {lane.feel or music['feel']}",   # 3 mood + what it is about
         # a rap at mashup speed rides the half-time pocket (artist/lanes.toml flow, 2026-11-21:
         # "there is no sync in the music and the lyrics")
-        f"{bpm} BPM, {lane.groove}" + (f", {lane.flow.format(half=round(bpm / 2))}" if lane.flow else ""),   # 4 tempo / rhythm
+        f"{bpm} BPM, {groove}" + (f", {lane.flow.format(half=round(bpm / 2))}" if lane.flow else ""),   # 4 tempo / rhythm
         (f"Instruments: {sound['drums']}, {sound['bass']}, {sound['lead']} playing {sound['melody']} "
          f"over {sound['chords']}; {t0} intro, {t1} build, {t2} breakdown"
          if sound else
@@ -446,11 +455,17 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
                    or music["vocals"]).format(singer=singer, rapper=rapper),   # 6 vocals: a person
         # a rap is mastered for the voice: the words loud and clear over the drums
         f"Production: {lane.production}; "
-        + (RAP_MASTERING if lane.voice == "rap" else music['mastering']),   # 7 production
+        + (RAP_MASTERING if lane.voice == "rap" else CLUB_MASTERING if lane.feel else music['mastering']),   # 7 production
         arc(duration_s, textures, shape),                               # 8 arrangement arc
         f"Special moment: {special}",                                   # 9 special moment
     ]
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
+    # the caption's budget (1700): the era line goes first, the sound and the rhythm never
+    for drop in (1, 8):
+        if len(caption) < CAPTION_BUDGET:
+            break
+        layers[drop] = ""
+        caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
     return {"caption": caption, "lyrics": structure(duration_s, textures, shape),
             "textures": list(textures), "mood": mood, "special": special}
 

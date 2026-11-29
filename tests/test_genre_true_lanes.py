@@ -3,7 +3,7 @@ attrocious - mashups are incorrect - there is no sync in the music and the lyric
 Sky Belongs to Nobody - still wrong creation as per genre mentioned too")."""
 import re
 
-from anchor import genres, songbook
+from anchor import fusion, genres, songbook
 from anchor.brief import make_brief
 from anchor.config import load_profile
 
@@ -37,7 +37,8 @@ def test_only_the_decided_genres_are_drawn_and_every_one_has_its_own_definition(
         for part in ("leads", "basses", "drums", "melodies", "chords"):
             assert lane.palette.get(part), (lane.id, part)
         if lane.id in genres.MASHUPS:
-            assert lane.bpm[0] > 180, lane.id
+            lo, hi = fusion.tempo(genres.for_lane(p, lane.id))    # a tempo every genre in it can play
+            assert lo <= lane.bpm[0] <= lane.bpm[1] <= hi, (lane.id, lane.bpm, (lo, hi))
 
 
 def test_no_lane_borrows_another_genres_sound():
@@ -51,14 +52,13 @@ def test_no_lane_borrows_another_genres_sound():
             assert not hit, (lane.id, hit, b["caption"])
 
 
-def test_a_rap_at_mashup_speed_rides_the_half_time_pocket():
+def test_a_rap_is_short_bars_locked_to_the_kick():
     p = load_profile()
     for lane in (l for l in p.active_lanes if l.voice == "rap"):
-        assert "{half}" in lane.flow, lane.id
         for b in briefs(lane.id):
-            bpm = int(b["bpm"])
-            assert f"half-time pocket at {round(bpm / 2)} BPM" in b["caption"], (lane.id, bpm)
-            assert "one lyric line per half-time bar" in b["caption"]
+            assert "one short line per bar, six to eight syllables" in b["caption"], lane.id
+            bars = [x for x in b["lyrics"].splitlines() if x.strip() and not x.startswith("[")]
+            assert max(songbook.syllables(x) for x in bars) <= 10, (lane.id, bars)
             vocals = next(x for x in b["caption"].split(". ") if x.startswith("Vocals"))
             assert "clipped confident delivery" in vocals and "double time" not in vocals, vocals
             assert re.search(r"\band a,|\bwith a,|\bof a,", vocals) is None, vocals

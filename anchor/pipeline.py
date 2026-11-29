@@ -126,6 +126,10 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
     log(f"craft: finishing pass tone {finish_info.get('tone', 0)} width {finish_info.get('spread', 0)}; phone share "
         f"{finish_info['before']['phone_share']} -> {finish_info['after']['phone_share']}, width "
         f"{finish_info['before']['width']} -> {finish_info['after']['width']}")
+    low = finish_info.get("low") or {}
+    if low.get("cut_db"):
+        log(f"craft: low end {low['low_share']} of the energy under 150 Hz, turned down {low['cut_db']} dB -> {low.get('after')} "
+            f"(the references sit near {craft.LOW_TARGET})")
     mix_info = None
     target = profile.music.get("melody_target")
     if target and songgate.enabled():

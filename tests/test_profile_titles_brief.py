@@ -69,7 +69,10 @@ def test_style_prompt_carries_all_nine_layers():
     # a chant lane sings the club cut (2026-11-15): the same singer, named shorter, used sparsely
     vocals = ("Vocals: " if b["arrangement"] == "club" else
               "Vocals: " + __import__("anchor.songbook", fromlist=["short"]).short(b["vocal_style"], 110))
-    for layer in (lane.caption, lane.era, "Mood: " + b["mood"], f"{b['bpm']} BPM", lane.groove,
+    from anchor import fusion, genres as genremod
+    ids = genremod.for_lane(p, lane.id)
+    groove = fusion.groove(ids, b["bpm"]) if len(ids) >= 2 and fusion.knows(ids) else lane.groove
+    for layer in (lane.caption, lane.era, "Mood: " + b["mood"], f"{b['bpm']} BPM", groove,
                   "Instruments:", vocals, "natural", "Production: " + lane.production,
                   "Arrangement:", "Special moment: " + b["special"]):
         assert layer in cap, f"layer missing from style prompt: {layer[:40]}"
@@ -78,7 +81,7 @@ def test_style_prompt_carries_all_nine_layers():
     first = b["lyrics"].splitlines()[0]
     assert first.startswith("[") and ":" not in first, "the sheet carries bare tags: a direction in a tag gets sung"
     # 1500: the song's theme (artist/themes.toml, 2026-10-31) adds one short "about ..." clause
-    assert len(cap) < 1600, "compressed prose, not the design headings"  # 2026-11-02: the voice is named
+    assert len(cap) < 1700, "compressed prose, not the design headings"  # 2026-11-02: the voice is named
 
 
 def test_every_brief_stays_compressed():
@@ -109,7 +112,8 @@ def test_songs_are_briefed_bouncy_and_fun():
                           *lane.mood_arcs, *lane.special_moments, *lane.textures]).lower()
         assert "bounc" in lane.caption.lower() and "bounc" in lane.groove.lower(), lane.id
         # each decided genre has its own feel (artist/lanes.toml, 2026-11-21), never dark
-        assert "never dark" in (lane.feel or feel), lane.id
+        # industrial techno is cold and mechanical by definition (2026-11-29 audit)
+        assert "never dark" in (lane.feel or feel) or lane.id in ("industrialtechno", "industrialacid"), lane.id
         hits = [w for w in DARK if w in sound]
         assert not hits, f"lane {lane.id} still briefs {hits}"
     start = date(2026, 10, 1)
@@ -169,24 +173,24 @@ def test_brief_description_and_bounds():
     assert len(b["youtube_title"]) <= 100
 
 
-def test_every_song_is_hard_acid_or_psychedelic_at_160_to_200_bpm():
-    """Anchit, 2026-10-04: hard techno and acid psychedelic vibes, 160-200 BPM, with bounce."""
+def test_every_song_is_hard_acid_or_psychedelic_at_its_own_tempo():
+    """Anchit, 2026-10-04: hard techno and acid psychedelic vibes with bounce; 2026-11-29: each genre
+    at its own tempo (138 to 165), where Outrun Your Shadow, Red Dust Warning and Project Mayhem sit."""
     p = load_profile()
     for lane in p.active_lanes:
-        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 200, (lane.id, lane.bpm)
+        assert 138 <= lane.bpm[0] <= lane.bpm[1] <= 165, (lane.id, lane.bpm)
         style = (lane.caption + " " + lane.genre_line).lower()
         # the decided genres (2026-11-20): industrial and warehouse techno are hard techno's own
         assert any(w in style for w in ("hard techno", "acid", "psychedelic", "industrial techno", "warehouse techno")), lane.id
     lanes = " ".join(l.genre_line.lower() for l in p.active_lanes)
     assert "acid techno" in lanes and "psychedelic techno" in lanes and "hard techno" in lanes
-    assert {l.bpm[1] for l in p.active_lanes} & set(range(195, 201)), "the top of the range is used"
     start = date(2026, 10, 1)
     seen = set()
     for i in range(120):
         for slot in range(1, 6):
             day = (start + timedelta(days=i)).isoformat()
             b = make_brief(p, day if slot == 1 else f"{day}-{slot}", [])
-            assert 160 <= b["bpm"] <= 200
+            assert 138 <= b["bpm"] <= 165
             seen.add(b["lane"])
     assert seen == {l.id for l in p.active_lanes}
 

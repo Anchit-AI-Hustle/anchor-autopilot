@@ -1,0 +1,89 @@
+# What each decided genre brings to a song, part by part, and how strongly that part is the
+# genre (Anchit, 2026-11-29: "learn properly how to integrate all the individual aspects and
+# elements like vocals, tempo, beats, audio elements everything ... psychedelic, acid, techno, hard
+# techno, warehouse techno, rap and all mashed up together ... multi-genre songs too").
+#
+# A song has eight parts. Each is played by exactly one genre, so two genres never fight for the
+# same place in the rhythm or the same band of the mix:
+#   kick     every beat, 40 to 100 Hz             bass     between the kicks, under 200 Hz
+#   hats     the off-beats and sixteenths, 6 kHz+  perc     the backbeat on two and four, the fills
+#   lead     the line you remember, 300 Hz to 4 kHz
+#   texture  what sits behind: noise, delays, room  space   how the mix is set (dry, wide, a room)
+#   vocal    how a voice is used
+# `own` is 0 to 3: 3 = this part is what makes the genre (the 303 for acid, the rolling bass for
+# psychedelic, the room for warehouse, the metal for industrial, the kick for hard techno, the
+# voice for rap). anchor/fusion.py gives each part to the genre that owns it most and makes sure
+# every genre in a mashup keeps at least one part. `tempo` is the genre's own range (genres.toml),
+# narrowed to where Anchit's favourite songs sit (148 to 160).
+
+[hard_techno]
+name = "hard techno"
+tempo = [145, 160]
+kick = { own = 3, say = "heavy distorted kick with a rumbling tail" }
+bass = { own = 2, say = "distorted rumble bass bouncing on every off-beat" }
+hats = { own = 2, say = "sharp open hats on every off-beat" }
+perc = { own = 1, say = "claps on two and four, snare rolls into the drops" }
+lead = { own = 2, say = "hard industrial stabs", grid = "one stab riff per bar" }
+texture = { own = 1, say = "noise risers" }
+space = { own = 1, say = "loud, dry and up front" }
+vocal = { own = 1, say = "one shouted phrase, chopped" }
+
+[industrial_techno]
+name = "industrial techno"
+tempo = [138, 150]
+kick = { own = 2, say = "distorted clipped kick" }
+bass = { own = 2, say = "distorted rumble fused with the kick" }
+hats = { own = 1, say = "straight sixteenth hats" }
+perc = { own = 3, say = "a metal hit on two and four, steel pipe percussion" }
+lead = { own = 1, say = "grinding metallic stabs", grid = "one machine phrase per bar" }
+texture = { own = 3, say = "factory noise and clanking machinery" }
+space = { own = 2, say = "saturated and cold" }
+vocal = { own = 1, say = "a rare processed voice" }
+
+[warehouse_techno]
+name = "warehouse techno"
+tempo = [135, 148]
+kick = { own = 2, say = "big rumbling kick with a long concrete room tail" }
+bass = { own = 1, say = "rumble fused with the kick" }
+hats = { own = 1, say = "open hats in room reverb" }
+perc = { own = 2, say = "raw claps on two and four in the room" }
+lead = { own = 2, say = "raw one-chord stabs", grid = "one stab loop per bar" }
+texture = { own = 2, say = "crowd noise and room rumble" }
+space = { own = 3, say = "a huge concrete room reverb around a dry kick" }
+vocal = { own = 2, say = "a chant echoing in the room" }
+
+[acid_techno]
+name = "acid techno"
+tempo = [138, 150]
+kick = { own = 1, say = "punchy distorted kick" }
+bass = { own = 2, say = "overdriven 303 acid bass between the kicks" }
+hats = { own = 1, say = "rattling off-beat hats" }
+perc = { own = 1, say = "snappy claps on two and four" }
+lead = { own = 3, say = "squelching TB-303 acid line with slides, its filter opening over the track", grid = "the 303 in sixteenths with slides, one acid phrase per bar" }
+texture = { own = 2, say = "resonance peaks and filter sweeps" }
+space = { own = 1, say = "the 303 centred and up front" }
+vocal = { own = 1, say = "a short chant" }
+
+[psychedelic_techno]
+name = "psychedelic techno"
+tempo = [138, 150]
+kick = { own = 1, say = "tight punchy kick" }
+bass = { own = 3, say = "rolling off-beat bass" }
+hats = { own = 2, say = "crisp off-beat hats and shakers" }
+perc = { own = 2, say = "claps on two and four, tribal toms" }
+lead = { own = 2, say = "phased hypnotic sequences and swirling arps", grid = "a hypnotic sequence that turns once per bar" }
+texture = { own = 3, say = "trippy delays and phaser sweeps" }
+space = { own = 2, say = "wide and swirling around a centred bass" }
+vocal = { own = 2, say = "whispered echoing phrases" }
+
+[techno_rap]
+name = "techno rap"
+tempo = [140, 156]
+kick = { own = 1, say = "hard kick that stays under every verse" }
+bass = { own = 1, say = "off-beat bass" }
+hats = { own = 1, say = "off-beat hats" }
+perc = { own = 3, say = "claps on two and four as the rap's backbeat" }
+lead = { own = 1, say = "one stab hook that answers each rap line", grid = "one answer per bar, between the rap lines" }
+texture = { own = 2, say = "vocal ad-lib echoes" }
+space = { own = 2, say = "rap dry, loud and centred" }
+vocal = { own = 3, say = "rap in short bars, one line per bar, the title chanted as the hook" }
