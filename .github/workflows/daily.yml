@@ -85,6 +85,7 @@ env:
   # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL DiT (sftturbo50) and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-
+    acestep-v15-xl-sft-Q8_0.gguf:5305828704
     acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768
     acestep-5Hz-lm-4B-Q8_0.gguf:4457323648
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960

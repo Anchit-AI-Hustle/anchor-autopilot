@@ -131,10 +131,15 @@ reference_songs = [
 # the 4B XL DiT with SFT weights merged into turbo (8 steps), and the 4B planner, the strongest at
 # composition and melody. Measured on the M5, 2026-10-30: about 6 min a take where the XL SFT at
 # 50 steps took 22 min for a take that measured no better, so four takes fit where one did.
-dit_model = "acestep-v15-xl-sftturbo50-Q8_0"
+# 2026-11-29: the turbo model ignores guidance (it clamps it to 1.0), so the genre words and the
+# "never" list barely steered the sound: acid, warehouse and industrial came out as one generic
+# techno. Same song, seed and prompt both ways on the M5: the full XL SFT at 40 steps with guidance 6
+# came out 0.62 low end (turbo 0.72; Anchit's favourites 0.59) and 0.46 percussion in the highs
+# (turbo 0.61; favourites 0.35 to 0.41). About 12 min a take against 3.
+dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
-steps = 8
-guidance = 1.0
+steps = 40
+guidance = 6.0
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
 best_of = 1         # 2026-11-09 "the songs shouldnt take so long": the first take that passes the gate ships
