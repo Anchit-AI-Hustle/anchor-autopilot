@@ -104,11 +104,11 @@ def test_a_redraw_is_a_new_picture():
     assert all(cover_distance(a, b) > 20 for a, b in itertools.combinations(v, 2))
 
 
-def test_a_song_whose_art_keeps_repeating_is_not_published(monkeypatch):
-    """Never a repeat: when every redraw still lands on art already out, the song stops."""
+def test_a_song_whose_art_keeps_repeating_gets_its_most_different_draw(monkeypatch):
+    """Every redraw is tried for a picture unlike any already out; a finished song is never thrown away."""
     assert pipeline.ART_TRIES >= 5
     src = Path(pipeline.__file__).read_text()
-    assert "raise QualityError(f\"no original art in {ART_TRIES} draws" in src
+    assert "using the most different one" in src       # 2026-11-29: a finished song is never thrown away
     assert "tdist >= COVER_MIN_DISTANCE" in src, "the thumbnail is gated as well as the cover"
 
 
@@ -172,4 +172,4 @@ def test_a_finished_song_is_not_lost_to_the_thumbnail_layout():
     src = Path(pipeline.__file__).read_text()
     assert 20 < pipeline.THUMB_MIN_DISTANCE < COVER_MIN_DISTANCE
     assert 't["distance"] >= COVER_MIN_DISTANCE and t["thumb_distance"] >= THUMB_MIN_DISTANCE' in src
-    assert 'max(fit, key=lambda t: (t["thumb_distance"], t["distance"]))' in src
+    assert 'max(fit, key=lambda t: (min(t["distance"], t["thumb_distance"]), t["thumb_distance"], t["distance"]))' in src
