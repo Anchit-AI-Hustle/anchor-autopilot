@@ -177,6 +177,21 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
             enhanced = balanced
         except Exception as exc:      # noqa: BLE001  a take is never lost to the mix step
             log(f"mix: left as finished ({exc})")
+    # the low-end balance again on what is about to be mastered: the mix step after the finishing
+    # pass turns the drums' top down and gave the lows back (Kickflip On The Kick, 2026-11-29:
+    # 0.75 -> 0.64 after the finishing pass, 0.78 on the released file)
+    try:
+        from .audio import decode
+        from .music import write_wav
+        bal, low2 = craft.balance_low(decode(enhanced))
+        if low2.get("cut_db"):
+            rebalanced = work / "low-balanced.wav"
+            write_wav(rebalanced, bal)
+            enhanced = rebalanced
+            finish_info["low_final"] = low2
+            log(f"craft: low end before the master {low2['low_share']}, turned down {low2['cut_db']} dB -> {low2.get('after')}")
+    except Exception as exc:          # noqa: BLE001  a take is never lost to the balance step
+        log(f"craft: low end left as mixed ({exc})")
     master_wav = work / "master.wav"
     loud = master(enhanced, master_wav, float(profile.music["loudness_lufs"]),
                   float(profile.music["true_peak_db"]),
