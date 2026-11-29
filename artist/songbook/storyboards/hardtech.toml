@@ -1197,3 +1197,382 @@ prompt = "Two figures seen from behind standing tall together as the strobes and
 part = "Outro"
 hook = false
 prompt = "Early morning outside the warehouse, two figures seen from behind walking side by side down a quiet wet street, the bass fading behind them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+# Added 2026-11-29 with the songbook refill
+[[boards]]
+id = "talk-is-smoke"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Five figures seen from behind leaning on a brick wall beside a rusted fire door at the back of a warehouse rave at four in the morning, white haze curling above their heads in red light, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind drawing big shapes in the air with both hands as he talks to a small circle of friends by the fire door, the haze swirling around his fingers under a red strobe, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Curls of white haze rising from a group by the fire door and drifting up through red strobe beams into a rusted roof vent, the bass shaking dust from the steel beams above, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind leaving the circle with her hands in her pockets and pushing the fire door open onto a grey street at dawn, cold air rolling in through the gap, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A packed warehouse crowd seen from behind with fists raised into thick white smoke, red strobes slicing through it on every kick, one figure at the centre reaching up into the haze, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Sparks bursting from a grinder against rusted steel at the side of the dance floor, the smoke lit orange from inside, dancers in silhouette jumping on the beat behind the shower of sparks, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind pressing the bar of the fire door and stepping out alone into an orange morning, the haze and the talking circle left behind him in the dark doorway, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind practising alone in a bare concrete room at dawn, a single bulb above him, a small speaker at his feet and his long shadow thrown across the wall, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind walking back through the warehouse a year later, past the brick wall where the same five figures still lean in the haze by the rusted fire door, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A man seen from behind walking to the front of a roaring warehouse crowd and climbing onto the stage under white strobes, smoke pouring off the lights and every arm in the room rising, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "The rusted fire door standing half open at the back of the warehouse at dawn, haze drifting out into the street, the five figures in silhouette still leaning beside it, one turning toward the light, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A figure seen from behind stepping through the open fire door into bright morning light, the dark warehouse and its smoke behind, the street ahead empty and wide, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "revenge-tastes-like-rust"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A rusted iron nail resting in an open palm under a single red light in a dark warehouse corner, flakes of orange rust on the skin, the hand trembling slightly as the bass shakes the floor, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind standing alone at the edge of a strobe lit warehouse crowd, staring across the floor at a distant group laughing together under white light, his shoulders tight, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A spider web strung across a broken warehouse window at night, beaded with water and lit red by the strobes inside, the dancing crowd a soft blur beyond the glass, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind holding an iron bar out in heavy rain in a rusted industrial yard at night, orange water running off the metal and down over his wrist, red warehouse light behind him, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind crossing a packed warehouse dance floor toward the concrete stairs, where a distant figure stands laughing with a stranger in the smoke, red strobes flickering over the crowd between them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Two figures seen from behind at the foot of the concrete stairs, one leaning in to speak into the other's ear through the smoke, while a third figure walks away up the stairs into the dark, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind standing alone at the foot of the concrete stairs as the crowd dances on around him, a rusted nail glinting in his open palm under a red strobe, his shoulders slumped, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of the warehouse at full force, white strobes cutting through smoke over a thousand raised hands, rain hammering on the high broken windows above the crowd, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind standing still in the centre of a jumping crowd under deep red light, orange rust dust drifting down from the girders onto his shoulders like slow snow, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "An open hand letting a rusted nail fall into a puddle on the warehouse floor, the ripples spreading out and catching red and white strobe light, the crowd a blur in the background, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A man seen from behind walking out through the open warehouse doors into pouring dawn rain, arms loose at his sides, the strobe lit crowd still dancing in the doorway behind him, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A rusted nail lying in a rain filled gutter as grey morning light comes up over the industrial street, clean water running around it, footsteps walking away out of frame, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "crouch-and-rise"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A huge warehouse crowd seen from behind crouching low to the dusty concrete floor in red light, hundreds of bent backs waiting as the build rises, thick smoke hanging under the rusted girders, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Knees in the dust and shoulders pressed together in a crouching crowd, seen from behind at floor level, sweat glinting under a flicker of white strobe, the snare rolling faster through the haze, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind crouched in the crowd with one hand pressed to her throat, a young man beside her gripping his fist tight, red haze and dust all around them, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "An older man seen from behind kneeling low at the edge of the crouching crowd with his head bowed, a single beam of white light cutting down through the smoke just above him, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The whole warehouse crowd seen from behind exploding upward off the floor at once, arms flung high into the smoke, dust bursting up from the concrete in red and white strobe light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Hundreds of dancers seen from behind frozen in mid air by a white strobe flash, hair and drops of sweat hanging still, the rusted girders and sparks above them, then crashing back down, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The crowd seen from behind landing hard on the concrete in one heavy stamp, the rusted girders shuddering overhead and a cloud of dust and sweat bursting up through the red strobe light, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young woman seen from behind shouting up toward the rusted rafters with her head thrown back and both arms wide in the middle of the jumping crowd, white strobes flashing over the sweat and smoke, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "An older man seen from behind standing tall with both arms raised toward the rafters, white light falling across his shoulders, the crowd bouncing all around him in the haze, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The crowd seen from behind crouching low together once more and then surging up in one wave, a cloud of dust rising to the roof through red strobe light and rusted steel, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A warehouse floor at dawn scattered with dust and dropped jackets, the last few dancers seen from behind crouching one more time and rising slowly in the grey light from the high windows, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A crowd seen from behind walking out through a huge open warehouse gate into the morning light, arms loose and easy, the empty floor and settling dust behind them, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "dancing-your-half"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A small empty patch of cracked concrete beside a dancer seen from behind at the left of a speaker stack, the crowd packed tight everywhere else, red light falling into the gap, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind standing alone on a quiet street at night as a car passes with its bass booming, his shoulders flinching, the red tail lights sliding away down the road, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Two friends seen from behind dancing side by side next to a speaker stack in a warehouse, one throwing his elbows out in a wild early spin, the other doubled over laughing, warm red light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind dancing by the speaker stack with his elbows out, spinning a beat too early, the empty space beside him lit by a soft red strobe, smoke drifting through it, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind pausing at the top of the concrete stairs above a warehouse rave, smoke drifting up around him, the crowd moving below in red light, his hand tight on the rail, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind walking through the crowd to a cracked patch of concrete beside a speaker and stopping there, a small silver whistle turning in his fingers while the dancers move around him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young woman seen from behind laughing and copying a clumsy elbows out spin beside the man, then her friend joining in as he blows a small silver whistle, the circle of spinning dancers widening in red light, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of half the warehouse floor spinning with elbows out at the same moment under white strobes, smoke rolling over their heads, the speaker stack shaking at the left of frame, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind dancing between strangers who spin the same move beside him, the space at his side now full of moving bodies, warm red light and haze all around them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "A single dancer seen from behind turning slowly in a shaft of white light, one arm held out to the empty air beside him, the crowd blurred and quiet around the edges of the frame, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Wide shot of the whole warehouse crowd seen from behind spinning with their elbows out together, the floor packed from wall to wall, red and white strobes bursting through the smoke, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A man seen from behind in the middle of a full dance floor at dawn, strangers spinning on both sides of him, pale light coming through the high warehouse windows onto the haze, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "jump-the-last-train"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A train standing at an empty night platform with its doors open and hissing, warm gold light spilling from the carriages onto the concrete, a figure seen from behind frozen on the platform, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind standing on a station platform with a bag on her shoulder as a lit train pulls away, the carriage windows full of laughing silhouettes sliding past her, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A concrete platform trembling with bass from a warehouse rave beside the tracks, dust shaking on the painted yellow line, the steel rails glinting red under the warehouse strobes, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "The headlight of a train flaring white as it pulls into the station, the young woman seen from behind lit up by it, empty benches stretching away along the platform around her, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young woman seen from behind sprinting along the platform toward the closing train doors, her bag slipping from her shoulder, the lit gap narrowing in front of her, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A young woman seen from behind diving through the closing train doors just as they meet behind her, her bag left lying on the platform, sparks of light flashing off the steel, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Inside a crowded train carriage at night, a young woman seen from behind bent at the waist catching her breath, ravers in glitter and mud shuffling aside to make room for her, a soft blur in the warm carriage light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young man seen from behind holding a small speaker over his head in the packed carriage, everyone bouncing, the windows rattling as streaks of light race past outside in the dark, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The view through a train window over the shoulder of the young woman, the station lights shrinking to a small glow in the dark as the train races away along the tracks, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young woman seen from behind dancing in the train carriage with strangers, arms in the air, the first blue of dawn showing through the rattling windows behind them, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "An empty night platform with a single bag lying by the painted yellow line, the red lights of the departing train disappearing into the dark at the end of the tracks, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A train seen from far away crossing a long bridge at sunrise, its windows glowing gold, a tiny figure waving an arm out of one of them, the river below catching the light, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "hand-in-the-haze"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A hand wearing a silver ring reaching out of thick white haze in a dark warehouse, fingers open, red strobe light flickering through the smoke around it, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A figure in a hood seen from behind standing against a brick wall at the edge of a warehouse rave with arms folded tight, watching the crowd from the shadows, red light on the dancers beyond, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A hand with a silver ring closing around the wrist of a hooded figure by the wall and pulling them forward out of the shadow toward the dance floor, haze swirling between them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "The hooded figure seen from behind being pulled into the centre of a packed dance floor, the hood falling back, white strobes bursting across the crowd and the haze lit up all around, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A figure seen from behind walking alone down a long empty road at dawn with a bag over one shoulder, the warehouse small and far behind, the sky opening up pale and wide ahead, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A figure seen from behind searching through a dense crowd in red strobe light, turning sharply toward a flash of silver on a stranger's hand that vanishes into the smoke, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A figure seen from behind on the dance floor noticing someone in a hood pressed against the brick wall with arms folded, watching the crowd, white haze drifting between them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of the warehouse at full force, white haze rolling over a thousand raised arms, red strobes pulsing through the smoke, the brick wall at the edge of frame now empty, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A hand reaching through the haze and taking the wrist of a hooded stranger by the wall, pulling them out onto the floor and into the crowd, white strobes flashing over both of them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Two hands joined at the wrist in a beam of white light inside the smoke, one wearing a silver ring, the dancing crowd a soft red blur behind them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Two figures seen from behind dancing in the middle of the crowd, one with the hood down and both arms thrown wide, white strobes lighting the haze around them, the whole room jumping, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A hand reaching out into the white haze at the edge of a warehouse dance floor at dawn, toward a hooded shape standing alone by the wall, grey light from the high windows, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"

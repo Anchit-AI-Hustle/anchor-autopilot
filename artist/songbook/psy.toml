@@ -1135,3 +1135,531 @@ Here
 Later is a liar
 Now
 """
+
+# Added 2026-11-29 (songbook refill to 14 unused: every title checked free on MusicBrainz, iTunes and Deezer)
+[[songs]]
+id = "unclench-the-fist"
+title = "Unclench The Fist"
+family = "inner-demons"
+form = "confession"
+model = "B"
+groups = ["psy"]
+voice = "hushed male baritone voice, a close whispered confession over the rolling psy bass, the chorus loosening into a warm open song"
+about = "I confess I have held everything clenched for years, jaw and fists and breath, and at dawn I learn to open my hand one finger at a time"
+lyrics = """
+[Intro]
+I sleep with my fists closed, I dance with my fists closed, I've done it for years
+Like if I ever open my hands, everything I'm holding disappears
+
+[Verse 1]
+I confess I hold on far too tight, I hold the rope, I hold the night
+I hold my breath in every crowd, I hold my jaw until it's white
+I hold the plan for every hour, every exit, every door
+I hold the people that I love until they can't breathe anymore
+There are half moons in my palms from where my nails have dug for years
+And the jaw I grind at night is like a mill that grinds my fears
+I tell myself it's only care, I tell myself I'm being strong
+But a hand that never opens is a hand that's holding on to wrong
+I've cracked a tooth on silence and I've bruised a friend's whole arm
+Held a hand so tight they let go, and I called it keeping warm
+I can hold a grudge for summers, I can hold a breath for days
+But I can't hold on to morning, and the morning slips away
+
+[Chorus]
+Unclench the fist, let the river run through
+Unclench the jaw, let the morning find you
+You can't catch the rain in a hand that is closed
+You can't keep a thing that you won't let go
+One finger, then two, then the whole of the palm
+Unclench the fist, and the water is calm
+
+[Verse 2]
+It started on the night the floor gave way and I went down
+And nobody caught me, I just hit the boards and heard the sound
+So I swore I'd never fall again, I braced for every blow
+Every muscle set like iron so the next one wouldn't show
+But a body that is braced will break, I've learned it on my knees
+And a body that is loose will roll, like water, like the trees
+So I lie down in the grass at dawn and let the ground hold up my head
+And the mist lays a cool hand on my face, and the rest goes unsaid
+And the fear still comes, it whispers, "Something's coming down the hill"
+And I tell it, "Let it come, I'll meet it open, standing still"
+And my jaw lets go, I feel it, like a knot that's slipping free
+And my hand falls open on the grass, and the sun lands in it for me
+
+[Drop]
+Open
+
+[Chorus]
+Unclench the fist, let the river run through
+Unclench the jaw, let the morning find you
+You can't catch the rain in a hand that is closed
+You can't keep a thing that you won't let go
+One finger, then two, then the whole of the palm
+Unclench the fist, and the water is calm
+
+[Bridge]
+Jaw, let go
+Shoulders, let go
+Hands, let go
+Heart
+Slowly
+Let go
+
+[Final Chorus]
+I unclench the fist, and the river runs through
+I unclench the jaw, and the morning breaks blue
+And the rain fills a hand that is open at last
+And nothing I loved has slipped through the cracks
+One finger, then two, then the whole of the palm
+I unclench the fist, and the water is calm
+
+[Outro]
+I sleep with my hands open now, and I dance with them open and wide
+And the things that I used to hold tight are still here, they just walk by my side
+"""
+
+[[songs]]
+id = "unruly-bloom"
+title = "Unruly Bloom"
+family = "defiance"
+form = "revolt"
+model = "A"
+groups = ["psy"]
+voice = "bright fierce female alto singing, half whispered verses that snap into a shouted chant over the rolling psy bass, wild and laughing"
+about = "they trimmed me like a hedge for years to keep me neat and small, so at dawn in the forest I grow wild through every fence they built"
+lyrics = """
+[Intro]
+Every spring they came with the shears and the rulers, and every spring I grew back
+
+[Verse 1]
+They had shears at the gate and they trimmed me each spring to a shape that was tidy and neat
+Every shoot that I sent to the sun was cut down to the line at the edge of the street
+Keep your leaves to yourself, keep your roots in the row, keep your colour down under your feet
+And I grew like a hedge in a row full of hedges, all green and all square and discreet
+But the forest at dawn has no shears and no rulers, and nobody tells it what's right
+There's a creeper that climbs up the speaker stack, wrapping the cables in green and in white
+There are poppies that push through the cracks in the stage and they open their mouths to the light
+So I'm kicking my shoes off, I'm shaking my hair out, I'm spreading my arms out wide
+Let the shears and the rulers come screaming, I'm growing out on every side
+
+[Hook]
+I'm an unruly bloom, and no gate can hold me
+
+[Drop]
+Grow wild
+
+[Verse 2]
+When they come with the shears in the morning, they'll find us all over the field and the track
+Every stem that they cut sends up two in its place, every branch that they break, it grows back
+There's a vine in my veins and it's climbing my spine and it's splitting the stone where it cracks
+There's a rose in my teeth and a thistle in my hair and the roots running deep in my back
+I was trimmed for so long that I thought I was small, that a hedge was the most I had grown
+But a seed doesn't ask for a permit, it splits and it pushes its way through the stone
+And the sun doesn't care if I'm tidy, it shines on whatever is reaching alone
+So I reach, and I reach, every arm in the crowd is a branch, and the forest has grown
+Let them sweep up the petals, they'll never sweep up all the colour that's coming from me
+I'm a garden gone wild at the edge of the morning, unruly, unruly and free
+
+[Hook]
+Be an unruly bloom, grow where they told you no room
+
+[Outro]
+Look at your hands
+There's green in the lines
+Grow
+"""
+
+[[songs]]
+id = "be-your-riverbed"
+title = "I'll Be Your Riverbed"
+family = "devotion"
+form = "letter"
+model = "B"
+groups = ["psy"]
+voice = "deep calm male bass voice, an unhurried half sung letter over the psy bass like water over stone, a low warm swell on the chorus"
+about = "a letter promising the wild one I love that I will be their riverbed and never their dam, however hard they run"
+lyrics = """
+[Intro]
+You were never meant to stand still, you were water from the start
+So I'm writing this from underneath, the low and steady part
+
+[Verse 1]
+You run like snowmelt off a mountain, loud and silver, wild and fast
+You carve your name in canyons and you never once look back
+And people want to dam you, put you in a lake and call it peace
+Or pour you in a bottle so the sparkle never leaves
+I've watched them try to hold you, and I've watched you break their walls
+I've watched you flood the valley when they told you to be small
+I won't stand in your way, I won't ask you to slow
+I don't want to be the wall, I want to be the floor below
+Let the current take the corners, let the rapids take the stone
+I'll be the ground you run along, the shape you call your own
+And when you rage I'll hold the rage, and when you rise I'll hold the rise
+And when you're tired I'll be the pool where all the quiet morning lies
+
+[Chorus]
+I'll be your riverbed, you run and I'll stay low
+I'll hold the shape of every bend, wherever you go
+Take the bank, take the stones, take the bridge if you must
+I'll be under you by night, I'll be under you in dust
+Not a dam, not a lake, not a wall in your way
+I'll be your riverbed, and I'll stay
+
+[Verse 2]
+There was a summer you went quiet, and the river nearly died
+Just a thread of you in gravel and the mud baked hard and dried
+And everybody left you, said the river's gone for good
+Said you'd never run again, and I could see why they would
+But a riverbed remembers, every stone still knows your name
+Every curve you cut is waiting, every bend is still the same
+So I lay there in the drought and kept your shape against the sun
+Kept the path for you, so you'd remember how to run
+And the rain came back in autumn, and you found me in the dark
+Every drop came running home along the lines that you'd left marked
+That's the thing I'm here for, not the shine and not the speed
+Just the low and steady ground that's there whenever you need
+
+[Drop]
+Run
+
+[Chorus]
+I'll be your riverbed, you run and I'll stay low
+I'll hold the shape of every bend, wherever you go
+Take the bank, take the stones, take the bridge if you must
+I'll be under you by night, I'll be under you in dust
+Not a dam, not a lake, not a wall in your way
+I'll be your riverbed, and I'll stay
+
+[Bridge]
+I don't need to be the water
+I don't need to shine
+You can be the whole wild river
+And the stones are mine
+Run as far as running goes
+I'll be here below
+
+[Final Chorus]
+I'm your riverbed tonight, so run and I'll stay low
+I've held the shape of every bend, and I'll hold it as you go
+Take the bank, take the stones, take the bridge if you must
+I was under you in drought, I was under you in dust
+Not a dam, not a lake, not a wall in your way
+I'll be your riverbed, I'm your riverbed, I'll stay
+
+[Outro]
+You were never meant to stand still, you were water from the start
+And I'm still here underneath you, the low and steady part
+"""
+
+[[songs]]
+id = "drum-on-my-back"
+title = "Drum On My Back"
+family = "drive"
+form = "story"
+model = "A"
+groups = ["psy"]
+voice = "low husky female mezzo voice, quick murmured story verses over the rolling psy bass, a chanted hook that builds like a drum circle"
+about = "for years I carry a drum on my back to every festival and never dare to play it, until a gap opens in the dawn circle and I sit down and hit it"
+lyrics = """
+[Intro]
+Every summer I carry it in, every summer I carry it out
+
+[Verse 1]
+I have carried this drum to the forest ten summers, the same as the summer before
+With the strap on my shoulder, the skin of it tight, every mile making my collarbone sore
+And they ask me, "You play?" and I smile and say, "Soon," and I set it down soft on the floor
+And I watch the drum circle at dawn from the trees, and I tell myself, next year, for sure
+I'm afraid I'll come in on the off beat, I'll hit it too hard, I will play the whole thing wrong
+And the circle will stop and the dancers will stare and the forest will laugh at my song
+So I carry it, carry it, carry it, heavy and silent and perfect and strong
+And a drum that is never once played is a box full of thunder that's waiting too long
+Then the sun hits the trees and the circle is pounding, and somebody stands up to clap
+And a woman with mud to her elbows looks over and nods at the gap, then the strap
+
+[Hook]
+Drum on my back, ten summers silent
+
+[Drop]
+Hit it
+
+[Verse 2]
+So I sit in the gap and I shrug off the strap and I set the drum down on my knees
+And my hands are shaking like birds in a storm and my heart is a wasp in the leaves
+And the first hit is late and it's ugly and loud, and the woman just laughs and says, "Again, please"
+So I hit it again, and again, and I find it, the pocket, the place where the circle breathes
+Now my palms and the kick and the circle are one, and I feel the whole forest rise
+And the dancers are turning toward us, the mist going gold in a slow surprise
+Every summer I carried it silent is pouring out now through my wrists to the skies
+Every fear of the wrong note is lost in the roar, and it shrinks to a speck and it dies
+And the drum was never heavy, the heavy was carrying something I never would play
+Now it's light as the morning, I'm hitting it, hitting it, ten summers falling away
+
+[Hook]
+Not one more summer with a drum on my back
+
+[Outro]
+Strap's off
+Your turn
+What's on your back?
+"""
+
+[[songs]]
+id = "shed-without-shame"
+title = "Shed Without Shame"
+family = "truth"
+form = "argument"
+model = "B"
+groups = ["psy"]
+voice = "weathered male baritone voice, calm and grainy, a half sung argument with itself over the slow rolling psy bass, the chorus opening wide like wind through a valley"
+about = "my grip wants every summer to stay while my breath knows the leaves must fall, so I learn to change and shed without shame"
+lyrics = """
+[Intro]
+The first cold morning came today, the oak let go its gold
+It didn't say it's sorry, and it didn't ask the cold
+
+[Verse 1]
+It's the last night of the season and the field is nearly bare
+There are tents folding like birds and there's a chill in the air
+And I want to stop the clock, I want to nail the summer down
+Keep the light the way it was, keep every face and every sound
+My grip says, "Hold it, hold it, you will never feel this way"
+My breath says, "That's the reason that it can't be made to stay"
+One of them is holding branches so the leaves won't ever fall
+And the other's pointing gently at the gold that's in it all
+Was I loving it, or scared of all the cold that comes behind?
+Was I grateful, or just clinging to the summer in my mind?
+'Cause I've seen what happens to a thing that won't let go
+It goes brittle on the branch and it never gets to glow
+
+[Chorus]
+Shed without shame, let the gold leave the bough
+Seasons don't apologise, and I won't either, now
+Summer never asks the frost, the leaves don't beg the snow
+Everything I love is moving, and I'm learning to let go
+So I'll change the way the weather does, and I won't hang my head
+Shed without shame, and grow back green instead
+
+[Verse 2]
+There's a summer I kept living long after it had gone
+Same jokes, same faces, the same three chords of the same old song
+And I said I'm sorry every time I grew, like growing was a wrong
+Like I owed the ones who knew me then the person they'd known all along
+My grip says, "They'll forget you if you're someone they don't know"
+My breath says, "Then they'll meet you, that's the way that people grow"
+And I watched the oak this morning dropping everything it wore
+Not ashamed and never asking, gold across the forest floor
+And it isn't dying, it's just making room for what comes next
+It's the bravest thing I've seen, a tree that gives away its best
+So if you loved me in the summer, come and find me in the frost
+I'm the same tree, only lighter, and I'm grateful for the cost
+
+[Drop]
+Turn
+
+[Chorus]
+Shed without shame, let the gold leave the bough
+Seasons don't apologise, and I won't either, now
+Summer never asks the frost, the leaves don't beg the snow
+Everything I love is moving, and I'm learning to let go
+So I'll change the way the weather does, and I won't hang my head
+Shed without shame, and grow back green instead
+
+[Bridge]
+No more sorry
+For the leaves
+No more sorry
+For the trees
+I was summer
+Now I'm wind
+
+[Final Chorus]
+I shed without shame, I let the gold leave the bough
+Seasons don't apologise, and I don't either, now
+Summer never asked the frost, and I don't ask the snow
+Everything I love is moving, and I've learned to let it go
+So I'm changing like the weather does, and I don't hang my head
+I shed without shame, and I'm growing green instead
+
+[Outro]
+The first cold morning came today, and I let go my gold
+I didn't say I'm sorry, and I didn't ask the cold
+"""
+
+[[songs]]
+id = "barefoot-congregation"
+title = "Barefoot Congregation"
+family = "ritual"
+form = "dialogue"
+model = "B"
+groups = ["psy"]
+voice = "soprano and baritone duet singing, a bright young woman asking and a slow warm man answering in half time call and response at dawn, the two meeting on the chorus"
+about = "a first timer asks an old regular why everyone is barefoot at dawn, and by sunrise she stops asking and joins the ceremony"
+lyrics = """
+[Intro]
+You say, "Why is everyone barefoot in the cold wet grass?"
+I say, "Stay until the light, and you'll be one of us at last"
+
+[Verse 1]
+You say, "It's freezing and it's muddy and my feet will turn to stone"
+I say, "That's the point, you feel it, every root and every bone"
+You say, "Nobody's even talking, they just sway there in a ring"
+I say, "Talking's for the daytime, at this hour the bodies sing"
+You say, "What are they waiting for? The music's playing slow"
+I say, "For the first sun through the trees, the only clock we know"
+You say, "Is it some kind of a church? Is someone going to preach?"
+I say, "No one leads it, no one owns it, every stranger's in your reach"
+You say, "Then what is it for?" I say, "For nothing, that's the gift
+You bring your heavy here at night, and the morning comes to lift"
+
+[Chorus]
+Barefoot congregation, in the mud and in the dew
+Every sole against the earth, and the earth coming through
+Sky for a roof, and the grass for a floor
+Barefoot congregation, we don't need anything more
+
+[Verse 2]
+You say, "Fine, I took them off, I'm cold, I'm muddy, I feel strange"
+I say, "Give it three more songs, and watch the way your shoulders change"
+You say, "There's a hum, I feel it, coming up into my heels"
+I say, "That's the kick, it travels through the field, that's how it feels"
+You say, "That woman's holding hands with someone that she's never met"
+I say, "That was me, a long time back, the morning I can't forget"
+You say, "Why'd you keep on coming back?" I say, "I buried something here
+A year that nearly broke me, and it comes up green each year"
+Then the sun breaks through the branches and it falls across the crowd
+And you aren't asking anything, you're swaying, laughing loud
+And your feet are black with earth and you are holding someone's hand
+And I smile, 'cause now you know it, and there's nothing to understand
+
+[Drop]
+Feel it
+
+[Chorus]
+Barefoot congregation, in the mud and in the dew
+Every sole against the earth, and the earth coming through
+Sky for a roof, and the grass for a floor
+Barefoot congregation, we don't need anything more
+
+[Bridge]
+Shoes by the tree
+Mud to the knee
+Sun on the neck
+Here, finally
+No one in front
+Everyone free
+
+[Final Chorus]
+Barefoot congregation, and you're standing in it too
+Every sole against the earth, and the earth coming through
+Sky for a roof, and the grass for a floor
+Barefoot congregation, you're not a stranger anymore
+
+[Outro]
+Next year a stranger asks you, "Why is everyone barefoot in the grass?"
+And you say, "Stay until the light, and you'll be one of us at last"
+"""
+
+[[songs]]
+id = "birdsong-over-bass"
+title = "Birdsong Over Bass"
+family = "awakening"
+form = "story"
+model = "A"
+groups = ["psy"]
+voice = "dreamy low female contralto voice, quick hushed story verses over the rolling psy bass, a bright sung lift on the hook like the sun coming up"
+about = "I come to the forest to drown my thoughts in the bass, and at first light I hear birds singing over the kick and wake up to how alive everything is"
+lyrics = """
+[Intro]
+Somewhere above the kick at five, a bird begins to sing
+
+[Verse 1]
+I come here to drown out my head in the bass, I want nothing but volume and heat
+Every thought in my skull is a hornet, I want every one of them stunned by the beat
+So I stand at the front of the stack in the dark with the kick coming up through my feet
+And I don't want beauty or people, I want the noise and the noise on repeat
+Then the black in the trees starts thinning to blue, and the blue starts thinning to grey
+And the strobe looks ashamed in the light like a candle still burning in the middle of day
+Then a thread of a sound comes across from a branch, not the stack, from the opposite way
+A bird, just a bird, with a song like a bell, and it sings like it's got something to say
+It doesn't fight the kick, it just rides on the top of it, light as a leaf on a weir
+And another one joins it, then ten, then a hundred, the whole of the forest in my ear
+
+[Hook]
+Can you hear it? Birdsong over bass
+
+[Drop]
+Listen
+
+[Verse 2]
+And it hits me, like I have been deaf for a year and the mud has been washed from my ears
+There's a drip from a leaf keeping time with the kick and a frog in the reeds with the cheers
+The girl with the glitter beside me is crying, she's laughing, she's wiping her tears
+The bass never stops, it just moves underneath, like a root, like the ground, like the years
+I am standing in the middle of all of it, finally standing in it, and alive
+Not escaping, not drowning, not hiding in volume, just open, just here, just arrived
+Every hornet I came here to flatten is humming, but softly, like bees in a hive
+And I laugh at the bird, and the bird doesn't care, and it keeps on with its song
+It was singing the whole of the night, I just couldn't hear it, I'd been at the front too long
+Now the sun's in the trees and the kick's in the ground and I'm finally singing along
+
+[Hook]
+Birdsong over bass, and you're singing along
+
+[Outro]
+Do you hear it now?
+It was always singing
+Birdsong over bass
+"""
+
+[[songs]]
+id = "moonlight-mutiny"
+title = "Moonlight Mutiny"
+family = "defiance"
+form = "celebration"
+model = "A"
+groups = ["psy"]
+voice = "joyful rough male tenor voice, rowdy half shouted verses over the rolling psy bass, a terrace roar of a hook the whole field sings"
+about = "at the full moon the power cuts out and a voice tells us to go home, so the whole field keeps the beat with hands and feet and voices until the sound comes back"
+lyrics = """
+[Intro]
+Lights out, speakers dead, and nobody moves
+
+[Verse 1]
+It's a quarter past two at the height of the night and the stage gives a cough and goes white
+Every speaker goes dead like a bird out of breath and the lasers go out like a light
+And a voice on a megaphone comes from the dark saying power's gone, go home, goodnight
+But a thousand of us in the field don't move, we just stand in the moon, holding tight
+Then a girl at the front starts clapping the kick, one, two, with her hand on her hand
+And a man with a voice like a sub starts humming the bass, low and rough as the sand
+And the stamping comes up from the grass like a pulse, every heel is a kick drum, a stand
+And a thousand throats take the riff that has died, and the field is a choir and a band
+And we sing it so loud that the trees start swaying, the whole of the field in tune
+And the silver comes down on our shoulders like orders are coming straight down from the moon
+
+[Hook]
+We're not going home, it's a moonlight mutiny
+
+[Drop]
+Clap, stamp
+
+[Verse 2]
+So you try it again on the megaphone, go home, but your voice is a leaf in a storm
+There are strangers on shoulders conducting the field and the field is a beautiful swarm
+We are louder with nothing than ever with speakers, our hands and our heels keep it warm
+Every hand is a hat and a snare and a kick, every voice is a bass taking form
+Then a crackle, a hum, then a cough in the stack, and a light coming back up the wire
+And the speakers wake up in the middle of our song like they want to come join in the choir
+And the kick comes back in at the place we are stamping, exactly, and nobody's tired
+And the cheer that goes up could have shaken the moon, and it climbs even higher and higher
+You can cut every cable and kill every light, we'll be stamping it out in the rain
+'Cause the music was never the speakers at all, it was us, and it's us that remain
+
+[Hook]
+Turn it up or not, it's a moonlight mutiny
+
+[Outro]
+Go home, you said
+We are home
+Moonlight mutiny
+"""

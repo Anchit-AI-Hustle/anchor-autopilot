@@ -1193,3 +1193,403 @@ And you'll hear me over all
 I wrote it on the back of my hand and the sweat has worn it through
 But I don't need the ink to know it, every word of it is you
 """
+
+# Added 2026-11-29 (songbook refill to 14 unused: every title checked free on MusicBrainz, iTunes and Deezer)
+[[songs]]
+id = "talk-is-smoke"
+title = "Talk Is Smoke"
+family = "drive"
+form = "story"
+model = "A"
+groups = ["hardtech"]
+voice = "fast-talking female mezzo MC voice, sandpaper rasp in every bar, clipped lines stamped onto the raw kick, the hook barked back at the crowd like a dare"
+about = "for years I stand at the fire door talking about the life I will live, then one night I stop mid sentence and go"
+lyrics = """
+[Intro]
+How long can you stand by the fire door building a life out of air?
+
+[Verse 1]
+There's a door at the back by the fire escape and we've leaned there as long as I recall
+Same five of us standing in haze with the kick coming through like a fist through the wall
+And we talk about leaving, the road and the stage, how one day we will have it all
+Every plan is a palace I build out of breath and I swear it looks real till it falls
+I could tell you the colour I'd paint every street, I have speeches I polish all night
+Every word floats up through the strobe in a curl, every promise a ribbon of white
+Then the vent in the roof pulls it out to the street and we nod like the talking is right
+Then a girl from the edge of the circle walks out with her hands in her pockets, a grin
+Through the fire door, into the morning, no speech, not a word, and the cold air comes in
+And I stand there, a chimney of beautiful plans, all smoke and no fire within
+
+[Hook]
+Talk is smoke, and I'm choking on mine
+
+[Drop]
+Less talk
+
+[Verse 2]
+So the next night I stop in the middle of a sentence and leave it to hang in the haze
+I don't finish the plan, I don't wait for the nod, I don't swear I will go in a few days
+Just the bar of the fire door cold on my palms and the morning outside in a blaze
+And the first try is ugly, my hands are all wrong, there is nobody watching, it's cold
+But a fire is a fire from the very first spark, it's not smoke, it's a thing you can hold
+Every blister I earn is a speech coming true, and the truth doesn't care what I told
+And I burn through a year at a hundred and seventy, hammering, hungry and bold
+Then I come back one night and I walk past the brick, past the bass, past the old fire door
+And the five of them stand there the same as before with the same five plans, nothing more
+When they ask how I did it, I point at the smoke, and I walk to the front of the floor
+
+[Hook]
+Talk is smoke, so I'm lighting the fire
+
+[Outro]
+Hey, you by the door
+Still talking?
+Go
+"""
+
+[[songs]]
+id = "revenge-tastes-like-rust"
+title = "Revenge Tastes Like Rust"
+family = "truth"
+form = "argument"
+model = "B"
+groups = ["hardtech"]
+voice = "low smoky male baritone voice, half sung verses that bite down on every consonant over raw hard techno, the chorus thrown open into a hoarse full chest roar"
+about = "the one who betrayed me still owes me, I take my payback and wait for the sweetness, and all I taste is rust"
+lyrics = """
+[Intro]
+I've held a nail beneath my tongue for a year and a day
+I turn it when I can't sleep, and the rust won't go away
+
+[Verse 1]
+I gave you every secret that I ever kept at night
+You threw them to the crowd and you were laughing in the light
+And I've been building your downfall like a spider builds its lace
+Every thread of it perfect, every word of it in place
+How you'll walk in and see me, how the colour leaves your cheek
+How I'll say the only sentence I've rehearsed in my sleep
+The burn says, "Make it even, let them feel it to the bone"
+The scar says, "Even's never coming, you just carry it alone"
+One is red and wet and screaming, one is silver, smooth and old
+One of them still burns for fire, and the other's felt the cold
+Do I want you on your knees, or do I just want my sleep?
+Is it justice that I'm after, or a hole that's twice as deep?
+
+[Chorus]
+I wanted you to bleed, but the only cut is mine
+I set a trap for you, and I'm the one who sleeps inside
+I held the iron tight, I held it out in the rain
+Now it's orange to the bone and it's leaving me the stain
+Revenge tastes like rust, every sip, every bite
+Revenge tastes like rust, and I'm drinking it tonight
+
+[Verse 2]
+Then I find you in the crowd one night, a stranger at your side
+You're laughing like a person who forgot the night you lied
+So I walk up with the sentence that I sharpened for a year
+And I say it, every word of it, I put it in your ear
+And I watch the colour leave you, and I watch the stranger go
+And I wait for it, the sweetness, and the sweetness doesn't show
+There's no music in the winning and no lightness in my chest
+Just a metal taste of nothing and a hand that cannot rest
+The burn says, "There, it's even," and it's quiet for a day
+The scar says, "Taste your mouth, and tell me who you hurt today"
+I became the thing I hated for a sentence and a night
+And the only thing I won was the iron in my bite
+
+[Drop]
+Spit it out
+
+[Chorus]
+I wanted you to bleed, but the only cut is mine
+I set a trap for you, and I'm the one who sleeps inside
+I held the iron tight, I held it out in the rain
+Now it's orange to the bone and it's leaving me the stain
+Revenge tastes like rust, every sip, every bite
+Revenge tastes like rust, and I'm drinking it tonight
+
+[Bridge]
+I'm not saying you're forgiven
+I'm not saying it was fine
+I'm just putting down the iron
+'Cause the hand it rusts is mine
+Let the rain take it
+I'm done
+
+[Final Chorus]
+I wanted you to bleed, but I'm done with keeping score
+I set a trap for you, and I'm walking out the door
+I held it far too tight, now I hold it to the rain
+Let it wash away to nothing, let it take away the stain
+Revenge tastes like rust, so I spit it on the floor
+Revenge tastes like rust, and I don't drink it anymore
+
+[Outro]
+That nail I held beneath my tongue is lying in the rain
+And all I taste this morning is the morning, clean again
+"""
+
+[[songs]]
+id = "crouch-and-rise"
+title = "Crouch And Rise"
+family = "ritual"
+form = "celebration"
+model = "A"
+groups = ["hardtech"]
+voice = "booming female alto voice, a stadium caller giving every order over the raw kick, the crowd obeying each line, a gospel shout lifting on every rise"
+about = "the whole warehouse crouches in the dust before the drop with everything it carried in, then rises at once and leaves it on the floor"
+lyrics = """
+[Intro]
+Hold it, hold it, everybody down to the dust and hold it
+
+[Verse 1]
+When the build starts to climb, every body goes down, every knee in the dust on the ground
+There's a thousand of us folded low in the dark like a field that is waiting for sound
+With your shoulder on mine and your breath on my neck and the heat of us all coming round
+And the snare is a rain getting faster and faster, a drumroll for kings to be crowned
+Every one of us down here is holding a stone that we carried in here from the night
+There's a girl with a goodbye she never got out and a boy with a grudge gripped tight
+And a man with his eyes on the floor who has knelt for so long that he's scared of the light
+And I'm crouched with my own, every no, every door, every hand on my head, every fight
+Then the riser goes thin as a wire, there's a second of nothing, a hush in our eyes
+And the MC is screaming, the kick comes back in like a quake through the floor, and we rise
+
+[Hook]
+Everybody low, now crouch and rise
+
+[Drop]
+Up, up
+
+[Verse 2]
+And we go up like a storm going backwards, a thousand bodies thrown into the air
+For a second the strobe freezes all of us flying, the sweat hanging still in our hair
+And we land like a hammer, the girders all shudder, the dust going up everywhere
+And the girl with the goodbye has shouted it up to the rafters, and look, it has flown
+And the boy lets the grudge he was gripping go, he's jumping, he's shouting a name of his own
+And the man with his eyes on the floor has his eyes on the rafters, he's lit to the bone
+And I came here with mine, and I leave them down there in the dust, I'm not carrying them home
+Then the riser comes back and the room goes down low with a grin and a roar and a groan
+Every time that we rise there is less on our backs, every time we come down, less alone
+
+[Hook]
+Everybody low, crouch and rise, and leave it on the floor
+
+[Outro]
+Doors open at six
+Look at the floor
+Everything we left there
+"""
+
+[[songs]]
+id = "dancing-your-half"
+title = "Dancing Your Half"
+family = "devotion"
+form = "confession"
+model = "B"
+groups = ["hardtech"]
+voice = "gentle male tenor singing, a catch in the throat on the quiet verses over the raw kick, breaking open into a full voiced terrace sing along on the chorus"
+about = "I confess I stayed away from the floor after my friend was gone, then I come back and dance their half of the night until the whole room joins in"
+lyrics = """
+[Intro]
+There's a space at my side on the floor, about the width of your laugh
+I kept it clear for a year in my head, and tonight I'm dancing your half
+
+[Verse 1]
+I haven't been out since the summer you went, and I'll say it out loud
+I said I was tired, I was busy, I just couldn't face a crowd
+Every kick from a passing car would put me on the floor
+'Cause the bass was a room that we lived in, and I couldn't find the door
+We had a spot by the speaker where the concrete's cracked like a map
+You took the drops, I took the breakdowns, that was the deal, that was that
+You'd throw your elbows out and spin a beat too early, every time
+You'd shout the hook before the hook, and I would laugh and fall in line
+I kept your whistle in my jacket, never blew it, not once
+Just turned it in my fingers on the nights that felt like months
+And everybody told me, "Go, it's what they would have wanted"
+But the speakers felt like strangers and the floor felt haunted
+
+[Chorus]
+So I'm dancing your half, I'm dancing your half
+Every drop that you owned, every spin, every laugh
+And the space at my side doesn't stay empty long
+I fill it with you every time it's your song
+Elbows out, a beat early, the way that you'd go
+I'm dancing your half, so the floor will know
+
+[Verse 2]
+So tonight I come back to the queue and the stamp and the stair
+And I stand at the top for a song, just staring at nothing there
+Then the drop hits, I walk to the left, to our crack in the stone
+And there's heat in the space at my side, I am not on my own
+So I throw my elbows out and spin, a beat too early, like you
+And a stranger by the speaker laughs, and then she does it too
+Then her friend, then I blow on your whistle, and half of the floor
+Turns and spins a beat too early, your move, and they're shouting for more
+That's the thing about the ones we lose, they don't leave, they get spread
+Into feet, into hands, into strangers who spin when the hook's in their head
+And it isn't you, I know that, and it never will be you
+But it's you in every elbow, and it's you in every move
+
+[Drop]
+Spin
+
+[Chorus]
+So I'm dancing your half, I'm dancing your half
+Every drop that you owned, every spin, every laugh
+And the space at my side doesn't stay empty long
+I fill it with you every time it's your song
+Elbows out, a beat early, the way that you'd go
+I'm dancing your half, so the floor will know
+
+[Bridge]
+I'm not over it
+I'm not okay
+But I'm here
+And I'm spinning
+A beat too early
+Your way
+
+[Final Chorus]
+We're dancing your half, we're dancing your half
+Every drop that you owned, every spin, every laugh
+And the space at my side isn't empty at all
+It's a hundred people from wall to wall
+Elbows out, a beat early, the way that you'd go
+We're dancing your half, and the whole floor knows
+
+[Outro]
+There's a space at my side on the floor, and it's full of the crowd
+And they're all spinning early, your move, and they're doing it loud
+"""
+
+[[songs]]
+id = "jump-the-last-train"
+title = "Jump The Last Train"
+family = "escape"
+form = "story"
+model = "A"
+groups = ["hardtech"]
+voice = "breathless young female soprano voice, panting quick verses like she is still sprinting for the doors, the hook shouted wide open over the raw kick"
+about = "I have watched every last train leave without me, and tonight I sprint through the closing doors and ride out into the morning with a carriage of strangers"
+lyrics = """
+[Intro]
+Last bell on the platform, the doors start to hiss, and I'm still standing here
+
+[Verse 1]
+I have stood on this platform for most of my life with a bag on my shoulder and stayed
+Watching every last train pull away full of faces that laughed at the window and waved
+And I'd tell myself next one, I'll go on the next one, the next one, I'm only delayed
+But the next one would come and the doors would go hissing and I'd be the one left afraid
+But tonight there's a warehouse that's shaking the rails with a kick I can feel in my bones
+And the platform is humming, the bolts and the benches, the yellow line painted on stone
+The train's coming in with its light like a sun and I know if I stay I'm alone
+For the rest of my nights on a bench at a station that never once felt like a home
+Then the bell and the hiss and the doors coming closed, and a gap like a hand, then a crack
+And I run, and I'm sprinting, I drop the bag, I'm through, and the doors kiss my back
+
+[Hook]
+Doors are closing, jump the last train
+
+[Drop]
+Jump
+
+[Verse 2]
+And I'm in, and I'm bent at the waist with my lungs full of fire, and I'm laughing inside
+There's a carriage of strangers in glitter and mud and they shout and they shift to the side
+A boy with a speaker held up like a lantern is blasting a kick for the ride
+The windows are rattling in time with the track like the whole of the train is alive
+Every light of the place where I waited is shrinking, a match in the black, burning low
+Every someday I said on that platform's a leaf on the wind, and I'm letting it go
+I don't know the stop at the end of the line, and for once I don't need to know
+There's a blue in the glass at the edge of the sky, and the rails are a drum down below
+Whatever is waiting for me at the end is a place that I've never once been
+And for once I'm the face in the gold of the window, I'm laughing, I'm waving, I'm in
+
+[Hook]
+If you're still on the platform, jump the last train
+
+[Outro]
+Your bag can stay
+Your someday can stay
+Run
+"""
+
+[[songs]]
+id = "hand-in-the-haze"
+title = "Hand In The Haze"
+family = "awakening"
+form = "letter"
+model = "B"
+groups = ["hardtech"]
+voice = "warm grainy male baritone voice, reading a letter half sung over raw hard techno, the chorus lifted into a ringing full chest anthem"
+about = "a letter to the stranger whose hand pulled me out of the corner, the night my life woke up on the dance floor"
+lyrics = """
+[Intro]
+I never got your name, just a silver ring and a laugh in the smoke
+So this goes to the hand in the haze, the one that reached in when I froze
+
+[Verse 1]
+I was the one by the wall with my hood up and arms crossed tight
+Watching the floor like a window, the way you watch rain from inside
+Then a hand came out of the haze and closed round my wrist like a vow
+And a voice in my ear said, "Come on, you've been watching, it's now"
+I don't remember your face, just the ring and the laugh and the pull
+And the floor coming up under me, and the room getting full
+I danced like a deer on a frozen lake, I was awful, I swear
+You laughed and you danced just as badly, like nobody cared
+Was it nothing, a stranger who grabbed the first arm that she found?
+Or the moment my life turned its face to the light, all the way round?
+
+[Chorus]
+You were a hand in the haze, and I took it
+I was a door painted shut, and you broke it
+From the wall to the middle, from the corner to the light
+I've been living out loud since you pulled me in that night
+If I never find you, I just want you to know
+You were a hand in the haze, and you taught me to go
+
+[Verse 2]
+After that night every reason to hide just slipped from my hands
+I took roads I was scared of, I sang to a room while it danced
+I looked for you in every crowd, in every queue, in the smoke
+For a ring in a strobe, for that laugh, for the words that you spoke
+But a hand in the haze never stays, it just reaches and sets you free
+I think that you knew it, you never looked back, you left it to me
+So last night by the wall there was someone, hood up and arms crossed tight
+Standing in exactly my spot, in the same cold strip of light
+And I thought, they'll hate me, it's none of my business at all
+Then I thought of a ring in a strobe, and I walked to the wall
+So I reached through the haze and I found someone's wrist in the dark
+And I said, "Come on, you've been watching," and pulled them into the spark
+
+[Drop]
+Come on
+
+[Chorus]
+You were a hand in the haze, and I took it
+I was a door painted shut, and you broke it
+From the wall to the middle, from the corner to the light
+I've been living out loud since you pulled me in that night
+If I never find you, I just want you to know
+You were a hand in the haze, and you taught me to go
+
+[Bridge]
+I never said thank you
+So here it is
+Not in words
+In a wrist
+In a pull
+In the dark
+
+[Final Chorus]
+I'm the hand in the haze, and they took it
+They were a door painted shut, and I broke it
+From the wall to the middle, from the corner to the light
+They'll be living out loud from the pull of tonight
+If I never find you, I just want you to know
+I'm a hand in the haze now, and I'm teaching them to go
+
+[Outro]
+I never got your name, just a silver ring and a laugh in the smoke
+But I've got your reach in my arm, and it's reaching for someone who froze
+"""

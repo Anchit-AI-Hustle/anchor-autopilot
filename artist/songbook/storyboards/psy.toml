@@ -1134,3 +1134,508 @@ prompt = "The tree stump in sunlight with the gift boxes torn open and empty, ri
 part = "Outro"
 hook = false
 prompt = "A woman small in frame walking barefoot through a golden festival field toward the music at sunrise, her pockets turned out and empty, mist trailing behind her, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+# Added 2026-11-29 with the songbook refill
+[[boards]]
+id = "unclench-the-fist"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A clenched fist resting on wet grass at dawn in a misty forest clearing, knuckles pale, dew beading on the skin, colourful festival canopies blurred in the trees behind it, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind standing stiff in a swaying festival crowd at dawn, shoulders raised up to his ears and both fists closed at his sides, mist drifting slowly between the dancers, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A hand gripping a thick rope so hard that the fibres creak at the edge of a wooden forest stage, pale first light through the trees and colourful canopies swaying in the breeze above, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A fist slowly opening above a clear forest stream at sunrise, water running between the loosening fingers, the first light catching every drop as it falls back into the current, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind sinking back onto soft grass at the edge of the festival field at dawn, arms loose, colourful canopies above him and the music rolling on across the clearing, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man lying on his back in the long grass, far away and small in the frame, seen from high above, mist settling over the field around him, the forest canopy glowing gold with the first light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "An open hand lying palm up on the dewy grass as a beam of sunrise falls into it through the trees, a small insect landing on the fingertip, dancers moving soft in the background, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of the forest festival at sunrise, the crowd swaying under colourful canopies, mist lifting off the field in long ribbons as the first warm light pours through the trees, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind in the middle of the dancing crowd letting his shoulders drop and his arms hang loose, both hands opening at his sides, sunlight streaming through the trees onto him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "A row of dancers seen from behind slowly rolling their shoulders and opening their hands together in a sunlit clearing, mist curling around their ankles, the music soft and slow, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A man seen from behind dancing with both hands open wide to the morning sun in a forest clearing, a light rain beginning to fall and gathering in his palms, the crowd lifting around him, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Two open hands held side by side in the warm sunlight of a forest festival morning, friends walking past on both sides through the bright mist, the canopies glowing above, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "unruly-bloom"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A pair of shears clipping a neat square hedge at the edge of a forest festival at dawn, small wildflowers pushing out through the base of it, mist hanging in the trees beyond, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A row of perfectly trimmed hedges lining a gravel path toward a forest stage at dawn, a young woman seen from behind walking between them, her hands brushing the clipped leaves, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A green creeper vine winding up a tall speaker stack in a forest clearing, tangling through the cables and over the cabinets, mist and the first gold light glowing behind it, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Red poppies pushing up through cracks in the wooden boards of a festival stage at sunrise, bare feet dancing around them, moss spreading across the stones at the edge of the boards, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young woman seen from behind kicking off her shoes and throwing her arms wide in a meadow of wildflowers in front of the stage, colourful canopies glowing in the sunrise behind her, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Wildflowers bursting open across the festival field as the crowd jumps on the beat, petals and pollen flying up into the bright morning light through the trees, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Ivy pulling down a wooden fence at the edge of the festival, the posts tipping into long grass, a crowd seen from behind pouring through the gap toward the music, mist all around, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young woman seen from behind with a thistle tucked into her wild hair dancing barefoot in the mud, green vines curling around her ankles, sunlight cutting through the mist, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A green sprout splitting a grey stone in a forest clearing as the dawn light falls on it, dew on the moss, dancers moving in a soft blur in the background, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A crowd seen from behind with arms raised like branches in a wildflower meadow, the forest behind them gold with sunrise, petals drifting through the air over their heads, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A dancer seen from behind holding both hands up to the morning sun, grass stains and pollen smudged green across her fingers, a pair of shears lying forgotten in the long grass at her feet, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of the festival field in full morning sun, every fence and post covered in flowers and vines, a small crowd seen from behind still dancing among them, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "be-your-riverbed"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A clear river running fast over smooth stones in a forest at dawn, mist lying on the water, colourful festival canopies glimpsed through the trees on the far bank, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Snowmelt rushing down a rocky channel through a forested valley at sunrise, white water bright in the first light, a small figure seen from behind standing on the bank watching it run, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind dancing wildly at the front of a forest festival crowd at dawn, hair flying, while a man stands calm and steady just behind her in the mist, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind sitting low on the smooth stones of a shallow riverbed as clear water rushes around him, sunlight dancing across the surface of the current, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A dry riverbed of cracked mud and pale stones under a hot sun at the edge of the forest, a thin thread of water barely moving between them, the festival field silent beyond, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind sitting alone on the stones of the dry riverbed, his hand flat on the cracked ground, the old curve of the channel winding away into the trees, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The first autumn rain falling on the dry riverbed, water beginning to trickle back along the old channel between the stones, a man seen from behind standing up to watch it come, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of a river in full flood rushing through the forest past the festival at dawn, mist rising off the water, a crowd on the bank cheering with their arms in the air, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A young woman and a man seen from behind standing in a shallow river, the water racing and splashing around her as he stands still and steady beside her, golden light on the surface, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Smooth river stones under clear moving water, sunlight rippling across them in bright ribbons, a single leaf spinning past on the current, the forest reflected on the surface above, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A wild river curving through the forest at sunrise, a couple seen from behind walking together along the bank, the water bright and fast beside them, colourful canopies in the distance, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Water running calm over a bed of stones as morning light fills the forest, a man seen from behind sitting at the edge with one hand resting in the current, the festival waking behind him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "drum-on-my-back"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind walking through a misty forest at dawn with a large hand drum strapped to her back, the worn strap pressing into her shoulder, festival canopies glowing ahead, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind setting a hand drum down gently on the grass at the edge of the festival, dancers and colourful canopies moving behind her in the soft morning mist, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A drum circle in a forest clearing at sunrise seen from between the trees, a woman seen from behind watching it from the shadows with the drum still strapped to her back, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Hands pounding drums in a circle at dawn, one player standing up and leaving a gap in the ring, a woman with mud to her elbows, seen from behind, nodding toward the empty place, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind standing at the edge of the pounding drum circle with the drum still strapped to her back, a gap open in the ring in front of her, sun breaking through the trees in bright columns, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A palm striking the skin of a hand drum, dust jumping off it in the first sunlight, the whole circle hitting at once and the dancers around them leaping on the beat, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind sitting in the gap of the drum circle with the strap shrugged off, her shaking hands hovering over the drum on her knees, the woman beside her, also seen from behind, nodding for her to try again, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A drum circle in full swing at sunrise, dancers turning toward it through golden mist, a woman seen from behind playing hard in the middle of the ring, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Hands blurring across a drum skin as golden light pours through the trees, the crowd dancing in a wide ring around the circle, dust and pollen hanging in the air, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind playing the drum wildly in the centre of the circle, the empty strap lying on the grass beside her, colourful canopies glowing in the sun above the dancers, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "An empty drum strap lying in the dewy grass at the edge of the forest clearing, the drum circle still pounding in a soft blur behind it, morning light on the trees, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of the forest festival in full morning sun, a drum circle at its heart and the crowd dancing in rings around it, colourful canopies and mist fading over the trees, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "shed-without-shame"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A great oak at the edge of a forest festival on the first cold morning of autumn, golden leaves drifting down through the mist, the colourful canopies below beginning to sag in the chill, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A festival field at dawn nearly empty, tents folding and colourful canopies coming down, a man seen from behind standing alone in the middle of the trampled grass with his hands in his pockets, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind reaching up to hold a branch heavy with yellow leaves as the wind tugs them away one by one, his breath showing in the cold morning air, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Golden leaves falling in a slow storm around a man seen from behind standing in the forest, sunlight breaking through the thinning branches above him, the ground already gold at his feet, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A brittle brown leaf clinging to a bare branch while all the others lie gold on the frosty ground beneath it, the low sun shining through the empty trees, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind watching a small group of old friends laughing around a campfire at the edge of the field, then turning and walking away toward the trees, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The oak dropping the last of its leaves over the forest floor as the sun rises, a carpet of gold spreading across the empty clearing, a figure seen from behind standing at its edge, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of the forest in full autumn colour at sunrise, the wind sweeping waves of fallen leaves across the empty festival field, mist rolling off the grass, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind walking slowly through a shower of falling leaves with his arms open, the morning light warm on his shoulders and the cold mist lifting around him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Wind blowing across a field of fallen golden leaves at the forest edge, lifting them into a slow spiral in the low morning sun, a lone figure seen from behind small in the distance, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A man seen from behind standing under the bare oak at sunrise with his head up, the last golden leaves still falling around him, the frost melting on the grass in the light, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A bare oak on the first cold morning of autumn, its gold spread across the frosty grass beneath, a figure seen from behind walking away through the mist toward the open field, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "barefoot-congregation"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A heap of muddy shoes left at the edge of a wet festival field at dawn, bare feet moving slowly on the grass beyond them, mist and colourful canopies glowing between the trees, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind standing at the edge of a barefoot crowd swaying in a wide ring on the wet grass, an older man beside her pointing toward the trees where the light is coming, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Bare feet pressed into cold mud and dew at dawn, toes curling in the grass, a circle of dancers swaying slowly in the mist around them, the music low and steady, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A barefoot crowd seen from behind standing in a wide ring on the wet field, the pale sky for a roof and the grass under their feet, the first sun breaking through the trees onto them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A young woman seen from behind sitting on the grass and pulling off her shoes, the older man waiting beside her, the barefoot ring swaying in the mist just ahead of them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Two strangers seen from behind holding hands in the barefoot circle at dawn, mud up to their ankles, colourful canopies glowing behind them as the light grows, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Sunlight breaking through the branches and falling across the barefoot crowd, a young woman seen from behind beginning to sway and laugh, her shoulders loosening in the warmth, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of the whole barefoot crowd moving as one on the wet field at sunrise, mist lifting off the grass in the warm light, the forest standing tall around the clearing, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A circle of barefoot dancers seen from behind with their arms around each other's shoulders, the sun fully up through the trees, dew sparkling on the grass at their feet, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "A young woman seen from behind with mud to her knees and her shoes left under a tree, sun warm on the back of her neck, the barefoot circle turning slowly around her, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "The young woman seen from behind standing inside the barefoot ring holding hands with strangers on both sides, the older man nearby, warm morning light over the whole field, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "The young woman seen from behind at the festival gate a year later, pointing a nervous newcomer toward the barefoot circle swaying on the misty field at dawn, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "birdsong-over-bass"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A small bird perched on a branch above a forest stage at dawn, its throat moving in song, the speaker stack and fading strobes blurred in the mist below it, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind standing at the front of a towering speaker stack in the dark forest with her head down, the kick shaking the ground and the leaves on the trees around her, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "The black sky above the forest canopy thinning to blue and then to grey, a strobe light flickering weakly against the coming dawn, the treetops slowly taking shape, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A thin bird silhouetted on a high branch against the grey dawn sky, singing, the festival lights fading below it and a second bird landing on the branch beside it, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind lifting her head toward the trees as birds burst into song all through the canopy at first light, the crowd still dancing around her in the mist, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Dozens of small birds lifting off the branches above the dancing crowd into the first rays of sun through the mist, the speaker stack pounding below them, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A drop of water falling from a leaf in time with the kick, frogs in the reeds of a small pond at the edge of the festival, green dawn light and mist over the water, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A girl with glitter on her shoulders seen from behind shaking with laughter beside the woman at the front of the crowd, both swaying, sunlight breaking through the mist onto them, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Bees drifting slowly through a shaft of sunlight in the forest clearing as the dancers sway beneath the canopy, the bass gently moving the dust in the air, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind with her arms spread wide singing up toward the canopy as birds wheel overhead in the golden dawn, the crowd around her lifting their arms too, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A single bird singing on a branch over the festival field in full morning light, the speaker stack still pounding below it, dew shining on the grass, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of the forest festival at sunrise, the crowd dancing small beneath the tall trees, flocks of birds crossing the bright sky above the colourful canopies, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "moonlight-mutiny"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A forest festival stage going dark at night under a full moon, the lasers cutting out, a huge crowd seen from behind still standing in the silver light, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Dead speakers and a black stage in a moonlit forest clearing, a man with a megaphone at the side waving people away, the crowd seen from behind not moving an inch, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A young woman seen from behind at the front of the crowd clapping her hands above her head in the moonlight, the people around her starting to clap along, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Bare feet stamping on moonlit grass together, dust and dew jumping with every beat, a crowd seen from behind moving as one in the silver light under the trees, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A huge crowd seen from behind singing with heads thrown back under a full moon, arms raised, the dark silent stage in front of them and the trees silver all around, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Hundreds of hands clapping high above heads in silver moonlight, a wave of stamping feet rolling across the whole field toward the dark stage, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Dancers lifted onto shoulders conducting the moonlit crowd with sweeping arms, the whole field swaying where they point, the megaphone man shrinking at the edge of frame, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The stage lights flickering back on in the moonlit forest, the speakers humming awake, the crowd seen from behind turning toward them in the middle of their song, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A roaring cheer as the bass returns, the whole crowd seen from behind leaping into the air under the full moon as the lasers sweep back over them, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "The crowd seen from behind dancing wildly as green lasers sweep over them again, the full moon bright above the trees, every arm in the air, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A megaphone lying forgotten in the moonlit grass at the edge of the field, the party roaring on behind it, lasers flashing in the treetops, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of the forest festival under the full moon at its peak, the lit stage and the crowd moving as one, mist glowing silver between the trees, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
