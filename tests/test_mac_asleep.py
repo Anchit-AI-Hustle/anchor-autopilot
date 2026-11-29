@@ -41,7 +41,8 @@ esac
     (bindir / "sleep").write_text("#!/bin/bash\nexit 0\n")
     (bindir / "sleep").chmod(0o755)
     script = watchdog_script().replace("seq 1 240", "seq 1 5")
-    env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GH_REPO": "o/r", "RUN_ID": "42", "GH_TOKEN": "x"}
+    env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GH_REPO": "o/r", "RUN_ID": "42", "GH_TOKEN": "x",
+           "GITHUB_REF_NAME": "main", "DATE": "", "FORCE": "false"}
     r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     return log.read_text() if log.exists() else "", r.stdout
@@ -50,6 +51,9 @@ esac
 def test_a_mac_asleep_mid_song_stops_the_run(tmp_path):
     calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60)
     assert "run cancel 42" in calls and "fell asleep" in out
+    # and the songs start again on GitHub's CPU at once (2026-11-29: two stopped runs, nothing rendered for hours)
+    assert "workflow run daily.yml" in calls and "renderer=cpu" in calls
+    assert calls.index("workflow run daily.yml") < calls.index("run cancel 42")
 
 
 def test_an_awake_mac_is_left_to_finish(tmp_path):
