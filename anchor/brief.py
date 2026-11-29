@@ -365,6 +365,12 @@ RAP_MASTERING = "club master, rap loud and clear over a tight low end, not boomy
 CLUB_MASTERING = "club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy"
 
 
+def rap_span(bpm: int) -> str:
+    """How long one rap line lasts. Six to eight syllables in one bar is 5 to 6 a second at 165 BPM,
+    the top of a clear rap; faster than that the line takes the half-time bar (two bars of the kick)."""
+    return "bar" if bpm <= 165 else f"half-time bar at {round(bpm / 2)} BPM"
+
+
 def rap_vocals(lane: Lane, song) -> str:
     """A rap song's vocal layer: the songwriter's voice (its first words: who raps) with the
     lane's delivery (artist/lanes.toml, from Outrun Your Shadow and Red Dust Warning), not the
@@ -445,7 +451,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         f"Mood: {mood}{f', about {story}' if story else ''}. Feel: {lane.feel or music['feel']}",   # 3 mood + what it is about
         # a rap at mashup speed rides the half-time pocket (artist/lanes.toml flow, 2026-11-21:
         # "there is no sync in the music and the lyrics")
-        f"{bpm} BPM, {groove}" + (f", {lane.flow.format(half=round(bpm / 2))}" if lane.flow else ""),   # 4 tempo / rhythm
+        f"{bpm} BPM, {groove}" + (f", {lane.flow.format(half=round(bpm / 2), span=rap_span(bpm))}" if lane.flow else ""),   # 4 tempo / rhythm
         (f"Instruments: {sound['drums']}, {sound['bass']}, {sound['lead']} playing {sound['melody']} "
          f"over {sound['chords']}; {t0} intro, {t1} build, {t2} breakdown"
          if sound else

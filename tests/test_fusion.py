@@ -16,10 +16,9 @@ SIX = ("hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "p
 def test_every_genre_is_written_down_part_by_part():
     assert fusion.problems() == []
     assert set(fusion.load()) == set(SIX)
-    g = genres.load()
     for gid, e in fusion.load().items():
-        lo, hi = g[gid].bpm
-        assert lo <= e["tempo"][0] < e["tempo"][1] <= hi, (gid, e["tempo"], (lo, hi))   # inside the genre's sourced range
+        # Anchit, 2026-11-29: "it has to be genre wise - also tempo must be above 160 bpm till 280 bpm"
+        assert 160 <= e["tempo"][0] < e["tempo"][1] <= 280, (gid, e["tempo"])
 
 
 def test_each_part_of_a_song_is_played_by_one_genre_and_every_genre_keeps_a_part():
@@ -29,7 +28,7 @@ def test_each_part_of_a_song_is_played_by_one_genre_and_every_genre_keeps_a_part
             assert set(b["owner"]) == set(fusion.PARTS)
             assert set(b["owner"].values()) == set(ids), (ids, b["owner"])       # nobody left out, nobody extra
             lo, hi = b["tempo"]
-            assert 135 <= lo <= hi <= 160, (ids, lo, hi)
+            assert 160 <= lo <= hi <= 280 and (n == 1 or lo > 180), (ids, lo, hi)
 
 
 def test_a_genre_plays_the_part_it_is_known_for():
@@ -45,16 +44,20 @@ def test_a_genre_plays_the_part_it_is_known_for():
     # two strong leads never play at once: the second answers in the breakdown
     b = fusion.blend(["acid_techno", "hard_techno"])
     assert b["second_lead"] == "hard_techno"
-    assert "answer in the breakdown and join the last drop" in fusion.groove(["acid_techno", "hard_techno"], 148)
+    assert "answer in the breakdown and join the last drop" in fusion.groove(["acid_techno", "hard_techno"], 184)
 
 
-def test_every_lane_plays_at_a_tempo_all_its_genres_share():
+def test_every_lane_plays_genre_wise_over_160_and_mashups_over_180():
     p = load_profile()
     for lane in p.active_lanes:
         ids = genres.for_lane(p, lane.id)
         assert fusion.knows(ids), lane.id
-        lo, hi = fusion.tempo(ids)
-        assert lo <= lane.bpm[0] <= lane.bpm[1] <= hi, (lane.id, lane.bpm, (lo, hi))
+        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
+        if len(ids) == 1:
+            assert tuple(lane.bpm) == fusion.tempo(ids), (lane.id, lane.bpm)      # the genre's own range
+        if lane.id in genres.MASHUPS:
+            lo, hi = fusion.tempo(ids)
+            assert lo <= lane.bpm[0] <= lane.bpm[1] <= hi, (lane.id, lane.bpm)
 
 
 def test_the_multi_genre_lanes_reach_the_prompt_with_every_genre_in_it():

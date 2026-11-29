@@ -175,10 +175,10 @@ def test_brief_description_and_bounds():
 
 def test_every_song_is_hard_acid_or_psychedelic_at_its_own_tempo():
     """Anchit, 2026-10-04: hard techno and acid psychedelic vibes with bounce; 2026-11-29: each genre
-    at its own tempo (138 to 165), where Outrun Your Shadow, Red Dust Warning and Project Mayhem sit."""
+    at its own tempo, never under 160 (\"above 160 bpm till 280 bpm\")."""
     p = load_profile()
     for lane in p.active_lanes:
-        assert 138 <= lane.bpm[0] <= lane.bpm[1] <= 165, (lane.id, lane.bpm)
+        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
         style = (lane.caption + " " + lane.genre_line).lower()
         # the decided genres (2026-11-20): industrial and warehouse techno are hard techno's own
         assert any(w in style for w in ("hard techno", "acid", "psychedelic", "industrial techno", "warehouse techno")), lane.id
@@ -190,7 +190,7 @@ def test_every_song_is_hard_acid_or_psychedelic_at_its_own_tempo():
         for slot in range(1, 6):
             day = (start + timedelta(days=i)).isoformat()
             b = make_brief(p, day if slot == 1 else f"{day}-{slot}", [])
-            assert 138 <= b["bpm"] <= 165
+            assert 160 <= b["bpm"] <= 280
             seen.add(b["lane"])
     assert seen == {l.id for l in p.active_lanes}
 

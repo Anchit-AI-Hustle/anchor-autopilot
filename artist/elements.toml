@@ -13,12 +13,12 @@
 # `own` is 0 to 3: 3 = this part is what makes the genre (the 303 for acid, the rolling bass for
 # psychedelic, the room for warehouse, the metal for industrial, the kick for hard techno, the
 # voice for rap). anchor/fusion.py gives each part to the genre that owns it most and makes sure
-# every genre in a mashup keeps at least one part. `tempo` is the genre's own range (genres.toml),
-# narrowed to where Anchit's favourite songs sit (148 to 160).
+# every genre in a mashup keeps at least one part. `tempo` is the genre's own range on this channel
+# (Anchit, 2026-11-29: "genre wise ... above 160 bpm till 280 bpm"); a mashup runs over 180.
 
 [hard_techno]
 name = "hard techno"
-tempo = [145, 160]
+tempo = [165, 175]
 kick = { own = 3, say = "heavy distorted kick with a rumbling tail" }
 bass = { own = 2, say = "distorted rumble bass bouncing on every off-beat" }
 hats = { own = 2, say = "sharp open hats on every off-beat" }
@@ -30,7 +30,7 @@ vocal = { own = 1, say = "one shouted phrase, chopped" }
 
 [industrial_techno]
 name = "industrial techno"
-tempo = [138, 150]
+tempo = [160, 170]
 kick = { own = 2, say = "distorted clipped kick" }
 bass = { own = 2, say = "distorted rumble fused with the kick" }
 hats = { own = 1, say = "straight sixteenth hats" }
@@ -42,7 +42,7 @@ vocal = { own = 1, say = "a rare processed voice" }
 
 [warehouse_techno]
 name = "warehouse techno"
-tempo = [135, 148]
+tempo = [160, 170]
 kick = { own = 2, say = "big rumbling kick with a long concrete room tail" }
 bass = { own = 1, say = "rumble fused with the kick" }
 hats = { own = 1, say = "open hats in room reverb" }
@@ -54,7 +54,7 @@ vocal = { own = 2, say = "a chant echoing in the room" }
 
 [acid_techno]
 name = "acid techno"
-tempo = [138, 150]
+tempo = [160, 172]
 kick = { own = 1, say = "punchy distorted kick" }
 bass = { own = 2, say = "overdriven 303 acid bass between the kicks" }
 hats = { own = 1, say = "rattling off-beat hats" }
@@ -66,7 +66,7 @@ vocal = { own = 1, say = "a short chant" }
 
 [psychedelic_techno]
 name = "psychedelic techno"
-tempo = [138, 150]
+tempo = [160, 170]
 kick = { own = 1, say = "tight punchy kick" }
 bass = { own = 3, say = "rolling off-beat bass" }
 hats = { own = 2, say = "crisp off-beat hats and shakers" }
@@ -78,7 +78,7 @@ vocal = { own = 2, say = "whispered echoing phrases" }
 
 [techno_rap]
 name = "techno rap"
-tempo = [140, 156]
+tempo = [160, 170]
 kick = { own = 1, say = "hard kick that stays under every verse" }
 bass = { own = 1, say = "off-beat bass" }
 hats = { own = 1, say = "off-beat hats" }

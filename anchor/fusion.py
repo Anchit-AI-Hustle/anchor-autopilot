@@ -54,20 +54,18 @@ def problems() -> list[str]:
         if "two and four" not in e["perc"]["say"]:
             out.append(f"{g}: the percussion has no backbeat on two and four")
         lo, hi = e["tempo"]
-        if not 120 <= lo < hi <= 170:
+        if not 160 <= lo < hi <= 280:
             out.append(f"{g}: tempo {lo}-{hi}")
     return out
 
 
+MASHUP_TEMPO = (181, 195)         # Anchit, 2026-11-20: "ensure mashups have bpm higher than 180 bpm"
+
+
 def tempo(ids) -> tuple[int, int]:
-    """The tempo every genre in the mix can play at: where their ranges overlap, or the middle
-    of the gap when they do not."""
-    e = load()
-    lo, hi = max(e[g]["tempo"][0] for g in ids), min(e[g]["tempo"][1] for g in ids)
-    if lo > hi:
-        mid = (lo + hi) // 2
-        lo, hi = mid - 2, mid + 2
-    return lo, hi
+    """A single genre plays at its own tempo (over 160, Anchit 2026-11-29); a mashup over 180."""
+    ids = list(dict.fromkeys(ids))
+    return tuple(load()[ids[0]]["tempo"]) if len(ids) == 1 else MASHUP_TEMPO
 
 
 def blend(ids) -> dict:

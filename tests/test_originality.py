@@ -125,7 +125,7 @@ def test_hard_tech_psy_rap_and_hip_hop_all_get_airtime():
                             "family": b["family"], "key": b["key"]})
             seen.add(b["lane"])
             rap_days += p.lane(b["lane"]).voice == "rap"
-            assert 138 <= b["bpm"] <= 165, "every lane plays at its genres' own tempo (2026-11-29)"
+            assert 160 <= b["bpm"] <= 280, "genre wise, above 160 bpm till 280 bpm (Anchit, 2026-11-29)"
     assert seen == ids
     assert 45 <= rap_days <= 150, rap_days
 

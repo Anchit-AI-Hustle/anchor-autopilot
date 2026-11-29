@@ -40,7 +40,7 @@ def test_a_wrong_brief_is_caught():
     assert any("bpm" in x for x in genres.lane_problems(slow, ["hard_techno"]))
 
 
-def test_only_the_decided_genres_and_their_mashups_at_their_own_tempo():
+def test_only_the_decided_genres_and_their_mashups_over_180():
     """Anchit, 2026-11-20: "ensure only the genres as asked and their mashups are created - hard
     techno, industrial techno, warehouse techno, acid techno, psychadellic acid, psychadellic
     techno, rap hard rap - ensure mashups have bpm higher than 180 bpm"."""
@@ -51,11 +51,10 @@ def test_only_the_decided_genres_and_their_mashups_at_their_own_tempo():
         "Hard Techno", "Industrial Techno", "Warehouse Techno", "Acid Techno", "Psychedelic Acid",
         "Psychedelic Techno", "Hard Rap"}
     for i in genres.MASHUPS:
-        # 2026-11-29 (Anchit: yes): every genre back at its own tempo, mashups top out at 165
-        assert 140 <= active[i].bpm[0] <= active[i].bpm[1] <= 165, (i, active[i].bpm)
+        assert 180 < active[i].bpm[0] <= active[i].bpm[1] <= 280, (i, active[i].bpm)
         assert len(genres.for_lane(p, i)) >= 2, i
     for i in genres.DECIDED:
-        assert 138 <= active[i].bpm[0] <= active[i].bpm[1] <= 160, (i, active[i].bpm)
+        assert 160 <= active[i].bpm[0] <= active[i].bpm[1] <= 180, (i, active[i].bpm)
     allowed = {"hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "psychedelic_techno", "techno_rap"}
     for i in active:
         assert set(genres.for_lane(p, i)) <= allowed, (i, genres.for_lane(p, i))

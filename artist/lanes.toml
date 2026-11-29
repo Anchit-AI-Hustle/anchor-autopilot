@@ -16,8 +16,7 @@
 #   pocket (75 over 150), in 8-bar blocks. Outrun Your Shadow: gravelly barked staccato bars;
 #   Red Dust Warning: aggressive clipped delivery, chant-ready hook, warehouse pressure
 #
-# Since 2026-11-29 every lane plays at its genres' own tempo (anchor.toml bpm), mashups at 148 to
-# 165, and the voice is a chant (club cut) or short rap bars (songbook_club.py).
+# Since 2026-11-29 the voice is a chant (club cut) or short rap bars (songbook_club.py).
 # Every mashup follows artist/mashup_rhythm.md: the kick on every beat for the
 # feet, claps on two and four for a half-time nod, the second genre's line slowed to eighths or
 # eighth-note triplets, one phrase per bar for the sway.
@@ -170,7 +169,7 @@ id = "raptechno"
 caption = "hard rap over hard techno, the kick under every verse, distorted rumble bass bouncing on the off-beat, hard industrial stabs"
 era = "Mid-2020s hard techno rap"
 groove = "straight four-on-the-floor under every verse and drop, a distorted rumble bass bouncing on every off-beat, sharp off-beat hats"
-flow = "rap locked to the kick, one short line per bar, six to eight syllables, a breath after each line"
+flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Loud and saturated, distorted kick dominant, rap dry and centred, stabs wide"
 feel = "hungry, defiant and hard-hitting, never dark"
 textures = ["distorted kick rumble", "hard industrial stabs", "vocal ad-lib echoes", "snare rolls into hooks", "clanking metal hits", "noise risers"]
@@ -287,7 +286,7 @@ id = "psyrap"
 caption = "hard rap over psychedelic hard techno, distorted kick under every verse, bouncing bass, hypnotic acid lines, spiralling synths"
 era = "Psychedelic hard techno rap"
 groove = "kick on every beat, claps on two and four as the rap's backbeat, the bass bouncing between the kicks, acid triplets between the rap lines"
-flow = "rap locked to the kick, one short line per bar, six to eight syllables, a breath after each line"
+flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Saturated, controlled low end, wide psychedelic motion, rap dry and centred"
 feel = "hungry, defiant and trippy, never dark"
 textures = ["hypnotic acid lines", "spiralling resonant synths", "vocal ad-lib echoes", "granular textures", "snare rolls into hooks", "ping-pong delay chops"]
@@ -312,7 +311,7 @@ id = "hardtechrap"
 caption = "hard rap over industrial techno, distorted clipped kick under every verse, bouncing rumble bass, metallic percussion, factory noise"
 era = "Industrial techno rap"
 groove = "clipped kick on every beat, claps on two and four as the rap's backbeat, the rumble bouncing after every kick, metal hits on the off-beat eighths"
-flow = "rap locked to the kick, one short line per bar, six to eight syllables, a breath after each line"
+flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Loud and saturated, clipped kick dominant, rap dry and centred, metal wide"
 feel = "hungry, defiant and mechanical, never dark"
 textures = ["clanking machinery hits", "steel pipe percussion", "vocal ad-lib echoes", "grinding metal noise", "snare rolls into hooks", "factory siren sweeps"]
@@ -337,7 +336,7 @@ id = "acidrap"
 caption = "hard rap over acid techno, distorted kick under every verse, bouncing bass, 303 squelching around the rap"
 era = "Acid techno rap"
 groove = "kick on every beat, claps on two and four as the rap's backbeat, the bass bouncing on the off-beat, the 303 in eighth notes between the rap lines"
-flow = "rap locked to the kick, one short line per bar, six to eight syllables, a breath after each line"
+flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Loud and saturated, kick dominant, rap dry and centred, 303 around it"
 feel = "hungry, defiant and wild, never dark"
 textures = ["squelching 303 lines", "vocal ad-lib echoes", "snare rolls into hooks", "resonance peaks", "distorted kick rumble", "rattling percussion"]
@@ -387,7 +386,7 @@ id = "allgenresrap"
 caption = "hard rap over hard, acid, psychedelic, warehouse and industrial techno in one track, the kick under every verse, rolling bouncing off-beat bass, 303 acid line between the rap lines, concrete room reverb"
 era = "Rap over five kinds of techno as one track"
 groove = "heavy distorted kick on every beat, rolling bass bouncing between the kicks, claps on two and four as the rap's backbeat, the 303 answering between the rap lines"
-flow = "rap locked to the kick, one short line per bar, six to eight syllables, a breath after each line"
+flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Rap dry, loud and centred, a concrete room around a dry kick, delays wide"
 feel = "hungry, defiant, hard and trippy, never dark"
 textures = ["vocal ad-lib echoes", "trippy delays", "resonance peaks", "steel pipe percussion", "warehouse room reverb", "snare rolls into hooks"]

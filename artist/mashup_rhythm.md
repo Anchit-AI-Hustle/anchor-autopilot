@@ -1,15 +1,7 @@
-# How a mashup moves a body
+# How a mashup over 180 BPM moves a body
 
-Since 2026-11-29 every lane plays at its genres' own tempo (138 to 165 BPM; Anchit: yes to "bring each
-genre back toward its real range"), so the table below reads at 150 the same way it reads at 184: the
-kick for the feet, the backbeat on two and four for the nod, one phrase per bar for the sway. Which
-genre plays which part of the bar is worked out in `anchor/fusion.py` from `artist/elements.toml`,
-for two genres or all six. Under 152 BPM the 303 runs its sixteenths again; over it, eighths.
-
-Anchit, 2026-11-21: "the mashup must be created after understanding the beats and syncing of the
-two genres before mashing them up - understand the complete bpm synergising with the human body's
-different body parts response to bpms". This is the rhythm every mashup lane in
-`artist/lanes.toml` is built on. Tests: `tests/test_mashup_rhythm.py`.
+Which genre plays which part of the bar is worked out in `anchor/fusion.py` from
+`artist/elements.toml`, for two genres or all six (2026-11-29).
 
 ## What the body does with tempo (sources below)
 

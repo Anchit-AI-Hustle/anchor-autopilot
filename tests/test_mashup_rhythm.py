@@ -1,4 +1,4 @@
-"""Mashups are built for the body (artist/mashup_rhythm.md; Anchit, 2026-11-21:
+"""Mashups over 180 BPM are built for the body (artist/mashup_rhythm.md; Anchit, 2026-11-21:
 "the mashup must be created after understanding the beats and syncing of the two genres before
 mashing them up - understand the complete bpm synergising with the human body's different body
 parts response to bpms")."""
@@ -23,7 +23,7 @@ def sound_words(lane):
 def test_every_mashup_is_one_grid_with_a_half_time_backbone():
     p = load_profile()
     for lane in mashups():
-        assert lane.bpm[1] <= 165, lane.id
+        assert lane.bpm[0] > 180, lane.id
         g = fusion.groove(genres.for_lane(p, lane.id), lane.bpm[0]).lower()
         assert all(w in g for w in SAY), (lane.id, g)
         assert "per bar" in g, (lane.id, g)
@@ -34,7 +34,7 @@ def test_every_mashup_is_one_grid_with_a_half_time_backbone():
 def test_a_line_is_never_faster_than_a_body_can_follow():
     """Over 152 BPM a sixteenth is more than ten notes a second, a buzz and not a line: the 303
     drops to eighths there; at the genres' own tempo it runs its sixteenths."""
-    fast = fusion.groove(["hard_techno", "acid_techno"], 160)
+    fast = fusion.groove(["hard_techno", "acid_techno"], 184)
     home = fusion.groove(["hard_techno", "acid_techno"], 148)
     assert "eighth notes" in fast and "sixteenths" not in fast
     assert "the 303 in sixteenths with slides" in home
