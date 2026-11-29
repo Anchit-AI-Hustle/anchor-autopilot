@@ -374,6 +374,9 @@ rap = [
 ]
 
 # genres: what each lane is, from artist/genres.toml; tempo_like: genres whose speed it borrows.
+# Tempo (Anchit, 2026-11-29: "it has to be genre wise - also tempo must be above 160 bpm till 280
+# bpm"): every lane has its own range, never under 160; mashups run over 180 (2026-11-20). The
+# engine and the tempo check are proven to 200; faster lanes need a test render first.
 # ANCHOR plays hard techno at 160-200 (Anchit's rule), above the 140-160 the sources give for
 # the genre and inside hardtek's 150-185, so most lanes borrow hardtek's tempo (2026-11-10).
 # Active lanes (Anchit, 2026-10-04): hard techno, acid and psychedelic bounce at 160-200 BPM,
@@ -852,6 +855,47 @@ mood_arcs = ["cheeky swagger, building to a crowd-wide jump, ending on a grin", 
 special_moments = ["the groove drops to just kick and rap for two bars before the hook slams back", "a chopped vocal stab answers every line of the last verse", "the bassline climbs an octave under the final hook"]
 vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
+
+[[music.lanes]]
+id = "allgenres"
+group = "hardtech"
+genres = ["hard_techno", "acid_techno", "psychedelic_techno", "warehouse_techno", "industrial_techno"]
+name = "Multi-Genre Techno"
+tempo_like = ["hardtek", "gabber"]
+bpm = ["181", "190"]
+weight = 2
+caption = "hard techno, acid techno, psychedelic techno, warehouse techno and industrial techno in one track, heavy distorted kick, rolling bouncing off-beat bass, squelching 303 acid line, metal percussion, concrete room reverb, short chanted hook"
+textures = ["trippy delays", "phaser sweeps", "steel pipe percussion", "resonance peaks", "warehouse room reverb", "noise risers"]
+genre_line = "Multi-Genre Techno, Hard Techno, Acid Techno"
+style_line = "Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno, Industrial Techno"
+tags = ["hard techno", "acid techno", "psychedelic techno", "warehouse techno", "industrial techno"]
+era = "Five kinds of techno as one track, each playing the part it is known for"
+groove = "four-on-the-floor, rolling bass bouncing between the kicks, the 303 in sixteenths with slides"
+production = "A huge concrete room around a dry kick, the 303 centred, delays wide"
+mood_arcs = ["hard and hypnotic, a new sound every eight bars, ending in a full-room peak", "raw and driving, the acid opening wider each drop, landing on the kick alone", "tense and trippy, building into one giant stomp"]
+special_moments = ["the 303 filter opens fully only on the last drop", "the hard stabs answer the acid for the last eight bars", "one bar of only kick and room before the second drop"]
+
+[[music.lanes]]
+id = "allgenresrap"
+group = "rap"
+genres = ["techno_rap", "hard_techno", "acid_techno", "psychedelic_techno", "warehouse_techno", "industrial_techno"]
+name = "Multi-Genre Techno Rap"
+tempo_like = ["hardtek", "gabber"]
+bpm = ["181", "190"]
+weight = 2
+voice = "rap"
+caption = "hard rap over hard techno, acid techno, psychedelic techno, warehouse techno and industrial techno in one track, the kick under every verse, rolling bouncing off-beat bass, 303 acid line between the rap lines, concrete room reverb"
+textures = ["vocal ad-lib echoes", "trippy delays", "resonance peaks", "steel pipe percussion", "warehouse room reverb", "snare rolls into hooks"]
+genre_line = "Multi-Genre Techno Rap, Techno Rap, Hard Techno"
+style_line = "Techno Rap, Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno"
+tags = ["techno rap", "hard techno", "acid techno", "psychedelic techno", "warehouse techno"]
+era = "Rap over five kinds of techno as one track, each playing the part it is known for"
+groove = "four-on-the-floor under every verse, rolling bass bouncing between the kicks, claps on two and four"
+production = "Rap dry, loud and centred, a concrete room around a dry kick, delays wide"
+mood_arcs = ["defiant and hungry, every verse harder, ending on one shouted hook", "focused bars, exploding into a hook the crowd screams back", "confident from bar one, louder at every hook, landing on one shout"]
+special_moments = ["the beat drops to just kick and rap for two bars before the hook slams back", "the 303 answers every line of the last verse", "the rapper's last line lands alone on the downbeat, then everything slams back"]
+vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, a lead line over the rap, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky swing, trap beat, boom bap, soft kick, thin weak bass, boomy muddy low end, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out"
 
 [[music.lanes]]
 id = "psyhiphop"

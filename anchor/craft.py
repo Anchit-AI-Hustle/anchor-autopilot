@@ -169,10 +169,43 @@ def enhance(audio: np.ndarray, sr: int = SR, strength: float | None = None) -> t
                  "before": before, "after": measure(out, sr)}
 
 
+# ------------------------------------------------------------------------ low end
+# Share of the energy under 150 Hz. Outrun Your Shadow, Red Dust Warning and Project Mayhem sit at
+# 0.56 to 0.60; the songs of 2026-11-21 to 11-28 came out at 0.66 to 0.90 (Push Past The Red 0.90):
+# all kick and rumble, the stabs, the acid and the voice buried (measured 2026-11-29).
+LOW_TARGET, LOW_LIMIT, LOW_MAX_CUT_DB = 0.62, 0.66, 8.0
+
+
+def low_share(mono: np.ndarray, sr: int = SR) -> float:
+    f, acc = _spectrum(mono, sr)
+    return float(acc[(f >= 30) & (f < 150)].sum() / (acc.sum() or 1.0))
+
+
+def balance_low(audio: np.ndarray, sr: int = SR) -> tuple[np.ndarray, dict]:
+    """A record that is nearly all low end gets its lows turned down to the references' balance
+    (a shelf under about 180 Hz, at most 8 dB); one already in balance is returned untouched."""
+    mono = audio.mean(axis=1) if audio.ndim == 2 else audio
+    s = low_share(mono, sr)
+    if s <= LOW_LIMIT:
+        return audio, {"low_share": round(s, 3), "cut_db": 0.0}
+    g2 = LOW_TARGET * (1 - s) / (s * (1 - LOW_TARGET))            # power gain on the lows that lands on the target
+    cut_db = float(min(LOW_MAX_CUT_DB, -10 * np.log10(g2)))
+    x = audio if audio.ndim == 2 else audio[:, None]
+    n = len(x)
+    lf = np.log2(np.maximum(np.fft.rfftfreq(n, 1 / sr), 1.0))
+    curve = 10 ** (-cut_db * np.clip((np.log2(210) - lf) / 0.5, 0, 1) / 20)   # full cut under 150 Hz, none over 210
+    out = np.stack([np.fft.irfft(np.fft.rfft(x[:, c]) * curve, n) for c in range(x.shape[1])], axis=1).astype(np.float32)
+    out = out if audio.ndim == 2 else out[:, 0]
+    after = low_share(out.mean(axis=1) if out.ndim == 2 else out, sr)
+    return out, {"low_share": round(s, 3), "cut_db": round(cut_db, 1), "after": round(after, 3)}
+
+
 def enhance_file(src: Path, dst: Path) -> dict:
     from .audio import decode
     from .music import write_wav
-    out, info = enhance(decode(src))
+    balanced, low = balance_low(decode(src))
+    out, info = enhance(balanced)
+    info["low"] = low
     write_wav(dst, out)
     return info
 

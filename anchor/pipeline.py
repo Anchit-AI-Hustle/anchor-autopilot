@@ -82,6 +82,7 @@ def redo_for(profile: Profile, day: str, hist: list, path: Path = REDO_PATH) -> 
 
 
 ART_TRIES = 24
+THUMB_MIN_DISTANCE = 50      # of 256: under this two thumbnails look alike at a glance
 # where the covers and thumbnails already out are kept (tests point this at an empty folder)
 ART_SITE = SITE
 
@@ -126,6 +127,10 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
     log(f"craft: finishing pass tone {finish_info.get('tone', 0)} width {finish_info.get('spread', 0)}; phone share "
         f"{finish_info['before']['phone_share']} -> {finish_info['after']['phone_share']}, width "
         f"{finish_info['before']['width']} -> {finish_info['after']['width']}")
+    low = finish_info.get("low") or {}
+    if low.get("cut_db"):
+        log(f"craft: low end {low['low_share']} of the energy under 150 Hz, turned down {low['cut_db']} dB -> {low.get('after')} "
+            f"(the references sit near {craft.LOW_TARGET})")
     mix_info = None
     target = profile.music.get("melody_target")
     if target and songgate.enabled():
@@ -515,14 +520,18 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
     sound = song_picture(profile, brief, master_audio)
     covers_dir, thumbs_dir = ART_SITE / "covers", ART_SITE / "thumbs"
     tries = []   # every draw, kept for the ledger: variant, how close it came, to which picture
-    for variant in range(ART_TRIES):
+    def draw(variant: int):
         base_img = sound(variant) if sound else None
         # the thumbnail's layout follows the redraw too (video.mirror_layout)
         brief["art_seed"] = int(brief["seed"]) + variant
-        art = make_cover(fam, {**brief, "seed": int(brief["seed"]) + variant}, profile.artist["name"], out_dir,
-                         art_mode, sound_base=base_img)
-        dist, twin = nearest_cover(out_dir / "cover.jpg", covers_dir)
-        tdist, ttwin = thumb_distance(out_dir, brief, profile, thumbs_dir)
+        made = make_cover(fam, {**brief, "seed": int(brief["seed"]) + variant}, profile.artist["name"], out_dir,
+                          art_mode, sound_base=base_img)
+        d, t = nearest_cover(out_dir / "cover.jpg", covers_dir)
+        td, tt = thumb_distance(out_dir, brief, profile, thumbs_dir)
+        return made, d, t, td, tt
+
+    for variant in range(ART_TRIES):
+        art, dist, twin, tdist, ttwin = draw(variant)
         ok = dist >= COVER_MIN_DISTANCE and tdist >= COVER_MIN_DISTANCE
         tries.append({"variant": variant, "seed": int(brief["seed"]) + variant, "nearest": twin, "distance": dist,
                       "thumb_nearest": ttwin, "thumb_distance": tdist, "ok": ok})
@@ -531,8 +540,19 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
         log(f"art too close (cover {dist:.0f} to {twin}, thumbnail {tdist:.0f} to {ttwin}; limit {COVER_MIN_DISTANCE}); "
             f"redrawing variant {variant + 1}")
     else:
-        # never a repeat: a song whose every variant came close is not published with it
-        raise QualityError(f"no original art in {ART_TRIES} draws: cover {dist:.0f} to {twin}, thumbnail {tdist:.0f} to {ttwin}")
+        # The cover is the song's own picture and must clear the limit. The thumbnail is that picture
+        # inside one fixed layout (title, hologram, stage), so against 130 earlier thumbnails no draw
+        # may reach 84 even when the art is new: 2026-11-29 lost a finished song with covers at 88 to
+        # 97 and thumbnails at 58 to 80. The draw whose thumbnail is furthest from every other one is
+        # used, as long as it is no look-alike (THUMB_MIN_DISTANCE; the look-alikes of 11-21 were 35).
+        fit = [t for t in tries if t["distance"] >= COVER_MIN_DISTANCE and t["thumb_distance"] >= THUMB_MIN_DISTANCE]
+        if not fit:
+            raise QualityError(f"no original art in {ART_TRIES} draws: cover {dist:.0f} to {twin}, thumbnail {tdist:.0f} to {ttwin}")
+        best = max(fit, key=lambda t: (t["thumb_distance"], t["distance"]))
+        art, dist, twin, tdist, ttwin = draw(best["variant"])
+        best["ok"] = True
+        log(f"art: variant {best['variant']} used, the furthest thumbnail of {ART_TRIES} draws "
+            f"(cover {dist:.0f} to {twin}, thumbnail {tdist:.0f} to {ttwin})")
     art["nearest"] = {"id": twin, "distance": dist, "thumb_id": ttwin, "thumb_distance": tdist}
     art["tries"] = tries
     cover_named = out_dir / f"{base}-cover.jpg"

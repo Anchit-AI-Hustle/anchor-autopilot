@@ -247,6 +247,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          DATE: ${{ inputs.date }}
+          FORCE: ${{ inputs.force || false }}
         run: |
           stale=0
           for i in $(seq 1 240); do
@@ -259,7 +261,10 @@ jobs:
               if [ "$AGE" -gt 900 ]; then stale=$((stale + 1)); else stale=0; fi
               echo "Mac heartbeat ${AGE}s ago (stale checks: $stale)"
               if [ "$stale" -ge 2 ]; then
-                echo "::warning::The Mac fell asleep mid-song (heartbeat ${AGE}s ago); stopping this run so the next scheduled run renders on GitHub's CPU"
+                # the songs start again on GitHub's CPU at once, not at the next scheduled run: on 2026-11-29
+                # two runs were stopped this way and nothing rendered until the Mac woke hours later
+                echo "::warning::The Mac fell asleep mid-song (heartbeat ${AGE}s ago); starting the songs again on GitHub's CPU"
+                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$DATE" -f force="$FORCE" || true
                 gh run cancel "$RUN_ID"
                 exit 0
               fi

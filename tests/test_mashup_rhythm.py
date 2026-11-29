@@ -4,7 +4,7 @@ mashing them up - understand the complete bpm synergising with the human body's 
 parts response to bpms")."""
 import re
 
-from anchor import genres, songbook
+from anchor import fusion, genres, songbook
 from anchor.brief import make_brief
 from anchor.config import load_profile
 
@@ -21,23 +21,23 @@ def sound_words(lane):
 
 
 def test_every_mashup_is_one_grid_with_a_half_time_backbone():
+    p = load_profile()
     for lane in mashups():
         assert lane.bpm[0] > 180, lane.id
-        g = lane.groove.lower()
-        assert all(w in g for w in SAY), (lane.id, lane.groove)
-        if lane.voice != "rap":
-            assert "running pace" in g and "per bar" in g, (lane.id, lane.groove)
-        else:
+        g = fusion.groove(genres.for_lane(p, lane.id), lane.bpm[0]).lower()
+        assert all(w in g for w in SAY), (lane.id, g)
+        assert "per bar" in g, (lane.id, g)
+        if lane.voice == "rap":
             assert "rap's backbeat" in g, lane.id
 
 
-def test_the_second_genre_is_slowed_to_fit_the_body():
-    """At 184 BPM a sixteenth is 12 notes a second: a buzz, not a line. The acid, the sequences
-    and the bass play eighths or eighth-note triplets; sixteenths only as slides and accents."""
-    for lane in mashups():
-        text = sound_words(lane).replace("sixteenth slides", "").replace("sixteenth hats", "")
-        assert not re.search(r"sixteenth|16th", text), (lane.id, re.findall(r"[^,;]*sixteenth[^,;]*", text))
-        assert "kick-bass-bass-bass" in lane.negative and "303 in straight sixteenths" in lane.negative
+def test_a_line_is_never_faster_than_a_body_can_follow():
+    """Over 152 BPM a sixteenth is more than ten notes a second, a buzz and not a line: the 303
+    drops to eighths there; at the genres' own tempo it runs its sixteenths."""
+    fast = fusion.groove(["hard_techno", "acid_techno"], 184)
+    home = fusion.groove(["hard_techno", "acid_techno"], 148)
+    assert "eighth notes" in fast and "sixteenths" not in fast
+    assert "the 303 in sixteenths with slides" in home
 
 
 def test_the_rhythm_reaches_every_mashup_prompt():

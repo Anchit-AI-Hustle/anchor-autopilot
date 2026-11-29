@@ -51,10 +51,10 @@ def test_only_the_decided_genres_and_their_mashups_over_180():
         "Hard Techno", "Industrial Techno", "Warehouse Techno", "Acid Techno", "Psychedelic Acid",
         "Psychedelic Techno", "Hard Rap"}
     for i in genres.MASHUPS:
-        assert active[i].bpm[0] > 180, (i, active[i].bpm)
-        assert len(genres.for_lane(p, i)) == 2, i
+        assert 180 < active[i].bpm[0] <= active[i].bpm[1] <= 280, (i, active[i].bpm)
+        assert len(genres.for_lane(p, i)) >= 2, i
     for i in genres.DECIDED:
-        assert active[i].bpm[1] <= 180, (i, active[i].bpm)
+        assert 160 <= active[i].bpm[0] <= active[i].bpm[1] <= 180, (i, active[i].bpm)
     allowed = {"hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "psychedelic_techno", "techno_rap"}
     for i in active:
         assert set(genres.for_lane(p, i)) <= allowed, (i, genres.for_lane(p, i))

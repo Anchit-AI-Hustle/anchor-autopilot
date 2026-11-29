@@ -42,9 +42,10 @@ def test_the_club_cut_is_mostly_music():
     song = _club_song()
     sheet = songbook_club.club_cut(song, "psy")
     tags = re.findall(r"^\[([^\]]+)\]$", sheet, re.M)
-    assert tags == ["Intro", "Verse 1", "Build-Up", "Drop", "Breakdown", "Build-Up", "Drop", "Outro"]
+    # chants only since 2026-11-29: no verse, the intro and outro are music
+    assert tags == ["Intro", "Build-Up", "Drop", "Breakdown", "Build-Up", "Drop", "Outro"]
     words = songbook_club.sung_words(sheet)
-    assert words <= songbook.words(song) * 0.4, (words, songbook.words(song))
+    assert words <= 40 and words <= songbook.words(song) * 0.4, (words, songbook.words(song))
     # each drop carries one shout, never a verse (an empty section can render as silence)
     drops = re.findall(r"\[Drop\]\n([^\[]*)", sheet)
     assert all(d.strip() == f"{song.title}!" for d in drops)
@@ -53,11 +54,18 @@ def test_the_club_cut_is_mostly_music():
     assert any(w in build for w in songbook_club._title_words(song.title))
 
 
-def test_hard_tech_breaks_on_one_spoken_line_before_the_climax():
-    song = next(s for s in songbook.load() if "hardtech" in s.groups and s.form != "vibe")
-    sheet = songbook_club.club_cut(song, "hardtech")
-    second_build = sheet.split("[Build-Up]")[2].split("[Drop]")[0].strip().splitlines()
-    assert len(second_build) == 1
+def test_every_club_cut_is_a_few_chants_and_no_verse():
+    """Anchit, 2026-11-29: yes to chant-only techno. Outrun Your Shadow and Red Dust Warning are a
+    few repeated phrases; the club cuts of 11-21 to 11-28 sang a 36 to 88 word story."""
+    for song in songbook.load():
+        sheet = songbook_club.club_cut(song, "hardtech")
+        assert "[Verse" not in sheet and songbook_club.sung_words(sheet) <= 40, song.id
+        lines = [x for x in sheet.splitlines() if x.strip() and not x.startswith("[")]
+        assert all(len(x.split()) <= 7 for x in lines), (song.id, lines)
+        # the intro and the outro are music
+        assert sheet.startswith("[Intro]\n\n[Build-Up]") and sheet.rstrip().endswith("[Outro]"), song.id
+        voice = songbook_club.club_vocals_line(song)
+        assert voice.startswith(("Vocals: male voice, natural English,", "Vocals: female voice, natural English,")) and "no verses" in voice
 
 
 def test_chant_lanes_get_the_club_cut_and_rap_keeps_its_verses():
@@ -67,8 +75,8 @@ def test_chant_lanes_get_the_club_cut_and_rap_keeps_its_verses():
         if b["arrangement"] in ("club", "song"):
             seen.setdefault(b["genre_group"], set()).add(b["arrangement"])
             if b["arrangement"] == "club":
-                assert "sparse" in b["caption"] and "drops instrumental" in b["caption"]
-                assert len(b["caption"]) < 1600   # the club line is shorter than the full song vocals line
+                assert "chanted hook only" in b["caption"] and "drops instrumental" in b["caption"]
+                assert len(b["caption"]) < 1700
     for g in ("hardtech", "psy"):
         if g in seen:
             assert seen[g] == {"club"}, seen
@@ -78,8 +86,10 @@ def test_chant_lanes_get_the_club_cut_and_rap_keeps_its_verses():
 
 
 def test_rap_songs_are_built_like_outrun_your_shadow():
-    """Anchit, 2026-11-20: "songs like outrun your shadow with better drops". Every verse stays,
-    and there are two drops that are music with one short chant, never two drops in a row."""
+    """Anchit, 2026-11-20: "songs like outrun your shadow with better drops": two drops that are
+    music with one short chant, never two drops in a row. Since 2026-11-29 every verse is short
+    bars (one line a bar, eight a verse): Move Before Thunder's 15 to 20 word lines came out at
+    7.5 syllables a second."""
     rap = [s for s in songbook.load() if set(s.groups) & {"rap", "hiphop"}]
     assert rap
     for s in rap:
@@ -89,6 +99,15 @@ def test_rap_songs_are_built_like_outrun_your_shadow():
         assert not any(a == b == "Drop" for a, b in zip(tags, tags[1:])), (s.title, tags)
         for d in re.findall(r"\[Drop\]\n([^\[]*)", cut):
             assert 1 <= len(d.split()) <= 6, (s.title, d)
+        for tag, lines in songbook.sections(cut):
+            assert all(songbook.syllables(ln) <= 10 for ln in lines), (s.title, tag, lines)
+            if tag.lower().startswith("verse"):
+                assert 1 <= len(lines) <= 12, (s.title, tag, len(lines))
+            # no bar ends on a joining word, unless the song's own clause ends there
+            hanging = [ln for ln in lines if len(ln.split()) > 2 and ln.split()[-1].lower() in {"a", "an", "and", "the", "with", "of", "but", "or", "my", "your", "our", "their"}
+                       and not re.search(re.escape(ln) + r"[,.;:!?]", s.lyrics)]
+            assert not hanging, (s.title, hanging)
+        # every verse still opens on its own first words
         for tag, lines in songbook.sections(s.lyrics):
-            if tag.startswith("verse"):
-                assert all(ln in cut for ln in lines), (s.title, "a verse line was cut")
+            if tag.startswith("verse") and lines:
+                assert " ".join(lines[0].split()[:2]) in cut, (s.title, lines[0])

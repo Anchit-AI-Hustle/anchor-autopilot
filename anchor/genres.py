@@ -190,7 +190,7 @@ def visual(ids: list[str]) -> str:
 
 # The genres Anchit decided (2026-11-20) and their mashups (two of them, over 180 BPM), by lane id
 DECIDED = ("hardtech", "industrialtechno", "warehouse", "acidtechno", "acidpsy", "psy", "raptechno")
-MASHUPS = ("hyper", "industrialacid", "warehouseacid", "psytech", "psyrap", "hardtechrap", "acidrap")
+MASHUPS = ("hyper", "industrialacid", "warehouseacid", "psytech", "psyrap", "hardtechrap", "acidrap", "allgenres", "allgenresrap")
 
 
 def classify(tags: str, bpm: int | None = None) -> str:
