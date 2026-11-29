@@ -173,7 +173,10 @@ def enhance(audio: np.ndarray, sr: int = SR, strength: float | None = None) -> t
 # Share of the energy under 150 Hz. Outrun Your Shadow, Red Dust Warning and Project Mayhem sit at
 # 0.56 to 0.60; the songs of 2026-11-21 to 11-28 came out at 0.66 to 0.90 (Push Past The Red 0.90):
 # all kick and rumble, the stabs, the acid and the voice buried (measured 2026-11-29).
-LOW_TARGET, LOW_LIMIT, LOW_MAX_CUT_DB = 0.62, 0.66, 8.0
+# 2026-11-29, later: 66 released tracks by known artists in the six genres measure 0.75 to 0.83, as
+# heavy as ours; the favourites (Suno) are the light ones. Anchit: "both", so the target sits
+# between the two and only a take heavier than real club techno is turned down.
+LOW_TARGET, LOW_LIMIT, LOW_MAX_CUT_DB = 0.70, 0.78, 8.0
 
 
 def low_share(mono: np.ndarray, sr: int = SR) -> float:
