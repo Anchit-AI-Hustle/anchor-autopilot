@@ -23,7 +23,7 @@ def watchdog_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-def run_watchdog(tmp_path, *, alive_age_s, left="1"):
+def run_watchdog(tmp_path, *, alive_age_s, left="1", lost=""):
     """The watchdog against a fake gh: songs still rendering, the Mac's stamp alive_age_s old."""
     bindir = tmp_path / "bin"
     bindir.mkdir(exist_ok=True)
@@ -32,6 +32,7 @@ def run_watchdog(tmp_path, *, alive_age_s, left="1"):
     (bindir / "gh").write_text(f"""#!/bin/bash
 echo "$@" >> {log}
 case "$*" in
+  *capture*) echo "{lost}" ;;
   *"/jobs"*) echo {left} ;;
   *"releases/tags/mac-alive"*) echo {stamp} ;;
   "run cancel"*) exit 0 ;;
@@ -64,6 +65,26 @@ def test_an_awake_mac_is_left_to_finish(tmp_path):
 def test_a_finished_run_ends_the_watch(tmp_path):
     calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, left="0")
     assert "run cancel" not in calls and "Every song is rendered" in out
+
+
+def test_a_song_lost_when_the_mac_went_away_starts_again_on_the_cpu(tmp_path):
+    """2026-11-29: the Mac ran flat mid-song, its job ended as failed, the watch said "rendered" and nothing
+    was made until morning."""
+    calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, left="0", lost="2026-11-30")
+    assert "workflow run daily.yml" in calls and "renderer=cpu" in calls and "date=2026-11-30" in calls
+    assert "Every song is rendered" not in out and "run cancel" not in calls
+
+
+def test_a_song_that_failed_its_checks_on_an_awake_mac_is_not_rendered_twice(tmp_path):
+    calls, out = run_watchdog(tmp_path, alive_age_s=60, left="0", lost="2026-11-30")
+    assert "workflow run" not in calls and "Every song is rendered" in out
+
+
+def test_a_site_deploy_that_fails_never_holds_back_the_upload():
+    """2026-11-29: GitHub's Pages deploy failed, so a made song (Hinges Give Way) was not posted for 11 hours."""
+    text = WF.read_text()
+    step = text.split("      - id: deploy\n", 1)[1].split("\n\n", 1)[0]
+    assert "continue-on-error: true" in step and "deploy-pages" in step
 
 
 def test_the_watchdog_runs_only_beside_mac_renders():
