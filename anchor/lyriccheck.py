@@ -198,6 +198,20 @@ def misheard_title(heard: str, title: str | None, min_ratio: float = 0.8, min_ex
     return bad
 
 
+COVERAGE_MIN, COVERAGE_WORDS = 0.3, 12
+
+
+def coverage(heard: str, sheet: str | None) -> float | None:
+    """The share of the written words that are heard (None when the sheet sings fewer than twelve).
+    Talk Is Smoke went out on 2026-11-30 with no recognisable word; with its story lines the same
+    recogniser hears 41 of 57. A song whose words cannot be made out has not sung its story."""
+    written = [w for w in _words(" ".join(sung_lines(sheet))) if len(w) > 2]
+    if len(written) < COVERAGE_WORDS:
+        return None
+    said = set(_words(heard))
+    return round(sum(1 for w in written if w in said or w.rstrip("s") in said) / len(written), 2)
+
+
 def check(audio: Path, sheet: str | None, title: str | None = None) -> dict:
     """{"heard": text or None, "notes": [sung production notes], "misheard": [title words sung
     wrong], "checked": bool}."""
@@ -217,7 +231,10 @@ def check(audio: Path, sheet: str | None, title: str | None = None) -> dict:
     log(f"lyriccheck: {len(_words(heard))} words heard; "
         + (f"SINGS PRODUCTION NOTES: {notes}" if notes else "only the written lyrics")
         + (f"; TITLE SUNG WRONG: {misheard}" if misheard else ""))
-    return {"heard": heard, "notes": notes, "misheard": misheard, "variant": variant, "checked": True}
+    cover = coverage(heard, sheet)
+    if cover is not None:
+        log(f"lyriccheck: {round(cover * 100)} percent of the written words are heard")
+    return {"heard": heard, "notes": notes, "misheard": misheard, "variant": variant, "checked": True, "coverage": cover}
 
 
 VERIFIED = Path(__file__).resolve().parent.parent / "site" / "data" / "lyrics_verified.json"

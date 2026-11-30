@@ -289,6 +289,10 @@ jobs:
           RUN_ID: ${{ github.run_id }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force || false }}
+          # a render-only batch handed to the CPU stays render-only (2026-11-30: tomorrow's songs,
+          # handed over when the lid closed, came back as a posting run)
+          DRY: ${{ inputs.dry_run || false }}
+          IGNQ: ${{ inputs.ignore_queue || false }}
         run: |
           stale=0
           for i in $(seq 1 240); do
@@ -305,7 +309,7 @@ jobs:
                 -q '[.jobs[] | select(.name | startswith("make")) | select(.conclusion != "success" and .conclusion != "skipped") | .name | capture("\\((?<d>[^)]+)\\)").d] | join(",")' || true)"
               if [ -n "$LOST" ] && [ "${AGE:-0}" -gt 600 ]; then
                 echo "::warning::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST); starting those songs again on GitHub's CPU"
-                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$LOST" -f force="$FORCE" || true
+                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$LOST" -f force="$FORCE" -f dry_run="$DRY" -f ignore_queue="$IGNQ" || true
               else
                 echo "Every song is rendered."
               fi
@@ -318,7 +322,7 @@ jobs:
                 # the songs start again on GitHub's CPU at once, not at the next scheduled run: on 2026-11-29
                 # two runs were stopped this way and nothing rendered until the Mac woke hours later
                 echo "::warning::The Mac fell asleep mid-song (heartbeat ${AGE}s ago); starting the songs again on GitHub's CPU"
-                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$DATE" -f force="$FORCE" || true
+                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$DATE" -f force="$FORCE" -f dry_run="$DRY" -f ignore_queue="$IGNQ" || true
                 gh run cancel "$RUN_ID"
                 exit 0
               fi
