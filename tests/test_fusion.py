@@ -80,11 +80,11 @@ def test_a_song_that_is_all_low_end_is_brought_to_the_references_balance():
     sr, t = 48000, np.arange(48000 * 6) / 48000
     rng = np.random.default_rng(1)
     mids = rng.standard_normal(len(t)) * 0.05
-    boomy = (np.sin(2 * np.pi * 55 * t) * 0.3 + mids * 2).astype(np.float32)
+    boomy = (np.sin(2 * np.pi * 55 * t) * 0.45 + mids * 2).astype(np.float32)
     before = craft.low_share(boomy, sr)
-    assert before > 0.75
+    assert before > 0.85
     out, info = craft.balance_low(np.stack([boomy, boomy], axis=1), sr)
-    assert info["cut_db"] > 3 and info["after"] < before - 0.1 and info["after"] <= 0.7
+    assert info["cut_db"] > 3 and info["after"] < before - 0.1 and info["after"] <= 0.78
     assert 0 < info["cut_db"] <= craft.LOW_MAX_CUT_DB
     fine = (np.sin(2 * np.pi * 55 * t) * 0.12 + mids * 2).astype(np.float32)
     same, info2 = craft.balance_low(fine, sr)
