@@ -166,3 +166,25 @@ def test_a_whole_song_is_not_held_for_everyday_words_or_its_own_lyrics():
 def test_a_plural_title_heard_singular_is_sung_right():
     """2026-11-08: "Three Coffees In" was held because the singer was heard as "coffee"."""
     assert lyriccheck.misheard_title("three coffee in three coffees in three coffee in", "Three Coffees In") == []
+
+
+def test_a_take_is_heard_against_its_written_words():
+    """Anchit, 2026-11-30: "ensure each output is listened to and tested itself". The rendered test of
+    Talk Is Smoke: 41 of 57 written words heard; the version that went out: none."""
+    sheet = ("[Verse]\nHow long can you stand\nby the fire door building a life out of air?\n\n[Build-Up]\n"
+             "Talk is smoke, and I'm choking on mine\n\n[Drop]\nLess talk\n\n[Breakdown]\nWhen they ask how I did it\n"
+             "I point at the smoke\nand I walk to the front of the floor\n\n[Build-Up]\nTalk is smoke, so I'm lighting the fire\n")
+    heard = ("You stand by the fire, door building a life out of air. Dark is smoke and I'm choking on mine. Less talk, "
+             "point at the smoke, and I walk to the front of the floor. Smoke so I'm lighting the fire.")
+    assert lyriccheck.coverage(heard, sheet) >= 0.7
+    assert lyriccheck.coverage("", sheet) == 0.0 and lyriccheck.coverage("yeah yeah oh", sheet) < lyriccheck.COVERAGE_MIN
+    # a sheet of a few shouts is not judged
+    assert lyriccheck.coverage("anything", "[Drop]\nGo now\n") is None
+
+
+def test_a_take_whose_words_cannot_be_made_out_is_made_again():
+    from pathlib import Path
+    from anchor import pipeline
+    src = Path(pipeline.__file__).read_text()
+    assert "cover < lyriccheck.COVERAGE_MIN" in src and "the words cannot be made out" in src
+    assert "shipped anyway on the last take: {why}" in src     # a day is never left without a song

@@ -43,7 +43,7 @@ esac
     (bindir / "sleep").chmod(0o755)
     script = watchdog_script().replace("seq 1 240", "seq 1 5")
     env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GH_REPO": "o/r", "RUN_ID": "42", "GH_TOKEN": "x",
-           "GITHUB_REF_NAME": "main", "DATE": "", "FORCE": "false"}
+           "GITHUB_REF_NAME": "main", "DATE": "", "FORCE": "false", "DRY": "true", "IGNQ": "true"}
     r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
     return log.read_text() if log.exists() else "", r.stdout
@@ -73,6 +73,7 @@ def test_a_song_lost_when_the_mac_went_away_starts_again_on_the_cpu(tmp_path):
     calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, left="0", lost="2026-11-30")
     assert "workflow run daily.yml" in calls and "renderer=cpu" in calls and "date=2026-11-30" in calls
     assert "Every song is rendered" not in out and "run cancel" not in calls
+    assert "dry_run=true" in calls and "ignore_queue=true" in calls     # a render-only batch stays render-only
 
 
 def test_a_song_that_failed_its_checks_on_an_awake_mac_is_not_rendered_twice(tmp_path):
