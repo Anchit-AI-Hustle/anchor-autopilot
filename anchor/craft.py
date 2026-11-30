@@ -177,6 +177,9 @@ def enhance(audio: np.ndarray, sr: int = SR, strength: float | None = None) -> t
 # heavy as ours; the favourites (Suno) are the light ones. Anchit: "both", so the target sits
 # between the two and only a take heavier than real club techno is turned down.
 LOW_TARGET, LOW_LIMIT, LOW_MAX_CUT_DB = 0.70, 0.78, 8.0
+# on the mixed take the lows come down only to just inside the limit: on Saddle The Beast a cut to 0.70
+# flattened the spectrum enough to fail the gate as noise (noise_score 0.0447 -> 0.0469, limit 0.0462)
+LOW_MIX_TARGET = 0.75
 
 
 def low_share(mono: np.ndarray, sr: int = SR) -> float:
@@ -184,14 +187,15 @@ def low_share(mono: np.ndarray, sr: int = SR) -> float:
     return float(acc[(f >= 30) & (f < 150)].sum() / (acc.sum() or 1.0))
 
 
-def balance_low(audio: np.ndarray, sr: int = SR) -> tuple[np.ndarray, dict]:
+def balance_low(audio: np.ndarray, sr: int = SR, target: float | None = None) -> tuple[np.ndarray, dict]:
     """A record that is nearly all low end gets its lows turned down to the references' balance
     (a shelf under about 180 Hz, at most 8 dB); one already in balance is returned untouched."""
     mono = audio.mean(axis=1) if audio.ndim == 2 else audio
     s = low_share(mono, sr)
     if s <= LOW_LIMIT:
         return audio, {"low_share": round(s, 3), "cut_db": 0.0}
-    g2 = LOW_TARGET * (1 - s) / (s * (1 - LOW_TARGET))            # power gain on the lows that lands on the target
+    target = LOW_TARGET if target is None else target
+    g2 = target * (1 - s) / (s * (1 - target))                    # power gain on the lows that lands on the target
     cut_db = float(min(LOW_MAX_CUT_DB, -10 * np.log10(g2)))
     x = audio if audio.ndim == 2 else audio[:, None]
     n = len(x)
@@ -210,6 +214,19 @@ def enhance_file(src: Path, dst: Path) -> dict:
     out, info = enhance(balanced)
     info["low"] = low
     write_wav(dst, out)
+    return info
+
+
+def balance_low_file(src: Path, dst: Path) -> dict:
+    """The low-end balance on a mixed take. Sitting the drums under the lead (anchor.mixbalance) leaves
+    the bass with a bigger share of what remains: Saddle The Beast, 2026-11-27, went from 0.756 on the
+    raw take to 0.823 after the drums came down 6 dB, and shipped at 0.82 against a limit of 0.78.
+    Writes ``dst`` only when it turned the lows down."""
+    from .audio import decode
+    from .music import write_wav
+    out, info = balance_low(decode(src), target=LOW_MIX_TARGET)
+    if info["cut_db"]:
+        write_wav(dst, out)
     return info
 
 
