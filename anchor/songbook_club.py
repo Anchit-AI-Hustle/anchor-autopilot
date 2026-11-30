@@ -75,7 +75,8 @@ def _budget(lines: list[str], words: int, least: int = 2) -> list[str]:
 
 
 BREAK_BEFORE = {"and", "but", "then", "so", "or", "where", "when", "while", "till", "until", "with", "like", "as", "for",
-                "on", "in", "to", "from", "over", "under", "by", "at", "into", "because", "if", "that", "who"}
+                "on", "in", "to", "from", "over", "under", "by", "at", "into", "because", "if", "that", "who", "than",
+                "past", "through", "without", "before", "after", "behind", "beside", "between", "off", "out", "down"}
 DANGLING = {"a", "an", "and", "the", "with", "of", "who", "in", "on", "over", "his", "her", "to", "for", "but", "or",
             "my", "your", "our", "their", "that", "then", "so", "as", "at", "from", "into", "is", "are", "i", "we"}
 
@@ -92,19 +93,65 @@ def chant(line: str, words: int = 6) -> str:
     return " ".join(ws) if len(ws) >= 3 and len(clause) - len(ws) >= 3 and clause[len(ws)].lower() in BREAK_BEFORE else ""
 
 
+SPEAKER = re.compile(r"^\W*((?:the |my |a )?[\w']+) (said|says|say|growls|growled|howls|asks|asked|whispers|laughs|shouts|"
+                     r"answers|replies|tells|told)\b", re.I)
+
+
+def _speaker(line: str) -> str:
+    m = SPEAKER.match(line)
+    return m.group(1).lower() if m else ""
+
+
+def story_lines(lines: list[str], n: int = 2, closing: bool = False) -> list[str]:
+    """``n`` whole lines of a verse that still make sense alone. An argument keeps both sides (the
+    first line of each voice: Hinges Give Way sang only "He said", Move Before Thunder only what
+    Doubt says, and neither got its answer); a last verse gives its closing lines, where the story
+    lands; any other verse its opening ones."""
+    if closing or not lines:
+        return lines[-n:]
+    who = [_speaker(ln) for ln in lines]
+    voices = [w for w in dict.fromkeys(who) if w]
+    if len(voices) >= 2 and who[0]:            # an argument from its first line; a story that quotes someone later opens as written
+        return [lines[i] for i in sorted(who.index(v) for v in voices[:n])]
+    return lines[:n]
+
+
+def _hook_of(song: Song, lines: list[str], n: int = 2) -> list[str]:
+    """Up to ``n`` whole lines of one hook, the line that carries the title first."""
+    if not lines:
+        return [song.title]
+    tw = _title_words(song.title)
+    ranked = sorted(range(len(lines)), key=lambda i: (-len(tw & set(re.findall(r"[a-z']+", lines[i].lower()))), i))
+    out = [lines[i] for i in sorted(ranked[:n])]
+    return out if any(tw & _title_words(ln) for ln in out) else [song.title, *out[:n - 1]]
+
+
+def _bars(lines: list[str]) -> list[str]:
+    return [bar for ln in lines for bar in short_lines(ln)]
+
+
 def club_cut(song: Song, group: str = "") -> str:
-    """Chants only (Anchit, 2026-11-29, after the 21-song audit: Outrun Your Shadow and Red Dust
-    Warning are a few repeated phrases, 27 and 57 heard words; the club cuts of 11-21 to 11-28 sang
-    a 36 to 88 word story from second five). The intro and outro are music, each build-up chants
-    the title line, each drop is one shout, the breakdown one short phrase. No verses."""
-    hooks = hook_lines(song, 2)
-    name = chant(hooks[0], 7) or song.title
-    if not (_title_words(song.title) & _title_words(name)):
-        name = song.title                      # the build-up must say the name the lyric check listens for
-    other = (chant(hooks[1], 6) if len(hooks) > 1 else "") or name
-    shout = f"{song.title}!"
-    parts = [("Intro", []), ("Build-Up", [name]), ("Drop", [shout]), ("Breakdown", [other]),
-             ("Build-Up", [name, name]), ("Drop", [shout]), ("Outro", [])]
+    """The song's story in a few whole lines (Anchit, 2026-11-30: "no logic in the song themes and
+    song lyrics"). The chants-only cut of 11-29 sang the title five times and one loose phrase
+    ("Saddle the beast", "Don't cage it") under a description that promised a story. Now every line
+    is one the writer wrote, in the order the story runs: the intro is music, one line sets the
+    scene, the build-up is the hook, each drop is the song's own shout, the breakdown is the turn
+    (the bridge, or the last verse's closing line), the last build-up is the final hook, where the
+    words have changed, and the outro is its last word. About 40 to 70 words: Anchit's favourites
+    carry 27 and 57."""
+    secs = sections(song.lyrics)
+    verses = [lines for tag, lines in secs if _kind(tag).startswith("verse") and lines]
+    hooks = [lines for tag, lines in secs if _kind(tag).startswith(("chorus", "hook", "final")) and lines]
+    scene = (_first(secs, "intro") or (verses[0] if verses else []))[:1]
+    hook = _hook_of(song, hooks[0] if hooks else [])
+    last_hook = _hook_of(song, hooks[-1] if hooks else [])
+    drop = next((ln for tag, lines in secs if _kind(tag).startswith("drop") for ln in lines), "")
+    shout = chant(drop, 6) or f"{song.title}!"
+    bridge = _first(secs, "bridge")
+    turn = _budget(bridge, 24) if bridge else (verses[-1][-1:] if verses else [])
+    outro = [ln for ln in _first(secs, "outro")[-1:] if len(ln.split()) <= 5]
+    parts = [("Intro", []), ("Verse", _bars(scene)), ("Build-Up", hook), ("Drop", [shout]),
+             ("Breakdown", _bars(turn)), ("Build-Up", last_hook), ("Drop", [shout]), ("Outro", outro)]
     text = "\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]" for tag, lines in parts)
     return bare_tags(text)
 
@@ -114,8 +161,8 @@ def club_vocals_line(song: Song, room: int = 44) -> str:
     singer ("big female soul belter with a festival ...") was written for a sung song and was cut
     mid-phrase to fit, which sent broken words and the wrong kind of voice to the model."""
     who = "female" if re.search(r"\b(female|woman|women|girl|soprano|alto|contralto)\b", song.voice.lower()) else "male"
-    return (f"Vocals: {who} voice, natural English, a short chanted hook only, shouted, chopped and echoed, "
-            "no verses, no singing, intro and drops instrumental")
+    return (f"Vocals: {who} voice, natural English, every word clear, one line that sets the scene, a chanted hook, "
+            "one line in the breakdown, long instrumental passages, intro and drops instrumental")
 
 
 def sung_words(sheet: str) -> int:
@@ -124,6 +171,39 @@ def sung_words(sheet: str) -> int:
 
 RAP_LINE_SYLLABLES = 8       # one short line a bar: 4 to 5 syllables a second at 150 BPM
 RAP_VERSE_LINES = 8          # an 8-bar verse
+
+
+def _even_bars(ws: list[str], most: int) -> list[str]:
+    """A long clause as bars of about equal length, each break before a joining word where one
+    falls near and never after a dangling word. The old cut filled each bar to the brim and broke
+    where it ran out: "with the sky / on my head than be found / in a house all alone"."""
+    from .songbook import syllables
+    total = syllables(" ".join(ws))
+    cuts = [k for k in range(1, len(ws)) if ws[k - 1].strip(",").lower() not in DANGLING]
+    good = [k for k in cuts if ws[k].lower() in BREAK_BEFORE]
+    for n in range(max(2, -(-total // most)), len(ws) + 1):
+        best, best_cost = None, None
+        for pool, penalty in ((good, 0), (cuts, 3), (list(range(1, len(ws))), 6)):
+            chosen, start = [], 0
+            for part in range(1, n):
+                want = total * part / n
+                cand = [k for k in pool if k > start]
+                if not cand:
+                    chosen = None
+                    break
+                k = min(cand, key=lambda k: abs(syllables(" ".join(ws[:k])) - want))
+                chosen.append(k)
+                start = k
+            if not chosen:
+                continue
+            edges = [0, *chosen, len(ws)]
+            bars = [" ".join(ws[a:b]) for a, b in zip(edges, edges[1:])]
+            longest = max(syllables(x) for x in bars)
+            if longest <= most + 2 and (best_cost is None or longest + penalty < best_cost):
+                best, best_cost = bars, longest + penalty
+        if best:
+            return best
+    return [" ".join(ws)]
 
 
 def short_lines(line: str, most: int = RAP_LINE_SYLLABLES) -> list[str]:
@@ -140,25 +220,10 @@ def short_lines(line: str, most: int = RAP_LINE_SYLLABLES) -> list[str]:
         else:
             pieces.append(x)
     for piece in pieces:
-        ws = piece.split()
         if syllables(piece) <= most + 2:       # a clause just over a bar stays whole
             out.append(piece)
-            continue
-        while ws:
-            n = len(ws)
-            while n > 1 and syllables(" ".join(ws[:n])) > most:
-                n -= 1
-            if n < len(ws):
-                # the latest break that falls before a joining word, else one that leaves no dangling end
-                good = [k for k in range(n, 1, -1) if ws[k].lower() in BREAK_BEFORE and ws[k - 1].strip(",").lower() not in DANGLING]
-                ok = [k for k in range(n, 0, -1) if ws[k - 1].strip(",").lower() not in DANGLING]
-                n = (good or ok or [n])[0]
-                if len(ws) - n == 1:           # never a one-word tail
-                    n = len(ws) if syllables(" ".join(ws)) <= most + 2 else max(1, n - 1)
-                while 1 < n < len(ws) and ws[n - 1].strip(",").lower() in DANGLING:
-                    n -= 1
-            out.append(" ".join(ws[:n]))
-            ws = ws[n:]
+        else:
+            out += _even_bars(piece.split(), most)
     return [x.rstrip(",;:") for x in out]
 
 
@@ -172,11 +237,18 @@ def rap_cut(song: Song) -> str:
     line = next((ln for d in drops for ln in d), "") or f"{song.title}!"
     shout = chant(line, 6)
 
+    last_verse = next((tag for tag, lines in reversed(secs) if _kind(tag).startswith("verse") and lines), "")
+    if sum(1 for tag, _ in secs if _kind(tag).startswith("verse")) < 2:
+        last_verse = ""                        # a one-verse song opens, it does not close
+
     def cut(tag: str, lines: list[str]) -> list[str]:
         k = _kind(tag)
         if k.startswith("drop"):
             return [shout]
         most = 4 if k.startswith(("hook", "chorus", "final")) else 2 if k.startswith(("intro", "outro")) else RAP_VERSE_LINES
+        if k.startswith("verse"):
+            # two whole lines a verse, chosen for sense: both voices of an argument, the last verse's ending
+            return _bars(story_lines(lines, 2, closing=tag == last_verse))
         short: list[str] = []
         for ln in lines:                       # whole lines of the song only: a sentence is never cut off
             nxt = short_lines(ln)

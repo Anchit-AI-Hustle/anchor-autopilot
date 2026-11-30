@@ -20,7 +20,7 @@ def test_every_song_sends_the_engine_a_caption_it_can_read():
             if lane.voice == "rap":
                 assert "rap in short clipped bars" in cap, (lane.id, cap)
             else:
-                assert "chanted hook only, no verses" in cap, (lane.id, cap)
+                assert "a few spoken lines and a chanted hook" in cap, (lane.id, cap)
             assert pipeline.preflight(p, b) == []
 
 

@@ -494,7 +494,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     layers = [
         lane.caption,                                                   # 1 genre + core sound
         lane.era,                                                       # 2 era / sonic world
-        f"Mood: {mood}{f', about {story}' if story else ''}. Feel: {lane.feel or music['feel']}",   # 3 mood + what it is about
+        f"Mood: {mood}{f', the story: {story}' if story else ''}. Feel: {lane.feel or music['feel']}",   # 3 mood + what it is about
         # a rap at mashup speed rides the half-time pocket (artist/lanes.toml flow, 2026-11-21:
         # "there is no sync in the music and the lyrics")
         f"{bpm} BPM, {groove}" + (f", {lane.flow.format(half=round(bpm / 2), span=rap_span(bpm))}" if lane.flow else ""),   # 4 tempo / rhythm
@@ -522,9 +522,9 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     # docs) and was trained on short ones; the nine layers above ran to 1,700 and the voice, the
     # production and the arrangement sat past where it listens. The same facts, shortest first.
     voice_line = layers[5]
-    if "chanted hook only" in voice_line:
+    if "a chanted hook" in voice_line:
         who = "female" if "female" in voice_line else "male"
-        voice_short = f"{who} voice, short chanted hook only, no verses, instrumental intro and drops"
+        voice_short = f"{who} voice, every word clear, a few spoken lines and a chanted hook, long instrumental passages"
     elif lane.voice == "rap":
         voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", rap in short clipped bars on the beat, the title chanted as the hook"
     else:
@@ -535,7 +535,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     # line had not been carried over
     shape_short = "intro, builds, two drops and a breakdown, something new every 8 bars"
     parts = [lane.caption, f"{bpm} BPM", voice_short, lane.feel or music["feel"],
-             f"about {story}" if story else "", mix_short, f"{t0}, {t1}", shape_short]
+             f"the story: {story}" if story else "", mix_short, f"{t0}, {t1}", shape_short]
     for drop in (None, 6, 3, 4):                    # textures go first, then the feel, then the theme
         if drop is not None:
             parts[drop] = ""

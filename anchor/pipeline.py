@@ -341,8 +341,10 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
     sheet = brief.get("lyrics") or ""
     bars = [x for x in sheet.splitlines() if x.strip() and not x.strip().startswith("[")]
     if brief.get("arrangement") == "club":
-        if "[Verse" in sheet or songbook_club.sung_words(sheet) > 40:
-            out.append(f"a techno song is chants only ({songbook_club.sung_words(sheet)} sung words)")
+        # a few whole lines that tell the song's story and long passages of music (2026-11-30); the
+        # favourites carry 27 and 57 heard words, the songbook's full songs 300 and more
+        if songbook_club.sung_words(sheet) > 95:
+            out.append(f"a techno song is a few lines and a hook ({songbook_club.sung_words(sheet)} sung words, at most 95)")
     elif brief.get("arrangement") == "song" and lane.voice == "rap" and bars:
         longest = max(songbook.syllables(x) for x in bars)
         if longest > 10:

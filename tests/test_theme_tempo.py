@@ -34,6 +34,6 @@ def test_every_song_in_the_book_has_a_theme_that_reaches_the_prompt_whole():
         assert s.about.startswith(line), (s.id, line)                      # the song's own words, not rewritten
         assert line.split()[-1].lower() not in dangling, (s.id, line)       # never cut mid-thought
     b = make_brief(p, "2026-11-30", [], 0, lane_id="hardtech", song=_one("drive"))
-    assert f"about {b['theme_line']}" in b["caption"] and b["theme"] == _one("drive").id
+    assert f"the story: {b['theme_line']}" in b["caption"] and b["theme"] == _one("drive").id
     assert pipeline.preflight(p, b) == []
     assert "no theme" in pipeline.preflight(p, {**b, "theme_line": ""})
