@@ -35,3 +35,5 @@ def test_the_low_end_is_balanced_after_the_drums_and_before_the_master():
     body = inspect.getsource(pipeline.master_take)
     assert body.index("mixbalance.balance(enhanced, balanced") < body.index("craft.balance_low_file") < body.index("loud = master(")
     assert "low_fix_drum_cut_db" in body
+    # a take the low-end balance would push over the gate's noise line keeps its mix
+    assert "now > limit >= was" in body and "enhanced = before_low" in body

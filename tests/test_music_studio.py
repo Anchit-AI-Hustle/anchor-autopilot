@@ -37,7 +37,7 @@ def test_a_studio_brief_is_a_drop_brief_for_the_users_song():
     assert b["lane"] == "acidpsy" and b["lane_name"] == "Psychedelic Acid"
     assert b["genre_line"].startswith("Psychedelic Acid")
     assert b["title"] == "Sun Comes Up" and b["arrangement"] == "club"
-    assert "[Drop]\nSun Comes Up!" in b["lyrics"] and "chanted hook only" in b["caption"]
+    assert "[Drop]\nSun Comes Up!" in b["lyrics"] and "a chanted hook" in b["caption"]
     assert P.lane("acidpsy").bpm[0] <= b["bpm"] <= P.lane("acidpsy").bpm[1]
     # a different request draws a different record
     other = studio.brief_maker(P, {**req, "id": "t0002"})(0, (), "")

@@ -71,7 +71,7 @@ def test_the_brief_sings_a_whole_songbook_song():
             # the chant lanes sing the club cut of the song (Anchit, 2026-11-15)
             from anchor import songbook_club
             assert b["title"] == song.title and b["lyrics"] == songbook_club.club_cut(song, b["genre_group"])
-            assert "chanted hook only" in b["caption"]
+            assert "a chanted hook" in b["caption"]
         else:
             from anchor import songbook_club
             want = songbook_club.rap_cut(song) if b["genre_group"] in ("rap", "hiphop") else song.lyrics

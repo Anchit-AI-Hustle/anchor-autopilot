@@ -24,8 +24,8 @@ def test_a_brief_that_would_fail_later_is_stopped_before_the_render():
     assert pipeline.preflight(p, good) == []
     assert any("prompt" in w for w in pipeline.preflight(p, {**good, "caption": "x" * 1800}))
     assert any("BPM outside" in w for w in pipeline.preflight(p, {**good, "bpm": 120}))
-    story = "[Verse 1]\n" + "\n".join(["a long sung story line that goes on and on"] * 8)
-    assert any("chants only" in w for w in pipeline.preflight(p, {**good, "lyrics": story}))
+    story = "[Verse 1]\n" + "\n".join(["a long sung story line that goes on and on"] * 12)
+    assert any("a few lines and a hook" in w for w in pipeline.preflight(p, {**good, "lyrics": story}))
     assert any("title is not in the words" in w for w in pipeline.preflight(p, {**good, "lyrics": "[Drop]\nSomething else!"}))
     rap = make_brief(p, "2026-11-30", [], 0, lane_id="raptechno", song=songbook.find("sky-belongs-to-nobody"))
     assert pipeline.preflight(p, rap) == []
