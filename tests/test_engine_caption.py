@@ -16,6 +16,7 @@ def test_every_song_sends_the_engine_a_caption_it_can_read():
             assert 150 <= len(cap) <= B.ENGINE_CAPTION_MAX == 512, (lane.id, s.id, len(cap))
             assert cap.startswith(lane.caption.rstrip(".")), (lane.id, cap)          # the genre and its sounds first
             assert f"{b['bpm']} BPM" in cap and "not boomy" in cap, (lane.id, cap)
+            assert "two drops and a breakdown" in cap, (lane.id, cap)        # the sections reach the engine
             if lane.voice == "rap":
                 assert "rap in short clipped bars" in cap, (lane.id, cap)
             else:

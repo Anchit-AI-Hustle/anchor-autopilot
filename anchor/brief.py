@@ -530,8 +530,12 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     else:
         voice_short = songbook.short(voice_line.replace("Vocals: ", ""), 90)
     mix_short = "rap loud and clear, tight low end, not boomy" if lane.voice == "rap" else "tight low end, clear mids and highs, not boomy"
+    # the sections are named too: the first song on the short caption (Crouch And Rise, 2026-11-29)
+    # was held as "one loop start to finish, too few section changes"; the long brief's arrangement
+    # line had not been carried over
+    shape_short = "intro, builds, two drops and a breakdown, something new every 8 bars"
     parts = [lane.caption, f"{bpm} BPM", voice_short, lane.feel or music["feel"],
-             f"about {story}" if story else "", mix_short, f"{t0}, {t1}"]
+             f"about {story}" if story else "", mix_short, f"{t0}, {t1}", shape_short]
     for drop in (None, 6, 3, 4):                    # textures go first, then the feel, then the theme
         if drop is not None:
             parts[drop] = ""
