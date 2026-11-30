@@ -185,14 +185,25 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
         relow = craft.balance_low_file(enhanced, work / "low.wav")
         if relow["cut_db"]:
             log(f"craft: low end after the mix {relow['low_share']}, turned down {relow['cut_db']} dB -> {relow.get('after')}")
+            before_low = enhanced
             enhanced = work / "low.wav"
             if mix_info is not None:
                 from . import mixbalance
                 again = mixbalance.balance(enhanced, work / "balanced-low.wav", float(target),
                                            float(profile.music.get("low_fix_drum_cut_db", 2.0)))
                 enhanced = work / "balanced-low.wav"
-                mix_info = {**mix_info, "after": again["after"], "low": relow,
-                            "drum_cut_db": round(mix_info["drum_cut_db"] + again["drum_cut_db"], 2)}
+                # less low end is a flatter spectrum, which the gate reads as noise: on Talk Is Smoke
+                # (2026-11-30 test) the take went out at noise_score 0.0483 against 0.0462. A take the
+                # low-end balance would push over that line keeps its mix as it was
+                limit = songgate.CHECKS["noise_score"][1]
+                was = songgate.measure(str(before_low)).get("noise_score", 0.0)
+                now = songgate.measure(str(enhanced)).get("noise_score", 0.0)
+                if now > limit >= was:
+                    log(f"craft: low end left as mixed (noise score {was} -> {now}, limit {limit})")
+                    enhanced = before_low
+                else:
+                    mix_info = {**mix_info, "after": again["after"], "low": relow,
+                                "drum_cut_db": round(mix_info["drum_cut_db"] + again["drum_cut_db"], 2)}
     except Exception as exc:          # noqa: BLE001  a take is never lost to the low-end step
         log(f"craft: low end left as mixed ({exc})")
     master_wav = work / "master.wav"
