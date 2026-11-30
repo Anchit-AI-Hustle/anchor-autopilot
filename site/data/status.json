@@ -2,31 +2,31 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2026-11-30",
-    "title": "Revenge Tastes Like Rust",
-    "finished_at": "2026-11-30T10:44:32Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46402317152",
+    "drop_id": "2026-11-23",
+    "title": "Talk Is Smoke",
+    "finished_at": "2026-11-30T11:49:35Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46402906465",
     "error": null
   },
-  "next_post_at": "2026-12-01T17:30:00Z",
-  "streak": 2,
+  "next_post_at": "2026-11-24T17:30:00Z",
+  "streak": 3,
   "totals": {
-    "drops": 124
+    "drops": 125
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-11-30T10:44:32Z",
+  "updated_at": "2026-11-30T11:49:35Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
     "steps": 50,
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
     "guidance": 7.0,
-    "lm_ms": 69475,
+    "lm_ms": 48522,
     "ref_audio": "ANCHOR-legacy-kindness-needs-truth.mp3",
-    "dit_ms": 915982,
-    "vae_ms": 111588,
-    "total_s": 1306.7
+    "dit_ms": 521115,
+    "vae_ms": 49061,
+    "total_s": 711.5
   }
 }
