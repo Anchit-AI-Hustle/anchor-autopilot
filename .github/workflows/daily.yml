@@ -292,12 +292,26 @@ jobs:
         run: |
           stale=0
           for i in $(seq 1 240); do
+            AT="$(gh api "repos/$GH_REPO/releases/tags/mac-alive" -q '.assets[] | select(.name == "alive.txt") | .updated_at' 2>/dev/null || true)"
+            AGE=""
+            [ -n "$AT" ] && AGE=$(( $(date +%s) - $(python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()))" "$AT") ))
             LEFT="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
               -q '[.jobs[] | select(.name | startswith("make")) | select(.status != "completed")] | length' || echo 1)"
-            [ "${LEFT:-1}" = 0 ] && { echo "Every song is rendered."; exit 0; }
-            AT="$(gh api "repos/$GH_REPO/releases/tags/mac-alive" -q '.assets[] | select(.name == "alive.txt") | .updated_at' 2>/dev/null || true)"
-            if [ -n "$AT" ]; then
-              AGE=$(( $(date +%s) - $(python3 -c "import sys,datetime;print(int(datetime.datetime.strptime(sys.argv[1],'%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=datetime.timezone.utc).timestamp()))" "$AT") ))
+            if [ "${LEFT:-1}" = 0 ]; then
+              # a Mac that goes away mid-song (battery flat, 2026-11-29 20:22 UTC) ends its job as failed
+              # before two stale checks, and that used to read as "rendered": with the heartbeat stale,
+              # the songs that did not finish start again on GitHub's CPU at once
+              LOST="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
+                -q '[.jobs[] | select(.name | startswith("make")) | select(.conclusion != "success" and .conclusion != "skipped") | .name | capture("\\((?<d>[^)]+)\\)").d] | join(",")' || true)"
+              if [ -n "$LOST" ] && [ "${AGE:-0}" -gt 600 ]; then
+                echo "::warning::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST); starting those songs again on GitHub's CPU"
+                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$LOST" -f force="$FORCE" || true
+              else
+                echo "Every song is rendered."
+              fi
+              exit 0
+            fi
+            if [ -n "$AGE" ]; then
               if [ "$AGE" -gt 900 ]; then stale=$((stale + 1)); else stale=0; fi
               echo "Mac heartbeat ${AGE}s ago (stale checks: $stale)"
               if [ "$stale" -ge 2 ]; then
@@ -703,6 +717,9 @@ jobs:
 
       - id: deploy
         if: steps.media.outputs.made != ''
+        # the site copy is not what posts a song: a deploy that fails on GitHub's side (2026-11-29
+        # 21:30 UTC, "Fetching artifact metadata failed") left Hinges Give Way made and never posted
+        continue-on-error: true
         uses: actions/deploy-pages@v4
 
   publish:
