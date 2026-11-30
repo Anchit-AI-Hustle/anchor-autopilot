@@ -177,6 +177,24 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
             enhanced = balanced
         except Exception as exc:      # noqa: BLE001  a take is never lost to the mix step
             log(f"mix: left as finished ({exc})")
+    # the low end is balanced again on the mixed take: with the drums down the bass is a bigger share
+    # of what is left (0.756 -> 0.823 on 2026-11-27). Turning the lows down takes held energy away, so
+    # the drums come down a little more to keep the melody share (measured on that take: low end
+    # 0.823 -> 0.751, melody share 0.834 -> 0.837, 2 dB more off the drums)
+    try:
+        relow = craft.balance_low_file(enhanced, work / "low.wav")
+        if relow["cut_db"]:
+            log(f"craft: low end after the mix {relow['low_share']}, turned down {relow['cut_db']} dB -> {relow.get('after')}")
+            enhanced = work / "low.wav"
+            if mix_info is not None:
+                from . import mixbalance
+                again = mixbalance.balance(enhanced, work / "balanced-low.wav", float(target),
+                                           float(profile.music.get("low_fix_drum_cut_db", 2.0)))
+                enhanced = work / "balanced-low.wav"
+                mix_info = {**mix_info, "after": again["after"], "low": relow,
+                            "drum_cut_db": round(mix_info["drum_cut_db"] + again["drum_cut_db"], 2)}
+    except Exception as exc:          # noqa: BLE001  a take is never lost to the low-end step
+        log(f"craft: low end left as mixed ({exc})")
     master_wav = work / "master.wav"
     loud = master(enhanced, master_wav, float(profile.music["loudness_lufs"]),
                   float(profile.music["true_peak_db"]),
