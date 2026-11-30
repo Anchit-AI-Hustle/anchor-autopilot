@@ -372,6 +372,95 @@
       ]
     },
     {
+      "id": "mix-week-2026-11-29",
+      "date": "2026-11-29",
+      "title": "Industrial Techno Mix 2026 | ANCHOR Vol. 5 | 11 tracks, 35 min, 160+ BPM warehouse rave",
+      "source": "mix",
+      "made_at": "2026-11-30T13:43:43Z",
+      "recorded_at": "2026-11-30T13:44:08Z",
+      "lane": "mix",
+      "bpm": null,
+      "family": null,
+      "accent": null,
+      "cover": "covers/mix-week-2026-11-29.jpg",
+      "engine": {
+        "name": "mix",
+        "model": null,
+        "render_s": null,
+        "fallback_from": null
+      },
+      "variants": [],
+      "files": [
+        {
+          "role": "mix master",
+          "file": "ANCHOR-week-mix-2026-11-29-vol-5.mp3",
+          "spec": "MP3 320k, -14.11 LUFS, 2088 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-week-mix-2026-11-29-vol-5-full-169.mp4",
+          "spec": "1920x1080, 2088 s"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-week-mix-2026-11-29-vol-5-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/15S6Q2IPcBY",
+          "post_id": "15S6Q2IPcBY",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-week-mix-2026-11-29-vol-5.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/mix-week-2026-11-29/ANCHOR-week-mix-2026-11-29-vol-5.mp3",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "tracks",
+          "value": "Guarding Your Flame (162 BPM) at 0 s, Move Before Thunder (165 BPM) at 191 s, Kickflip On The Kick (170 BPM) at 391 s, Saddle The Beast (164 BPM) at 591 s, Push Past The Red (165 BPM) at 779 s, Melt The Hours (186 BPM) at 955 s, Hinges Give Way (187 BPM) at 1132 s, Hand In The Haze (188 BPM) at 1337 s, Jump The Last Train (187 BPM) at 1507 s, Talk Is Smoke (185 BPM) at 1691 s, Glass Floor Ritual (166 BPM) at 1889 s",
+          "rule": "The period's released drops in tempo order, so the set climbs; each matched to -14 LUFS and joined with an eight-bar equal-power crossfade, the incoming record entering on its own downbeat. No time-stretching.",
+          "evidence": null,
+          "group": "record"
+        },
+        {
+          "field": "youtube title",
+          "value": "Industrial Techno Mix 2026 | ANCHOR Vol. 5 | 11 tracks, 35 min, 160+ BPM warehouse rave",
+          "rule": "The genre phrase and the year first, then the artist and the volume, then what is inside: a mix is found by search, and every breakout mix in this niche is titled this way.",
+          "evidence": "87 chars",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Industrial Techno mix, 35 minutes, 11 original ANCHOR tracks back to back. The week in one set, climbing in tempo and in key. Free downloads of every track below.\n\nTracklist\n0:00 Guarding Your Flame (162 BPM)\n3:10 Move Before Thunder (165 BPM)\n6:31 Kickflip On The Kick (170 BPM)\n9:50 Saddle The Beast (164 BPM)\n12:59 Push Past The Red (165 BPM)\n15:55 Melt The Hours (186 BPM)\n18:52 Hinges Give Way (187 BPM)\n22:16 Hand In The Haze (188 BPM)\n25:06 Jump The Last Train (187 BPM)\n28:10 Talk Is Smoke (185 BPM)\n31:28 Glass Floor Ritual (166 BPM)\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #technomix #industrialtechno #hardrap",
+          "rule": "One search line, then the tracklist as chapters (a clock time per track, which is navigation, not hype), then the footer.",
+          "evidence": null,
+          "group": "content"
+        }
+      ]
+    },
+    {
       "id": "2026-11-29-3",
       "date": "2026-11-29",
       "title": "Hinges Give Way",
@@ -43392,5 +43481,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-11-30T12:43:03Z"
+  "updated_at": "2026-11-30T13:44:08Z"
 }
