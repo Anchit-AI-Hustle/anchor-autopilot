@@ -1,30 +1,31 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-11-30T20:10:09Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46502678224"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-01-4",
+    "title": "Numbness Breaks",
+    "finished_at": "2026-12-01T08:06:06Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46573869627",
+    "error": null
   },
-  "next_post_at": "2026-11-28T17:30:00Z",
+  "next_post_at": "2026-12-02T17:30:00Z",
   "streak": 3,
   "totals": {
-    "drops": 126
+    "drops": 129
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-11-30T20:10:09Z",
+  "updated_at": "2026-12-01T08:06:06Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 10,
-    "steps": 50,
-    "model": "acestep-v15-xl-sft-Q8_0.gguf",
-    "guidance": 7.0,
-    "lm_ms": 46102,
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
-    "dit_ms": 429836,
-    "vae_ms": 46740,
-    "total_s": 609.7
+    "threads": 4,
+    "steps": 8,
+    "model": "acestep-v15-xl-sftturbo50-Q8_0.gguf",
+    "guidance": 1.0,
+    "lm_ms": 193583,
+    "dit_ms": 2807122,
+    "vae_ms": 815855,
+    "total_s": 3841.4
   }
 }
