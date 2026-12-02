@@ -61,7 +61,7 @@
   // ------------------------------------------------------------------ hero
   function statusNote(d) {
     switch (d.status) {
-      case "public": case "live": return "Live on YouTube.";
+      case "public": case "live": case "already on the channel": return "Live on YouTube.";
       case "sent": return d.youtube_url ? "Live on YouTube." : "Live on YouTube Shorts.";
       case "scheduled": case "sending": return `Premieres on YouTube ${fmtWhen(d.post_at)}.`;
       case "error": return "Out on this site. The YouTube upload failed and is flagged for review.";
@@ -94,8 +94,9 @@
       watch.addEventListener("click", () => openVideo(d));
       actions.append(watch);
     }
-    actions.append(el("a", { class: videoSrc ? "btn" : "btn primary", href: d.youtube_url || CHANNEL, rel: "noopener",
-      target: "_blank", text: d.youtube_url ? "On YouTube ↗" : "YouTube channel ↗" }));
+    const ytHref = d.youtube_full_url || d.youtube_url || CHANNEL;
+    actions.append(el("a", { class: videoSrc ? "btn" : "btn primary", href: ytHref, rel: "noopener",
+      target: "_blank", text: (d.youtube_full_url || d.youtube_url) ? "On YouTube ↗" : "YouTube channel ↗" }));
     if (d.audio_url) actions.append(el("a", { class: "btn", href: d.audio_url, text: "Download MP3" }));
     if (d.release_url) actions.append(el("a", { class: "btn", href: d.release_url, rel: "noopener", target: "_blank", text: "Release files ↗" }));
 
@@ -173,12 +174,13 @@
     const drops = state.catalog.drops || [];
     const grid = $("grid");
     grid.replaceChildren(...drops.map((d) => {
+      const live = d.status === "sent" || d.status === "public" || d.status === "live" || d.status === "already on the channel";
       const btn = el("button", { class: "card", type: "button", "data-id": d.id,
         "aria-label": `Play ${d.title}, ${d.bpm} BPM, ${fmtDate(d.date)}` },
         el("img", { src: "/" + d.cover, alt: "", loading: "lazy", width: "600", height: "600" }),
         el("span", { class: "t", text: d.title }),
         el("span", { class: "m", text: `${fmtDate(d.date)} · ${d.bpm} BPM` }),
-        (d.status === "sent" || d.status === "public" || d.status === "live") ? el("span", { class: "badge", text: "On YouTube" }) :
+        live ? el("span", { class: "badge", text: "On YouTube" }) :
           d.status === "scheduled" ? el("span", { class: "badge", text: "Premieres soon" }) : null,
       );
       if (/^#[0-9a-f]{6}$/i.test(d.accent || "")) btn.style.setProperty("--card-accent", d.accent);

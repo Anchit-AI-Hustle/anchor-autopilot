@@ -391,6 +391,14 @@ def themed_bpm(lane: Lane, song, drawn: int) -> int:
     return max(lo, min(hi, round(lo + energy(song) * (hi - lo)) + (int(drawn) % 3) - 1))
 
 
+CLAUSE_BREAKS = {"and", "until", "while", "when", "where", "so", "but", "that", "before", "after", "which", "because"}
+DANGLING_TAIL = {"a", "an", "and", "the", "with", "of", "to", "for", "my", "that", "in", "on", "who", "is", "are",
+                 "i", "we", "his", "her", "their", "your", "but", "or", "as", "at", "from", "into", "by", "will",
+                 "would", "can", "could", "must", "may", "might", "shall", "should", "open", "finding", "making",
+                 "swear", "dare", "left", "straight", "sits", "never", "still", "not", "only", "just", "very",
+                 "one", "every", "all", "some", "what"}
+
+
 def theme_line(about: str, room: int = 72) -> str:
     """What the song is about, for the prompt: its first whole clause that fits, never a sentence
     cut mid-thought ("about I stop saving my strength for some later day and push heart")."""
@@ -402,10 +410,17 @@ def theme_line(about: str, room: int = 72) -> str:
         if ch in ",;:." and i >= 24:
             best = text[:i]
     if not best:
-        # one long clause: its words up to the room, never ending on a joining word
+        # break before a coordinating or subordinating clause word so the first clause stands whole
         words = text[:room].rsplit(" ", 1)[0].split()
-        while len(words) > 4 and words[-1].strip(",").lower() in {"a", "an", "and", "the", "with", "of", "to", "for", "my", "that", "in",
-                                                                    "on", "who", "is", "are", "i", "we", "his", "her", "their", "your", "but", "or", "as", "at", "from", "into"}:
+        cut = None
+        for idx in range(len(words) - 1, 3, -1):
+            if words[idx].strip(",;:.").lower() in CLAUSE_BREAKS:
+                cand = " ".join(words[:idx]).rstrip(",;:. ")
+                if len(cand) >= 24:
+                    cut = words[:idx]
+                    break
+        words = cut if cut is not None else words
+        while len(words) > 4 and words[-1].strip(",;:.").lower() in DANGLING_TAIL:
             words.pop()
         best = " ".join(words)
     return best.rstrip(",;:. ")
@@ -522,14 +537,18 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     # docs) and was trained on short ones; the nine layers above ran to 1,700 and the voice, the
     # production and the arrangement sat past where it listens. The same facts, shortest first.
     voice_line = layers[5]
-    if "a chanted hook" in voice_line:
+    if "none, instrumental" in voice_line.lower():
+        voice_short = "instrumental, no vocals"
+    elif "a chanted hook" in voice_line:
         who = "female" if "female" in voice_line else "male"
         voice_short = f"expressive {who} voice, every word clear, a few spoken lines and a chanted hook, long instrumental passages"
     elif lane.voice == "rap":
         voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", natural rhythmic rap flow on the beat, the title chanted as the hook"
     else:
         voice_short = songbook.short(voice_line.replace("Vocals: ", ""), 90)
-    mix_short = "rap loud and clear, tight low end, not boomy" if lane.voice == "rap" else "tight low end, clear mids and highs, not boomy"
+    mix_short = ("rap loud and clear, tight low end, not boomy"
+                 if lane.voice == "rap" and "instrumental" not in voice_short
+                 else "tight low end, clear mids and highs, not boomy")
     shape_cues = {
         "classic": "intro, builds, two drops and a breakdown, evolving every 8 bars",
         "early": "short intro into an early first drop, deep breakdown, second drop, two drops and a breakdown",

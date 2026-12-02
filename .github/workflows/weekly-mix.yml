@@ -61,7 +61,7 @@ jobs:
           DATE="${{ inputs.date }}"
           [ -z "$DATE" ] && DATE="$(date -u +%F)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
-          DOM=$(date -u -d "$DATE" +%d)
+          DOM=$((10#$(date -u -d "$DATE" +%d)))
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.period }}" != "$PERIOD" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::dispatch asked for ${{ inputs.period }}, this is $PERIOD"
           elif [ "$PERIOD" = "month" ] && [ "${{ github.event_name }}" = "schedule" ] && [ "$DOM" -gt 7 ]; then
@@ -80,7 +80,7 @@ jobs:
         run: |
           if [ "$PERIOD" = "month" ]; then
             # the month that ended before this Sunday
-            DATE="$(date -u -d "$DATE -$(( $(date -u -d "$DATE" +%d) )) days" +%F)"
+            DATE="$(date -u -d "$DATE -$((10#$(date -u -d "$DATE" +%d))) days" +%F)"
           fi
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           python -m anchor mix --period "$PERIOD" --date "$DATE" --out "build/mix-$PERIOD-$DATE" | tee mix.json
@@ -107,7 +107,8 @@ jobs:
           if gh release view "mix-$PERIOD-$DATE" >/dev/null 2>&1; then
             gh release upload "mix-$PERIOD-$DATE" "${FILES[@]}" --clobber
           else
-            gh release create "mix-$PERIOD-$DATE" "${FILES[@]}" --title "$TITLE" --notes "$(sed -n '1,200p' "$D/meta.json" | python -c "import json,sys; print(json.load(sys.stdin)['description'])")" --target "$GITHUB_SHA"
+            NOTES="$(python -c "import json; print(json.load(open('$D/meta.json'))['description'])")"
+            gh release create "mix-$PERIOD-$DATE" "${FILES[@]}" --title "$TITLE" --notes "$NOTES" --target "$GITHUB_SHA"
           fi
 
       - name: Publish the mix to YouTube

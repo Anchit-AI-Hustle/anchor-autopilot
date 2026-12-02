@@ -166,10 +166,10 @@
       li.textContent = `${c.label}: ${c.detail}`;
       checks.append(li);
     }
-    if (!checks.children.length) $(".sy-checks-wrap", el).remove();
     if (s.decision && s.decision.reason) {
       const li = document.createElement("li"); li.textContent = `Robot: ${s.decision.verdict}, ${s.decision.reason}`; checks.append(li);
     }
+    if (!checks.children.length) $(".sy-checks-wrap", el).remove();
 
     // the editable post, starting from the robot's own
     const v = { ...def, title: s.title, ...(pick || {}) };

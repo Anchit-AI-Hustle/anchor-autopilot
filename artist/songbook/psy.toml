@@ -1663,3 +1663,313 @@ Go home, you said
 We are home
 Moonlight mutiny
 """
+
+# Added 2026-12-01 (songbook refill above LOW_WATER=15)
+[[songs]]
+id = "breathe-the-horizon"
+title = "Breathe The Horizon"
+family = "escape"
+form = "story"
+model = "A"
+groups = ["psy"]
+voice = "airy lyrical female soprano with sunlit warmth, flowing double time verses gliding over rolling psy bass, hypnotic chanted hook"
+about = "stepping off the crowded highway onto an open ridge before dawn, lungs wide enough to breathe the horizon"
+lyrics = """
+[Intro]
+Leave the traffic humming down below, climb the ridge and breathe the horizon
+
+[Verse 1]
+For six long months I stared at taillights blinking red inside a tunnel made of stone
+Measuring my days by the yellow painted lines and the buzz of a restless telephone
+Every hallway smelled like recycled air and every window opened onto brick and wire
+Until my ribs forgot the shape of open sky and my heels forgot the pull of higher ground and fire
+So at half past three I took the dirt road turning where the cedar trees begin to climb
+Left the noise behind like a jacket on a hook and stepped into a wider kind of time
+With the rolling psy bass humming through the pine needles underneath my dusty shoes
+Every crest revealed another blue and silver valley rinsing off the weekly blues
+Now I'm standing on the ridge where the mist uncurls like ribbons from a waking sea
+And I pull the whole wide morning straight into my lungs till there's nothing left binding me
+
+[Hook]
+Breathe the horizon, breathe the horizon
+Open your ribs to the edge of the sky
+
+[Drop]
+Inhale, soar
+
+[Verse 2]
+Look how small the worries get when you view them from a thousand feet above the lane
+All the hurried voices and the frantic little errands dissolve like summer fog in rain
+There's a hawk riding effortless circles on the thermal while the acid synth begins to swirl
+Every note is like a current lifting up my shoulders till I'm floating high above the world
+I was convinced I needed walls around my compass just to keep my balance on the floor
+Now the ground is just a launchpad and the breeze is singing through an open mountain door
+Let the rolling rhythm stretch my footsteps wider till the ridge becomes a sunlit shore
+I am taking home this altitude inside my heartbeat when I head back down once more
+Any time the walls begin to lean too close and the afternoon begins to press and bind
+I'll recall the pine wind rushing in my throat and breathe the horizon in my mind
+
+[Hook]
+Breathe the horizon, breathe the horizon
+Carry the open sky inside
+
+[Outro]
+Pine wind
+Wide sky
+Lungs full
+Breathe the horizon
+"""
+
+[[songs]]
+id = "amber-in-the-dust"
+title = "Amber In The Dust"
+family = "awakening"
+form = "confession"
+model = "B"
+groups = ["psy"]
+voice = "mellow velvety male tenor with a gentle grain, unhurried half time confessional verses, luminous floating chorus"
+about = "I thought the long dry season left nothing worth saving, then I kneel at sunrise and find amber in the dust"
+lyrics = """
+[Intro]
+I walked across the dry field swearing nothing could survive the heat
+Then a beam of sunrise hit a golden drop right underneath my feet
+
+[Verse 1]
+I called the whole last season wasted, nothing more than chalk and wind
+I said the well had run completely dry and nothing green could start again
+I hurried past the cracked red earth with both my eyes fixed on the ground
+Convinced that every quiet month had left me poorer than it found
+I didn't want to look too closely at the ashes of my older plans
+I kept my pockets turned inside out and shook the powder from my hands
+Yet patience has a quiet habit of turning sap to living stone
+While I was busy counting losses, something bright had quietly grown
+I knelt to tie a frayed old shoelace where the morning mist began to lift
+And saw a tiny spark of honey shining right inside the dry red drift
+
+[Chorus]
+There was amber in the dust, glowing warm where I stopped looking
+All the resin from the bruised old trees had turned to gold without me knowing
+What I swore was empty gravel held a lantern waiting for my trust
+When the sunrise tilted low enough, I found amber in the dust
+
+[Verse 2]
+I rolled the warm stone in my fingers while the psy bass bubbled through the hill
+Every bubble in the acid line felt like a spring waking underneath the sill
+The hard months hadn't robbed me blind, they only pressed the water out
+Leaving behind the clear bright core that never breaks and never doubts
+I used to think awakening arrived with trumpets blazing in the sky
+A thunderclap to split the clouds and make a whole crowd turn and sigh
+Now I know it waits much closer, quiet as a pebble by your shoe
+Waiting for the frantic pace to slow enough for morning light to shine right through
+I slip the golden piece inside my palm and rise to meet the rolling beat
+Nothing I walked through was wasted when the gold was forming at my feet
+
+[Drop]
+Shine through
+
+[Chorus]
+There was amber in the dust, glowing warm where I stopped looking
+All the resin from the bruised old trees had turned to gold without me knowing
+What I swore was empty gravel held a lantern waiting for my trust
+When the sunrise tilted low enough, I found amber in the dust
+
+[Bridge]
+Slow down
+Look close
+Dry earth
+Holds gold
+Wake up
+It glows
+
+[Final Chorus]
+I carry amber in the dust, I won't dismiss a quiet season
+Every bruised branch leaks a golden drop and every dry stretch has its reason
+What I swore was empty gravel held the brightest jewel I could trust
+Now I dance across the sunlit field holding amber in the dust
+
+[Outro]
+I walked across the dry field swearing nothing could survive the heat
+Now every step across the morning wakes a golden spark beneath my feet
+"""
+
+[[songs]]
+id = "compass-of-bone"
+title = "Compass Of Bone"
+family = "truth"
+form = "argument"
+model = "B"
+groups = ["psy"]
+voice = "grounded earthy female alto with calm rhythmic poise, conversational half time verses trading two viewpoints, resonant chorus"
+about = "maps and rumors keep pointing me in circles until I trust the pull in my ribs, a compass of bone"
+lyrics = """
+[Intro]
+I folded seven paper maps until the ink began to peel and fade
+Still standing at the crossroads wondering which trail was truly mine to tread
+
+[Verse 1]
+My head says, "Ask the louder voices, borrow charts from those before
+Why risk a canyon detour when a paved road passes the door?"
+My chest says, "Every borrowed map sends you to someone else's town
+You reach the peak they praised and still feel something pulling down"
+I gathered good advice like stones till my pack dragged my heels
+Checking rumors like a weather vane turning how the valley feels
+One friend points north for safety, one friend points south for speed
+And I stand spinning in the grass forgetting what my feet agreed
+If every signpost points away, whose footsteps am I walking in?
+When paper tears inside the rain, where does the honest trail begin?
+
+[Chorus]
+I have a compass of bone right inside of my chest
+It hums when I face the right wind and goes heavy when I drift off west
+You can keep all the borrowed directions carved on someone else's stone
+I am walking by the pull in my ribs, my compass of bone
+
+[Verse 2]
+Notice how the rolling bass finds center as the acid climbs
+It never asks the cymbal where to land, it holds the shifting times
+My head says, "What if instinct guesses wrong along a thorny bend?"
+My chest says, "Crooked miles teach more than highways with an empty end"
+Last autumn I ignored the tug and took the gleaming easy lane
+By winter I missed roads I hadn't even walked in rain
+Tonight I toss the crumpled charts into the breeze above the hill
+Close my eyes and let the tide inside my sternum settle still
+There it is, a clear magnetic pull past the treeline glow
+No rumor in the valley knows the way my quiet marrow knows
+
+[Drop]
+Follow true
+
+[Chorus]
+I have a compass of bone right inside of my chest
+It hums when I face the right wind and goes heavy when I drift off west
+You can keep all the borrowed directions carved on someone else's stone
+I am walking by the pull in my ribs, my compass of bone
+
+[Bridge]
+Drop the chart
+Hush the crowd
+Feel the hum
+Clear and proud
+North is inside
+Step forward
+
+[Final Chorus]
+I trust this compass of bone steady inside of my chest
+It sings when I lean in the wind and brings every wandering mile to rest
+I'm done chasing borrowed directions painted bright on someone else's stone
+Every step into the dawn aligns with my compass of bone
+
+[Outro]
+I left the seven paper maps fluttering white against the meadow grass
+My ribs are humming straight toward the light, and I know which way to pass
+"""
+
+[[songs]]
+id = "circle-of-lanterns"
+title = "Circle Of Lanterns"
+family = "devotion"
+form = "letter"
+model = "A"
+groups = ["psy"]
+voice = "warm buoyant male baritone with a smiling lilt, nimble double time verses weaving around the acid line, welcoming chanted hook"
+about = "whenever the trail splits in the trees, our voices call back like a circle of lanterns bringing everyone home"
+lyrics = """
+[Intro]
+If you lose the path among the pines, look up for the circle of lanterns
+
+[Verse 1]
+You wandered off the beaten track when twilight dropped a purple curtain on the hill
+And texted me a blurry line saying every cedar looks the same and the breeze feels chill
+Don't hurry through the brambles guessing left or right while your pulse begins to race
+Just pause beside a mossy boulder, tilt your chin, and listen for the rolling bass
+We strung our laughter through the clearing like a chain of amber fireflies in flight
+Each friend standing twenty paces outward holding up a steady little spark of light
+You don't need flares or giant towers when a dozen voices hum the very same refrain
+Our rhythm travels through the fern beds faster than a whisper rolling down a country lane
+Keep following the warmth that grows a little brighter with every step across the moss
+Nobody in this forest gets forgotten on the hillside, nobody stays lost
+
+[Hook]
+Circle of lanterns, circle of lanterns
+Follow the glow till you're back in the ring
+
+[Drop]
+Come home
+
+[Verse 2]
+Now I can see your silhouette emerging where the silver birch trees bend and sway
+You're grinning like a sailor who just caught the harbour beacon rising from the bay
+We widen out the ring to pull you straight into the centre where the sub bass gleams
+And hand you water cool as mountain gravel while the acid spirals upward in our streams
+Tomorrow it might be my turn to drift a little far beyond the meadow's rim
+When dusk comes early on a heavy week and all the painted trail marks start to dim
+I know you'll lift a glowing voice above the canopy before I even have to call
+And weave that golden ring around the clearing till the shadows shrink and gently fall
+That's how we cross the longest nights without a single person walking all alone
+A shifting constellation made of friends who turn a wild wood into a circle of lanterns and home
+
+[Hook]
+Circle of lanterns, circle of lanterns
+Every voice shining to guide you back in
+
+[Outro]
+Look up
+See the glow
+Step inside
+Circle of lanterns
+"""
+
+[[songs]]
+id = "shed-the-weight"
+title = "Shed The Weight"
+family = "inner-demons"
+form = "revolt"
+model = "A"
+groups = ["psy"]
+voice = "crisp kinetic female mezzo with a fierce whispered edge, tight double time bars synced to the rolling sub, triumphant chanted hook"
+about = "dropping every borrowed expectation at the edge of the clearing, spinning faster until I shed the weight"
+lyrics = """
+[Intro]
+Unstrap the stones they handed you, step on the grass and shed the weight
+
+[Verse 1]
+For years I walked around with pockets full of pebbles other people asked me to hold
+Old grudges wrapped in tidy paper, stale advice and timid warnings I was always told
+Every time I tried to leap the kick drum, something heavy tugged the hem right off my coat
+Every time I tried to raise a chorus, somebody's old hesitation caught inside my throat
+I thought carrying their baggage proved I was dependable and worthy of their praise
+While my knees were aching louder with each mile I dragged along those crowded dusty ways
+Then the rolling psy bass hit a spiral that untwisted every knot behind my spine
+And I asked myself out loud why I was hauling heavy timber that was never even mine
+So I stopped right at the border of the clearing where the wild flowers meet the beat
+Turned both my pockets inside out and let the whole collection tumble down around my feet
+
+[Hook]
+Shed the weight, shed the weight
+Leave the stones on the grass and fly
+
+[Drop]
+Drop it all
+
+[Verse 2]
+Watch how fast my heels lift off the clover when I'm only carrying my own bright breath
+Every bar becomes a centrifuge that flings the leftover excuses clear across the heath
+The acid line climbs higher like a kite that snapped its tangled string and caught the gale
+I'm spinning lighter with each measure, laughing as the heavy rumours finally turn pale
+Let whoever wants those dusty expectations come and pick them from the meadow dirt
+I am keeping only rhythm, only honesty, and dancing barefoot in a sweat-soaked shirt
+My shoulders rise two inches higher and my stride stretches wide across the sunlit green
+There's a freedom in refusal when you finally sweep the overcrowded pockets clean
+When the sunrise pours across the canopy I'll walk back out with open, empty hands
+Ready for the wind and ready for the climb because I chose to shed the weight where I stand
+
+[Hook]
+Shed the weight, shed the weight
+Nothing left holding me down tonight
+
+[Outro]
+Empty hands
+Light heels
+Spin faster
+Shed the weight
+"""

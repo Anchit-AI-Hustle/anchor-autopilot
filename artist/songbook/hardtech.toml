@@ -1593,3 +1593,440 @@ I'm a hand in the haze now, and I'm teaching them to go
 I never got your name, just a silver ring and a laugh in the smoke
 But I've got your reach in my arm, and it's reaching for someone who froze
 """
+
+# Added 2026-12-01 (songbook refill above LOW_WATER=15)
+[[songs]]
+id = "strike-the-anvil"
+title = "Strike The Anvil"
+family = "drive"
+form = "revolt"
+model = "A"
+groups = ["hardtech"]
+voice = "gravelly male baritone belter, tight double time cadence riding the distorted kick, fists-up festival shout on the hook"
+about = "raw steel only bends when you swing hard enough, so we strike the anvil until fear gives way"
+lyrics = """
+[Intro]
+Heat the steel, lift the hammer, strike the anvil till it rings
+
+[Verse 1]
+I was waiting on permission like a beggar at a locked and painted wooden gate
+Counting every quiet hour while the iron in my belly started losing all its heat
+Every careful voice around me told me stay inside the velvet, keep your knuckles clean
+Play it gentle, keep it polished, never leave a single blister where it can be seen
+Then the kick drum shook the rafters and I felt the sparks come flying off my collarbone
+Every doubt I kept rehearsing turned to gravel underneath the hammer and the stone
+So I pulled the glowing ember from the fire with my bare and blistered hands
+If the edge is going to sharpen, then I have to swing it harder than a coward stands
+Not a whisper, not a maybe, put your shoulder in the arc and let the iron sing
+Every strike is an awakening, a promise that I'm breaking off the rusty ring
+
+[Hook]
+Strike the anvil, strike the anvil
+Swing it till the sparks light up the room
+
+[Drop]
+Strike it hard
+
+[Verse 2]
+Now the sparks are falling downward like a meteor shower right across the dancing crowd
+Every person in the warehouse has a hammer in their chest and they are swinging proud
+Look at all the bent excuses that we hammered flat and threw into the burning pile
+Every scar across our knuckles is a witness that we made it through the toughest mile
+They can tell us wait for summer, wait for luck, or wait for someone else to draw the line
+We don't wait around for weather when our hands are already shaping up the spine
+Lift it higher on the kick drum, bring it heavy on the snare and watch the metal glow
+Every bar is forging something that a hundred quiet winters couldn't overthrow
+When the morning breaks the shutters, we'll be standing in the smoke with something brand new made
+Raw and ringing like a weapon that we hammered from the fear we finally disobeyed
+
+[Hook]
+Strike the anvil, strike the anvil
+Watch the iron bend under the beat
+
+[Outro]
+Sparks rise
+Iron glows
+Swing again
+Strike the anvil
+"""
+
+[[songs]]
+id = "sweat-and-iron"
+title = "Sweat And Iron"
+family = "ritual"
+form = "celebration"
+model = "A"
+groups = ["hardtech"]
+voice = "bright brassy female alto, bouncy rapid-fire club delivery with joyful grins between bars, roaring crowd-call hook"
+about = "no velvet rope and no stage spotlights, just a packed warehouse forging joy from sweat and iron"
+lyrics = """
+[Intro]
+Drop the velvet rope, throw the doors wide, sweat and iron
+
+[Verse 1]
+Never cared about a guest list or a polished shiny table in a quiet corner room
+Give me concrete under sneakers and a sub bass rolling upward like a summer bloom
+Everybody leaves their title at the alley door and steps into the rising steam
+Strangers grinning like old cousins when the acid line begins to shimmer and to gleam
+Look around at every shoulder moving forward in a single tidal wave of heat
+Every heartbeat in the basement is a drummer keeping ledger with a pair of dancing feet
+Salt is stinging in my eyebrows and I'm laughing like I finally learned how to breathe
+All the polish from the daylight peels away and leaves the honest fire underneath
+We don't need a golden curtain or a fancy chandelier to make a room feel grand
+All we need is heavy iron in the speakers and the sweat upon a raised and open hand
+
+[Hook]
+Sweat and iron, sweat and iron
+This is how the whole room comes alive
+
+[Drop]
+Hands up, move
+
+[Verse 2]
+See the ceiling dripping rhythm like a monsoon turning concrete into living clay
+Every jump is throwing trouble off our backs and kicking yesterday right out the way
+There's a circle opening around a dancer spinning fast enough to pull the breeze
+And a chorus of a hundred happy voices riding high above the heavy rolling bass with ease
+No one checking on a mirror, no one posing for a camera at the edge of light
+We are forged inside the furnace of a hundred seventy beats and glowing bright
+When the breakdown drops to silence you can hear a thousand lungs all pulling in as one
+Then the kick explodes like thunder and we scatter every shadow till the night is won
+Keep your trophies on a mantelpiece, we built a temple out of nothing more than sound
+Just the salt upon our collars and the iron in the floor that lifts us off the ground
+
+[Hook]
+Sweat and iron, sweat and iron
+Forged together till the morning comes
+
+[Outro]
+Breathe the steam
+Feel the floor
+Sweat and iron
+One more round
+"""
+
+[[songs]]
+id = "outlast-the-storm"
+title = "Outlast The Storm"
+family = "defiance"
+form = "argument"
+model = "B"
+groups = ["hardtech"]
+voice = "warm raspy male tenor with a soaring chest register, half time spoken-sung argument over the bass, wide anthemic chorus"
+about = "part of me wants to fold when the gale hits, part of me plants both heels to outlast the storm"
+lyrics = """
+[Intro]
+The wind tore the sign off the corner and rattled the gate
+And half of me whispered go shelter, while half of me stood up straight
+
+[Verse 1]
+My caution says, "Duck down and fold up, the weather is bigger than you
+No medal is waiting for stubbornness out where the gale cuts through"
+My backbone says, "Look at the oak tree, it bends but it never uproots
+You've run from a dozen small tempests and still got rain in your boots"
+I know how the thunder can rattle the glass in the back of my ribs
+I know how a careful retreat feels wise till the silence turns thin
+I spent half my twenties avoiding the squalls on the edge of the pier
+And still woke up soaked in the morning from every small raincloud of fear
+So what am I saving my dry coat for if I never step into the wind?
+And how will I know what my shoulders can hold if I always give in?
+
+[Chorus]
+I will outlast the storm, I will stand in the pouring rain
+Let the thunder roll over my knuckles and wash out the rust and the strain
+Every gust is a weight I can lean on, every flash shows the shape of the ground
+I will outlast the storm till the sky breaks clear and the sun comes around
+
+[Verse 2]
+Remember the winter the river rose high and we stacked up the sand?
+My wrists were on fire, my fingers were numb, but I trusted my hand
+The storm had a roar like an engine, it swore it would carry the wall
+Yet dawn broke over the levee and nothing we built took a fall
+My caution still mutters, "Be careful, this squall might be stronger than then"
+My backbone laughs back through the raindrop, "Then watch us get stronger again"
+The lightning is loud, not eternal, the heaviest cloud has an end
+You only get swept off the hillside the second you stop leaning in
+So plant both your heels in the gravel and open your chest to the roar
+The weather has never yet beaten a heart that refused to close its door
+
+[Drop]
+Stand your ground
+
+[Chorus]
+I will outlast the storm, I will stand in the pouring rain
+Let the thunder roll over my knuckles and wash out the rust and the strain
+Every gust is a weight I can lean on, every flash shows the shape of the ground
+I will outlast the storm till the sky breaks clear and the sun comes around
+
+[Bridge]
+Let it blow
+Let it pour
+Plant your feet
+Hold the floor
+Rain runs out
+We stay standing
+
+[Final Chorus]
+We will outlast the storm, we will dance in the pouring rain
+Let the thunder roll over our shoulders and wash out the doubt and the strain
+Every gust is a wind at our back now, every flash lights the path we have found
+We will outlast the storm and be singing out loud when the morning comes round
+
+[Outro]
+The wind tore the sign off the corner and rattled the gate
+The gale has blown past to the ocean, and we are still standing straight
+"""
+
+[[songs]]
+id = "cracks-in-the-armor"
+title = "Cracks In The Armor"
+family = "truth"
+form = "confession"
+model = "B"
+groups = ["hardtech"]
+voice = "clear husky female mezzo with close-mic breathiness, intimate half time verses that open into a fearless full-voice chorus"
+about = "I built a shell thick enough to block every blow, then learn the cracks in the armor let breath back in"
+lyrics = """
+[Intro]
+I bolted the plates to my ribs till nothing could touch my skin
+Then wondered why nobody's warmth could ever find its way in
+
+[Verse 1]
+I learned how to answer a question with iron instead of a sigh
+I polished the visor and tightened the straps so no one saw me cry
+Whenever you reached for my shoulder I met you with rivets and steel
+I called it composure, I called it survival, I swore I was too tough to feel
+And truly, the arrows bounced off me, the petty remarks hit the floor
+I walked through a hundred loud winters without letting anyone past the door
+Yet heavy is heavy, even when the shell is forged out of pride
+My lungs grew smaller and smaller inside of the fortress I wore to hide
+I thought I was winning the battle because not a bruise showed through
+Till I caught my own stare in a storefront and couldn't remember who
+
+[Chorus]
+Thank God for the cracks in the armor, the hairline splits in the plate
+Where sunlight leaks onto my collarbone and loosens the rusted weight
+I swore I was ruined the moment the rivets began to give way
+The cracks in the armor were never my ruin, they let in the light of the day
+
+[Verse 2]
+It started the night on the dance floor when sweat slipped under the collar
+The bass hit a fault in the iron and made all the welded seams holler
+I didn't have time to rebuild it, the music was moving too fast
+I laughed out loud without guarding my mouth for the first time in years gone past
+You looked at me without flinching when one of the straps came undone
+You didn't aim for the opening, you stood beside me in the sun
+A fortress keeps enemies out, sure, but it also keeps you locked inside
+And courage was never a shield wall, it's stepping out open and wide
+So let the old buckles fall clattering right on the concrete floor
+I'd rather feel every wild wind on my face than hide behind iron anymore
+
+[Drop]
+Let it break
+
+[Chorus]
+Thank God for the cracks in the armor, the hairline splits in the plate
+Where sunlight leaks onto my collarbone and loosens the rusted weight
+I swore I was ruined the moment the rivets began to give way
+The cracks in the armor were never my ruin, they let in the light of the day
+
+[Bridge]
+Unbuckle the chest
+Drop the shield
+Feel the air
+On skin unsealed
+Breathe it in
+I am here
+
+[Final Chorus]
+I welcome the cracks in the armor, I'm peeling the plates off my chest
+Let sunlight pour onto my shoulders and carry away all the rest
+I thought I was fragile the second I let the old iron give way
+The cracks in the armor were openings made for the warmth of the day
+
+[Outro]
+I left all the bolted plates lying right where the night began
+My ribs feel the wind on the street now, and I'm breathing like myself again
+"""
+
+[[songs]]
+id = "sprint-for-the-wall"
+title = "Sprint For The Wall"
+family = "escape"
+form = "story"
+model = "A"
+groups = ["hardtech"]
+voice = "lean punchy male tenor with urgent percussive phrasing, clipped double time verses locked to the kick, sharp shouted hook"
+about = "every shortcut kept me circling the same yard, so I pick the highest barrier and sprint for the wall"
+lyrics = """
+[Intro]
+Quit circling the yard, tie your laces tight, sprint for the wall
+
+[Verse 1]
+I spent three whole years looking down for a keyhole hidden somewhere in the fence
+Walking polite little laps in the gravel while calling the circle common sense
+Every sign on the gate said tomorrow, come back with a stamp and a tidy request
+So I waited and paced in the shadow while my heartbeat hammered louder in my chest
+Then the kick drum cracked like a starting gun right across the concrete yard
+And I looked straight up at the brick and the mortar and realized waiting was twice as hard
+No ladder, no bridge, and no polite little ticket stamped by someone at a desk
+Just two good lungs and a pair of scarred sneakers and a leap I was finally ready to risk
+So I dropped every heavy bag full of excuses right there in the dust by the gate
+Lowered my head to the acid line screaming and launched myself straight at the brick and the slate
+
+[Hook]
+Sprint for the wall, sprint for the wall
+Jump till your fingers catch the top
+
+[Drop]
+Go, climb
+
+[Verse 2]
+Halfway across and the gravel is kicking up sparks from the soles of my shoes
+Every doubt shouting back from the corner is losing its breath as it tries to pursue
+Five strides out and my pulse is a piston, four strides out and I lift off the ground
+Three, two, one, and my boot hits the brickwork and drives me straight up on the thunderous sound
+My palms catch the ledge and the scrapes don't matter, I haul both my elbows up into the breeze
+Look down at the yard where I wasted the seasons and laugh at the size of those painted decrees
+On the far side the highway is wide as an ocean and lit by the glow of the coming sunrise
+There's a hundred more runners now crossing the gravel with that same bright spark in their eyes
+I drop to the grass on the free side of mortar and stretch out my arms to the open sky
+You can spend your whole youth asking nicely for gates, or you can run hard enough to fly
+
+[Hook]
+Sprint for the wall, sprint for the wall
+Clear the brick and never look back
+
+[Outro]
+Laces tight
+Eyes up
+Clear the ledge
+Sprint for the wall
+"""
+
+[[songs]]
+id = "salt-on-the-tongue"
+title = "Salt On The Tongue"
+family = "inner-demons"
+form = "dialogue"
+model = "A"
+groups = ["hardtech"]
+voice = "twin-register female contralto shifting from low hushed warning to high fierce answer, nimble double time bars over acid"
+about = "two voices inside my head trade blows over old regret until sweat hits my lip and wakes me back to the floor"
+lyrics = """
+[Intro]
+One voice whispers turn back, one voice shouts louder, salt on the tongue
+
+[Verse 1]
+The whisper says, "Look at the trail of old mistakes still clinging to your heels tonight
+You tripped on the climb and you broke your own promise, so stay in the corner out of sight"
+I answer back loud with my chin lifted upward, "You're reading a chapter that ended last year
+I paid every penny that blunder demanded and carried the lesson all the way here"
+The whisper laughs softly, "A leopard keeps spots and a fool keeps tripping on the very same stone"
+I step on the kick drum and shake off the shiver, "Then watch how I dance on that stone on my own"
+A drop of warm sweat rolls straight down from my temple and hits on the corner of my lip
+And that sharp bright sting brings me back to my body, my heels, and my rhythm, and my grip
+I am not a ghost in a hallway of memories, I'm muscle and breath and a beating drum
+And every old phantom that feeds on my silence gets choked by the taste of the salt on the tongue
+
+[Hook]
+Salt on the tongue, salt on the tongue
+Sweat out the ghosts till the battle is won
+
+[Drop]
+Shake it off
+
+[Verse 2]
+The whisper tries once more, "What if you stumble right here in the middle of the crowd?"
+I grin through the strobe light and lean on the sub bass, "Then I'll bounce off the floor twice as loud"
+The whisper grows thinner, "You know how I kept you safe when you stayed inside your shell"
+I shout through the acid line ripping the rafters, "A shell is a prison dressed up as a spell"
+Look at my palms, they are warm and alive, look at my lungs pulling thunder from air
+Every beat is a broom sweeping cobwebs and rumors right out of the corners in there
+The whisper has nothing left now to recycle, it fades to a buzz underneath the snare
+I taste the bright ocean of work on my lip and I know that my feet are planted square
+Let the old critic sit quiet on the bench while I run the whole field till the sunrise comes
+I am awake in my skin and I'm done with the shadows, alive with the salt on the tongue
+
+[Hook]
+Salt on the tongue, salt on the tongue
+Alive in the fire till the morning comes
+
+[Outro]
+Quiet now
+Feel the pulse
+Breathe it in
+Salt on the tongue
+"""
+
+[[songs]]
+id = "keep-the-spark"
+title = "Keep The Spark"
+family = "devotion"
+form = "letter"
+model = "B"
+groups = ["hardtech"]
+voice = "earnest open-throated male baritone with a warm vibrato, steady half time letter sung straight to the front row, uplifting chorus"
+about = "a promise to a friend carrying too much weight that we will guard the ember and keep the spark alive"
+lyrics = """
+[Intro]
+I saw your shoulders drop when you thought nobody was looking at all
+So I'm writing this loud over heavy bass drums so you hear every word in the hall
+
+[Verse 1]
+You carry bags that were never yours since the start of the year
+Showing up smiling for everyone while you swallow your fear
+You say you're fine with a quick nod and a wave of your hand
+Like a candle bent in the wind still claiming it's easy to stand
+I don't need you acting like stone when the floor starts to shake
+Even iron bends under tons and even strong timber can ache
+If your flame is down to one coal in the palm of your fist
+Don't shield it alone in the rain, put your shoulder right next to this
+I have cupped my hands round smaller sparks than the one in your chest
+And watched them leap into bonfires tall enough to warm all the rest
+
+[Chorus]
+Give me your weight for a couple of miles, we will keep the spark alive
+When the wind blows fierce down the avenue, we will shelter the flame and thrive
+You don't have to burn like a lighthouse solo every single hour of the night
+Lean on the beat and lean on my shoulder, we will keep the spark burning bright
+
+[Verse 2]
+Remember the summer my fire died and I couldn't strike a match?
+You stood at my door with drums in your ears and lifted the latch
+You didn't preach sermons or draw a map, you stayed till it hit
+And your laugh was the flint on the tinder that got the whole furnace lit
+So tonight when the kick hammers concrete and lifts us off the ground
+Let the crowd take a slice of the load and spin it into the sound
+Look over here when your knees get heavy, I match you stride for stride
+Two embers pressed close in winter will never go out inside
+Take a breath, lift your chin to the strobe, feel bass rise through your shoes
+Whatever this week took from your fire, tonight we refuse to lose
+
+[Drop]
+Hold it close
+
+[Chorus]
+Give me your weight for a couple of miles, we will keep the spark alive
+When the wind blows fierce down the avenue, we will shelter the flame and thrive
+You don't have to burn like a lighthouse solo every single hour of the night
+Lean on the beat and lean on my shoulder, we will keep the spark burning bright
+
+[Bridge]
+Pass the flame
+Cup your hands
+Shoulder close
+Here we stand
+Not alone
+Never out
+
+[Final Chorus]
+Hand me your weight for the rest of the mile, we will keep the spark alive
+Look at the bonfire climbing the rafters, watch how our courage arrives
+Nobody burns like a lighthouse solo when we carry the torch through the night
+Step to the kick and grin at the morning, we kept the spark burning bright
+
+[Outro]
+I saw your shoulders rise when the bass hit and you caught your breath in the hall
+Whenever the wind tries to steal your fire, you don't have to guard it alone at all
+"""

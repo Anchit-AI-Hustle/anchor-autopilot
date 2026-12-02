@@ -1639,3 +1639,318 @@ prompt = "A megaphone lying forgotten in the moonlit grass at the edge of the fi
 part = "Outro"
 hook = false
 prompt = "Wide shot of the forest festival under the full moon at its peak, the lit stage and the crowd moving as one, mist glowing silver between the trees, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "breathe-the-horizon"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A narrow winding dirt road turning off a glowing red highway tunnel into tall dark cedar trees before dawn, pale blue sky hinting above the distant mountain ridge, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Rows of red car taillights blurred inside a tight concrete city tunnel at night, headlights streaking past tiled walls while a lone traveler seen from behind looks toward the exit, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Dusty hiking shoes stepping off asphalt onto soft pine needles along a quiet mountain trail at twilight, tall cedar trunks opening upward toward stars fading into pale dawn blue, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind climbing the last rocky switchback onto an open mountain ridge as silver mist curls up like ribbons from the waking valley far below, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind standing at the edge of a high sunlit ridge with arms spread wide, breathing deep as golden morning light floods across endless blue mountain valleys, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A wide sweeping view of bright mountain ridges floating above a glowing sea of white morning clouds, wind rippling wild grass on the crest as golden rays burst overhead, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A lone hawk gliding effortlessly in wide circles on rising morning air high above emerald pine forests, golden sunlight catching the tips of its steady outstretched wings, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind swaying lightly to the rolling morning breeze along the grassy ridge crest, hair lifting in warm golden light with open sky all around her, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Sunlight washing across a distant hilltop festival clearing where colourful canopies shimmer beside pine trees and dancers move easily beneath the wide blue morning sky, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind dancing freely along the mountain ridge at sunrise, clouds drifting swiftly below her feet while endless warm horizon light fills the entire wide frame, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Pine needles trembling softly in warm morning wind along a sunlit ridge, distant valley mist thinning into clear blue air as the sun climbs high above the peaks, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of a solitary figure seen from behind pausing one last time on the bright mountain crest looking out across the endless horizon before walking calmly down the trail, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "amber-in-the-dust"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Cracked dry red earth stretching across a quiet dawn field, a low beam of golden sunrise hitting one tiny translucent drop of honey-coloured amber resting in the dust, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A man seen from behind walking slowly across dry chalky pasture grass at first light, head angled down toward dusty boots while pale morning mist lingers over distant trees, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Dusty hands kneeling on dry red earth to tie a frayed shoelace as low golden sunlight tilts through thin morning mist and catches a bright glint right beside his shoe, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Close shot of fingers lifting a glowing piece of golden amber out of red morning dust, warm sunrise light shining straight through the translucent stone like a miniature lantern, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A weathered pine trunk oozing clear golden resin in warm morning sunlight, tiny dew drops sparkling along its rough bark while wind moves gently through the sunlit grove, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A clear spring bubbling quietly out of dry hillside gravel, catching warm amber sunrise reflections as colourful festival ribbons flutter softly in the breeze further up the slope, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A man seen from behind rising from the red dust and stepping toward a small sunlit clearing where barefoot dancers sway gently in swirling golden morning haze, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of a golden sunrise washing across the whole hillside meadow, fine red dust kicked up by swaying dancers turning into glowing clouds of warm honey light, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A man seen from behind holding a glowing amber stone up against the rising morning sun, bright honey rays flaring around his fingers while dancers move softly behind him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Warm sunlight creeping slowly across cracked red soil, every grain of dust catching tiny golden sparks as cool morning mist lifts peacefully toward the bright blue sky, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A man seen from behind dancing joyfully across the sunlit hilltop field with one hand closed gently around his glowing amber stone, the whole meadow bathed in warm gold, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Footprints leading across a sun-warmed red dirt path toward green hills at morning, faint golden dust floating peacefully in the air where the quiet journey turned to light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "compass-of-bone"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Weathered folded paper maps spread over a flat mossy rock at a misty forest crossroads at dawn, faint ink lines peeling at the creases as wind tugs the edges, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind standing uncertainly at a wooden trail signpost where four weathered arrows point in opposite directions through swirling morning valley fog, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "An old iron weather vane spinning aimlessly atop a wooden barn roof in shifting valley gusts while low clouds drift rapidly across pale blue dawn hills behind it, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A woman seen from behind placing one flat palm steadily over her chest on a high grassy ridge, eyes closed as warm dawn wind sweeps cleanly across her shoulders, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A wooden festival speaker trembling steadily on grassy soil as morning dew drops form clean concentric rings on a puddle right beside it in the soft dawn light, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind letting crumpled paper maps flutter gently from her fingers onto damp meadow grass, watching the white sheets tumble away down the breezy hillside, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A narrow sunlit dirt path winding straight toward a glowing treeline gap where golden sunrise beams slice through tall firs and mist drifts lazily across ferns, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide shot of a sunlit meadow clearing coming alive at sunrise, dancers seen from behind stepping forward in steady wave-like rhythm beneath golden rays pouring through tall pines, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "A woman seen from behind walking with calm certainty along an unmarked grassy ridge straight toward the rising sun, her stride completely steady in the golden morning breeze, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Close shot of wind parting tall silver meadow grass in one clear unbroken direction toward the bright eastern horizon as warm golden sunlight spills over the quiet hillside, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "A woman seen from behind stepping into a sunlit forest clearing where dancers welcome her in warm golden light, arms opening wide as every doubt dissolves into morning, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Folded paper maps resting forgotten on wet meadow grass at sunrise while a lone silhouette seen from behind walks steadily up the glowing pine ridge into the clear light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "circle-of-lanterns"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Tall cedar trees darkening into purple twilight on a wooded hillside while warm amber paper lanterns flicker awake one by one across a distant forest clearing, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A traveler seen from behind pausing beside a mossy boulder in a dim pine wood at dusk, peering between look-alike tree trunks as cool evening mist drifts across ferns, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Friends spaced twenty paces apart among tall pines lifting glowing warm amber lanterns above their heads, forming a curving chain of soft golden light through the twilight trees, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Boots stepping lightly over soft green moss toward glowing golden spots of light growing brighter between dark pine trunks while distant rolling bass vibrates through the forest floor, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A wide ring of friends seen from behind standing in a forest clearing holding warm amber lanterns aloft, glowing like a golden constellation beneath the dark twilight pine canopy, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Warm golden lantern light swirling in rhythmic arcs as the whole forest ring sways together in the clearing, amber fireflies and glowing dust rising toward the starry branches, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A smiling silhouette emerging through swaying silver birch branches at the edge of the clearing, warm golden lantern glow lighting up their shoulders as friends wave them inward, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "The circle of friends opening wide to pull the newcomer into the center, passing a cool metal water canteen while colourful canopies glow warmly around the pulsing speakers, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Lantern flames reflecting inside joyful eyes and dancing silhouettes under towering pines as green and gold light ribbons weave gently through rising woodsmoke and cool forest mist, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Wide shot of the glowing circle of lanterns pulsing warmly in the heart of the forest night, dozens of friends dancing arm in arm inside the bright golden ring, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Warm amber lanterns glowing softly in the pale blue light of approaching dawn, hanging gently from low pine branches as tired smiling friends sway quietly across the mossy clearing, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "High view through tall cedar boughs looking down at the peaceful forest clearing bathed in soft morning light, a neat circle of warm lanterns still shining against the dew, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "shed-the-weight"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind pausing at the grassy edge of a sunlit forest clearing, unbuckling heavy coat pockets bulging with smooth grey river stones in pale dawn light, fast handheld push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "A woman seen from behind trudging slowly along a dusty woodland path weighed down by heavy sagging pockets, boots dragging softly through dry leaves in early morning mist, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Close shot of two hands turning coat pockets completely inside out at the border of a green meadow, dozens of grey stones tumbling downward onto soft clover and wildflowers, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Bare heels lifting lightly off dewy green clover as a woman seen from behind takes her first effortless springy step toward colourful canopies glowing across the morning clearing, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind spinning swiftly with outstretched arms across a bright flower-dotted meadow at sunrise, hair and shirt billowing wide in warm golden morning breeze, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Wide shot of barefoot dancers leaping weightlessly across a sunlit forest clearing as golden morning rays shoot through tall pines and bright mist lifts rapidly off the grass, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A colourful paper kite breaking free of its tangled string and soaring upward into clear bright morning sky above the swaying treetops of the hillside festival field, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A woman seen from behind dancing barefoot in a light shirt across sunlit grass, shoulders lifted high and easy while smiling strangers spin past her in glowing haze, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "A small neat pile of abandoned grey stones sitting quiet among wildflowers at the edge of the clearing while energetic barefoot silhouettes leap joyfully in bright sunshine beyond, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind leaping high into warm golden morning light with empty open hands thrown wide toward the canopy, the whole sunlit meadow dancing in joyful unison, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Empty open palms catching bright golden sunrise warmth against tall green pine trees as cool dew evaporates softly into wisps of glowing mist across the peaceful meadow, running steadicam, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot of a light-footed silhouette seen from behind striding effortlessly out of the sunlit clearing onto an open hillside trail, empty hands swinging freely in golden morning air, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"

@@ -229,9 +229,9 @@ def gate_take(mastered: dict, engine: str | None = None, hard: bool = True) -> d
     return result
 
 
-def gate_note(result: dict) -> dict:
+def gate_note(result: dict, hard: bool = True) -> dict:
     return {"verdict": result["verdict"], "measures": result.get("measures"), "fails": songgate.reasons(result),
-            "score": songgate.score(result.get("measures") or {})}
+            "score": songgate.score(result.get("measures") or {}, hard=hard)}
 
 
 def time_for_another_take(deadline: float | None, take_s: list[float], margin_s: float = 1500.0) -> bool:
@@ -343,7 +343,9 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
     eng = brief.get("engine_caption")
     if eng is not None and not 0 < len(eng) <= ENGINE_CAPTION_MAX:
         out.append(f"engine prompt {len(eng)} characters (the model reads at most {ENGINE_CAPTION_MAX})")
-    if not lane.bpm[0] <= int(brief["bpm"]) <= lane.bpm[1]:
+    # Music Studio requests allow +/-10 BPM around the lane range (matching brief.make_brief)
+    pad = 10 if brief.get("studio_id") else 0
+    if not (lane.bpm[0] - pad) <= int(brief["bpm"]) <= (lane.bpm[1] + pad):
         out.append(f"{brief['bpm']} BPM outside {lane.name}'s {lane.bpm[0]} to {lane.bpm[1]}")
     if not str(brief.get("title") or "").strip():
         out.append("no title")
@@ -513,9 +515,10 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
         mastered, gate_score, gate_fails = None, 0.0, None
         if ok:
             mastered = master_take(profile, raw, out_dir / f"take-{attempt}")
-            gate = gate_take(mastered, stats.get("engine"), hard=(brief.get("genre_group") == "hardtech"))
+            hard = brief.get("genre_group") == "hardtech"
+            gate = gate_take(mastered, stats.get("engine"), hard=hard)
             if gate is not None:
-                entry["song_gate"] = gate_note(gate)
+                entry["song_gate"] = gate_note(gate, hard=hard)
                 gate_score = entry["song_gate"]["score"]
                 gate_fails = gate.get("fails") or []
                 if gate["verdict"] != "PASS":
@@ -564,12 +567,15 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     # a song that sings a hook is called by its hook; a name from the word list is the
     # fallback, not the default ("Welcome to Project Mayhem" x6 is why that one is Project Mayhem)
     lyrics = stats.get("lyrics")
-    hook = hook_title(lyrics) if brief_fn is None else None   # a studio song keeps the user's name
+    from_songbook = (brief.get("title_check") or {}).get("source") == "songbook" or bool(brief.get("model"))
+    hook = hook_title(lyrics) if (brief_fn is None and not from_songbook) else None
     used = {d.get("title", "").lower() for d in hist} | {t.lower() for t in profile.artist["existing_titles"]}
     if hook and hook.lower() not in used and (brief.get("title_check") or {}).get("source") != "songbook":
         log(f"title from the hook: {hook!r} (was {brief['title']!r})")
         brief["title_generated"], brief["title"] = brief["title"], hook
-    brief["lyrics_sung"] = lyrics
+    # ACE-Step renders from brief['lyrics'] without echoing lyrics back in stats; keep the written
+    # sheet in lyrics_sung so karaoke alignment (lyrics.snap_to_sheet) and catalog.json receive it
+    brief["lyrics_sung"] = lyrics or (brief.get("lyrics") if brief.get("arrangement") != "instrumental" else None)
     brief["hook"] = hook
 
     # the model treats BPM as guidance; publish the tempo the track actually has
@@ -1132,7 +1138,8 @@ def publish_mix(profile: Profile, mix_dir: Path, media_url: str | None, *, dry_r
     meta = read_json(mix_dir / "meta.json")
     yt = profile.youtube
     post_at = post_time(profile, meta["date"])
-    due = None if now else schedule_for(post_at)
+    when_ready = str(profile.schedule.get("go_live", "scheduled")) == "when_ready"
+    due = None if (now or when_ready) else schedule_for(post_at)
     result = {"dry_run": dry_run, "created_at": iso(utcnow()), "youtube": None, "error": None}
     if dry_run:
         result["status"] = "dry-run"
@@ -1141,17 +1148,29 @@ def publish_mix(profile: Profile, mix_dir: Path, media_url: str | None, *, dry_r
     try:
         if youtube_configured():
             api = YouTube()
-            up = api.upload(mix_dir / meta["files"]["full_169"], title=meta["title"], description=meta["description"],
-                            tags=meta["tags"], category_id=str(yt["category_id"]), publish_at=due, privacy=yt["privacy"],
-                            ai_generated=bool(yt["ai_generated"]), notify=bool(yt["notify_subscribers"]))
-            result["youtube"] = {"post_id": up["id"], "status": up["status"], "due_at": up["publish_at"],
-                                 "external_link": up["url"], "via": "youtube_api"}
-            for step, fn in (("thumbnail", lambda: api.set_thumbnail(up["id"], mix_dir / meta["files"]["thumbnail"])),
-                             ("playlist", lambda: api.add_to_playlist(up["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None)):
-                try:
-                    fn()
-                except YouTubeError as exc:
-                    log(f"publish-mix: {step} failed: {exc}")
+            same = None
+            try:
+                videos = api.channel_videos(profile.artist["youtube_channel_id"])
+                same = next((v["id"] for v in videos if v.get("privacy") == "public"
+                             and (v.get("title") or "").strip().lower() == meta["title"].strip().lower()), None)
+            except Exception as exc:  # noqa: BLE001 - duplicate check hiccup never blocks a new mix
+                log(f"publish-mix: duplicate check skipped: {exc}")
+            if same:
+                result["youtube"] = {"post_id": same, "status": "already on the channel",
+                                     "external_link": f"https://youtu.be/{same}", "via": "duplicate check"}
+                log(f"publish-mix: {meta['title']!r} is already on the channel as {same}; not uploaded again")
+            else:
+                up = api.upload(mix_dir / meta["files"]["full_169"], title=meta["title"], description=meta["description"],
+                                tags=meta["tags"], category_id=str(yt["category_id"]), publish_at=due, privacy=yt["privacy"],
+                                ai_generated=bool(yt["ai_generated"]), notify=bool(yt["notify_subscribers"]))
+                result["youtube"] = {"post_id": up["id"], "status": up["status"], "due_at": up["publish_at"],
+                                     "external_link": up["url"], "via": "youtube_api"}
+                for step, fn in (("thumbnail", lambda: api.set_thumbnail(up["id"], mix_dir / meta["files"]["thumbnail"])),
+                                 ("playlist", lambda: api.add_to_playlist(up["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None)):
+                    try:
+                        fn()
+                    except YouTubeError as exc:
+                        log(f"publish-mix: {step} failed: {exc}")
         else:
             # a mix is long-form, and Buffer publishes Shorts only: it waits for the credentials
             result["youtube"] = {"status": NEEDS_YT, "error": None, "via": None, "note": NEEDS_YT_NOTE}
@@ -1286,7 +1305,7 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
 POSTS = {"buffer_post_id": ("status", "youtube_url"), "buffer_short_post_id": ("short_status", "youtube_short_url")}
 
 
-def sync(profile: Profile, *, limit: int = 7, catalog_path: Path = CATALOG_PATH,
+def sync(profile: Profile, *, limit: int = 20, catalog_path: Path = CATALOG_PATH,
          ledger_path: Path | None = None) -> int:
     """Pull Buffer status (sent/error + YouTube link) for recent drops, full track and Short."""
     ledger_path = ledger_path or catalog_path.parent / "ledger.json"

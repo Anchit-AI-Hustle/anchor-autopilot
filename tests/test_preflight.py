@@ -11,8 +11,9 @@ from anchor.config import load_profile
 def test_every_brief_the_channel_can_draw_passes_the_checks_before_rendering():
     p = load_profile()
     for lane in p.active_lanes:
-        for s in songbook.load()[::7]:
-            if not ({lane.group, "any"} & set(s.groups)) and lane.group:
+        wanted = {"rap", "hiphop", "any"} if lane.group == "rap" else {lane.group, "any"}
+        for s in songbook.load():
+            if not (wanted & set(s.groups)) and lane.group:
                 continue
             b = make_brief(p, "2026-11-30", [], 0, lane_id=lane.id, song=s)
             assert pipeline.preflight(p, b) == [], (lane.id, s.id, pipeline.preflight(p, b))

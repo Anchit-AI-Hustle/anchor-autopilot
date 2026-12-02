@@ -215,12 +215,14 @@ def judge(m, hard: bool = True):
     return fails
 
 
-def score(m: dict) -> float:
+def score(m: dict, hard: bool = True) -> float:
     """How far a take sits on the good side of the limits, in units of the spread of Anchit's own
     songs, averaged over the checks (0 at the limits, about 1 in the middle of his songs,
     negative when it fails). The robot keeps the passing take with the highest score."""
     total, n = 0.0, 0
     for name, (direction, limit, _words, _unit) in CHECKS.items():
+        if name in HARD_ONLY and not hard:
+            continue
         if m.get(name) is None:
             continue
         lo, hi = REFERENCE[name]

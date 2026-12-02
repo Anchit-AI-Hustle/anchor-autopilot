@@ -19,7 +19,7 @@ PROFILE_URL = "https://suno.com/@{handle}"
 UA = "Mozilla/5.0 (compatible; anchor-autopilot/1.0; +https://anchor.anchit-tandon.com)"
 
 # what this channel is
-ON_FORMAT = ("techno", "industrial", "rawstyle", "hardstyle", "warehouse", "acid",
+ON_FORMAT = ("techno", "industrial", "rawstyle", "hardstyle", "warehouse", "acid", "psychedelic",
              "peak time", "peak-time", "hypnotic", "hard dance", "schranz")
 OFF_FORMAT = ("hip hop", "rap", "garage", "drum and bass", "dnb", "liquid", "pop",
               "ballad", "acoustic", "lo-fi", "lofi", "country", "jazz", "trance", "house")
