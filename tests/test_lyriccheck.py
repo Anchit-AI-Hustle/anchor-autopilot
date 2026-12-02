@@ -63,6 +63,7 @@ def test_a_take_that_sings_its_notes_is_made_again_and_never_shipped(fast_profil
         name = "acestep_cpp"
 
     monkeypatch.setattr(pipeline, "get_engine", lambda *a, **k: Engine())
+    monkeypatch.setattr("anchor.gapfill.mend_file", lambda path, bpm, out=None: (path, []))
     monkeypatch.setattr(lyriccheck, "enabled", lambda: True)
     heard = iter([{"heard": "for eight to sixteen bars", "notes": ["for eight to sixteen bars"], "checked": True},
                   {"heard": "close your eyes", "notes": [], "checked": True}])

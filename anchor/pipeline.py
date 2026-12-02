@@ -179,14 +179,13 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
         balanced = work / "balanced.wav"
         try:
             mix_info = mixbalance.balance(enhanced, balanced, float(target),
-                                          float(profile.music.get("max_drum_cut_db", 6.0)))
+                                          float(profile.music.get("max_drum_cut_db", 2.5)))
             enhanced = balanced
         except Exception as exc:      # noqa: BLE001  a take is never lost to the mix step
             log(f"mix: left as finished ({exc})")
     # the low end is balanced again on the mixed take: with the drums down the bass is a bigger share
-    # of what is left (0.756 -> 0.823 on 2026-11-27). Turning the lows down takes held energy away, so
-    # the drums come down a little more to keep the melody share (measured on that take: low end
-    # 0.823 -> 0.751, melody share 0.834 -> 0.837, 2 dB more off the drums)
+    # of what is left (0.756 -> 0.823 on 2026-11-27). Only nudge the drums again if trimming the lows
+    # actually dropped melody_share below target, avoiding an unnecessary extra HPSS pass.
     try:
         relow = craft.balance_low_file(enhanced, work / "low.wav")
         if relow["cut_db"]:
@@ -196,8 +195,9 @@ def master_take(profile: Profile, raw: Path, work: Path) -> dict:
             if mix_info is not None:
                 from . import mixbalance
                 again = mixbalance.balance(enhanced, work / "balanced-low.wav", float(target),
-                                           float(profile.music.get("low_fix_drum_cut_db", 2.0)))
-                enhanced = work / "balanced-low.wav"
+                                           float(profile.music.get("low_fix_drum_cut_db", 1.0)))
+                if again["drum_cut_db"] > 0:
+                    enhanced = work / "balanced-low.wav"
                 # less low end is a flatter spectrum, which the gate reads as noise: on Talk Is Smoke
                 # (2026-11-30 test) the take went out at noise_score 0.0483 against 0.0462. A take the
                 # low-end balance would push over that line keeps its mix as it was
@@ -518,7 +518,8 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
                  "heard": (heard.get("heard") or "")[:600] or None, "words_heard": heard.get("coverage"),
                  "craft": {k: v for k, v in shape.items() if k != "breakdowns"} | {"breakdowns": len(shape["breakdowns"])},
                  "nearest_audio": {"id": twin, "similarity": round(sim, 3),
-                                   "envelope": round(score["envelope"], 3), "sequence": round(score["sequence"], 3)}}
+                                   "envelope": round(score["envelope"], 3), "sequence": round(score["sequence"], 3)},
+                 "mended_spans": [(float(a), float(d)) for a, d in mended]}
         attempts_log.append(entry)
         mastered, gate_score, gate_fails = None, 0.0, None
         if ok:
@@ -657,7 +658,8 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
     brief["copy"] = write_copy(profile, brief, brief["arc"])
     brief.update(describe(profile, brief))
 
-    start, length = best_window(master_audio, int(brief["bpm"]), float(brief["short_s"]))
+    mended_spans = (attempts_log[-1].get("mended_spans") or ()) if attempts_log else ()
+    start, length = best_window(master_audio, int(brief["bpm"]), float(brief["short_s"]), avoid_spans=mended_spans)
     short_wav = out_dir / "short.wav"
     cut(master_wav, short_wav, start, length)
     # the Short pulses on the beat, so lock it to the beat grid of this cut

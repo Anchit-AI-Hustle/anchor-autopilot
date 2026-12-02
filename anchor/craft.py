@@ -187,9 +187,52 @@ def low_share(mono: np.ndarray, sr: int = SR) -> float:
     return float(acc[(f >= 30) & (f < 150)].sum() / (acc.sum() or 1.0))
 
 
+def _lowshelf_biquad(x: np.ndarray, sr: int, freq: float, gain_db: float, q: float = 0.7071) -> np.ndarray:
+    """Minimum-phase RBJ audio low-shelf biquad: zero pre-ringing on kick transients.
+    Uses scipy.signal.lfilter when available, else exact causal impulse-response linear convolution in numpy."""
+    A = 10.0 ** (gain_db / 40.0)
+    w0 = 2.0 * np.pi * freq / sr
+    cw, sw = np.cos(w0), np.sin(w0)
+    alpha = sw / (2.0 * q)
+    two_sqrt_A_alpha = 2.0 * np.sqrt(A) * alpha
+    b0 = A * ((A + 1) - (A - 1) * cw + two_sqrt_A_alpha)
+    b1 = 2 * A * ((A - 1) - (A + 1) * cw)
+    b2 = A * ((A + 1) - (A - 1) * cw - two_sqrt_A_alpha)
+    a0 = (A + 1) + (A - 1) * cw + two_sqrt_A_alpha
+    a1 = -2 * ((A - 1) + (A + 1) * cw)
+    a2 = (A + 1) + (A - 1) * cw - two_sqrt_A_alpha
+    b = np.array([b0, b1, b2], dtype=np.float64) / a0
+    a = np.array([1.0, a1 / a0, a2 / a0], dtype=np.float64)
+    try:
+        from scipy.signal import lfilter
+        return lfilter(b, a, x.astype(np.float64), axis=0).astype(np.float32)
+    except ImportError:
+        pass
+    # Pure-numpy exact causal impulse response (decays below -140 dB well inside 2048 samples at 48 kHz)
+    ir_len = min(max(2048, int(sr * 0.08)), len(x))
+    h = np.zeros(ir_len, dtype=np.float64)
+    y1 = y2 = 0.0
+    b0n, b1n, b2n, a1n, a2n = b[0], b[1], b[2], a[1], a[2]
+    for k in range(ir_len):
+        x0 = 1.0 if k == 0 else 0.0
+        x1 = 1.0 if k == 1 else 0.0
+        x2 = 1.0 if k == 2 else 0.0
+        y0 = b0n * x0 + b1n * x1 + b2n * x2 - a1n * y1 - a2n * y2
+        h[k] = y0
+        y2, y1 = y1, y0
+    n = len(x)
+    n_fft = 1 << int(np.ceil(np.log2(n + ir_len - 1)))
+    H = np.fft.rfft(h, n_fft)
+    out = np.empty_like(x, dtype=np.float32)
+    for c in range(x.shape[1]):
+        out[:, c] = np.fft.irfft(np.fft.rfft(x[:, c].astype(np.float64), n_fft) * H, n_fft)[:n].astype(np.float32)
+    return out
+
+
 def balance_low(audio: np.ndarray, sr: int = SR, target: float | None = None) -> tuple[np.ndarray, dict]:
     """A record that is nearly all low end gets its lows turned down to the references' balance
-    (a shelf under about 180 Hz, at most 8 dB); one already in balance is returned untouched."""
+    using a minimum-phase low-shelf biquad around 175 Hz (no zero-phase kick pre-ringing);
+    one already in balance is returned untouched."""
     mono = audio.mean(axis=1) if audio.ndim == 2 else audio
     s = low_share(mono, sr)
     if s <= LOW_LIMIT:
@@ -198,10 +241,7 @@ def balance_low(audio: np.ndarray, sr: int = SR, target: float | None = None) ->
     g2 = target * (1 - s) / (s * (1 - target))                    # power gain on the lows that lands on the target
     cut_db = float(min(LOW_MAX_CUT_DB, -10 * np.log10(g2)))
     x = audio if audio.ndim == 2 else audio[:, None]
-    n = len(x)
-    lf = np.log2(np.maximum(np.fft.rfftfreq(n, 1 / sr), 1.0))
-    curve = 10 ** (-cut_db * np.clip((np.log2(210) - lf) / 0.5, 0, 1) / 20)   # full cut under 150 Hz, none over 210
-    out = np.stack([np.fft.irfft(np.fft.rfft(x[:, c]) * curve, n) for c in range(x.shape[1])], axis=1).astype(np.float32)
+    out = _lowshelf_biquad(x, sr, freq=175.0, gain_db=-cut_db)
     out = out if audio.ndim == 2 else out[:, 0]
     after = low_share(out.mean(axis=1) if out.ndim == 2 else out, sr)
     return out, {"low_share": round(s, 3), "cut_db": round(cut_db, 1), "after": round(after, 3)}

@@ -88,12 +88,12 @@ vocals = "Vocals: {singer}, natural English, real breaths, short sung lines in t
 # harmonics carry on a phone speaker, the textures are wide while kick and sub stay centred,
 # and the record falls away and comes back rather than holding one level.
 mastering = "club master, lead and chords loud over the drums, sub audible on phones, real dynamics"
-melody_target = 0.84          # held notes vs hits; Anchit's Suno songs 0.805 to 0.918 (anchor.mixbalance)
-max_drum_cut_db = 6.0
-low_fix_drum_cut_db = 2.0     # extra drum cut that keeps the melody share when the lows of the mixed take come down
-# Anchit's Suno songs are all warehouse techno: as a timbre reference they pulled every genre
-# toward the same sound, so a take leans only on songs of its own genre group (anchor.music)
-ref_groups = { hardtech = ["project-mayhem", "kindness-needs-truth"], psy = ["move-before-thunder", "project-mayhem"], rap = ["outrun-your-shadow", "move-before-thunder"] }
+melody_target = 0.80          # gentle nudge above 0.7937 floor without squashing techno drums (2026-12-02)
+max_drum_cut_db = 2.5
+low_fix_drum_cut_db = 1.0     # small extra cut only if low-end trim pushes melody_share below target
+# Timbre reference must match the genre's BPM and drums (2026-12-02: kindness-needs-truth is a 90 BPM
+# sung rap ballad and ruined 166+ BPM hardtech takes; psy has no psy ref yet so renders cleanly unconditioned)
+ref_groups = { hardtech = ["project-mayhem"], psy = [], rap = ["outrun-your-shadow", "move-before-thunder"] }
 # Bouncy, fun and psychedelic, never dark (Anchit, 2026-10-04): gloom and stiffness are
 # named in the negative so the LM steers away from them.
 feel = "bouncy, fun and psychedelic, never dark"

@@ -80,9 +80,9 @@ def test_the_timbre_reference_matches_the_genre(tmp_path):
         (tmp_path / name).write_bytes(b"x")
     groups = load_profile().music["ref_groups"]
     eng = AceStepCpp(tmp_path, tmp_path, "d", "l", ref_dir=tmp_path, ref_groups=groups)
-    pick = lambda g: {eng.reference({"seed": s, "genre_group": g}).name for s in range(8)}
-    assert pick("hardtech") == {"ANCHOR-2026-09-13-project-mayhem.mp3", "ANCHOR-legacy-kindness-needs-truth.mp3"}
-    assert pick("psy") == {"ANCHOR-2026-11-10-move-before-thunder.mp3", "ANCHOR-2026-09-13-project-mayhem.mp3"}
+    pick = lambda g: {p.name for s in range(8) if (p := eng.reference({"seed": s, "genre_group": g}))}
+    assert pick("hardtech") == {"ANCHOR-2026-09-13-project-mayhem.mp3"}
+    assert pick("psy") == set()
     assert pick("rap") == {"ANCHOR-2026-11-07-outrun-your-shadow.mp3", "ANCHOR-2026-11-10-move-before-thunder.mp3"}
     assert eng.reference({"seed": 3, "genre_group": "hiphop"}) is None
 
