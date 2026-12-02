@@ -45,7 +45,8 @@ def test_broken_audio_is_never_published_as_the_best_held_take():
     held = [take(0, ["no low end (kick/bass share 0.001)"]),
             take(1, ["dropout of 2.5s inside the track", "no low end (kick/bass share 0.035)"]),
             take(2, ["song gate: the music cuts to silence in the middle (silence_holes 2, limit 0)"], 0.4, {"m": 2}),
-            take(3, ["song gate: the music keeps breaking off in the middle (breaks 7, limit 4)"], 0.4, {"m": 3})]
+            take(3, ["song gate: the music keeps breaking off in the middle (breaks 7, limit 4)"], 0.4, {"m": 3}),
+            take(4, ["too many dropouts mended (7, max 2)"], 0.6, {"m": 4})]
     assert pipeline.pick_best_held(held) is None
 
 
@@ -65,8 +66,10 @@ def test_a_take_the_gate_never_measured_is_not_published_when_the_gate_is_on(mon
     assert pipeline.pick_best_held([take(0, ["too slow: landed at 150 BPM, asked 190"])])["attempt"] == 0
 
 
-def test_shipping_held_takes_is_on_unless_switched_off(monkeypatch):
+def test_shipping_held_takes_is_off_by_default_and_opt_in(monkeypatch):
     monkeypatch.delenv("ANCHOR_SHIP_BEST_HELD", raising=False)
+    assert not pipeline.ship_best_held()
+    monkeypatch.setenv("ANCHOR_SHIP_BEST_HELD", "1")
     assert pipeline.ship_best_held()
     monkeypatch.setenv("ANCHOR_SHIP_BEST_HELD", "0")
     assert not pipeline.ship_best_held()

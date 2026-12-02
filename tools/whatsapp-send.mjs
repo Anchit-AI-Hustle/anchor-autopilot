@@ -25,10 +25,11 @@ const loginOnly = args.includes("--login");
 const authDir = flag("auth", path.join(os.homedir(), "anchor-gpu", "whatsapp-auth"));
 const to = flag("to").replace(/\D/g, "");
 const videoPath = flag("video");
-const caption = flag("caption", "ANCHOR test preview");
+const audioPath = flag("audio");
+const caption = flag("caption", "ANCHOR full song");
 
-if (!loginOnly && !videoPath) {
-  console.error("Usage: node tools/whatsapp-send.mjs --login | --video <file.mp4> [--to <E164_digits>] [--caption <text>] [--auth <dir>]");
+if (!loginOnly && !videoPath && !audioPath) {
+  console.error("Usage: node tools/whatsapp-send.mjs --login | [--video <file.mp4>] [--audio <file.mp3>] [--to <E164_digits>] [--caption <text>] [--auth <dir>]");
   process.exit(2);
 }
 
@@ -73,9 +74,22 @@ sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     const target = to || selfDigits;
     if (!target) { console.error("No --to number and no linked me.id in creds.json"); process.exit(2); }
     const jid = `${target}@s.whatsapp.net`;
-    await sock.sendMessage(jid, { video: fs.readFileSync(videoPath), mimetype: "video/mp4", caption });
-    console.log("Sent video to", jid);
-    setTimeout(() => process.exit(0), 2000);
+    if (videoPath && fs.existsSync(videoPath)) {
+      const stat = fs.statSync(videoPath);
+      const buf = fs.readFileSync(videoPath);
+      // WhatsApp inline video caps around ~64 MB; send larger full 16:9 masters as MP4 document so full length delivers cleanly
+      if (stat.size <= 60 * 1024 * 1024) {
+        await sock.sendMessage(jid, { video: buf, mimetype: "video/mp4", caption });
+      } else {
+        await sock.sendMessage(jid, { document: buf, mimetype: "video/mp4", fileName: path.basename(videoPath), caption });
+      }
+      console.log("Sent video to", jid);
+    }
+    if (audioPath && fs.existsSync(audioPath)) {
+      await sock.sendMessage(jid, { audio: fs.readFileSync(audioPath), mimetype: "audio/mpeg", ptt: false });
+      console.log("Sent audio to", jid);
+    }
+    setTimeout(() => process.exit(0), 2500);
   }
   if (connection === "close") {
     const code = lastDisconnect?.error?.output?.statusCode;

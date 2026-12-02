@@ -252,3 +252,42 @@ def test_workflows_and_site_fixes_in_place():
 
     media_js = (ROOT / "site/api/media.js").read_text()
     assert "mix-(?:week|month)" in media_js
+
+
+def test_quality_guardrails_full_song_whatsapp_and_sft_cpu(tmp_path, monkeypatch):
+    from anchor import whatsapp
+
+    # 1. CPU renderer uses real SFT with CFG (not turbo guidance=1.0)
+    p = config.load_profile()
+    cpu = p.music["renderers"]["cpu"]
+    assert cpu["dit_model"] == "acestep-v15-sft-Q8_0"
+    assert cpu["steps"] == 32 and cpu["guidance"] == 5.0
+
+    # 2. Failed song-gate takes are NOT auto-published by default, and >2 mended dropouts never ship
+    monkeypatch.delenv("ANCHOR_SHIP_BEST_HELD", raising=False)
+    assert pipeline.ship_best_held() is False
+    assert pipeline.MAX_MENDED_GAPS == 2
+    assert any("too many dropouts mended" in x for x in pipeline.NEVER_SHIP)
+
+    # 3. WhatsApp Cloud API & webhook deliver full song audio/video (not just the Short)
+    drop = tmp_path / "drop"
+    drop.mkdir()
+    (drop / "meta.json").write_text(json.dumps({
+        "brief": {"id": "2026-12-02", "title": "Strike The Anvil", "lane_name": "Hard Techno", "bpm": 170},
+    }))
+    sent = []
+    res = whatsapp.send_preview(
+        drop,
+        video_url="https://example.com/short.mp4",
+        full_url="https://example.com/full-169.mp4",
+        audio_url="https://example.com/full.mp3",
+        env={"WHATSAPP_TOKEN": "tok", "WHATSAPP_PHONE_NUMBER_ID": "123", "WHATSAPP_TO": "+919800000000"},
+        post=lambda url, payload, headers: sent.append(payload) or {"ok": True},
+    )
+    assert res["status"] == "sent" and res["via"] == "cloud_api"
+    assert sent[0]["type"] == "audio" and sent[0]["audio"]["link"] == "https://example.com/full.mp3"
+    assert "full-169.mp4" in sent[1]["text"]["body"]
+
+    # 4. daily.yml passes full 16:9 video and full MP3 audio to WhatsApp preview
+    daily = (ROOT / ".github/workflows/daily.yml").read_text()
+    assert "--audio-path" in daily and "--audio-url" in daily and "full_169" in daily

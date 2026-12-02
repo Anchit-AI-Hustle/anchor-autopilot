@@ -103,7 +103,8 @@ def test_the_hook_names_the_song_when_there_is_one():
 
 
 def test_hook_title_is_used_only_when_it_is_new(monkeypatch, tmp_path):
-    """A sung hook overrides the generated title unless a released track already has it."""
+    """A sung hook overrides a non-songbook generated title unless a released track already has it;
+    songbook songs always keep their written title."""
     p = load_profile()
 
     class Sings(FixtureEngine):
@@ -115,10 +116,14 @@ def test_hook_title_is_used_only_when_it_is_new(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "render_full", lambda *a, **k: {"full_169": {"file": "a.mp4", "size_bytes": 1, "duration": 1},
                                                                   "full_916": {"file": "b.mp4", "size_bytes": 1, "duration": 1},
                                                                   "thumbnail": "frame-169.jpg"})
+    # simulate fallback (non-songbook) brief so hook_title applies
+    monkeypatch.setattr("anchor.songbook.pick", lambda *a, **k: None)
     cat = tmp_path / "catalog.json"
     cat.write_text(json.dumps({"drops": []}))
     monkeypatch.setattr("anchor.config.CATALOG_PATH", cat)
+    p.raw["music"].pop("duration_range_s", None)
     p.raw["music"]["duration_s"] = 12
+    p.raw["music"]["short_s"] = 6
     meta = pipeline.make(p, "2026-09-22", tmp_path / "d", engine_name="fixture", art_mode="procedural",
                          catalog_path=cat, use_queue=False)
     assert meta["brief"]["title"] == "Cold Iron Sky" and meta["brief"]["hook"] == "Cold Iron Sky"
@@ -144,7 +149,8 @@ def test_seo_title_description_and_tags_carry_the_lane_and_tempo():
     head, vibe = d.split("\n\n")[:2]
     assert head == f"{lane.genre_line.split(',')[0]}. An ANCHOR original, free download below."   # the search line first
     assert vibe[0].isupper() and vibe.endswith(".") and "BPM" not in vibe                                            # then the vibe
-    assert vibe.startswith(f"The story: {b['theme_idea']}."), "what the song is about opens the copy"
+    story_lead = b["theme_idea"][:1].upper() + b["theme_idea"][1:]
+    assert vibe.startswith(f"The story: {story_lead}."), "what the song is about opens the copy"
     assert "playlist?list=PLSA3gW62zSYE" in d and "AI use disclosed" in d and len(d) < 700
     ig = description(p, b, "instagram")
     assert "#hardtechno" in ig and "playlist" not in ig and len(ig) <= 2200

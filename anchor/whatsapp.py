@@ -54,10 +54,11 @@ def _post_json(url: str, payload: dict, headers: dict[str, str] | None = None, t
             return {"status": resp.status, "raw": raw[:200]}
 
 
-def send_preview(drop_dir: Path | str, video_url: str, *, full_url: str = "",
-                 video_path: Path | str | None = None,
+def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "",
+                 audio_url: str = "", video_path: Path | str | None = None,
+                 audio_path: Path | str | None = None,
                  env: dict[str, str] | None = None, post=_post_json) -> dict:
-    """Send the rendered video preview (Short MP4 <= 16 MB for WhatsApp) to WhatsApp."""
+    """Send the rendered full song (full MP3 audio + full 16:9 video / Short) to WhatsApp."""
     e = os.environ if env is None else env
     meta_path = Path(drop_dir) / "meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
@@ -71,16 +72,30 @@ def send_preview(drop_dir: Path | str, video_url: str, *, full_url: str = "",
 
     if token and phone_id and to:
         url = f"https://graph.facebook.com/{GRAPH_VERSION}/{phone_id}/messages"
-        payload = {
-            "messaging_product": "whatsapp",
-            "recipient_type": "individual",
-            "to": to,
-            "type": "video",
-            "video": {"link": video_url, "caption": caption},
-        }
+        # Cloud API caps video at 16 MB; send full MP3 audio (~8 MB) when available so the entire song plays, plus caption with full 16:9 link
+        if audio_url:
+            payload = {
+                "messaging_product": "whatsapp",
+                "recipient_type": "individual",
+                "to": to,
+                "type": "audio",
+                "audio": {"link": audio_url},
+            }
+        else:
+            payload = {
+                "messaging_product": "whatsapp",
+                "recipient_type": "individual",
+                "to": to,
+                "type": "video",
+                "video": {"link": full_url or video_url, "caption": caption},
+            }
         try:
             res = post(url, payload, {"Authorization": f"Bearer {token}"})
-            log(f"whatsapp: sent preview for {brief.get('title') or drop_dir} via Cloud API")
+            if audio_url and caption:
+                post(url, {"messaging_product": "whatsapp", "recipient_type": "individual",
+                           "to": to, "type": "text", "text": {"body": caption}},
+                     {"Authorization": f"Bearer {token}"})
+            log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via Cloud API")
             return {"status": "sent", "via": "cloud_api", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
             log(f"whatsapp: Cloud API send failed: {exc}")
@@ -93,13 +108,15 @@ def send_preview(drop_dir: Path | str, video_url: str, *, full_url: str = "",
             "title": brief.get("title"),
             "lane": brief.get("lane_name"),
             "bpm": brief.get("bpm"),
-            "video_url": video_url,
+            "video_url": full_url or video_url,
+            "short_video_url": video_url or None,
             "full_video_url": full_url or None,
+            "audio_url": audio_url or None,
             "caption": caption,
         }
         try:
             res = post(webhook, payload, {})
-            log(f"whatsapp: sent preview for {brief.get('title') or drop_dir} via webhook")
+            log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via webhook")
             return {"status": "sent", "via": "webhook", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
             log(f"whatsapp: webhook send failed: {exc}")
@@ -108,17 +125,23 @@ def send_preview(drop_dir: Path | str, video_url: str, *, full_url: str = "",
     # Free local Mac sender via open-source Baileys (tools/whatsapp-send.mjs) when auth session exists
     auth_dir = Path(e.get("WHATSAPP_AUTH_DIR") or (Path.home() / "anchor-gpu" / "whatsapp-auth"))
     script = Path(__file__).resolve().parent.parent / "tools" / "whatsapp-send.mjs"
-    if video_path and Path(video_path).exists() and (auth_dir / "creds.json").exists() and script.exists():
+    has_video = bool(video_path and Path(video_path).exists())
+    has_audio = bool(audio_path and Path(audio_path).exists())
+    if (has_video or has_audio) and (auth_dir / "creds.json").exists() and script.exists():
         import subprocess
-        cmd = ["node", str(script), "--video", str(video_path), "--caption", caption, "--auth", str(auth_dir)]
+        cmd = ["node", str(script), "--caption", caption, "--auth", str(auth_dir)]
+        if has_video:
+            cmd += ["--video", str(video_path)]
+        if has_audio:
+            cmd += ["--audio", str(audio_path)]
         if to:
             cmd += ["--to", to]
         try:
             proc = subprocess.run(
                 cmd,
-                capture_output=True, text=True, timeout=60, check=True,
+                capture_output=True, text=True, timeout=180, check=True,
             )
-            log(f"whatsapp: sent local video for {brief.get('title') or drop_dir} via Baileys")
+            log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via Baileys")
             return {"status": "sent", "via": "baileys_local", "stdout": proc.stdout.strip()[:200]}
         except (subprocess.SubprocessError, OSError) as exc:
             log(f"whatsapp: local Baileys send failed: {exc}")
