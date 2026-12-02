@@ -72,16 +72,14 @@ env:
   ACESTEP_CPP_REF: c9045e270c3145a288579fee4f298286e03aa881
   HF_REPO: Serveurperso/ACE-Step-1.5-GGUF
   # file:bytes, verified against huggingface.co/Serveurperso/ACE-Step-1.5-GGUF (MIT licence)
-  # 2026-11-28: the CPU renders with the Mac's 4B XL DiT (sftturbo50, 8 steps) instead of the 2B SFT at 32
-  # steps with CFG: measured on the same CPU, 41.8 s a step against 60.2, so about 5.8x less DiT time a
-  # take (two-hour takes left room for two), and it is the model with the better gate record (Mac 14 of 57
-  # takes passed, CPU 13 of 81). The small planner stays: the 4B one was never measured on a CPU.
+  # 2026-12-01: CPU uses the 2B SFT DiT at 32 steps with real CFG (guidance 5.0) instead of turbo
+  # (guidance 1.0 produced generic/glitchy takes).
   MODEL_FILES: >-
-    acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768
+    acestep-v15-sft-Q8_0.gguf:2549527936
     acestep-5Hz-lm-0.6B-Q8_0.gguf:709846656
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
-  MODELS_CACHE_KEY: acestep15-gguf-q8-xlturbo-lm06-v1
+  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-v1
   # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL DiT (sftturbo50) and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-
@@ -576,7 +574,7 @@ jobs:
           print(f"- Cover: {m['art']['source']}")
           EOF
 
-      - name: Send local song video preview to WhatsApp from Mac (when linked in ~/anchor-gpu/whatsapp-auth)
+      - name: Send full song video & audio to WhatsApp from Mac (when linked in ~/anchor-gpu/whatsapp-auth)
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac'
         continue-on-error: true
         env:
@@ -584,8 +582,11 @@ jobs:
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
         run: |
           [ -f "$HOME/anchor-gpu/whatsapp-auth/creds.json" ] || exit 0
-          SHORT="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['files']['short'])")"
-          python -m anchor whatsapp-preview --drop "build/$DATE" --video-path "build/$DATE/$SHORT"
+          f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'].get(sys.argv[1], ''))" "$1"; }
+          FULL169="$(f full_169)"; MP3="$(f mp3)"; SHORT="$(f short)"
+          VID="${FULL169:-$SHORT}"
+          python -m anchor whatsapp-preview --drop "build/$DATE" \
+            ${VID:+--video-path "build/$DATE/$VID"} ${MP3:+--audio-path "build/$DATE/$MP3"}
 
       - name: Carry the queue stamp out of this job
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true'
@@ -772,7 +773,7 @@ jobs:
           for d in dl/drop-*; do mv "$d" "build/${d#dl/drop-}"; done
           ls build
 
-      - name: Send song video preview to WhatsApp for testing (when WHATSAPP_* secrets are set)
+      - name: Send full song preview to WhatsApp (when WHATSAPP_* secrets are set)
         continue-on-error: true
         env:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
@@ -781,10 +782,15 @@ jobs:
           WHATSAPP_WEBHOOK_URL: ${{ secrets.WHATSAPP_WEBHOOK_URL }}
         run: |
           for DATE in $MADE; do
-            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
-            SHORT="$(f short)"; FULL169="$(f full_169)"
+            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'].get(sys.argv[1], ''))" "$1"; }
+            SHORT="$(f short)"; FULL169="$(f full_169)"; MP3="$(f mp3)"
+            REL="https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE"
+            SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
+            FULL_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
             python -m anchor whatsapp-preview --drop "build/$DATE" \
-              --video-url "${PAGE_URL%/}/media/$SHORT" --full-url "${PAGE_URL%/}/media/$FULL169"
+              --video-url "${SHORT_URL:-$REL/$SHORT}" \
+              --full-url "${FULL_URL:-$REL/$FULL169}" \
+              ${MP3:+--audio-url "$REL/$MP3"}
           done
 
       - name: Refresh earlier posts (YouTube status and links)

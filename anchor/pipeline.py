@@ -45,21 +45,26 @@ NEVER_SHIP = ("audio contains NaN", "too quiet / near silent", "sounds like rele
               # broken audio is never a "near miss" (2026-11-28 audit: three hard tech songs went
               # out with a kick/bass share of 0.001 to 0.035, i.e. no kick and no bass at all, and
               # one with a 2.5 s hole in the middle, because only the gate's structure was weighed)
-              "no low end", "dropout of", "song gate: the music cuts to silence",
+              "no low end", "dropout of", "too many dropouts mended",
+              "song gate: the music cuts to silence",
               "song gate: no part sounds different from the rest",
               "song gate: the music keeps breaking off")
 
-# How far past a song-gate limit a held take may sit and still go out when no take passed, in
+# More than two cloned-bar gap repairs leaves audible stutter/repetition glitches in the track.
+MAX_MENDED_GAPS = 2
+
+# How far past a song-gate limit a held take may sit and still go out when ANCHOR_SHIP_BEST_HELD=1, in
 # units of the spread of Anchit's own songs on that measure (songgate.REFERENCE). 2026-11-28
 # audit: 23 of the takes published as "best held" in Nov 2026 missed by up to 0.7 of that spread
 # (noise_score 0.066 against a limit of 0.046 and his songs' 0.016 to 0.043: mostly noise, not
-# notes). A near miss (section_changes 7 against 7.1) still ships, so every song still comes out.
+# notes). A near miss (section_changes 7 against 7.1) can still ship when explicitly opted in.
 NEAR_MISS = 0.25
 
 
 def ship_best_held() -> bool:
-    """On unless ANCHOR_SHIP_BEST_HELD=0: a slot whose takes were all held publishes the best of them."""
-    return env("ANCHOR_SHIP_BEST_HELD", "1") != "0"
+    """Off by default (2026-12-01: never auto-publish a take that failed the Song Gate).
+    Set ANCHOR_SHIP_BEST_HELD=1 to opt in to publishing a near-miss held take."""
+    return env("ANCHOR_SHIP_BEST_HELD", "0") == "1"
 
 
 def miss_by(fail: dict) -> float:
@@ -453,6 +458,9 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
         ok, fails, warns = quality_gate(stats_audio, brief)
         if mended:
             warns = [*warns, f"mended {len(mended)} short gap(s) with the bar before"]
+            if len(mended) > MAX_MENDED_GAPS:
+                ok = False
+                fails = [*fails, f"too many dropouts mended ({len(mended)}, max {MAX_MENDED_GAPS})"]
         if stats.get("engine") == "fixture":
             # the test engine is a fixed tone loop: its tempo is not a take to make again
             fails = [f for f in fails if not f.startswith("too slow:")]

@@ -212,9 +212,9 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
     # 2026-11-29: the Mac renders the full XL SFT with guidance, the model that follows the genre prompt
     assert mac["dit_model"] == "acestep-v15-xl-sft-Q8_0" and mac["lm_model"] == "acestep-5Hz-lm-4B-Q8_0"
     assert mac["steps"] == 50 and mac["guidance"] == 7.0 and mac["takes"] == 6 and mac["best_of"] == 1
-    # 2026-11-28: measured 5.8x less DiT time a take on the CPU than the 2B SFT at 32 steps
-    assert cpu["dit_model"] == "acestep-v15-xl-sftturbo50-Q8_0" and cpu["steps"] == 8 and cpu["guidance"] == 1.0
-    assert cpu["lm_model"] == "acestep-5Hz-lm-0.6B-Q8_0" and cpu["takes"] == 4 and cpu["best_of"] == 1
+    # 2026-12-01: CPU uses 2B SFT at 32 steps with real CFG (guidance 5.0), never turbo guidance 1.0
+    assert cpu["dit_model"] == "acestep-v15-sft-Q8_0" and cpu["steps"] == 32 and cpu["guidance"] == 5.0
+    assert cpu["lm_model"] == "acestep-5Hz-lm-0.6B-Q8_0" and cpu["takes"] == 3 and cpu["best_of"] == 1
     assert plain["dit_model"] == "acestep-v15-sft-Q8_0"            # no renderer named: the base settings
     with pytest.raises(ValueError):
         renderer_settings(music, "gpu-cluster")
@@ -232,7 +232,8 @@ def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" in text
     assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") >= 3
     assert "ANCHOR_SEED_SALT: ${{ github.run_id }}" in text and "requirements-gate.txt" in text
-    assert "acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768" in text, "the Mac's DiT, with its byte size from the model repo"
+    assert "acestep-v15-xl-sft-Q8_0.gguf:5305828704" in text, "the Mac's 4B XL SFT DiT, with its byte size"
+    assert "acestep-v15-sft-Q8_0.gguf:2549527936" in text, "the CPU's 2B SFT DiT (real CFG), with its byte size"
     make = text.split("\n  make:\n", 1)[1].split("\n  pages:\n", 1)[0]
     assert "if: env.ANCHOR_RENDERER != 'mac'\n        with:\n          python-version" in make, "setup-python only off the Mac"
     assert "/opt/homebrew/bin/python3.12" in make and 'echo "$VENV/bin" >> "$GITHUB_PATH"' in make
