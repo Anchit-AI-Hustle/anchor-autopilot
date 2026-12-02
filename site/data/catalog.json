@@ -7,8 +7,77 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-02T17:06:05Z",
+  "updated_at": "2026-12-02T21:03:34Z",
   "drops": [
+    {
+      "id": "2026-12-02-4",
+      "date": "2026-12-02",
+      "title": "Amber In The Dust",
+      "lane": "psytech",
+      "lane_name": "Psychedelic Hard Techno",
+      "bpm": 190,
+      "key": "A minor",
+      "family": "void",
+      "family_name": "Void",
+      "duration_s": 210,
+      "short_s": 45,
+      "cover": "covers/2026-12-02-4.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02-4/ANCHOR-2026-12-02-amber-in-the-dust.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-02-4",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-02-amber-in-the-dust-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02-4/ANCHOR-2026-12-02-amber-in-the-dust-short.mp4",
+      "youtube_url": "https://youtu.be/yQvo3EIudAE",
+      "buffer_post_id": "yQvo3EIudAE",
+      "status": "public",
+      "post_at": "2026-12-02T21:03:15Z",
+      "qc": {
+        "bpm_est": 190.0,
+        "lufs": -14.14,
+        "warnings": [
+          "title word also heard as a variant: amber"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-02T19:36:32Z",
+      "genre_line": "Psychedelic Hard Techno, Psychedelic Techno, Hard Techno",
+      "style_line": "Psychedelic Hard Techno, Hard Techno, Psychedelic Techno, Rave Techno",
+      "error": null,
+      "accent": "#f2f2f2",
+      "caption": "psychedelic hard techno, distorted kick, bouncing off-beat bass, phased acid sequences, trippy delays, industrial stabs, short chanted hook. Hard techno and psychedelic techno. Mood: hypnotic and hard, spiralling into a full-room peak, ending wide-eyed, the story: I thought the long dry season left nothing worth saving. Feel: hard, trippy and euphoric, fast and colourful, never dark. 187 BPM, heavy distorted kick with a rumbling tail, the kick on every beat, rolling off-beat bass, crisp off-beat hats and shakers, claps on two and four, tribal toms, a hypnotic sequence that turns once per bar, hard industrial stabs answer in the breakdown and join the last drop. Instruments: hard kick with rumble, crisp off-beat hats, tribal toms, distorted rolling off-beat bass, bubbling resonant sequence playing a hypnotic three-note riff that slowly opens its filter over hypnotic minor drone; phasing psychedelic leads intro, hard industrial stabs build, swirling 303 acid lines breakdown. Vocals: male voice, natural English, every word clear, a chanted hook, drops instrumental. Production: Loud and wide, distorted kick dry and up front, sequences swirling around a centred rolling bass; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; filtered kick alone, no sub bass yet, phasing psychedelic leads far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, phasing psychedelic leads last, a smooth fade out. Special moment: the delay chops spin for two bars before the second drop.",
+      "seed": 1024739755,
+      "visual_world": "warehouse",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 7600.6,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02-4/ANCHOR-2026-12-02-amber-in-the-dust-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02-4/ANCHOR-2026-12-02-amber-in-the-dust-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\n\n[Verse]\nI walked across\nthe dry field swearing nothing\ncould survive the heat\n\n[Build-Up]\nThere was amber in the dust, glowing warm where I stopped looking\nWhen the sunrise tilted low enough, I found amber in the dust\n\n[Drop]\nShine through\n\n[Breakdown]\nSlow down\nLook close\nDry earth\nHolds gold\nWake up\nIt glows\n\n[Build-Up]\nI carry amber in the dust, I won't dismiss a quiet season\nNow I dance across the sunlit field holding amber in the dust\n\n[Drop]\nShine through\n\n[Outro]\nAmber In The Dust\n",
+      "youtube_full_url": "https://youtu.be/yQvo3EIudAE",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=QFigB5aSgAc",
+      "buffer_short_post_id": "6b1087a0801c4f3cc411269d",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "amber-in-the-dust",
+      "sound": {
+        "lead": "bubbling resonant sequence",
+        "bass": "distorted rolling off-beat bass",
+        "drums": "hard kick with rumble, crisp off-beat hats, tribal toms",
+        "melody": "a hypnotic three-note riff that slowly opens its filter",
+        "chords": "hypnotic minor drone"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
     {
       "id": "2026-12-02-3",
       "date": "2026-12-02",
@@ -28,7 +97,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02-3/ANCHOR-2026-12-02-applause-is-borrowed-short.mp4",
       "youtube_url": "https://youtu.be/KKv7EgY5fz4",
       "buffer_post_id": "KKv7EgY5fz4",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-02T17:05:48Z",
       "qc": {
         "bpm_est": 179.7,
@@ -8062,7 +8131,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-02T17:06:06Z",
+    "checked_at": "2026-12-02T21:03:36Z",
     "total": 38,
     "postable": 27,
     "families": 15,
@@ -11159,7 +11228,7 @@
         "tags": "Rap, brooding half-time trap bounce, snare-clap backbeat and sharp vocal-chop accents, dark atmospheric textures with crushed vocal distortion, low dark nasal reedy male rap in an unprocessed roomy mix, stacked harmonies on the hooks.",
         "lyrics": "[Verse 1]\nI found a coin in the laundromat floor\nBent like a moon with a scratch on it\nKept it warm in my palm all day\nLike it knew my name\n\nYou said, pick a lane, pick a plan\nBut I like the spin of a random hand\nSome days are a lock, some days are a flame\nI just lean in\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Verse 2]\nI took the long road to the corner store\nBought two cans and a cheap postcard\nOne said go, one said stay\nI mailed both away\n\nNow the rain on the bus stop roof\nSounds like drums for my reckless truth\nI don't need a map to prove\nI can still arrive\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Bridge]\nNo fixed line\nNo safe bet\nJust my heart\nOn a coin flip\nSay my name\nThrow it high\nI'll catch the fall\nWith open eyes\n\n[Final Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me",
         "model": "v6",
-        "plays": 4,
+        "plays": 5,
         "upvotes": 0,
         "created_at": "2026-10-24T10:09:58.007Z",
         "image": "https://cdn2.suno.ai/image_large_841dc942-0d7f-411c-99c3-61074c820a60.jpeg",
@@ -11193,7 +11262,7 @@
             "name": "Traction",
             "score": 0.1,
             "max": 1.5,
-            "note": "4 plays and 0 upvotes on Suno"
+            "note": "5 plays and 0 upvotes on Suno"
           }
         ],
         "checks": [

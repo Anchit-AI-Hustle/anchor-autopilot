@@ -2,30 +2,30 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2026-12-02-3",
-    "title": "Applause Is Borrowed",
-    "finished_at": "2026-12-02T17:06:05Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46880248152",
+    "drop_id": "2026-12-02-4",
+    "title": "Amber In The Dust",
+    "finished_at": "2026-12-02T21:03:34Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46918453151",
     "error": null
   },
   "next_post_at": "2026-12-03T17:30:00Z",
   "streak": 14,
   "totals": {
-    "drops": 131
+    "drops": 132
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-02T17:06:05Z",
+  "updated_at": "2026-12-02T21:03:34Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 183994,
-    "dit_ms": 7023489,
-    "vae_ms": 553381,
-    "total_s": 7779.6
+    "lm_ms": 146124,
+    "dit_ms": 6745970,
+    "vae_ms": 688353,
+    "total_s": 7600.6
   }
 }
