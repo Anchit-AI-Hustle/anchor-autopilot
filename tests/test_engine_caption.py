@@ -18,7 +18,7 @@ def test_every_song_sends_the_engine_a_caption_it_can_read():
             assert f"{b['bpm']} BPM" in cap and "not boomy" in cap, (lane.id, cap)
             assert "two drops and a breakdown" in cap, (lane.id, cap)        # the sections reach the engine
             if lane.voice == "rap":
-                assert "rap in short clipped bars" in cap, (lane.id, cap)
+                assert "natural rhythmic rap flow" in cap, (lane.id, cap)
             else:
                 assert "a few spoken lines and a chanted hook" in cap, (lane.id, cap)
             assert pipeline.preflight(p, b) == []

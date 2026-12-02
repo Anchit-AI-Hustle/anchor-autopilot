@@ -30,7 +30,7 @@ COMMON = {m.lower() for m in MOVES} | {"dance", "club", "night"}
 # clusters and rare words come out as other words, so no title uses them
 HARD_WORDS = {"bolt", "boogie", "cog", "wheel", "screwdriver", "strut", "magnifying", "glass", "fuse", "torche",
               "torch", "stairwell", "puddle", "season", "wellie", "welly", "wind", "carbon", "kinetic", "piston",
-              "voltage", "vortex"}
+              "voltage", "vortex", "unclench", "birdsong", "hinges", "hinge", "kickflip"}
 
 
 @dataclass(frozen=True)

@@ -55,7 +55,7 @@ caption = "industrial techno, distorted clipped kick, rumbling bass bouncing bet
 era = "Modern industrial techno, the Berlin and Dutch factory sound"
 groove = "straight four-on-the-floor, the bass rumble bouncing after every kick, straight sixteenth hats, long loops that harden every 8 bars"
 production = "Loud and saturated, clipped kick dry and up front, metal percussion wide, noise controlled"
-feel = "heavy, cold, mechanical and hypnotic, high energy"
+feel = "heavy, raw, industrial and hypnotic, high energy"
 textures = ["clanking machinery hits", "hydraulic hiss", "steel pipe percussion", "factory siren sweeps", "grinding metal noise", "distorted kick rumble"]
 mood_arcs = ["hard and focused, grinding into a full-room stomp, ending on one last hit",
   "heavy from the first bar, every loop harder, then a clean cut",
@@ -69,7 +69,7 @@ negative = "melodic leads, bright pads, bright pop chords, brass, power chords, 
 leads = ["metallic FM stab", "distorted noise stab", "clanking machine sequence", "grinding resonant stab", "filtered siren lead"]
 basses = ["distorted rumble fused with the kick", "saturated low rumble on every off-beat", "clipped mono sub rumble"]
 drums = ["distorted clipped kick, metallic hits, straight sixteenth hats", "pounding industrial kick, steel pipe percussion, snare rolls", "saturated kick with rumble tail, hammer hits, noisy hats"]
-melodies = ["a single-note stab pattern that hardens each loop", "a two-note machine riff on the off-beat", "a mechanical sequence that never changes pitch", "a siren that slowly rises over the loop"]
+melodies = ["a single-note stab pattern that hardens each loop", "a two-note machine riff on the off-beat", "a gritty evolving industrial riff that shifts filter and tension every 8 bars", "a siren that slowly rises over the loop"]
 chords = ["no chords, only noise and stabs", "minor stabs", "open fifths"]
 
 [[lane]]
@@ -180,7 +180,7 @@ special_moments = ["the beat drops to just kick and rap for two bars before the 
   "the rapper's last line lands alone on the downbeat, then everything slams back"]
 tags = ["hard rap", "rap techno", "techno rap", "hard techno", "hard techno rap"]
 style_line = "Hard Rap, Techno Rap, Hard Techno, Rave Rap"
-vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+vocals = "Vocals: {rapper}, gritty rhythmic flow, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky swing, trap beat, boom bap, soft kick, thin weak bass, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out"
 [lane.palette]
 leads = ["hard industrial stab", "distorted acid stab", "detuned hoover stab", "metallic FM stab", "filtered noise stab"]
@@ -218,7 +218,7 @@ caption = "industrial acid techno, distorted clipped kick, bouncing rumble bass,
 era = "Industrial techno and acid techno"
 groove = "clipped kick on every beat, a metal hit on two and four for a half-time nod, the rumble bouncing after every kick, the 303 in eighth notes with slides, one machine phrase per bar"
 production = "Loud and saturated, kick dominant, 303 centred and screaming, metal percussion wide"
-feel = "heavy, cold, mechanical and wild, high energy"
+feel = "heavy, raw, industrial and wild, high energy"
 textures = ["clanking machinery hits", "screaming 303 slides", "steel pipe percussion", "grinding metal noise", "resonance peaks", "factory siren sweeps"]
 mood_arcs = ["hard and fast, the acid screaming louder every drop, ending on one hit",
   "machine-tight and frantic, building into a full-speed stomp",
@@ -297,7 +297,7 @@ special_moments = ["a riser under the last rap line, then everything slams back"
   "the rap voice is swallowed by a phaser for one bar, then snaps back dry"]
 tags = ["psychedelic hard rap", "rap techno", "techno rap", "psychedelic techno", "hard techno rap"]
 style_line = "Psychedelic Hard Rap, Techno Rap, Psychedelic Techno, Hard Techno"
-vocals = "Vocals: {rapper}, aggressive rhythmic rap verses, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+vocals = "Vocals: {rapper}, aggressive rhythmic rap verses, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky clav, trap beat, boom bap, soft kick, thin weak bass, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out, 303 in straight sixteenths, sixteenth-note psy roll, kick-bass-bass-bass roll, swing shuffle"
 [lane.palette]
 leads = ["hypnotic acid line", "spiralling resonant synth", "phased resonant sweep lead", "twisting FM psy lead"]
@@ -313,7 +313,7 @@ era = "Industrial techno rap"
 groove = "clipped kick on every beat, claps on two and four as the rap's backbeat, the rumble bouncing after every kick, metal hits on the off-beat eighths"
 flow = "rap locked to the kick, one short line per {span}, six to eight syllables, a breath after each line"
 production = "Loud and saturated, clipped kick dominant, rap dry and centred, metal wide"
-feel = "hungry, defiant and mechanical, never dark"
+feel = "hungry, defiant and raw industrial, never dark"
 textures = ["clanking machinery hits", "steel pipe percussion", "vocal ad-lib echoes", "grinding metal noise", "snare rolls into hooks", "factory siren sweeps"]
 mood_arcs = ["defiant and hungry, every verse harder, ending on one shouted hook",
   "machine-tight bars, exploding into a hook the crowd screams back",
@@ -322,7 +322,7 @@ special_moments = ["the beat drops to just kick and rap for two bars before the 
   "the rapper's last line lands alone on the downbeat, then everything slams back"]
 tags = ["industrial hard rap", "industrial techno", "rap techno", "techno rap", "hard rap"]
 style_line = "Industrial Hard Rap, Industrial Techno, Techno Rap, Hard Rap"
-vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+vocals = "Vocals: {rapper}, gritty rhythmic flow, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, melodic leads, bright pads, 303 acid, psychedelic, funky swing, trap beat, boom bap, soft kick, thin weak bass, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out, 303 in straight sixteenths, sixteenth-note psy roll, kick-bass-bass-bass roll, swing shuffle"
 [lane.palette]
 leads = ["metallic FM stab", "distorted noise stab", "grinding resonant stab", "clanking machine sequence"]
@@ -347,7 +347,7 @@ special_moments = ["the 303 rises under the last rap line, then everything slams
   "the crowd chant answers the rapper in the final drop"]
 tags = ["acid hard rap", "acid techno", "rap techno", "techno rap", "hard rap"]
 style_line = "Acid Hard Rap, Acid Techno, Techno Rap, Hard Rap"
-vocals = "Vocals: {rapper}, aggressive rhythmic rap verses, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+vocals = "Vocals: {rapper}, aggressive rhythmic rap verses, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky clav, trap beat, boom bap, soft kick, thin weak bass, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out, 303 in straight sixteenths, sixteenth-note psy roll, kick-bass-bass-bass roll, swing shuffle"
 [lane.palette]
 leads = ["squelchy 303 acid lead", "screaming distorted 303 lead", "resonant acid stab"]
@@ -397,7 +397,7 @@ special_moments = ["the beat drops to just kick and rap for two bars before the 
   "the rapper's last line lands alone on the downbeat, then everything slams back"]
 tags = ["techno rap", "hard techno", "acid techno", "psychedelic techno", "warehouse techno"]
 style_line = "Techno Rap, Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno"
-vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
+vocals = "Vocals: {rapper}, gritty rhythmic flow, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, a lead line over the rap, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky swing, trap beat, boom bap, soft kick, thin weak bass, boomy muddy low end, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out"
 [lane.palette]
 leads = ["squelching TB-303 acid lead", "screaming distorted 303 lead"]

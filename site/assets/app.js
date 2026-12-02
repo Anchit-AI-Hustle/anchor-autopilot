@@ -61,7 +61,8 @@
   // ------------------------------------------------------------------ hero
   function statusNote(d) {
     switch (d.status) {
-      case "sent": return "Live on YouTube Shorts.";
+      case "public": case "live": return "Live on YouTube.";
+      case "sent": return d.youtube_url ? "Live on YouTube." : "Live on YouTube Shorts.";
       case "scheduled": case "sending": return `Premieres on YouTube ${fmtWhen(d.post_at)}.`;
       case "error": return "Out on this site. The YouTube upload failed and is flagged for review.";
       case "released": return "Out now on this site.";
@@ -177,7 +178,7 @@
         el("img", { src: "/" + d.cover, alt: "", loading: "lazy", width: "600", height: "600" }),
         el("span", { class: "t", text: d.title }),
         el("span", { class: "m", text: `${fmtDate(d.date)} · ${d.bpm} BPM` }),
-        d.status === "sent" ? el("span", { class: "badge", text: "On YouTube" }) :
+        (d.status === "sent" || d.status === "public" || d.status === "live") ? el("span", { class: "badge", text: "On YouTube" }) :
           d.status === "scheduled" ? el("span", { class: "badge", text: "Premieres soon" }) : null,
       );
       if (/^#[0-9a-f]{6}$/i.test(d.accent || "")) btn.style.setProperty("--card-accent", d.accent);
@@ -232,10 +233,10 @@
       ["Made by", eng.name === "queue"
         ? `Your own track${eng.source_file ? ` · ${eng.source_file}` : ""}`
         : eng.name === "acestep_cpp"
-        ? `ACE-Step 1.5 ${(eng.model || "").includes("sft") ? "sft" : (eng.model || "").includes("turbo") ? "turbo" : "DiT"}`
+        ? `ACE-Step 1.5 ${(eng.model || "").includes("turbo") ? "turbo" : (eng.model || "").includes("sft") ? "sft" : "DiT"}`
           + ` · ${eng.steps || 8} steps`
           + (eng.guidance > 1 ? ` · CFG ${eng.guidance}` : " · no CFG")
-          + (eng.render_s ? ` · ${Math.round(eng.render_s / 60)} min CPU` : "")
+          + (eng.render_s ? ` · ${Math.round(eng.render_s / 60)} min ${(eng.threads || 0) >= 8 ? "Mac GPU" : "CPU"}` : "")
         : (eng.name || "-")],
       ["Seed", d.seed != null ? String(d.seed) : null],
       ["Checks", (q.warnings && q.warnings.length) ? q.warnings.join("; ") : "No warnings"],
@@ -516,7 +517,7 @@
     const box = $("video-box"), video = $("video"), audio = $("audio");
     audio.pause();
     setPlaying(false);
-    video.poster = d.cover ? d.cover : "/assets/hero-default.jpg";
+    video.poster = d.cover ? "/" + d.cover.replace(/^\/+/, "") : "/assets/hero-default.jpg";
     if (video.getAttribute("src") !== src) video.setAttribute("src", src);
     $("video-cap").textContent = `${d.title} · ${d.bpm} BPM`;
     lastFocus = document.activeElement;
@@ -582,7 +583,7 @@
     $("s-streak").textContent = s.streak ? `${s.streak} day${s.streak > 1 ? "s" : ""}` : "-";
     $("s-total").textContent = s.totals ? String(s.totals.drops) : String((state.catalog.drops || []).length);
     const eng = s.engine || {};
-    $("s-render").textContent = eng.total_s ? `${Math.round(eng.total_s / 60)} min · free CPU` : "-";
+    $("s-render").textContent = eng.total_s ? `${Math.round(eng.total_s / 60)} min · ${(eng.threads || 0) >= 8 ? "Mac GPU" : "free CPU"}` : "-";
   }
 
   async function init() {

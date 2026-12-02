@@ -137,6 +137,11 @@ def main(argv: list[str] | None = None) -> int:
     rs.add_argument("--plan", required=True, help="the JSON list from plan-drops")
     rs.add_argument("--drop", required=True)
     sub.add_parser("quota-ok", help="print yes/no: does one more song fit today's YouTube quota budget (the reason goes to stderr)")
+    wa = sub.add_parser("whatsapp-preview", help="send a rendered song video preview to WhatsApp for testing")
+    wa.add_argument("--drop", required=True)
+    wa.add_argument("--video-url", default="")
+    wa.add_argument("--video-path", default="")
+    wa.add_argument("--full-url", default="")
     qs = sub.add_parser("queue-stamp", help="carry the released_at stamp of a published queued Suno song into queue/queue.json")
     qs.add_argument("--drops", nargs="*", default=[], help="drop ids that were published in this run")
     qs.add_argument("--build", default="build")
@@ -420,6 +425,11 @@ def main(argv: list[str] | None = None) -> int:
                     current[name] = {**(current.get(name) or {}), **entry}
                     print(f"queue: {entry.get('title')!r} stamped released by {drop_id}", file=sys.stderr)
         write_json(path, current)
+    elif args.cmd == "whatsapp-preview":
+        from . import whatsapp
+        res = whatsapp.send_preview(Path(args.drop), args.video_url, full_url=args.full_url, video_path=args.video_path or None)
+        print(json.dumps(res))
+        return 0
     elif args.cmd == "has-drop":
         day = args.date or pipeline.today_utc()
         drops = catalog.load(CATALOG_PATH).get("drops", [])

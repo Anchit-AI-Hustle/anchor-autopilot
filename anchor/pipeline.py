@@ -46,6 +46,7 @@ NEVER_SHIP = ("audio contains NaN", "too quiet / near silent", "sounds like rele
               # out with a kick/bass share of 0.001 to 0.035, i.e. no kick and no bass at all, and
               # one with a 2.5 s hole in the middle, because only the gate's structure was weighed)
               "no low end", "dropout of", "song gate: the music cuts to silence",
+              "song gate: no part sounds different from the rest",
               "song gate: the music keeps breaking off")
 
 # How far past a song-gate limit a held take may sit and still go out when no take passed, in
@@ -565,7 +566,7 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     lyrics = stats.get("lyrics")
     hook = hook_title(lyrics) if brief_fn is None else None   # a studio song keeps the user's name
     used = {d.get("title", "").lower() for d in hist} | {t.lower() for t in profile.artist["existing_titles"]}
-    if hook and hook.lower() not in used:
+    if hook and hook.lower() not in used and (brief.get("title_check") or {}).get("source") != "songbook":
         log(f"title from the hook: {hook!r} (was {brief['title']!r})")
         brief["title_generated"], brief["title"] = brief["title"], hook
     brief["lyrics_sung"] = lyrics

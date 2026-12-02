@@ -115,6 +115,13 @@ def test_the_cloudflare_twin_serves_the_same_site_and_functions():
     assert set((root / "site" / ".assetsignore").read_text().split()) == {"api", "vercel.json"}
     tag = re.search(r"const TAG = /(.+?)/;", (root / "site" / "api" / "media.js").read_text()).group(1)
     assert re.match(tag.replace("\\d", r"\d"), "drop-2026-11-08-4") and re.match(tag.replace("\\d", r"\d"), "drop-2026-11-08")
+    assert re.match(tag.replace("\\d", r"\d"), "mix-week-2026-11-29")
+    ops_js = (root / "site" / "assets" / "ops.js").read_text()
+    assert "live|public|sent" in ops_js
+    app_js = (root / "site" / "assets" / "app.js").read_text()
+    assert 'case "public":' in app_js and "Mac GPU" in app_js
+    vercel = json.loads((root / "site" / "vercel.json").read_text())
+    assert any(h["source"] == "/suno/(.*)" for h in vercel["headers"])
 
 
 def test_the_sync_with_suno_page_is_linked_from_the_homepage():
