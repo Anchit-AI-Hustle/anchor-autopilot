@@ -2,30 +2,31 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2026-12-01-4",
-    "title": "Numbness Breaks",
-    "finished_at": "2026-12-01T08:06:06Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46573869627",
+    "drop_id": "2026-12-02",
+    "title": "Crouch And Rise",
+    "finished_at": "2026-12-02T08:05:20Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46821898113",
     "error": null
   },
-  "next_post_at": "2026-12-02T17:30:00Z",
-  "streak": 3,
+  "next_post_at": "2026-12-03T17:30:00Z",
+  "streak": 13,
   "totals": {
-    "drops": 129
+    "drops": 130
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-01T08:06:06Z",
+  "updated_at": "2026-12-02T08:05:20Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 4,
-    "steps": 8,
-    "model": "acestep-v15-xl-sftturbo50-Q8_0.gguf",
-    "guidance": 1.0,
-    "lm_ms": 193583,
-    "dit_ms": 2807122,
-    "vae_ms": 815855,
-    "total_s": 3841.4
+    "threads": 10,
+    "steps": 50,
+    "model": "acestep-v15-xl-sft-Q8_0.gguf",
+    "guidance": 7.0,
+    "lm_ms": 91891,
+    "ref_audio": "ANCHOR-legacy-kindness-needs-truth.mp3",
+    "dit_ms": 880751,
+    "vae_ms": 86786,
+    "total_s": 1199.3
   }
 }

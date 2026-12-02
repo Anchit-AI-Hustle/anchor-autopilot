@@ -7,8 +7,77 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-01T08:06:06Z",
+  "updated_at": "2026-12-02T08:05:20Z",
   "drops": [
+    {
+      "id": "2026-12-02",
+      "date": "2026-12-02",
+      "title": "Crouch And Rise",
+      "lane": "warehouse",
+      "lane_name": "Warehouse Techno",
+      "bpm": 166,
+      "key": "A# minor",
+      "family": "rust",
+      "family_name": "Rust",
+      "duration_s": 185,
+      "short_s": 45,
+      "cover": "covers/2026-12-02.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02/ANCHOR-2026-12-02-crouch-and-rise.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-02",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-02-crouch-and-rise-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02/ANCHOR-2026-12-02-crouch-and-rise-short.mp4",
+      "youtube_url": "https://youtu.be/sdWIVHTZyLo",
+      "buffer_post_id": "sdWIVHTZyLo",
+      "status": "public",
+      "post_at": "2026-12-02T08:05:00Z",
+      "qc": {
+        "bpm_est": 166.0,
+        "lufs": -14.14,
+        "warnings": [
+          "mended 2 short gap(s) with the bar before"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-02T04:39:20Z",
+      "genre_line": "Warehouse Techno",
+      "style_line": "Warehouse Techno, Raw Techno, Hard Techno, Hypnotic Techno",
+      "error": null,
+      "accent": "#d8742f",
+      "caption": "warehouse techno, big rumbling kick with a long concrete room tail, rumbling bass bouncing between the kicks, raw stabs and claps in warehouse room reverb, metal hits, hypnotic, short chanted hook. The raw techno of big concrete rooms, loud, simple and relentless. Mood: simple and relentless, a new layer every eight bars, then a sudden clean stop, the story: the whole warehouse crouches in the dust before the drop. Feel: raw, hypnotic and relentless, a big room losing itself, never dark. 166 BPM, straight four-on-the-floor that never stops, a rumbling kick tail filling the room, the bass bouncing between the kicks, claps on two and four, a new layer every 8 bars. Instruments: big rumbling kick, raw claps, open hats in room reverb, deep saturated off-beat bass, raw chord stab playing a slow filtered stab sequence over one raw minor chord; warehouse room reverb intro, crowd noise swells build, snare rolls into drops breakdown. Vocals: female voice, natural English, every word clear, one line that sets the scene, a chanted hook, one line in the breakdown, long instrumental passages, intro and drops instrumental. Production: Big room, kick huge and dry, rumble mono, stabs and claps in a concrete reverb, chants close; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> drop -> breakdown -> build -> drop -> outro; filtered kick alone, no sub bass yet, warehouse room reverb far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, warehouse room reverb last, a smooth fade out. Special moment: a raw stab answers the chant in the final drop.",
+      "seed": 743240251,
+      "visual_world": "warehouse",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 50,
+        "render_s": 1199.3,
+        "threads": 10,
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "guidance": 7.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02/ANCHOR-2026-12-02-crouch-and-rise-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-02/ANCHOR-2026-12-02-crouch-and-rise-full-916.mp4",
+      "hook": null,
+      "lyrics": null,
+      "youtube_full_url": "https://youtu.be/sdWIVHTZyLo",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=xjq4ErmzMcs",
+      "buffer_short_post_id": "6b0fd13c88d9be09f5d489bb",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "crouch-and-rise",
+      "sound": {
+        "lead": "raw chord stab",
+        "bass": "deep saturated off-beat bass",
+        "drums": "big rumbling kick, raw claps, open hats in room reverb",
+        "melody": "a slow filtered stab sequence",
+        "chords": "one raw minor chord"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
     {
       "id": "2026-12-01-4",
       "date": "2026-12-01",
@@ -28,7 +97,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-01-4/ANCHOR-2026-12-01-numbness-breaks-short.mp4",
       "youtube_url": "https://youtu.be/-wds2IRaYpQ",
       "buffer_post_id": "-wds2IRaYpQ",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-01T08:05:43Z",
       "qc": {
         "bpm_est": 187.5,
@@ -65,7 +134,7 @@
       "youtube_via": "youtube_api",
       "youtube_short_url": "https://youtu.be/ouloLpaEl00",
       "buffer_short_post_id": "ouloLpaEl00",
-      "short_status": "public",
+      "short_status": "sent",
       "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "numbness-breaks",
@@ -98,7 +167,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-01-3/ANCHOR-2026-12-01-birdsong-over-bass-short.mp4",
       "youtube_url": "https://youtu.be/R6JRMssiTi4",
       "buffer_post_id": "R6JRMssiTi4",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-01T08:05:22Z",
       "qc": {
         "bpm_est": 172.0,
@@ -167,7 +236,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-01-2/ANCHOR-2026-12-01-unclench-the-fist-short.mp4",
       "youtube_url": "https://youtu.be/gxUaa5X_35A",
       "buffer_post_id": "gxUaa5X_35A",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-01T08:05:01Z",
       "qc": {
         "bpm_est": 167.0,
@@ -726,7 +795,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-27/ANCHOR-2026-11-27-saddle-the-beast-short.mp4",
       "youtube_url": "https://youtu.be/Au34m8Z8sbQ",
       "buffer_post_id": "Au34m8Z8sbQ",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-30T12:42:48Z",
       "qc": {
         "bpm_est": 164.0,
@@ -937,7 +1006,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-24/ANCHOR-2026-11-24-jump-the-last-train-short.mp4",
       "youtube_url": "https://youtu.be/7DpN2w5n9cU",
       "buffer_post_id": "7DpN2w5n9cU",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-29T19:29:20Z",
       "qc": {
         "bpm_est": 187.0,
@@ -1006,7 +1075,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-23/ANCHOR-2026-11-23-talk-is-smoke-short.mp4",
       "youtube_url": "https://youtu.be/pa-PIR4o0mo",
       "buffer_post_id": "pa-PIR4o0mo",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-11-30T11:49:17Z",
       "qc": {
         "bpm_est": 185.0,
@@ -7923,7 +7992,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-01T21:38:28Z",
+    "checked_at": "2026-12-02T08:05:22Z",
     "total": 38,
     "postable": 27,
     "families": 15,
@@ -9361,6 +9430,393 @@
         }
       },
       {
+        "id": "219cedc0-adad-49e2-a761-674fc0af10d8",
+        "title": "New Beginnings",
+        "duration_s": 246.8,
+        "tags": "Hard techno, 200bpm-plus fast bounce; female vocals with sharp, chopped accents; relentless kick and acid arpeggiator synth, resonant filter sweeps, tension-building fake drops into a crushing real drop; full-length 5-6-minute arrangement with a psychedelic acid mix.",
+        "lyrics": "",
+        "model": "v6",
+        "plays": 5,
+        "upvotes": 0,
+        "created_at": "2026-10-03T10:26:46.907Z",
+        "image": "https://cdn2.suno.ai/image_large_219cedc0-adad-49e2-a761-674fc0af10d8.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/219cedc0-adad-49e2-a761-674fc0af10d8.m4a",
+        "video_url": "https://cdn1.suno.ai/219cedc0-adad-49e2-a761-674fc0af10d8.mp4",
+        "url": "https://suno.com/song/219cedc0-adad-49e2-a761-674fc0af10d8",
+        "rating": 7.7,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, acid, psychedelic), 4:06",
+        "factors": [
+          {
+            "name": "Genre fit",
+            "score": 3.6,
+            "max": 4.0,
+            "note": "prompt names techno, acid, psychedelic - straight down the middle of the channel"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:06 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.1,
+            "max": 1.5,
+            "note": "5 plays and 0 upvotes on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "On the channel's format",
+            "detail": "the prompt names techno, acid, psychedelic"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough to release",
+            "detail": "4:06 against a 1:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "3.6 against a 2.0 floor"
+          }
+        ],
+        "summary": "Rated 7.7/10. Postable: prompt names techno, acid, psychedelic - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
+        "similar": [
+          {
+            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+            "title": "New Beginnings",
+            "score": 0.587
+          }
+        ],
+        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "group_size": 4,
+        "group_pick": true,
+        "released_at": "2026-11-09T23:28:17Z",
+        "decision": {
+          "verdict": "released",
+          "reason": "released 2026-11-09"
+        },
+        "post": {
+          "lane": "acidpsy",
+          "lane_name": "Psychedelic Acid",
+          "bpm": 200,
+          "youtube_title": "New Beginnings | Psychedelic Acid | ANCHOR",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
+          "hashtags": "#hardtechno #acidtechno #techno",
+          "style": "motion"
+        }
+      },
+      {
+        "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
+        "title": "Concrete Acid",
+        "duration_s": 246.4,
+        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
+        "lyrics": "",
+        "model": "v6",
+        "plays": 6,
+        "upvotes": 0,
+        "created_at": "2026-10-03T10:27:37.465Z",
+        "image": "https://cdn2.suno.ai/image_large_5c886c24-dfa0-424e-9123-62bc8d5e0ad2.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5c886c24-dfa0-424e-9123-62bc8d5e0ad2.m4a",
+        "video_url": "https://cdn1.suno.ai/5c886c24-dfa0-424e-9123-62bc8d5e0ad2.mp4",
+        "url": "https://suno.com/song/5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
+        "rating": 7.7,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, acid, psychedelic), 4:06",
+        "factors": [
+          {
+            "name": "Genre fit",
+            "score": 3.6,
+            "max": 4.0,
+            "note": "prompt names techno, acid, psychedelic - straight down the middle of the channel"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:06 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.1,
+            "max": 1.5,
+            "note": "6 plays and 0 upvotes on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "On the channel's format",
+            "detail": "the prompt names techno, acid, psychedelic"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough to release",
+            "detail": "4:06 against a 1:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "3.6 against a 2.0 floor"
+          }
+        ],
+        "summary": "Rated 7.7/10. Postable: prompt names techno, acid, psychedelic - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
+        "similar": [
+          {
+            "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
+            "title": "Squelch and Screech",
+            "score": 0.72
+          },
+          {
+            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+            "title": "New Beginnings",
+            "score": 0.72
+          }
+        ],
+        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "group_size": 4,
+        "group_pick": false,
+        "released_at": "2026-11-12T11:05:49Z",
+        "decision": {
+          "verdict": "released",
+          "reason": "released 2026-11-12"
+        },
+        "post": {
+          "lane": "acidpsy",
+          "lane_name": "Psychedelic Acid",
+          "bpm": 200,
+          "youtube_title": "Concrete Acid | Psychedelic Acid | ANCHOR",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
+          "hashtags": "#hardtechno #acidtechno #techno",
+          "style": "motion"
+        }
+      },
+      {
+        "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
+        "title": "Squelch and Screech",
+        "duration_s": 246.4,
+        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
+        "lyrics": "",
+        "model": "v6",
+        "plays": 4,
+        "upvotes": 0,
+        "created_at": "2026-10-03T10:27:37.465Z",
+        "image": "https://cdn2.suno.ai/image_large_ad81bbd4-9916-427d-8240-bc993e27281b.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ad81bbd4-9916-427d-8240-bc993e27281b.m4a",
+        "video_url": "https://cdn1.suno.ai/ad81bbd4-9916-427d-8240-bc993e27281b.mp4",
+        "url": "https://suno.com/song/ad81bbd4-9916-427d-8240-bc993e27281b",
+        "rating": 7.7,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, acid, psychedelic), 4:06",
+        "factors": [
+          {
+            "name": "Genre fit",
+            "score": 3.6,
+            "max": 4.0,
+            "note": "prompt names techno, acid, psychedelic - straight down the middle of the channel"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:06 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.1,
+            "max": 1.5,
+            "note": "4 plays and 0 upvotes on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "On the channel's format",
+            "detail": "the prompt names techno, acid, psychedelic"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough to release",
+            "detail": "4:06 against a 1:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "3.6 against a 2.0 floor"
+          }
+        ],
+        "summary": "Rated 7.7/10. Postable: prompt names techno, acid, psychedelic - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
+        "similar": [
+          {
+            "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
+            "title": "Concrete Acid",
+            "score": 0.72
+          },
+          {
+            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+            "title": "New Beginnings",
+            "score": 0.72
+          }
+        ],
+        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "group_size": 4,
+        "group_pick": false,
+        "decision": {
+          "verdict": "held",
+          "reason": "same prompt batch as a song already on the channel; queue-add --force to release it anyway"
+        },
+        "post": {
+          "lane": "acidpsy",
+          "lane_name": "Psychedelic Acid",
+          "bpm": 200,
+          "youtube_title": "Squelch and Screech | Psychedelic Acid | ANCHOR",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
+          "hashtags": "#hardtechno #acidtechno #techno",
+          "style": "motion"
+        }
+      },
+      {
+        "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "title": "New Beginnings",
+        "duration_s": 246.4,
+        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
+        "lyrics": "",
+        "model": "v6",
+        "plays": 4,
+        "upvotes": 0,
+        "created_at": "2026-10-03T10:26:46.906Z",
+        "image": "https://cdn2.suno.ai/image_large_dd0d3471-06cd-416f-972e-63cfc9fd7329.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/dd0d3471-06cd-416f-972e-63cfc9fd7329.m4a",
+        "video_url": "https://cdn1.suno.ai/dd0d3471-06cd-416f-972e-63cfc9fd7329.mp4",
+        "url": "https://suno.com/song/dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "rating": 7.7,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, acid, psychedelic), 4:06",
+        "factors": [
+          {
+            "name": "Genre fit",
+            "score": 3.6,
+            "max": 4.0,
+            "note": "prompt names techno, acid, psychedelic - straight down the middle of the channel"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:06 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.1,
+            "max": 1.5,
+            "note": "4 plays and 0 upvotes on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "On the channel's format",
+            "detail": "the prompt names techno, acid, psychedelic"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough to release",
+            "detail": "4:06 against a 1:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "3.6 against a 2.0 floor"
+          }
+        ],
+        "summary": "Rated 7.7/10. Postable: prompt names techno, acid, psychedelic - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
+        "similar": [
+          {
+            "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
+            "title": "Concrete Acid",
+            "score": 0.72
+          },
+          {
+            "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
+            "title": "Squelch and Screech",
+            "score": 0.72
+          },
+          {
+            "id": "219cedc0-adad-49e2-a761-674fc0af10d8",
+            "title": "New Beginnings",
+            "score": 0.587
+          }
+        ],
+        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
+        "group_size": 4,
+        "group_pick": false,
+        "idea_posted": true,
+        "decision": {
+          "verdict": "held",
+          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
+        },
+        "post": {
+          "lane": "acidpsy",
+          "lane_name": "Psychedelic Acid",
+          "bpm": 200,
+          "youtube_title": "New Beginnings | Psychedelic Acid | ANCHOR",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
+          "hashtags": "#hardtechno #acidtechno #techno",
+          "style": "motion"
+        }
+      },
+      {
         "id": "e7cf9992-0b49-4038-9b31-03f7c4290533",
         "title": "Then Do It",
         "duration_s": 212.3,
@@ -9912,393 +10368,6 @@
         }
       },
       {
-        "id": "219cedc0-adad-49e2-a761-674fc0af10d8",
-        "title": "New Beginnings",
-        "duration_s": 246.8,
-        "tags": "Hard techno, 200bpm-plus fast bounce; female vocals with sharp, chopped accents; relentless kick and acid arpeggiator synth, resonant filter sweeps, tension-building fake drops into a crushing real drop; full-length 5-6-minute arrangement with a psychedelic acid mix.",
-        "lyrics": "",
-        "model": "v6",
-        "plays": 5,
-        "upvotes": 0,
-        "created_at": "2026-10-03T10:26:46.907Z",
-        "image": "https://cdn2.suno.ai/image_large_219cedc0-adad-49e2-a761-674fc0af10d8.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/219cedc0-adad-49e2-a761-674fc0af10d8.m4a",
-        "video_url": "https://cdn1.suno.ai/219cedc0-adad-49e2-a761-674fc0af10d8.mp4",
-        "url": "https://suno.com/song/219cedc0-adad-49e2-a761-674fc0af10d8",
-        "rating": 7.2,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, acid), 4:06",
-        "factors": [
-          {
-            "name": "Genre fit",
-            "score": 3.1,
-            "max": 4.0,
-            "note": "prompt names techno, acid - straight down the middle of the channel"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:06 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.1,
-            "max": 1.5,
-            "note": "5 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "On the channel's format",
-            "detail": "the prompt names techno, acid"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough to release",
-            "detail": "4:06 against a 1:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "3.1 against a 2.0 floor"
-          }
-        ],
-        "summary": "Rated 7.2/10. Postable: prompt names techno, acid - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
-        "similar": [
-          {
-            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-            "title": "New Beginnings",
-            "score": 0.587
-          }
-        ],
-        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "group_size": 4,
-        "group_pick": true,
-        "released_at": "2026-11-09T23:28:17Z",
-        "decision": {
-          "verdict": "released",
-          "reason": "released 2026-11-09"
-        },
-        "post": {
-          "lane": "acidpsy",
-          "lane_name": "Psychedelic Acid",
-          "bpm": 200,
-          "youtube_title": "New Beginnings | Psychedelic Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
-          "hashtags": "#hardtechno #acidtechno #techno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
-        "title": "Concrete Acid",
-        "duration_s": 246.4,
-        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
-        "lyrics": "",
-        "model": "v6",
-        "plays": 6,
-        "upvotes": 0,
-        "created_at": "2026-10-03T10:27:37.465Z",
-        "image": "https://cdn2.suno.ai/image_large_5c886c24-dfa0-424e-9123-62bc8d5e0ad2.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/5c886c24-dfa0-424e-9123-62bc8d5e0ad2.m4a",
-        "video_url": "https://cdn1.suno.ai/5c886c24-dfa0-424e-9123-62bc8d5e0ad2.mp4",
-        "url": "https://suno.com/song/5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
-        "rating": 7.2,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, acid), 4:06",
-        "factors": [
-          {
-            "name": "Genre fit",
-            "score": 3.1,
-            "max": 4.0,
-            "note": "prompt names techno, acid - straight down the middle of the channel"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:06 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.1,
-            "max": 1.5,
-            "note": "6 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "On the channel's format",
-            "detail": "the prompt names techno, acid"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough to release",
-            "detail": "4:06 against a 1:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "3.1 against a 2.0 floor"
-          }
-        ],
-        "summary": "Rated 7.2/10. Postable: prompt names techno, acid - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
-        "similar": [
-          {
-            "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
-            "title": "Squelch and Screech",
-            "score": 0.72
-          },
-          {
-            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-            "title": "New Beginnings",
-            "score": 0.72
-          }
-        ],
-        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "group_size": 4,
-        "group_pick": false,
-        "released_at": "2026-11-12T11:05:49Z",
-        "decision": {
-          "verdict": "released",
-          "reason": "released 2026-11-12"
-        },
-        "post": {
-          "lane": "acidpsy",
-          "lane_name": "Psychedelic Acid",
-          "bpm": 200,
-          "youtube_title": "Concrete Acid | Psychedelic Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
-          "hashtags": "#hardtechno #acidtechno #techno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
-        "title": "Squelch and Screech",
-        "duration_s": 246.4,
-        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
-        "lyrics": "",
-        "model": "v6",
-        "plays": 4,
-        "upvotes": 0,
-        "created_at": "2026-10-03T10:27:37.465Z",
-        "image": "https://cdn2.suno.ai/image_large_ad81bbd4-9916-427d-8240-bc993e27281b.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/ad81bbd4-9916-427d-8240-bc993e27281b.m4a",
-        "video_url": "https://cdn1.suno.ai/ad81bbd4-9916-427d-8240-bc993e27281b.mp4",
-        "url": "https://suno.com/song/ad81bbd4-9916-427d-8240-bc993e27281b",
-        "rating": 7.2,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, acid), 4:06",
-        "factors": [
-          {
-            "name": "Genre fit",
-            "score": 3.1,
-            "max": 4.0,
-            "note": "prompt names techno, acid - straight down the middle of the channel"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:06 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.1,
-            "max": 1.5,
-            "note": "4 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "On the channel's format",
-            "detail": "the prompt names techno, acid"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough to release",
-            "detail": "4:06 against a 1:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "3.1 against a 2.0 floor"
-          }
-        ],
-        "summary": "Rated 7.2/10. Postable: prompt names techno, acid - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
-        "similar": [
-          {
-            "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
-            "title": "Concrete Acid",
-            "score": 0.72
-          },
-          {
-            "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-            "title": "New Beginnings",
-            "score": 0.72
-          }
-        ],
-        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "group_size": 4,
-        "group_pick": false,
-        "decision": {
-          "verdict": "held",
-          "reason": "same prompt batch as a song already on the channel; queue-add --force to release it anyway"
-        },
-        "post": {
-          "lane": "acidpsy",
-          "lane_name": "Psychedelic Acid",
-          "bpm": 200,
-          "youtube_title": "Squelch and Screech | Psychedelic Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
-          "hashtags": "#hardtechno #acidtechno #techno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "title": "New Beginnings",
-        "duration_s": 246.4,
-        "tags": "Hard techno, relentlessly fast bounce at 200 BPM and above, with escalating builds, fake drops, then a crushing full-force drop across a 5-6-minute arrangement; squelching 303 bassline and FM screech stabs drive a psychedelic acid sound, with female vocals.",
-        "lyrics": "",
-        "model": "v6",
-        "plays": 4,
-        "upvotes": 0,
-        "created_at": "2026-10-03T10:26:46.906Z",
-        "image": "https://cdn2.suno.ai/image_large_dd0d3471-06cd-416f-972e-63cfc9fd7329.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/dd0d3471-06cd-416f-972e-63cfc9fd7329.m4a",
-        "video_url": "https://cdn1.suno.ai/dd0d3471-06cd-416f-972e-63cfc9fd7329.mp4",
-        "url": "https://suno.com/song/dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "rating": 7.2,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, acid), 4:06",
-        "factors": [
-          {
-            "name": "Genre fit",
-            "score": 3.1,
-            "max": 4.0,
-            "note": "prompt names techno, acid - straight down the middle of the channel"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:06 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.1,
-            "max": 1.5,
-            "note": "4 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "On the channel's format",
-            "detail": "the prompt names techno, acid"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough to release",
-            "detail": "4:06 against a 1:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "3.1 against a 2.0 floor"
-          }
-        ],
-        "summary": "Rated 7.2/10. Postable: prompt names techno, acid - straight down the middle of the channel. 4:06 - full release length. made on Suno v6 - current generation, cleanest master.",
-        "similar": [
-          {
-            "id": "5c886c24-dfa0-424e-9123-62bc8d5e0ad2",
-            "title": "Concrete Acid",
-            "score": 0.72
-          },
-          {
-            "id": "ad81bbd4-9916-427d-8240-bc993e27281b",
-            "title": "Squelch and Screech",
-            "score": 0.72
-          },
-          {
-            "id": "219cedc0-adad-49e2-a761-674fc0af10d8",
-            "title": "New Beginnings",
-            "score": 0.587
-          }
-        ],
-        "group": "dd0d3471-06cd-416f-972e-63cfc9fd7329",
-        "group_size": 4,
-        "group_pick": false,
-        "idea_posted": true,
-        "decision": {
-          "verdict": "held",
-          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
-        },
-        "post": {
-          "lane": "acidpsy",
-          "lane_name": "Psychedelic Acid",
-          "bpm": 200,
-          "youtube_title": "New Beginnings | Psychedelic Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
-          "hashtags": "#hardtechno #acidtechno #techno",
-          "style": "motion"
-        }
-      },
-      {
         "id": "2826d0d4-3c00-46f3-8c08-2e8a1ff9c022",
         "title": "First Contact",
         "duration_s": 109.2,
@@ -10529,7 +10598,7 @@
           {
             "ok": true,
             "label": "On the channel's format",
-            "detail": "the prompt names industrial, warehouse, acid, hypnotic"
+            "detail": "the prompt names industrial, warehouse, acid, psychedelic"
           },
           {
             "ok": true,
@@ -10615,7 +10684,7 @@
           {
             "ok": true,
             "label": "On the channel's format",
-            "detail": "the prompt names industrial, warehouse, acid, hypnotic"
+            "detail": "the prompt names industrial, warehouse, acid, psychedelic"
           },
           {
             "ok": true,

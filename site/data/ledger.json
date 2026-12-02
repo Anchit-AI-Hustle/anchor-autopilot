@@ -1,6 +1,415 @@
 {
   "entries": [
     {
+      "id": "2026-12-02",
+      "date": "2026-12-02",
+      "title": "Crouch And Rise",
+      "source": "pipeline",
+      "made_at": "2026-12-02T04:39:20Z",
+      "recorded_at": "2026-12-02T08:05:20Z",
+      "lane": "Warehouse Techno",
+      "bpm": 166,
+      "family": "Rust",
+      "accent": "#d8742f",
+      "cover": "covers/2026-12-02.jpg",
+      "engine": {
+        "name": "acestep_cpp",
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "render_s": 1199.3,
+        "fallback_from": null
+      },
+      "variants": [
+        {
+          "kind": "audio",
+          "label": "attempt 0",
+          "seed": 802544687,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "song gate: the sound barely changes from start to end (sound_movement 0.118, limit 0.1296)",
+            "song gate: no part sounds different from the rest (one loop start to finish) (most_different_parts -0.217, limit -0.2545)",
+            "song gate: too few section changes (section_changes 6, limit 7.1)"
+          ],
+          "warn": [
+            "craft: one loop start to finish (movement 0.29, needs 0.3; median 0.55)"
+          ],
+          "nearest": "legacy-time-to-peak",
+          "score": 0.417,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 1",
+          "seed": 430131554,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "song gate: the sound barely changes from start to end (sound_movement 0.091, limit 0.1296)",
+            "song gate: no real drops or quiet parts (loud_quiet_range_db 6.4 dB, limit 6.76)",
+            "song gate: too few section changes (section_changes 6, limit 7.1)",
+            "song gate: not hard tech: the kick and bass are too light (low_end_share 0.493, limit 0.62)"
+          ],
+          "warn": [
+            "mended 1 short gap(s) with the bar before",
+            "craft: no breakdown (needs 8 s at least 8 dB under the peak; the channel's top record has two)"
+          ],
+          "nearest": "2026-10-29-4",
+          "score": 0.584,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 2",
+          "seed": 67876850,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "title sung wrong, not standard English: dancing"
+          ],
+          "warn": [
+            "mended 2 short gap(s) with the bar before",
+            "craft: no breakdown (needs 8 s at least 8 dB under the peak; the channel's top record has two)"
+          ],
+          "nearest": "2026-10-17",
+          "score": 0.489,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 3",
+          "seed": 56050741,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "song gate: sounds like noise more than notes (noise_score 0.0468, limit 0.0462)"
+          ],
+          "warn": [
+            "mended 4 short gap(s) with the bar before",
+            "craft: one loop start to finish (movement 0.24, needs 0.3; median 0.55)"
+          ],
+          "nearest": "2026-10-31-2",
+          "score": 0.437,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 4",
+          "seed": 883886770,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "song gate: too few section changes (section_changes 6, limit 7.1)"
+          ],
+          "warn": [
+            "craft: no breakdown (needs 8 s at least 8 dB under the peak; the channel's top record has two)"
+          ],
+          "nearest": "2026-10-26",
+          "score": 0.462,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 5",
+          "seed": 743240251,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [
+            "mended 2 short gap(s) with the bar before"
+          ],
+          "nearest": "2026-10-26-4",
+          "score": 0.575,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 743240251",
+          "seed": 743240251,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [],
+          "nearest": "2026-10-17",
+          "score": 87.5,
+          "note": null
+        }
+      ],
+      "files": [
+        {
+          "role": "master",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise.mp3",
+          "spec": "MP3 320k, ID3 tagged, -14.14 LUFS"
+        },
+        {
+          "role": "master (lossless)",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise.flac",
+          "spec": "FLAC, same master"
+        },
+        {
+          "role": "short 9:16",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-short.mp4",
+          "spec": "1080x1920 30.0 fps, 45 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-full-169.mp4",
+          "spec": "1920x1080, 180 s"
+        },
+        {
+          "role": "reel 9:16",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-full-916.mp4",
+          "spec": "1080x1920, 180 s"
+        },
+        {
+          "role": "cover",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-cover.jpg",
+          "spec": "1440x1440 square, type set"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame, type over the raw art"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/sdWIVHTZyLo",
+          "post_id": "sdWIVHTZyLo",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "youtube_short",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-short.mp4",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=xjq4ErmzMcs",
+          "post_id": "6b0fd13c88d9be09f5d489bb",
+          "due_at": "2026-12-02T08:05:16.097Z",
+          "error": null
+        },
+        {
+          "target": "instagram_reel",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise-full-916.mp4",
+          "status": "error",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-2026-12-02-crouch-and-rise.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-02",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "source",
+          "value": "generated by acestep_cpp (acestep-v15-xl-sft-Q8_0.gguf)",
+          "rule": "Nothing queued, so the engine generated the record from the brief.",
+          "evidence": "6 attempt(s); chosen seed 743240251",
+          "group": "record"
+        },
+        {
+          "field": "sound lane",
+          "value": "Warehouse Techno",
+          "rule": "Weighted pick from the profile's lanes: never the lane of the previous drop, lanes used in the last three drops down-weighted. Seeded by the date, so a rerun picks the same lane.",
+          "evidence": "lane weight 2; genre line: Warehouse Techno",
+          "group": "record"
+        },
+        {
+          "field": "bpm",
+          "value": 166,
+          "rule": "Random tempo inside the lane's BPM range; the published tempo follows the audio when the measured tempo differs by more than 1 BPM (the model treats BPM as guidance).",
+          "evidence": "in the lane's range 160-170; audio measured 166.0",
+          "group": "record"
+        },
+        {
+          "field": "key",
+          "value": "A# minor",
+          "rule": "Random key not used in the last three drops; replaced by the key actually heard in the audio when the detector is confident (>= 0.25). Kept off every public surface.",
+          "evidence": "asked Eb major, heard A# minor (confidence 0.77)",
+          "group": "record"
+        },
+        {
+          "field": "duration",
+          "value": "185 s",
+          "rule": "Drawn for the day inside the profile's duration range; every drop is a complete arrangement whose shape is also drawn for the day, so no two records share a timeline.",
+          "evidence": "shape early",
+          "group": "record"
+        },
+        {
+          "field": "quality gate",
+          "value": "pass",
+          "rule": "Each attempt must be finite audio at the right length, no dropouts, no clipping, tempo near the brief, and must not resemble a released drop: loudness envelope correlation <= 0.8 and spectral-sequence correlation <= 0.75 against every released master. A fail is regenerated with the next seed.",
+          "evidence": "nearest released audio 2026-10-26-4 at envelope 0.575, spectral sequence 0.103; warnings: mended 2 short gap(s) with the bar before",
+          "group": "record"
+        },
+        {
+          "field": "craft",
+          "value": "phone share 0.329, width 0.251, 4 breakdown(s)",
+          "rule": "What the channel's best records share (measured 2026-09-23): a generated take needs a breakdown of 8 s or more at least 8 dB under the peak and a sound that moves, or it is regenerated while seeds remain; every record then gets the finishing pass (bass harmonics where a phone plays them, the kick's click and air lifted, wider above 250 Hz, mono below), only as much as it needs.",
+          "evidence": "before the pass: phone share 0.329, width 0.251; pass tone 0, width 0",
+          "group": "record"
+        },
+        {
+          "field": "master loudness",
+          "value": "-14.14 LUFS / -1.77 dBTP",
+          "rule": "Mastered to -14.0 LUFS integrated with a -1.5 dBTP ceiling (YouTube plays everything at -14, so the master sits at that level with headroom for the AAC encoder instead of being turned down) and a 3.0 s outro fade.",
+          "evidence": "before -14.67 LUFS; gain 0.67 dB",
+          "group": "record"
+        },
+        {
+          "field": "title",
+          "value": "Crouch And Rise",
+          "rule": "Named from the songbook song's own hook and theme; each song is used once and checked against existing catalogues.",
+          "evidence": "songbook id 'crouch-and-rise', form celebration",
+          "group": "content"
+        },
+        {
+          "field": "youtube title",
+          "value": "Crouch And Rise | Warehouse Techno | ANCHOR",
+          "rule": "The track's name first, then the lane's genre phrase and the tempo, then the artist ('Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR'): search matches the words in the title, and the bare name scored 62 against 70 for this form (vidIQ, 2026-09-23).",
+          "evidence": "43 chars; genre phrase 'Warehouse Techno'",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Warehouse Techno. An ANCHOR original, free download below.\n\nThe story: The whole warehouse crouches in the dust before the drop with everything it carried in, then rises at once and leaves it on the floor.\n\nHard, dry, and in no hurry. Simple and relentless, a new layer every eight bars, then a sudden clean stop. Turn it up and let it take the week off your hands.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#warehousetechno #hardtechno #techno",
+          "rule": "One search line first (genre phrase, tempo, artist), because that is the line YouTube shows under the title; then the vibe and the theme of the record in two to four sentences that build like an intro, nothing mechanical (no timestamps, no section names); then the playlist, site and Instagram, the AI disclosure, ©, three hashtags. Gemini writes the vibe from the brief's mood and theme and any clock time or hype word is rejected; the template writes it when there is no key.",
+          "evidence": "written by template; arc: 4 drop(s), 2 breakdown(s); mood: 'simple and relentless, a new layer every eight bars, then a sudden clean stop'",
+          "group": "content"
+        },
+        {
+          "field": "tags",
+          "value": [
+            "warehouse techno",
+            "raw techno",
+            "hard techno",
+            "techno 2026",
+            "rave",
+            "techno",
+            "techno visualizer",
+            "anchor techno",
+            "techno official visualizer",
+            "166 bpm techno",
+            "ai techno",
+            "techno full track"
+          ],
+          "rule": "Lane tags first (the niche), then the channel's base tags, the genre phrase, '<BPM> bpm techno', the year, 'ai techno' and 'techno full track'; duplicates removed, order kept so the most specific tags lead.",
+          "evidence": "12 tags",
+          "group": "content"
+        },
+        {
+          "field": "instagram caption",
+          "value": "Warehouse Techno. An ANCHOR original, free download below.\n\nThe story: The whole warehouse crouches in the dust before the drop with everything it carried in, then rises at once and leaves it on the floor.\n\nHard, dry, and in no hurry. Simple and relentless, a new layer every eight bars, then a sudden clean stop. Turn it up and let it take the week off your hands.\n\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno #technomusic #psytechno #hardbounce #peaktimetechno #rawtechno #undergroundtechno #technoreel #electronicmusic #aimusic #newmusic #technolovers #rave #clubmusic #technodaily #psychedelictechno #anchortechno",
+          "rule": "The same copy as YouTube, the genre line, the site link, then the channel's Instagram hashtag set (broader than YouTube's three).",
+          "evidence": null,
+          "group": "content"
+        },
+        {
+          "field": "category",
+          "value": "Music (10)",
+          "rule": "YouTube category id from the profile; every drop is a song.",
+          "evidence": "sent as categoryId 10",
+          "group": "platform"
+        },
+        {
+          "field": "privacy",
+          "value": "public",
+          "rule": "Public on publish; Buffer schedules the post for the drop's slot.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "AI disclosure",
+          "value": "on",
+          "rule": "YouTube 'altered or synthetic content' flag and Instagram AI label are always on: the audio is model-generated and the channel says so in every description too.",
+          "evidence": "isAiGenerated=True",
+          "group": "platform"
+        },
+        {
+          "field": "made for kids",
+          "value": "no",
+          "rule": "Club music for adults; never marked for kids (which would strip comments, end screens and personalised ads).",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "notify subscribers",
+          "value": "yes",
+          "rule": "Subscribers get the bell on every drop; the cadence is every second day, so it never spams.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "licence",
+          "value": "Standard YouTube licence",
+          "rule": "Standard, not Creative Commons: the channel keeps its rights; the © line in the description says the same.",
+          "evidence": "set in the channel's upload defaults",
+          "group": "platform"
+        },
+        {
+          "field": "language",
+          "value": "English",
+          "rule": "Title and description language and video language both English (channel default), so YouTube can index and translate the copy.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "post time",
+          "value": "2026-12-02T17:30:00Z",
+          "rule": "17:30 UTC (23:00 IST): late-evening India, afternoon Europe, morning US - the widest awake techno audience. One drop every 1 day(s) from 2026-09-20.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "visual family",
+          "value": "Rust (#d8742f)",
+          "rule": "One of the profile's palettes, never one used in the last three drops, so consecutive covers read differently on the channel grid.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "cover",
+          "value": "sound",
+          "rule": "Cloudflare Flux image from the family prompt, seeded by the date; redrawn from the next seed until it is at least 84/256 away from every cover already on the site.",
+          "evidence": "nearest existing cover 2026-10-17 at distance 87.5",
+          "group": "visual"
+        },
+        {
+          "field": "thumbnail 16:9",
+          "value": "frame-169.jpg",
+          "rule": "Drawn for the phone: the title in Anton at up to 300 px on a left scrim, the lane and BPM under it at 90 px, hard shadow; no wordmark, because the channel name is printed under the thumbnail anyway. Legible at the 336×189 px a phone shows.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "short window",
+          "value": "133.0 s for 44.8 s",
+          "rule": "The loudest, busiest 45 s of the master snapped to whole bars, with the pulse locked to the beat grid of that cut.",
+          "evidence": "beat offset 0.0132 s",
+          "group": "visual"
+        }
+      ]
+    },
+    {
       "id": "2026-12-01-4",
       "date": "2026-12-01",
       "title": "Numbness Breaks",
@@ -155,7 +564,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-12-01-numbness-breaks-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/-wds2IRaYpQ",
           "post_id": "-wds2IRaYpQ",
           "due_at": null,
@@ -164,7 +573,7 @@
         {
           "target": "youtube_short",
           "file": "ANCHOR-2026-12-01-numbness-breaks-short.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/ouloLpaEl00",
           "post_id": "ouloLpaEl00",
           "due_at": null,
@@ -530,7 +939,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-12-01-birdsong-over-bass-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/R6JRMssiTi4",
           "post_id": "R6JRMssiTi4",
           "due_at": null,
@@ -872,7 +1281,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-12-01-unclench-the-fist-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/gxUaa5X_35A",
           "post_id": "gxUaa5X_35A",
           "due_at": null,
@@ -4325,7 +4734,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-11-27-saddle-the-beast-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/Au34m8Z8sbQ",
           "post_id": "Au34m8Z8sbQ",
           "due_at": null,
@@ -5364,7 +5773,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-11-24-jump-the-last-train-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/7DpN2w5n9cU",
           "post_id": "7DpN2w5n9cU",
           "due_at": null,
@@ -5703,7 +6112,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-11-23-talk-is-smoke-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/pa-PIR4o0mo",
           "post_id": "pa-PIR4o0mo",
           "due_at": null,
@@ -41956,8 +42365,8 @@
         {
           "target": "youtube_full",
           "file": "Crossing The Threshold full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/5cZb2DU07so",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=RC9dSbjV2XQ",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -42230,8 +42639,8 @@
         {
           "target": "youtube_full",
           "file": "Project Mayhem full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/erxuPLyK7uA",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=p7XE0YOwoTw",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -42657,8 +43066,8 @@
         {
           "target": "youtube_full",
           "file": "Signal Detected full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/uM_4JEC03ik",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=SoCMir5uFxY",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -42902,8 +43311,8 @@
         {
           "target": "youtube_full",
           "file": "Let's F*cking Go full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/d2IQmETLHaE",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=9doanufUnZk",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -43123,8 +43532,8 @@
         {
           "target": "youtube_full",
           "file": "Where It Begins full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/UOAa9W_iMI0",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=JcU1YRpd9_U",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -43343,8 +43752,8 @@
         {
           "target": "youtube_full",
           "file": "Robot Love full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/KBCM6KXVlgI",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=mvIMp8LqgTY",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -43563,8 +43972,8 @@
         {
           "target": "youtube_full",
           "file": "Stay With Me full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/ZslHMH4TVtM",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=-E9qHH9MhTQ",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -43784,8 +44193,8 @@
         {
           "target": "youtube_full",
           "file": "Silent Transmission full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/ryLb7glh1KU",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=lHGYpSHK_BY",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -44004,8 +44413,8 @@
         {
           "target": "youtube_full",
           "file": "Then Do It full 16:9",
-          "status": "live",
-          "url": "https://youtu.be/GMaw3OsDnxQ",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=MoTQ0lp6pz4",
           "post_id": null,
           "due_at": null,
           "error": null,
@@ -44589,5 +44998,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-12-01T08:06:06Z"
+  "updated_at": "2026-12-02T08:05:20Z"
 }
