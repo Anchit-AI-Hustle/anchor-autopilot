@@ -1,30 +1,31 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-02T12:21:40Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46839223804"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-02-3",
+    "title": "Applause Is Borrowed",
+    "finished_at": "2026-12-02T17:06:05Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46880248152",
+    "error": null
   },
   "next_post_at": "2026-12-03T17:30:00Z",
-  "streak": 13,
+  "streak": 14,
   "totals": {
-    "drops": 130
+    "drops": 131
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-02T12:21:40Z",
+  "updated_at": "2026-12-02T17:06:05Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 10,
-    "steps": 50,
-    "model": "acestep-v15-xl-sft-Q8_0.gguf",
-    "guidance": 7.0,
-    "lm_ms": 91891,
-    "ref_audio": "ANCHOR-legacy-kindness-needs-truth.mp3",
-    "dit_ms": 880751,
-    "vae_ms": 86786,
-    "total_s": 1199.3
+    "threads": 4,
+    "steps": 32,
+    "model": "acestep-v15-sft-Q8_0.gguf",
+    "guidance": 5.0,
+    "lm_ms": 183994,
+    "dit_ms": 7023489,
+    "vae_ms": 553381,
+    "total_s": 7779.6
   }
 }
