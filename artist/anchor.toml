@@ -141,10 +141,10 @@ dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
 # ACE-Step 1.5 inference docs, non-turbo models: 32 to 64 steps, guidance 7 to 9 for best quality, shift 3
 steps = 50
-guidance = 7.0
+guidance = 5.0
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
-best_of = 1         # 2026-11-09 "the songs shouldnt take so long": the first take that passes the gate ships
+best_of = 2         # 2026-11-09 "the songs shouldnt take so long": the first take that passes the gate ships
 
 [music.renderers.cpu]
 # 2026-12-01: switched back off turbo (guidance 1.0 produced generic/glitchy audio); 2B SFT at 32 steps

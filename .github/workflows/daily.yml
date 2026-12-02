@@ -583,10 +583,11 @@ jobs:
         run: |
           [ -f "$HOME/anchor-gpu/whatsapp-auth/creds.json" ] || exit 0
           f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'].get(sys.argv[1], ''))" "$1"; }
-          FULL169="$(f full_169)"; MP3="$(f mp3)"; SHORT="$(f short)"
-          VID="${FULL169:-$SHORT}"
+          SHORT="$(f short)"; MP3="$(f mp3)"; FULL169="$(f full_169)"
           python -m anchor whatsapp-preview --drop "build/$DATE" \
-            ${VID:+--video-path "build/$DATE/$VID"} ${MP3:+--audio-path "build/$DATE/$MP3"}
+            ${SHORT:+--video-path "build/$DATE/$SHORT"} \
+            ${MP3:+--audio-path "build/$DATE/$MP3"} \
+            ${FULL169:+--doc-path "build/$DATE/$FULL169"}
 
       - name: Carry the queue stamp out of this job
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true'

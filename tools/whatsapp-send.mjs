@@ -26,10 +26,11 @@ const authDir = flag("auth", path.join(os.homedir(), "anchor-gpu", "whatsapp-aut
 const to = flag("to").replace(/\D/g, "");
 const videoPath = flag("video");
 const audioPath = flag("audio");
+const docPath = flag("doc");
 const caption = flag("caption", "ANCHOR full song");
 
-if (!loginOnly && !videoPath && !audioPath) {
-  console.error("Usage: node tools/whatsapp-send.mjs --login | [--video <file.mp4>] [--audio <file.mp3>] [--to <E164_digits>] [--caption <text>] [--auth <dir>]");
+if (!loginOnly && !videoPath && !audioPath && !docPath) {
+  console.error("Usage: node tools/whatsapp-send.mjs --login | [--video <short.mp4>] [--audio <full.mp3>] [--doc <full.mp4>] [--to <E164_digits>] [--caption <text>] [--auth <dir>]");
   process.exit(2);
 }
 
@@ -77,7 +78,6 @@ sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     if (videoPath && fs.existsSync(videoPath)) {
       const stat = fs.statSync(videoPath);
       const buf = fs.readFileSync(videoPath);
-      // WhatsApp inline video caps around ~64 MB; send larger full 16:9 masters as MP4 document so full length delivers cleanly
       if (stat.size <= 60 * 1024 * 1024) {
         await sock.sendMessage(jid, { video: buf, mimetype: "video/mp4", caption });
       } else {
@@ -86,8 +86,12 @@ sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
       console.log("Sent video to", jid);
     }
     if (audioPath && fs.existsSync(audioPath)) {
-      await sock.sendMessage(jid, { audio: fs.readFileSync(audioPath), mimetype: "audio/mpeg", ptt: false });
-      console.log("Sent audio to", jid);
+      await sock.sendMessage(jid, { audio: fs.readFileSync(audioPath), mimetype: "audio/mpeg", ptt: false, fileName: path.basename(audioPath) });
+      console.log("Sent full MP3 audio to", jid);
+    }
+    if (docPath && fs.existsSync(docPath)) {
+      await sock.sendMessage(jid, { document: fs.readFileSync(docPath), mimetype: "video/mp4", fileName: path.basename(docPath), caption: `Full 16:9 video: ${path.basename(docPath)}` });
+      console.log("Sent full 16:9 video doc to", jid);
     }
     setTimeout(() => process.exit(0), 2500);
   }
