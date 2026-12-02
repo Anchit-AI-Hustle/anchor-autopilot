@@ -291,3 +291,51 @@ def test_quality_guardrails_full_song_whatsapp_and_sft_cpu(tmp_path, monkeypatch
     # 4. daily.yml passes full 16:9 video and full MP3 audio to WhatsApp preview
     daily = (ROOT / ".github/workflows/daily.yml").read_text()
     assert "--audio-path" in daily and "--audio-url" in daily and "full_169" in daily
+
+
+def test_audio_dsp_refs_cot_biquad_and_best_window():
+    import numpy as np
+    from anchor import audio, craft, music
+
+    p = config.load_profile()
+    # 1. Clean genre-true ref_groups: no 90 BPM sung rap ballad in hardtech, no mismatched refs in psy
+    rg = p.music["ref_groups"]
+    assert "kindness-needs-truth" not in rg["hardtech"]
+    assert rg["hardtech"] == ["project-mayhem"]
+    assert rg["psy"] == []
+
+    # 2. Gentle mixbalance limits synced in anchor.toml (no 6 dB drum destruction)
+    assert float(p.music["melody_target"]) == 0.80
+    assert float(p.music["max_drum_cut_db"]) <= 2.5
+    assert float(p.music["low_fix_drum_cut_db"]) <= 1.0
+
+    # 3. AceStepCpp locks curated engine_caption & BPM/keyscale (no CoT overwrite)
+    eng = music.AceStepCpp(bin_dir="x", models_dir="x", dit_model="m", lm_model="lm")
+    b = brief.make_brief(p, "2026-12-02", [], lane_id="hardtech")
+    req = eng.request(b)
+    assert req["use_cot_caption"] is False
+    assert req["use_cot_metas"] is False
+
+    # 4. Minimum-phase biquad balance_low has zero causal pre-ringing before an impulse
+    sr = 48_000
+    imp = np.zeros((sr * 2, 2), dtype=np.float32)
+    imp[sr, :] = 1.0
+    filtered = craft._lowshelf_biquad(imp, sr, freq=175.0, gain_db=-4.0)
+    assert float(np.max(np.abs(filtered[:sr]))) < 1e-12, "causal biquad must have zero pre-ringing"
+
+    # 5. best_window prefers clean mid/sub body over harsh >7 kHz noise fizz at equal RMS
+    t = np.arange(sr * 30) / sr
+    clean = 0.25 * np.sin(2 * np.pi * 220 * t[:sr * 15])
+    rng_np = np.random.default_rng(7)
+    # High-frequency fizz (>8 kHz) at equal RMS
+    noise = rng_np.standard_normal(sr * 15)
+    spec = np.fft.rfft(noise)
+    freqs = np.fft.rfftfreq(len(noise), 1 / sr)
+    spec[freqs < 8000] = 0
+    fizz = np.fft.irfft(spec, len(noise))
+    fizz = fizz / (np.sqrt(np.mean(fizz ** 2)) + 1e-9) * np.sqrt(np.mean(clean ** 2))
+    # Place fizz first (after intro) and clean musical body second
+    track = np.concatenate([clean * 0.5, fizz, clean])
+    stereo = np.stack([track, track], axis=1).astype(np.float32)
+    start, _ = audio.best_window(stereo, bpm=160, seconds=6.0, sr=sr)
+    assert start >= 24.0, f"expected clean musical section (>=24s), got {start}s"

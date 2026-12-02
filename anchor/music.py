@@ -166,7 +166,10 @@ class AceStepCpp:
             # generic techno no matter how the prompt was written; the sft DiT honours it.
             "guidance_scale": float(self.guidance),
             "shift": self.shift,
-            "use_cot_caption": True,   # let the LM enrich the caption: it follows the genre better
+            # Keep our exact curated 512-char engine_caption and BPM/keyscale instead of letting
+            # ace-lm rewrite them into generic CoT prose or drift off-key (2026-12-02 audit).
+            "use_cot_caption": False,
+            "use_cot_metas": False,
             "output_format": "wav16",
             "synth_model": self.dit_model,
         }

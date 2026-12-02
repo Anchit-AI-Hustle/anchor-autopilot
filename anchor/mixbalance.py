@@ -53,16 +53,20 @@ def _read(path: Path) -> tuple[np.ndarray, int]:
 
 
 def _remix(y: np.ndarray, sr: int, cut_db: float) -> np.ndarray:
-    """The take with what each channel's own split hears as hits ``cut_db`` down."""
+    """The take with percussive hits turned down ``cut_db`` using a single stereo-linked HPSS mask
+    derived from mono energy so left and right channels stay phase-coherent (no stereo smear)."""
     import librosa
     n_fft = 1 << int(round(np.log2(GATE_FFT * sr / GATE_SR)))
     hop = n_fft // 4
     g = 10 ** (-cut_db / 20)
+    mono = y.mean(axis=1) if y.ndim > 1 else y
+    D_mono = librosa.stft(mono, n_fft=n_fft, hop_length=hop)
+    mh, mp = librosa.decompose.hpss(np.abs(D_mono), mask=True)
+    gain_mask = mh + g * mp
     out = []
     for ch in y.T:
         D = librosa.stft(ch, n_fft=n_fft, hop_length=hop)
-        mh, mp = librosa.decompose.hpss(np.abs(D), mask=True)
-        out.append(librosa.istft(D * (mh + g * mp), hop_length=hop, length=len(ch)))
+        out.append(librosa.istft(D * gain_mask, hop_length=hop, length=len(ch)))
     z = np.stack(out, 1)
     z *= np.sqrt((y ** 2).mean() / ((z ** 2).mean() + 1e-12))   # same loudness in, the master sets the final level
     peak = float(np.abs(z).max())
@@ -71,11 +75,10 @@ def _remix(y: np.ndarray, sr: int, cut_db: float) -> np.ndarray:
     return z
 
 
-def balance(src: Path, dst: Path, target: float = 0.82, max_cut_db: float = 3.5) -> dict:
-    """Write ``src`` to ``dst`` with the drums sat under the lead and chords; returns what it did.
-    A take already at ``target`` is copied as it is. Two passes at most: the second splits the
-    first pass's mix again and cuts what is still heard as hits (about 3 min a take on the Mac;
-    on the 2026-10-31 hard techno take, 0.649 -> 0.835 with 5.3 dB, and the gate passed it)."""
+def balance(src: Path, dst: Path, target: float = 0.80, max_cut_db: float = 2.5) -> dict:
+    """Write ``src`` to ``dst`` with the drums sat gently under the lead and chords; returns what it did.
+    A take already at ``target`` is copied as it is. Uses stereo-linked HPSS capped at ``max_cut_db``
+    so techno kick punch and stereo image stay intact."""
     y, sr = _read(src)
     before = share(y.mean(axis=1), sr)
     total, now, z = 0.0, before, y

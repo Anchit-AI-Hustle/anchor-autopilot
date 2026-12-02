@@ -395,9 +395,12 @@ def quality_gate(stats: dict, brief: dict) -> tuple[bool, list[str], list[str]]:
     return (not fail), fail, warn
 
 
-def best_window(audio: np.ndarray, bpm: int, seconds: float, sr: int = SR) -> tuple[float, float]:
-    """Loudest/busiest stretch of ``seconds`` aligned to whole bars. Returns (start_s, length_s)."""
-    mono = audio.mean(axis=1)
+def best_window(audio: np.ndarray, bpm: int, seconds: float, sr: int = SR,
+                avoid_spans: tuple[tuple[float, float], ...] | list = ()) -> tuple[float, float]:
+    """Strongest, cleanest musical stretch of ``seconds`` aligned to whole bars.
+    Favours punchy mid/sub body and penalizes harsh high-frequency noise fizz and
+    gapfill-mended dropout spans. Returns (start_s, length_s)."""
+    mono = audio.mean(axis=1) if audio.ndim > 1 else audio
     duration = len(mono) / sr
     bar = 4 * 60.0 / bpm
     n_bars = max(1, round(seconds / bar))
@@ -409,17 +412,33 @@ def best_window(audio: np.ndarray, bpm: int, seconds: float, sr: int = SR) -> tu
     thresh = 0.3 * float(np.max(env) or 1.0)
     first = int(np.argmax(env > thresh)) / sr
     origin = first % bar
-    bar_energy = []
+    bar_scores = []
     starts = np.arange(origin, duration - length, bar)
     for s in starts:
         seg = mono[int(s * sr): int((s + length) * sr)]
-        # energy + transient density, favouring material after the intro
-        e = float(np.sqrt(np.mean(seg ** 2)))
-        d = float(np.mean(np.abs(np.diff(seg)))) if len(seg) > 1 else 0.0
-        bar_energy.append(e + 0.5 * d)
-    if not bar_energy:
+        rms = float(np.sqrt(np.mean(seg ** 2)) + 1e-12)
+        # Spectrum on a 4096-pt stride to reward musical body (60-4000 Hz) and penalize harsh >7 kHz fizz
+        step = max(4096, len(seg) // 16)
+        win = np.hanning(4096)
+        freqs = np.fft.rfftfreq(4096, 1 / sr)
+        acc = np.zeros(len(freqs))
+        for i in range(0, max(1, len(seg) - 4096), step):
+            chunk = seg[i:i + 4096]
+            if len(chunk) < 4096:
+                break
+            acc += np.abs(np.fft.rfft(chunk * win)) ** 2
+        tot = float(acc.sum()) + 1e-12
+        body_share = float(acc[(freqs >= 60) & (freqs <= 4000)].sum() / tot)
+        fizz_share = float(acc[freqs >= 7000].sum() / tot)
+        score = rms * (0.6 + 0.8 * body_share - 0.8 * fizz_share)
+        # Penalize windows overlapping gapfill-mended dropout spans
+        if avoid_spans:
+            hits = sum(1 for a, dur in avoid_spans if a + dur > s and a < s + length)
+            score *= 0.85 ** hits
+        bar_scores.append(score)
+    if not bar_scores:
         return 0.0, min(length, duration)
-    scores = np.array(bar_energy)
+    scores = np.array(bar_scores)
     intro_bars = 8  # gently prefer windows that start after the intro
     if len(scores) > intro_bars + 1:
         scores[:intro_bars] *= 0.85
