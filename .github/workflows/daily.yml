@@ -576,6 +576,17 @@ jobs:
           print(f"- Cover: {m['art']['source']}")
           EOF
 
+      - name: Send local song video preview to WhatsApp from Mac (when linked in ~/anchor-gpu/whatsapp-auth)
+        if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac'
+        continue-on-error: true
+        env:
+          DATE: ${{ steps.day.outputs.date }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+        run: |
+          [ -f "$HOME/anchor-gpu/whatsapp-auth/creds.json" ] || exit 0
+          SHORT="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['files']['short'])")"
+          python -m anchor whatsapp-preview --drop "build/$DATE" --video-path "build/$DATE/$SHORT"
+
       - name: Carry the queue stamp out of this job
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true'
         run: |
@@ -760,6 +771,21 @@ jobs:
           mkdir -p build
           for d in dl/drop-*; do mv "$d" "build/${d#dl/drop-}"; done
           ls build
+
+      - name: Send song video preview to WhatsApp for testing (when WHATSAPP_* secrets are set)
+        continue-on-error: true
+        env:
+          WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
+          WHATSAPP_PHONE_NUMBER_ID: ${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}
+          WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
+          WHATSAPP_WEBHOOK_URL: ${{ secrets.WHATSAPP_WEBHOOK_URL }}
+        run: |
+          for DATE in $MADE; do
+            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
+            SHORT="$(f short)"; FULL169="$(f full_169)"
+            python -m anchor whatsapp-preview --drop "build/$DATE" \
+              --video-url "${PAGE_URL%/}/media/$SHORT" --full-url "${PAGE_URL%/}/media/$FULL169"
+          done
 
       - name: Refresh earlier posts (YouTube status and links)
         env:

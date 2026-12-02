@@ -154,9 +154,8 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     # what the song is about (its theme, artist/themes.toml) opens the copy, under the search line
     idea = (brief.get("theme_idea") or "").strip()
     if idea:
-        # "A song about the rage in my chest begs to wreck the room" was not a sentence: the songbook
-        # writes what a song is about as a sentence of its own
-        body = f"The story: {idea.rstrip('.')}. {body}"
+        idea_clean = idea[0].upper() + idea[1:] if len(idea) > 1 else idea.upper()
+        body = f"The story: {idea_clean.rstrip('.')}.\n\n{body}"
     handle = profile.artist.get("instagram_handle")
     free = f"Free download: {site}" + (f" · IG @{handle.lstrip('@')}" if handle else "")
     if platform == "instagram":

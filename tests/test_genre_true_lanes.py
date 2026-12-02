@@ -61,7 +61,7 @@ def test_a_rap_is_short_bars_locked_to_the_kick():
             bars = [x for x in b["lyrics"].splitlines() if x.strip() and not x.startswith("[")]
             assert max(songbook.syllables(x) for x in bars) <= 10, (lane.id, bars)
             vocals = next(x for x in b["caption"].split(". ") if x.startswith("Vocals"))
-            assert "clipped confident delivery" in vocals and "double time" not in vocals, vocals
+            assert "natural breath and pocket, confident delivery" in vocals and "double time" not in vocals, vocals
             assert re.search(r"\band a,|\bwith a,|\bof a,", vocals) is None, vocals
 
 
@@ -69,7 +69,7 @@ def test_sky_belongs_to_nobody_is_industrial_hard_rap():
     b = briefs("hardtechrap", ("sky-belongs-to-nobody",))[0]
     cap = b["caption"]
     assert cap.startswith("hard rap over industrial techno")
-    assert "Feel: hungry, defiant and mechanical" in cap and "bouncy, fun and psychedelic" not in cap
+    assert "Feel: hungry, defiant and raw industrial" in cap and "bouncy, fun and psychedelic" not in cap
     assert b["arrangement"] == "song" and b["lyrics"].count("The sky belongs to nobody") >= 2
 
 

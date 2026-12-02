@@ -43,7 +43,9 @@
     if (live) {
       try {
         const r = await fetch("/api/suno", { cache: "no-store" });
-        const j = await r.json();
+        const txt = await r.text();
+        let j = {};
+        try { j = JSON.parse(txt); } catch { throw new Error(`HTTP ${r.status}`); }
         if (!r.ok) throw new Error(j.error || r.status);
         for (const s of j.songs) byId.set(s.id, { ...(byId.get(s.id) || {}), ...s, live: true });
         liveNote = `live from Suno just now (${j.total} songs)`;
@@ -61,7 +63,9 @@
   async function addById(id, byId, quiet) {
     try {
       const r = await fetch(`/api/suno?song=${encodeURIComponent(id)}`, { cache: "no-store" });
-      const j = await r.json();
+      const txt = await r.text();
+      let j = {};
+      try { j = JSON.parse(txt); } catch { throw new Error(`HTTP ${r.status}`); }
       if (!r.ok) throw new Error(j.error || r.status);
       byId.set(j.song.id, { ...(byId.get(j.song.id) || {}), ...j.song, live: true, added: true });
       const extra = new Set(store.get("sy-extra") || []); extra.add(j.song.id); store.set("sy-extra", [...extra]);
@@ -76,9 +80,11 @@
   // with this song's title in it
   function defaults(s) {
     if (s.post) return s.post;
-    const t = (state.cat && state.cat.catalogue && state.cat.catalogue.songs || []).find((x) => x.post);
+    const t = (state.cat && state.cat.catalogue && state.cat.catalogue.songs || []).find((x) => x.post && x.title);
     if (!t) return { youtube_title: `${s.title} | Hard Techno | ANCHOR`, description: "", hashtags: "#hardtechno #acidtechno #techno", lane: "", style: "motion" };
-    const swap = (txt) => txt.split(t.title).join(s.title);
+    const escaped = t.title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const re = new RegExp(`\\b${escaped}\\b`, "g");
+    const swap = (txt) => (txt || "").replace(re, s.title);
     return { ...t.post, youtube_title: swap(t.post.youtube_title), description: swap(t.post.description) };
   }
 
@@ -201,7 +207,8 @@
     f(".f-reset").addEventListener("click", () => {
       f(".f-title").value = s.title; f(".f-yt").value = def.youtube_title || ""; f(".f-desc").value = def.description || "";
       f(".f-tags").value = def.hashtags || ""; lane.value = def.lane || "";
-      for (const r of $$(".f-style", el)) r.checked = r.value === "motion";
+      f(".f-force").checked = false;
+      for (const r of $$(".f-style", el)) r.checked = r.value === (def.style || "motion");
       save();
     });
     return el;

@@ -18,8 +18,8 @@
   // "needs attention" filter never disagree
   const tone = (row) => {
     const s = (row.status || "").toLowerCase();
-    if (row.error && !/^(live|sent|released|listed)/.test(s)) return "bad";
-    if (/^(live|sent|released|listed|the short is the full)/.test(s)) return "ok";
+    if (row.error && !/^(live|public|sent|released|listed)/.test(s)) return "bad";
+    if (/^(live|public|sent|released|listed|the short is the full)/.test(s)) return "ok";
     if (/^(scheduled|sending|buffer|pending|made|dry-run)/.test(s)) return "warn";
     if (/^(not |no full)/.test(s)) return "none";
     return "bad";
@@ -39,7 +39,7 @@
       // v1 posted the Short through Buffer, v2 posts the full 16:9: the catalog link belongs to that row
       const ytRow = e.source === "pipeline" ? "youtube_full" : "youtube_short";
       for (const u of e.uploads) {
-        if (u.target === ytRow && d.youtube_url && u.status !== "removed by YouTube (Community Guidelines)") { u.url = d.youtube_url; if (d.status) u.status = d.status === "sent" ? "live" : d.status; if (d.error) u.error = d.error; }
+        if (u.target === ytRow && d.youtube_url && u.status !== "removed by YouTube (Community Guidelines)") { u.url = d.youtube_url; if (d.status) u.status = (d.status === "sent" || d.status === "public") ? "live" : d.status; if (d.error) u.error = d.error; }
         if (u.target === "instagram_reel" && d.instagram_url) { u.url = d.instagram_url; u.status = "live"; }
       }
     }

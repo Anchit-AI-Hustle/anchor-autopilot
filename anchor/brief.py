@@ -524,19 +524,24 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     voice_line = layers[5]
     if "a chanted hook" in voice_line:
         who = "female" if "female" in voice_line else "male"
-        voice_short = f"{who} voice, every word clear, a few spoken lines and a chanted hook, long instrumental passages"
+        voice_short = f"expressive {who} voice, every word clear, a few spoken lines and a chanted hook, long instrumental passages"
     elif lane.voice == "rap":
-        voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", rap in short clipped bars on the beat, the title chanted as the hook"
+        voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", natural rhythmic rap flow on the beat, the title chanted as the hook"
     else:
         voice_short = songbook.short(voice_line.replace("Vocals: ", ""), 90)
     mix_short = "rap loud and clear, tight low end, not boomy" if lane.voice == "rap" else "tight low end, clear mids and highs, not boomy"
-    # the sections are named too: the first song on the short caption (Crouch And Rise, 2026-11-29)
-    # was held as "one loop start to finish, too few section changes"; the long brief's arrangement
-    # line had not been carried over
-    shape_short = "intro, builds, two drops and a breakdown, something new every 8 bars"
-    parts = [lane.caption, f"{bpm} BPM", voice_short, lane.feel or music["feel"],
-             f"the story: {story}" if story else "", mix_short, f"{t0}, {t1}", shape_short]
-    for drop in (None, 6, 3, 4):                    # textures go first, then the feel, then the theme
+    shape_cues = {
+        "classic": "intro, builds, two drops and a breakdown, evolving every 8 bars",
+        "early": "short intro into an early first drop, deep breakdown, second drop, two drops and a breakdown",
+        "peak": "rising build into extended peak, late breakdown, final drop, two drops and a breakdown",
+        "twice": "intro, build, two drops and a breakdown with a double return and fresh synth layers",
+    }
+    shape_short = shape_cues.get(shape, shape_cues["classic"])
+    sound_short = f"{sound['lead']}, {sound['bass']}" if sound else f"{t0}, {t1}"
+    mood_short = mood.split(",")[0].strip() if mood else ""
+    parts = [lane.caption, f"{bpm} BPM", voice_short, sound_short, mood_short,
+             f"the story: {story}" if story else "", mix_short, shape_short]
+    for drop in (None, 4, 5, 3):                    # mood first, then story, then palette
         if drop is not None:
             parts[drop] = ""
         engine_caption = ". ".join(x.rstrip(".") for x in parts if x) + "."
