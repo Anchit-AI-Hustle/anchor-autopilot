@@ -91,6 +91,7 @@ def brief_maker(profile: Profile, req: dict):
     dur = int(req["duration_s"]) if str(req.get("duration_s") or "").isdigit() else None
 
     def make(attempt: int, avoid: tuple, variant: str) -> dict:
+        from .brief import theme_line
         b = make_brief(profile, today, [], attempt, avoid, variant=f"studio:{req['id']}:{variant or attempt // 3}",
                        lane_id=lane_id, song=song, instrumental=instrumental,
                        bpm_wanted=bpm, duration_wanted=dur)
@@ -98,6 +99,12 @@ def brief_maker(profile: Profile, req: dict):
         b["studio_id"] = req["id"]
         b["seed"] = seed_from("anchor-studio", req["id"], attempt) % 2_000_000_000
         b["prompt"] = req.get("prompt", "")
+        if song is None:
+            idea = (req.get("prompt") or "").strip()[:200]
+            b["theme"] = f"studio-{req['id']}"
+            b["theme_name"] = b["title"]
+            b["theme_idea"] = idea
+            b["theme_line"] = theme_line(idea) or idea[:72]
         return b
     return make
 

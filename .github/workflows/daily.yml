@@ -136,8 +136,8 @@ jobs:
             # song goes up at once (Anchit, 2026-11-14: "uploaded as soon as they are created")
             TODAY="$(date -u +%F)"
             SINCE="$(date -u -d '20 hours ago' +%FT%TZ)"
-            for RID in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=success&per_page=30" \
-                -q ".workflow_runs[] | select(.created_at > \"$SINCE\") | .id"); do
+            for RID in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=completed&per_page=30" \
+                -q ".workflow_runs[] | select(.created_at > \"$SINCE\" and (.conclusion == \"success\" or .conclusion == \"failure\")) | .id"); do
               MADE="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/artifacts" -q '.artifacts[] | select(.expired | not) | .name' \
                 | sed -n "s/^drop-\($TODAY\(-[0-9]\)\{0,1\}\)$/\1/p" | sort -u)"
               WANT=""
@@ -838,13 +838,16 @@ jobs:
               echo "::warning::neither YT_* nor BUFFER_API_KEY is set: releasing on the website only."
             fi
             [ "${{ inputs.publish_now }}" = "true" ] && FLAGS+=(--now)
-            if ! python -m anchor publish --drop "build/$DATE" --media-url "${PAGE_URL%/}/media/$FULL169" \
-                 --short-url "${PAGE_URL%/}/media/$SHORT" --reel-url "${PAGE_URL%/}/media/$FULL916" "${FLAGS[@]}"; then
+            MEDIA_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
+            SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
+            REEL_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL916}"
+            if ! python -m anchor publish --drop "build/$DATE" --media-url "${MEDIA_URL:-https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE/$FULL169}" \
+                 ${SHORT_URL:+--short-url "$SHORT_URL"} ${REEL_URL:+--reel-url "$REEL_URL"} "${FLAGS[@]}"; then
               echo "PUBLISH_FAILED=1" >> "$GITHUB_ENV"
               echo "::error::$DATE: publishing failed on at least one platform; see publish.json in the drop artifact."
             fi
             python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
-              --short-url "${PAGE_URL%/}/media/$FULL916" --run-url "$RUN_URL"
+              ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"
             echo "$DATE" >> published.txt
           done
           python -m anchor check
@@ -884,9 +887,10 @@ jobs:
             git fetch -q origin "$BRANCH"
             git reset -q --hard "origin/$BRANCH"
             for DATE in $(cat published.txt); do
-              FULL916="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['files']['full_916'])")"
+              SHORT_FILE="$(python -c "import json;f=json.load(open('build/$DATE/meta.json'))['files'];print(f.get('short') or f.get('full_916') or '')")"
+              SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT_FILE}"
               python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
-                --short-url "${PAGE_URL%/}/media/$FULL916" --run-url "$RUN_URL"
+                ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"
             done
             python -m anchor queue-stamp --drops $(cat published.txt) || true
           done

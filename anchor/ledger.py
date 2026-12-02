@@ -54,7 +54,8 @@ def _variants(meta: dict, catalog: dict | None = None) -> list[dict]:
         near = a.get("nearest_audio") or {}
         out.append({
             "kind": "audio", "label": f"attempt {a['attempt']}" + (f" · {a['source']}" if a.get("source") else ""),
-            "seed": a.get("seed"), "ok": bool(a.get("ok")), "chosen": a["attempt"] == last and bool(a.get("ok")),
+            "seed": a.get("seed"), "ok": bool(a.get("ok")),
+            "chosen": bool(a.get("chosen")) or (a["attempt"] == last and bool(a.get("ok"))),
             "fail": list(a.get("fail") or []), "warn": list(a.get("warn") or []),
             "nearest": near.get("id"), "score": near.get("similarity"), "note": None,
         })
@@ -171,8 +172,11 @@ def _fields(profile: Profile, meta: dict, pub: dict) -> list[dict]:
                         f"hook {b['hook']!r}" + (f"; word-bank title was {b['title_generated']!r}" if b.get("title_generated") else ""), "content"))
     elif queued:
         F.append(_field("title", b["title"], "Taken from the queued track's own title.", None, "content"))
+    elif (b.get("title_check") or {}).get("source") == "songbook" or b.get("model"):
+        F.append(_field("title", b["title"], "Named from the songbook song's own hook and theme; each song is used once and checked against existing catalogues.",
+                        f"songbook id {b.get('theme')!r}, form {b.get('form') or 'song'}", "content"))
     else:
-        F.append(_field("title", b["title"], "Drawn from the title word bank: never repeats a title on the channel, avoids every word used in the last ten titles, never doubles a word. Seeded by the date.", "no sung hook found", "content"))
+        F.append(_field("title", b["title"], "Drawn from the theme or title word bank: never repeats a title on the channel, avoids every word used in the last ten titles, never doubles a word. Seeded by the date.", "no sung hook found", "content"))
     F.append(_field("youtube title", b["youtube_title"],
                     "The track's name first, then the lane's genre phrase and the tempo, then the artist ('Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR'): search matches the words in the title, and the bare name scored 62 against 70 for this form (vidIQ, 2026-09-23).",
                     f"{len(b['youtube_title'])} chars; genre phrase {genre_phrase(lane)!r}", "content"))
@@ -213,7 +217,8 @@ def _fields(profile: Profile, meta: dict, pub: dict) -> list[dict]:
 def build_entry(profile: Profile, meta: dict, pub: dict, drop: dict, catalog: dict | None = None) -> dict:
     b = meta["brief"]
     return {
-        "id": b["id"], "date": b["date"], "title": clean_title(b["title"]), "source": "pipeline",
+        "id": b["id"], "date": b["date"], "title": clean_title(b["title"]),
+        "source": "queue" if b.get("source") == "queue" else "pipeline",
         "made_at": meta.get("made_at"), "recorded_at": iso(utcnow()),
         "lane": b["lane_name"], "bpm": b["bpm"], "family": b["family_name"], "accent": profile.family(b["family"]).accent,
         "cover": drop.get("cover"),
@@ -260,7 +265,7 @@ def refresh(ledger: dict, catalog: dict) -> int:
     changed = 0
     for e in ledger["entries"]:
         d = by_id.get(e["id"])
-        if not d or e.get("source") != "pipeline":
+        if not d or e.get("source") not in ("pipeline", "queue"):
             continue
         for row in e["uploads"]:
             new = None

@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--run-url", default=None)
 
     s = sub.add_parser("sync", help="refresh Buffer status / YouTube links for recent drops")
-    s.add_argument("--limit", type=int, default=7)
+    s.add_argument("--limit", type=int, default=20)
 
     f = sub.add_parser("fail", help="mark the last run as failed on the status page")
     f.add_argument("--stage", required=True)

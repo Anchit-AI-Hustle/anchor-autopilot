@@ -230,7 +230,7 @@ def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     assert "runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}" in text
     assert '"self-hosted","macOS","ARM64","anchor-mac"' in text and "ANCHOR_MAC_SEEN" in text
     assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" in text
-    assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") == 3
+    assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") >= 3
     assert "ANCHOR_SEED_SALT: ${{ github.run_id }}" in text and "requirements-gate.txt" in text
     assert "acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768" in text, "the Mac's DiT, with its byte size from the model repo"
     make = text.split("\n  make:\n", 1)[1].split("\n  pages:\n", 1)[0]

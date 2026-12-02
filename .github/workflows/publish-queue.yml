@@ -82,7 +82,7 @@ jobs:
 
             B="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['files']['base'])")"
             T="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['brief']['title'])")"
-            FILES=("build/$DATE/$B.mp3" "build/$DATE/$B.flac" "build/$DATE/$B-short.mp4" "build/$DATE/$B-cover.jpg")
+            FILES=("build/$DATE/$B.mp3" "build/$DATE/$B.flac" "build/$DATE/$B-short.mp4" "build/$DATE/$B-full-169.mp4" "build/$DATE/$B-full-916.mp4" "build/$DATE/$B-cover.jpg" "build/$DATE/frame-169.jpg")
             if gh release view "drop-$DATE" >/dev/null 2>&1; then
               gh release upload "drop-$DATE" "${FILES[@]}" --clobber
             else
@@ -125,13 +125,13 @@ jobs:
           name: queue-drops
           path: art
 
-      - name: Host every Short in this batch
+      - name: Host every video in this batch
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p public/media
-          find art/build -name '*-short.mp4' -exec cp {} public/media/ \;
+          find art/build -name '*-short.mp4' -o -name '*-full-169.mp4' -o -name '*-full-916.mp4' | while read -r f; do cp "$f" public/media/; done
           # keep the last few earlier Shorts online so a pending scheduled post still resolves
           for tag in $(gh release list --limit 60 --json tagName -q '.[].tagName' | grep '^drop-' | head -3); do
             gh release download "$tag" --pattern '*-short.mp4' --dir public/media --clobber || true
@@ -145,6 +145,7 @@ jobs:
         with:
           path: public
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
 
   publish:
@@ -172,10 +173,14 @@ jobs:
           [ -f art/carry/queue.json ] && cp art/carry/queue.json queue/queue.json
           echo "queue stamps restored"
 
-      - name: Send each Short to YouTube, then record the drop
+      - name: Send each track to YouTube and Instagram, then record the drop
         env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           BUFFER_CHANNEL_ID: ${{ secrets.BUFFER_CHANNEL_ID }}
+          BUFFER_INSTAGRAM_CHANNEL_ID: ${{ secrets.BUFFER_INSTAGRAM_CHANNEL_ID }}
           PAGE_URL: ${{ needs.pages.outputs.page_url }}
           MADE: ${{ needs.make.outputs.made }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -186,22 +191,27 @@ jobs:
           for DATE in "${LIST[@]}"; do
             mkdir -p build
             cp -r "art/build/$DATE" "build/$DATE"
-            SHORT="$(python -c "import json;print(json.load(open('build/$DATE/meta.json'))['files']['short'])")"
-            MEDIA="${PAGE_URL%/}/media/$SHORT"
+            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
+            FULL169="$(f full_169)"; SHORT="$(f short)"; FULL916="$(f full_916)"
+            MEDIA_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
+            SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
+            REEL_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL916}"
 
             FLAGS=()
-            if [ -z "$BUFFER_API_KEY" ]; then
+            if [ -z "$BUFFER_API_KEY" ] && [ -z "$YT_REFRESH_TOKEN" ]; then
               FLAGS+=(--site-only)
-              echo "::warning::BUFFER_API_KEY is not set: $DATE goes to the website only."
+              echo "::warning::neither YT_* nor BUFFER_API_KEY is set: $DATE goes to the website only."
             fi
             [ "${{ inputs.publish_now }}" = "true" ] && FLAGS+=(--now)
 
-            if ! python -m anchor publish --drop "build/$DATE" --media-url "$MEDIA" "${FLAGS[@]}"; then
+            if ! python -m anchor publish --drop "build/$DATE" \
+                 --media-url "${MEDIA_URL:-https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE/$FULL169}" \
+                 ${SHORT_URL:+--short-url "$SHORT_URL"} ${REEL_URL:+--reel-url "$REEL_URL"} "${FLAGS[@]}"; then
               FAILED=1
               echo "::error::YouTube publishing failed for $DATE; it is still released on the website."
             fi
             python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
-              --short-url "$MEDIA" --run-url "$RUN_URL"
+              ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"
           done
           python -m anchor suno-sync || echo "::warning::Suno sync failed; keeping the last catalogue"
           python -m anchor check

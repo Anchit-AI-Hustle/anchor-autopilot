@@ -115,7 +115,15 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     exact = {" ".join(t.lower().split()) for t in used_titles}
     recent_moves = set().union(*(words(t) for t in (recent_titles or [])[:MOVE_GAP])) & COMMON if recent_titles else set()
     rejected, checks = [], 0
-    for cand in candidates(theme, r):
+    from .songbook import QUESTION_START, SMALL_LIFE, TITLE_MAX_WORDS
+    def _off_brand(cand: str) -> bool:
+        return bool("?" in cand or QUESTION_START.search(cand) or SMALL_LIFE.search(cand)
+                    or len(re.findall(r"[A-Za-z0-9'!]+", cand)) > TITLE_MAX_WORDS)
+    pool = candidates(theme, r)
+    n_fixed = len(theme.titles)
+    fixed_part, made_part = pool[:n_fixed], pool[n_fixed:]
+    ordered = [c for c in fixed_part if not _off_brand(c)] + [c for c in fixed_part if _off_brand(c)] + made_part
+    for cand in ordered:
         w = words(cand)
         if " ".join(cand.lower().split()) in exact or w & used or w & recent_moves or w & HARD_WORDS:
             continue

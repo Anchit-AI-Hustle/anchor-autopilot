@@ -200,6 +200,8 @@ def schedule_for(post_at: datetime, now: datetime | None = None, lead_minutes: i
 
 def verify_media_url(url: str, expect_min_bytes: int = 100_000, attempts: int = 12, wait_s: int = 15) -> dict:
     """Buffer needs a public, direct, HTTPS video URL. Wait until it serves, return the direct URL."""
+    if not (url or "").startswith("https://"):
+        raise BufferError(f"media URL must be https: {url!r}")
     last = ""
     for attempt in range(1, attempts + 1):
         req = urllib.request.Request(url, method="GET", headers={"Range": "bytes=0-1023",
