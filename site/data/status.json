@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-02",
-    "title": "Crouch And Rise",
-    "finished_at": "2026-12-02T08:05:20Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46821898113",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-02T12:21:40Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46839223804"
   },
   "next_post_at": "2026-12-03T17:30:00Z",
   "streak": 13,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-02T08:05:20Z",
+  "updated_at": "2026-12-02T12:21:40Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
