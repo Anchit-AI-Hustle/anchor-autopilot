@@ -57,6 +57,7 @@ def _post_json(url: str, payload: dict, headers: dict[str, str] | None = None, t
 def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "",
                  audio_url: str = "", video_path: Path | str | None = None,
                  audio_path: Path | str | None = None,
+                 doc_path: Path | str | None = None,
                  env: dict[str, str] | None = None, post=_post_json) -> dict:
     """Send the rendered full song (full MP3 audio + full 16:9 video / Short) to WhatsApp."""
     e = os.environ if env is None else env
@@ -125,15 +126,16 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
     # Free local Mac sender via open-source Baileys (tools/whatsapp-send.mjs) when auth session exists
     auth_dir = Path(e.get("WHATSAPP_AUTH_DIR") or (Path.home() / "anchor-gpu" / "whatsapp-auth"))
     script = Path(__file__).resolve().parent.parent / "tools" / "whatsapp-send.mjs"
-    has_video = bool(video_path and Path(video_path).exists())
-    has_audio = bool(audio_path and Path(audio_path).exists())
-    if (has_video or has_audio) and (auth_dir / "creds.json").exists() and script.exists():
+    has_media = any(p and Path(p).exists() for p in (video_path, audio_path, doc_path))
+    if has_media and (auth_dir / "creds.json").exists() and script.exists():
         import subprocess
         cmd = ["node", str(script), "--caption", caption, "--auth", str(auth_dir)]
-        if has_video:
+        if video_path and Path(video_path).exists():
             cmd += ["--video", str(video_path)]
-        if has_audio:
+        if audio_path and Path(audio_path).exists():
             cmd += ["--audio", str(audio_path)]
+        if doc_path and Path(doc_path).exists():
+            cmd += ["--doc", str(doc_path)]
         if to:
             cmd += ["--to", to]
         try:

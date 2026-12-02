@@ -143,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     wa.add_argument("--video-path", default="")
     wa.add_argument("--audio-url", default="")
     wa.add_argument("--audio-path", default="")
+    wa.add_argument("--doc-path", default="")
     wa.add_argument("--full-url", default="")
     qs = sub.add_parser("queue-stamp", help="carry the released_at stamp of a published queued Suno song into queue/queue.json")
     qs.add_argument("--drops", nargs="*", default=[], help="drop ids that were published in this run")
@@ -432,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
         res = whatsapp.send_preview(
             Path(args.drop), args.video_url, full_url=args.full_url,
             audio_url=args.audio_url, video_path=args.video_path or None,
-            audio_path=args.audio_path or None,
+            audio_path=args.audio_path or None, doc_path=args.doc_path or None,
         )
         print(json.dumps(res))
         return 0

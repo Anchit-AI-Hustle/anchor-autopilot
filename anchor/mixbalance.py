@@ -71,7 +71,7 @@ def _remix(y: np.ndarray, sr: int, cut_db: float) -> np.ndarray:
     return z
 
 
-def balance(src: Path, dst: Path, target: float = 0.84, max_cut_db: float = 6.0) -> dict:
+def balance(src: Path, dst: Path, target: float = 0.82, max_cut_db: float = 3.5) -> dict:
     """Write ``src`` to ``dst`` with the drums sat under the lead and chords; returns what it did.
     A take already at ``target`` is copied as it is. Two passes at most: the second splits the
     first pass's mix again and cuts what is still heard as hits (about 3 min a take on the Mac;
