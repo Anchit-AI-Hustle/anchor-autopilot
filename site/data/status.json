@@ -2,30 +2,30 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2026-12-02-4",
-    "title": "Amber In The Dust",
-    "finished_at": "2026-12-02T21:03:34Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/46918453151",
+    "drop_id": "2026-12-03-4",
+    "title": "Rooftop Oath",
+    "finished_at": "2026-12-03T19:26:44Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/47109473870",
     "error": null
   },
-  "next_post_at": "2026-12-03T17:30:00Z",
+  "next_post_at": "2026-12-04T17:30:00Z",
   "streak": 14,
   "totals": {
-    "drops": 132
+    "drops": 133
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-02T21:03:34Z",
+  "updated_at": "2026-12-03T19:26:44Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 146124,
-    "dit_ms": 6745970,
-    "vae_ms": 688353,
-    "total_s": 7600.6
+    "lm_ms": 211225,
+    "dit_ms": 9143771,
+    "vae_ms": 789403,
+    "total_s": 10169.9
   }
 }
