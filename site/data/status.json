@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-05-2",
-    "title": "Barefoot Congregation",
-    "finished_at": "2026-12-05T12:02:01Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/47480171807",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-05T14:18:58Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/47517679224"
   },
   "next_post_at": "2026-12-06T17:30:00Z",
   "streak": 17,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-05T12:02:01Z",
+  "updated_at": "2026-12-05T14:18:58Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
