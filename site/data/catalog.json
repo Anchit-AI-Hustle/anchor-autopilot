@@ -7,8 +7,79 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-04T11:02:54Z",
+  "updated_at": "2026-12-05T02:03:39Z",
   "drops": [
+    {
+      "id": "2026-12-05-3",
+      "date": "2026-12-05",
+      "title": "Swallowing The Flame",
+      "lane": "psyrap",
+      "lane_name": "Psychedelic Hard Rap",
+      "bpm": 185,
+      "key": "Bb major",
+      "family": "chrome",
+      "family_name": "Chrome",
+      "duration_s": 214,
+      "short_s": 45,
+      "cover": "covers/2026-12-05-3.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-3/ANCHOR-2026-12-05-swallowing-the-flame.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-05-3",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-05-swallowing-the-flame-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-3/ANCHOR-2026-12-05-swallowing-the-flame-short.mp4",
+      "youtube_url": "https://youtu.be/Mcd270hWezY",
+      "buffer_post_id": "Mcd270hWezY",
+      "status": "public",
+      "post_at": "2026-12-05T02:03:23Z",
+      "qc": {
+        "bpm_est": 186.0,
+        "lufs": -14.02,
+        "warnings": [
+          "mended 1 short gap(s) with the bar before",
+          "title word also heard as a variant: swallowing",
+          "key is not clearly audible; kept the requested one"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-04T13:22:10Z",
+      "genre_line": "Psychedelic Hard Rap, Techno Rap, Psychedelic Techno",
+      "style_line": "Psychedelic Hard Rap, Techno Rap, Psychedelic Techno, Hard Techno",
+      "error": null,
+      "accent": "#d7e0ea",
+      "caption": "hard rap over psychedelic hard techno, distorted kick under every verse, bouncing bass, hypnotic acid lines, spiralling synths. Mood: tense, clipped bars over a hypnotic acid line, exploding into a sudden rave drop, the story: someone swallows every insult like fire. Feel: hungry, defiant and trippy, never dark. 185 BPM, hard kick that stays under every verse, the kick on every beat, rolling off-beat bass, crisp off-beat hats and shakers, claps on two and four as the rap's backbeat, a hypnotic sequence that turns once per bar, rap locked to the kick, one short line per half-time bar at 92 BPM, six to eight syllables, a breath after each line. Instruments: pounding kick, rolling hats, snare rolls, distorted rumbling off-beat bass, hypnotic acid line playing a hypnotic acid riff between the rap lines over minor stabs; ping-pong delay chops intro, vocal ad-lib echoes build, granular textures breakdown. Vocals: smoky low female contralto rapper, aggressive rhythmic rap verses, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook; the drops are kick and bass with one shouted chant. Production: Saturated, controlled low end, wide psychedelic motion, rap dry and centred; club master, rap loud and clear over a tight low end, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; filtered kick alone, no sub bass yet, ping-pong delay chops far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, ping-pong delay chops last, a smooth fade out.",
+      "seed": 1190331957,
+      "visual_world": "vhs tape",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 7269.5,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-3/ANCHOR-2026-12-05-swallowing-the-flame-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-3/ANCHOR-2026-12-05-swallowing-the-flame-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nEvery word that they threw\nI kept swallowing the flame\n\n[Verse 1]\nInsult on insult they threw\nlike a match and I caught it\nand swallowed it down with a smile\nBurning the back of my throat\nlike a fever that crawled\nthrough my chest for a mile\n\n[Hook]\nSwallowing the flame\nswallowing the flame\n\n[Drop]\nHold it\n\n[Verse 2]\nThroat like a chimney\nthe furnace door open\nI'm breathing it out\nin a river of light\nThey gave me the poison\nI gave it a rhythm\nand nobody's choking tonight\n\n[Hook]\nNo more swallowing the flame\n\n[Drop]\nHold it\n\n[Outro]\nOpen your mouth\nLet it out\n",
+      "youtube_full_url": "https://youtu.be/Mcd270hWezY",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=7ImmjPqiGU8",
+      "buffer_short_post_id": "6b1370f7a9e9f3efc0f187df",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "swallowing-the-flame",
+      "sound": {
+        "lead": "hypnotic acid line",
+        "bass": "distorted rumbling off-beat bass",
+        "drums": "pounding kick, rolling hats, snare rolls",
+        "melody": "a hypnotic acid riff between the rap lines",
+        "chords": "minor stabs"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
     {
       "id": "2026-12-04-2",
       "date": "2026-12-04",
@@ -28,7 +99,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-04-2/ANCHOR-2026-12-04-unruly-bloom-short.mp4",
       "youtube_url": "https://youtu.be/6GEJgfTjIAY",
       "buffer_post_id": "6GEJgfTjIAY",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-04T11:02:38Z",
       "qc": {
         "bpm_est": 183.4,
@@ -8272,7 +8343,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-04T11:02:56Z",
+    "checked_at": "2026-12-05T02:03:40Z",
     "total": 38,
     "postable": 27,
     "families": 15,
@@ -11271,6 +11342,98 @@
         }
       },
       {
+        "id": "841dc942-0d7f-411c-99c3-61074c820a60",
+        "title": "Backseat Lottery",
+        "duration_s": 212.8,
+        "tags": "Rap, brooding half-time trap bounce, snare-clap backbeat and sharp vocal-chop accents, dark atmospheric textures with crushed vocal distortion, low dark nasal reedy male rap in an unprocessed roomy mix, stacked harmonies on the hooks.",
+        "lyrics": "[Verse 1]\nI found a coin in the laundromat floor\nBent like a moon with a scratch on it\nKept it warm in my palm all day\nLike it knew my name\n\nYou said, pick a lane, pick a plan\nBut I like the spin of a random hand\nSome days are a lock, some days are a flame\nI just lean in\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Verse 2]\nI took the long road to the corner store\nBought two cans and a cheap postcard\nOne said go, one said stay\nI mailed both away\n\nNow the rain on the bus stop roof\nSounds like drums for my reckless truth\nI don't need a map to prove\nI can still arrive\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Bridge]\nNo fixed line\nNo safe bet\nJust my heart\nOn a coin flip\nSay my name\nThrow it high\nI'll catch the fall\nWith open eyes\n\n[Final Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me",
+        "model": "v6",
+        "plays": 6,
+        "upvotes": 0,
+        "created_at": "2026-10-24T10:09:58.007Z",
+        "image": "https://cdn2.suno.ai/image_large_841dc942-0d7f-411c-99c3-61074c820a60.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/841dc942-0d7f-411c-99c3-61074c820a60.m4a",
+        "video_url": "https://cdn1.suno.ai/841dc942-0d7f-411c-99c3-61074c820a60.mp4",
+        "url": "https://suno.com/song/841dc942-0d7f-411c-99c3-61074c820a60",
+        "rating": 4.8,
+        "postable": false,
+        "slot": "full release",
+        "verdict": "nothing in the prompt says hard techno, industrial, rawstyle or warehouse",
+        "factors": [
+          {
+            "name": "Genre fit",
+            "score": 0.6,
+            "max": 4.0,
+            "note": "prompt asks for rap - a different channel"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "3:32 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.1,
+            "max": 1.5,
+            "note": "6 plays and 0 upvotes on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": false,
+            "label": "On the channel's format",
+            "detail": "nothing in the prompt says hard techno, industrial, rawstyle or warehouse"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough to release",
+            "detail": "3:32 against a 1:00 floor - full release"
+          },
+          {
+            "ok": false,
+            "label": "Genre score clears the bar",
+            "detail": "0.6 against a 2.0 floor, pulled down by rap"
+          }
+        ],
+        "summary": "Rated 4.8/10. Not yet: nothing in the prompt says hard techno, industrial, rawstyle or warehouse; 0.6 against a 2.0 floor, pulled down by rap",
+        "similar": [
+          {
+            "id": "8d0906fd-58f5-4c81-8da3-76c683e9146c",
+            "title": "Backseat Lottery",
+            "score": 0.428
+          }
+        ],
+        "group": "8d0906fd-58f5-4c81-8da3-76c683e9146c",
+        "group_size": 2,
+        "group_pick": true,
+        "released_at": "2026-11-12T12:48:56Z",
+        "decision": {
+          "verdict": "released",
+          "reason": "released 2026-11-12"
+        },
+        "post": {
+          "lane": "raptechno",
+          "lane_name": "Hard Rap",
+          "bpm": 165,
+          "youtube_title": "Backseat Lottery | Hard Rap | ANCHOR",
+          "description": "Hard Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
+          "hashtags": "#hardtechno #acidtechno #techno",
+          "style": "motion"
+        }
+      },
+      {
         "id": "8d0906fd-58f5-4c81-8da3-76c683e9146c",
         "title": "Backseat Lottery",
         "duration_s": 165.4,
@@ -11344,105 +11507,13 @@
             "score": 0.428
           }
         ],
-        "group": "841dc942-0d7f-411c-99c3-61074c820a60",
+        "group": "8d0906fd-58f5-4c81-8da3-76c683e9146c",
         "group_size": 2,
-        "group_pick": true,
+        "group_pick": false,
         "idea_posted": true,
         "decision": {
           "verdict": "held",
           "reason": "not on format: nothing in the prompt says hard techno, industrial, rawstyle or warehouse"
-        },
-        "post": {
-          "lane": "raptechno",
-          "lane_name": "Hard Rap",
-          "bpm": 165,
-          "youtube_title": "Backseat Lottery | Hard Rap | ANCHOR",
-          "description": "Hard Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno",
-          "hashtags": "#hardtechno #acidtechno #techno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "841dc942-0d7f-411c-99c3-61074c820a60",
-        "title": "Backseat Lottery",
-        "duration_s": 212.8,
-        "tags": "Rap, brooding half-time trap bounce, snare-clap backbeat and sharp vocal-chop accents, dark atmospheric textures with crushed vocal distortion, low dark nasal reedy male rap in an unprocessed roomy mix, stacked harmonies on the hooks.",
-        "lyrics": "[Verse 1]\nI found a coin in the laundromat floor\nBent like a moon with a scratch on it\nKept it warm in my palm all day\nLike it knew my name\n\nYou said, pick a lane, pick a plan\nBut I like the spin of a random hand\nSome days are a lock, some days are a flame\nI just lean in\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Verse 2]\nI took the long road to the corner store\nBought two cans and a cheap postcard\nOne said go, one said stay\nI mailed both away\n\nNow the rain on the bus stop roof\nSounds like drums for my reckless truth\nI don't need a map to prove\nI can still arrive\n\n[Pre-Chorus]\nIf it lands on red\nI'm all in\nIf it lands on blue\nI grin\nThe world can flip\nI can too\nWatch me roll right through\n\n[Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me\n\n[Bridge]\nNo fixed line\nNo safe bet\nJust my heart\nOn a coin flip\nSay my name\nThrow it high\nI'll catch the fall\nWith open eyes\n\n[Final Chorus]\nBackseat lottery\nBackseat lottery\nI let it choose me\nI let it choose me\n\nBackseat lottery\nBackseat lottery\nWhatever hits next\nThat’s the move for me",
-        "model": "v6",
-        "plays": 5,
-        "upvotes": 0,
-        "created_at": "2026-10-24T10:09:58.007Z",
-        "image": "https://cdn2.suno.ai/image_large_841dc942-0d7f-411c-99c3-61074c820a60.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/841dc942-0d7f-411c-99c3-61074c820a60.m4a",
-        "video_url": "https://cdn1.suno.ai/841dc942-0d7f-411c-99c3-61074c820a60.mp4",
-        "url": "https://suno.com/song/841dc942-0d7f-411c-99c3-61074c820a60",
-        "rating": 4.7,
-        "postable": false,
-        "slot": "full release",
-        "verdict": "nothing in the prompt says hard techno, industrial, rawstyle or warehouse",
-        "factors": [
-          {
-            "name": "Genre fit",
-            "score": 0.6,
-            "max": 4.0,
-            "note": "prompt asks for rap - a different channel"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "3:32 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.1,
-            "max": 1.5,
-            "note": "5 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": false,
-            "label": "On the channel's format",
-            "detail": "nothing in the prompt says hard techno, industrial, rawstyle or warehouse"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough to release",
-            "detail": "3:32 against a 1:00 floor - full release"
-          },
-          {
-            "ok": false,
-            "label": "Genre score clears the bar",
-            "detail": "0.6 against a 2.0 floor, pulled down by rap"
-          }
-        ],
-        "summary": "Rated 4.7/10. Not yet: nothing in the prompt says hard techno, industrial, rawstyle or warehouse; 0.6 against a 2.0 floor, pulled down by rap",
-        "similar": [
-          {
-            "id": "8d0906fd-58f5-4c81-8da3-76c683e9146c",
-            "title": "Backseat Lottery",
-            "score": 0.428
-          }
-        ],
-        "group": "841dc942-0d7f-411c-99c3-61074c820a60",
-        "group_size": 2,
-        "group_pick": false,
-        "released_at": "2026-11-12T12:48:56Z",
-        "decision": {
-          "verdict": "released",
-          "reason": "released 2026-11-12"
         },
         "post": {
           "lane": "raptechno",
