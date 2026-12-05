@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-05T02:03:39Z",
+  "updated_at": "2026-12-05T12:02:01Z",
   "drops": [
     {
       "id": "2026-12-05-3",
@@ -28,7 +28,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-3/ANCHOR-2026-12-05-swallowing-the-flame-short.mp4",
       "youtube_url": "https://youtu.be/Mcd270hWezY",
       "buffer_post_id": "Mcd270hWezY",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-05T02:03:23Z",
       "qc": {
         "bpm_est": 186.0,
@@ -75,6 +75,75 @@
         "bass": "distorted rumbling off-beat bass",
         "drums": "pounding kick, rolling hats, snare rolls",
         "melody": "a hypnotic acid riff between the rap lines",
+        "chords": "minor stabs"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
+    {
+      "id": "2026-12-05-2",
+      "date": "2026-12-05",
+      "title": "Barefoot Congregation",
+      "lane": "psytech",
+      "lane_name": "Psychedelic Hard Techno",
+      "bpm": 190,
+      "key": "C minor",
+      "family": "void",
+      "family_name": "Void",
+      "duration_s": 210,
+      "short_s": 45,
+      "cover": "covers/2026-12-05-2.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-2/ANCHOR-2026-12-05-barefoot-congregation.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-05-2",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-05-barefoot-congregation-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-2/ANCHOR-2026-12-05-barefoot-congregation-short.mp4",
+      "youtube_url": "https://youtu.be/Aa2egVfYyFg",
+      "buffer_post_id": "Aa2egVfYyFg",
+      "status": "public",
+      "post_at": "2026-12-05T12:01:41Z",
+      "qc": {
+        "bpm_est": 190.0,
+        "lufs": -14.25,
+        "warnings": [
+          "key is not clearly audible; kept the requested one"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-05T09:46:02Z",
+      "genre_line": "Psychedelic Hard Techno, Psychedelic Techno, Hard Techno",
+      "style_line": "Psychedelic Hard Techno, Hard Techno, Psychedelic Techno, Rave Techno",
+      "error": null,
+      "accent": "#f2f2f2",
+      "caption": "psychedelic hard techno, distorted kick, bouncing off-beat bass, phased acid sequences, trippy delays, industrial stabs, short chanted hook. Hard techno and psychedelic techno. Mood: tense and rolling, melting into a psychedelic hands-up drop, landing on one stab, the story: a first timer asks an old regular why everyone is barefoot at dawn. Feel: hard, trippy and euphoric, fast and colourful, never dark. 187 BPM, heavy distorted kick with a rumbling tail, the kick on every beat, rolling off-beat bass, crisp off-beat hats and shakers, claps on two and four, tribal toms, a hypnotic sequence that turns once per bar, hard industrial stabs answer in the breakdown and join the last drop. Instruments: hard kick with rumble, crisp off-beat hats, tribal toms, rolling off-beat bass in eighths, acid arpeggio lead playing a phased eighth-note triplet sequence that morphs over minor stabs; swirling 303 acid lines intro, bubbling arpeggios build, hard industrial stabs breakdown. Vocals: female voice, natural English, every word clear, a chanted hook, drops instrumental. Production: Loud and wide, distorted kick dry and up front, sequences swirling around a centred rolling bass; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; filtered kick alone, no sub bass yet, swirling 303 acid lines far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, swirling 303 acid lines last, a smooth fade out. Special moment: a big riser, then everything slams back.",
+      "seed": 1392484345,
+      "visual_world": "pop art",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 7155.2,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-2/ANCHOR-2026-12-05-barefoot-congregation-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-05-2/ANCHOR-2026-12-05-barefoot-congregation-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\n\n[Verse]\nYou say\n\"Why is everyone barefoot\nin the cold wet grass?\"\n\n[Build-Up]\nBarefoot congregation, in the mud and in the dew\nBarefoot congregation, we don't need anything more\n\n[Drop]\nFeel it\n\n[Breakdown]\nShoes by the tree\nMud to the knee\nSun on the neck\nHere, finally\nNo one in front\nEveryone free\n\n[Build-Up]\nBarefoot congregation, and you're standing in it too\nBarefoot congregation, you're not a stranger anymore\n\n[Drop]\nFeel it\n\n[Outro]\nAnd you say\n",
+      "youtube_full_url": "https://youtu.be/Aa2egVfYyFg",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=3-XzdeVtZ4w",
+      "buffer_short_post_id": "6b13fd34f3705dcc30d9f304",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "barefoot-congregation",
+      "sound": {
+        "lead": "acid arpeggio lead",
+        "bass": "rolling off-beat bass in eighths",
+        "drums": "hard kick with rumble, crisp off-beat hats, tribal toms",
+        "melody": "a phased eighth-note triplet sequence that morphs",
         "chords": "minor stabs"
       },
       "instagram_status": "not connected",
@@ -8343,7 +8412,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-05T02:03:40Z",
+    "checked_at": "2026-12-05T12:02:03Z",
     "total": 38,
     "postable": 27,
     "families": 15,
