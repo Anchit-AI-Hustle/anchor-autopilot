@@ -63,7 +63,7 @@
     $("#run").innerHTML = `Last run <b class="${cls}">${esc(r.result || "unknown")}</b>` +
       (r.drop_id ? ` · ${esc(r.drop_id)} ${esc(r.title || "")}` : "") + ` · ${esc(when)}` +
       (r.run_url ? ` · <a href="${esc(r.run_url)}" rel="noopener" target="_blank">log ↗</a>` : "") +
-      ` &nbsp;·&nbsp; Next slot <b>${esc(next)}</b>` + (r.error && r.result === "failed" ? ` · <span class="bad">${esc(r.error)}</span>` : "");
+      ` &nbsp;·&nbsp; Next slot <b>${esc(next)}</b>` + (r.error && ["failed", "cancelled"].includes(r.result) ? ` · <span class="${cls}">${esc(r.error)}</span>` : "");
   };
 
   const drawStats = (entries) => {

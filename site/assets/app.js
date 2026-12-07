@@ -578,10 +578,13 @@
     } else if (last.result === "failed") {
       cls = "bad";
       text = `Last run failed at ${last.stage || "unknown stage"}`;
+    } else if (last.result === "cancelled") {
+      text = `Last run cancelled at ${last.stage || "unknown stage"}`;
     }
     health.className = "health " + cls;
     $("health-text").textContent = text;
-    $("s-last").textContent = last.finished_at ? `${last.result === "failed" ? "Failed" : "OK"} · ${ago(last.finished_at)}` : "-";
+    const label = last.result === "failed" ? "Failed" : last.result === "cancelled" ? "Cancelled" : "OK";
+    $("s-last").textContent = last.finished_at ? `${label} · ${ago(last.finished_at)}` : "-";
     $("s-streak").textContent = s.streak ? `${s.streak} day${s.streak > 1 ? "s" : ""}` : "-";
     $("s-total").textContent = s.totals ? String(s.totals.drops) : String((state.catalog.drops || []).length);
     const eng = s.engine || {};

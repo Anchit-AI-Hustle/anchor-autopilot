@@ -56,6 +56,11 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--error", required=True)
     f.add_argument("--run-url", default=None)
 
+    outcome = sub.add_parser("report-run", help="record an interrupted daily workflow stage")
+    for stage in ("plan", "make", "pages", "publish"):
+        outcome.add_argument(f"--{stage}", default="")
+    outcome.add_argument("--run-url", required=True)
+
     ss = sub.add_parser("suno-sync", help="read a public Suno profile, rate every song, publish it to the site")
     ss.add_argument("--handle", default=None)
 
@@ -357,6 +362,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{r['verdict']:9} {str(r['title'])[:30]:30} {r.get('duration_s') or 0:5.0f}s r{r.get('rating')}  {r['reason']}")
     elif args.cmd == "fail":
         pipeline.fail(args.stage, args.error, args.run_url)
+    elif args.cmd == "report-run":
+        stages = [(stage, getattr(args, stage)) for stage in ("plan", "make", "pages", "publish")]
+        pipeline.report_run_outcome(stages, args.run_url)
     elif args.cmd == "check":
         return check(profile)
     elif args.cmd == "ledger":
@@ -483,7 +491,7 @@ def check(profile) -> int:
         if d.get("cover") and not cover.exists():
             problems.append(f"drop {d.get('id')}: cover file {d['cover']} missing")
     status = read_json(STATUS_PATH, {}) or {}
-    if status and "last_run" in status and status["last_run"].get("result") not in ("ok", "failed", "dry-run", "pending"):
+    if status and "last_run" in status and status["last_run"].get("result") not in ("ok", "failed", "cancelled", "dry-run", "pending"):
         problems.append("status.last_run.result invalid")
     book = ledger.load(LEDGER_PATH)
     problems.extend(ledger.problems(book))
