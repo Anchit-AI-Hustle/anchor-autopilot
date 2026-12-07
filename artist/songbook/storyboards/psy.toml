@@ -1954,3 +1954,255 @@ prompt = "Empty open palms catching bright golden sunrise warmth against tall gr
 part = "Outro"
 hook = false
 prompt = "Wide shot of a light-footed silhouette seen from behind striding effortlessly out of the sunlit clearing onto an open hillside trail, empty hands swinging freely in golden morning air, whip pan, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "room-in-the-ribcage"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Close on two fingers resting lightly on a dancer's ribcage through a dark cotton top, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Slow tracking shot behind two dancers as one gestures toward the lit exit, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Static medium shot of a stripe of white light passing above a friend's cheek through haze, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Push in on a dancer rolling her shoulders down as the pulsing lights briefly soften, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Close on a visibly shaking open hand held at chest height near a steady shoulder, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Low tracking across shoes tapping in unison while the white light widens through the smoke, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Overhead shot of a stranger stepping half a pace back to open a space in the crowd, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Slow orbit past two dancers offering the same space to a third person in blue light, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Floor-level close on a white reflection traveling down two trouser cuffs and crossing their shoes, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 3"
+hook = false
+prompt = "Static shot of a dancer holding the doorway for a new arrival before reaching back for her friend, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Slow push toward two open hands meeting at the center of a crowded dance floor, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Close on the same fingers returning to her ribs while her feet keep moving, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "follow-the-current"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Long lens at water level as a swimmer's head appears in a thin band of daylight, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Drifting close of fingers parting where a river folds silver over a swimmer's shoulder, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Wide shot downstream past a line of shadowed rocks as a swimmer turns to listen, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Slow track beside a swimmer whose face appears and disappears behind low moving ripples, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Long lens across the river bend revealing the answering swimmer half obscured by reflected sun, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High overhead shot following the river as the current pulls around a curved gravel bank, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Underwater profile of a swimmer turning sideways to let the current carry their body, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Close on a wet hand reaching from a flat rock to meet another hand above the water, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Underwater close on two bare heels finding purchase against a mossy flat stone, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Static two shot as both swimmers lift their heads and speak across a small stretch of water, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Slow tracking shot from the bank as the pair come up for air facing each other, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Wide shot with both swimmers small in frame, the river glowing where their paths join, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "take-back-the-floor"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Slow push past motionless speaker cones toward the reflections of dancers waiting in them, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low close on a boot heel striking a warped floorboard under a narrow blue beam, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Side tracking shot of three people falling into step as their silhouettes cross the room, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Tight crop on hands finding an offbeat clap between shoulders in deep amber backlight, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Overhead wide of a room stamping in unison around a central circle of floorboards, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast handheld track parallel to the stomp as dust lifts between shoes in the light, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Floor-level track along the strip of gold leaking under an open door toward moving toes, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Slow orbit around the line of dancers turning as it grows across the floor, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Wide locked shot as dim ceiling lights return, revealing a floor already in motion, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "Cut between a heel and an open palm as a row of dancers marks the same pulse, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Tracking shot backwards through the doorway as the dancers bring their rhythm out with them, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Return to the still speaker cones, with a heel still moving in the reflection, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "leave-the-silt"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Locked water-level close of muddy ankles at the edge of a reed-lined bank, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Slow push past a bent reed held aside by one hand as another person steps out, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Underwater close of a heel clearing the mud and sending a small gold cloud upstream, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Low camera drifts alongside the swimmer while the golden trail settles in their wake, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Static view below the surface of particles sinking, with two bodies drifting softly out of frame, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide overhead above a pale blue pool with thin sediment slowly curling away from the bank, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Surface-level shot of a ripple bending a row of reflected branches into long arcs, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Slow orbit around a swimmer turning their face toward the sky as the surface smooths, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 2"
+hook = false
+prompt = "Underwater tracking shot through a gentle wake from the feet of the swimmer ahead, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Bridge"
+hook = false
+prompt = "High angle following a silver ring spreading around a body in the open water, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Underwater wide of the bright clear riverbed opening below the swimmer's outstretched arms, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Locked close of a muddy footprint softening and filling with clear water at the bank, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"

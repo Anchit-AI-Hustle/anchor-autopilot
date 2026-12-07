@@ -1973,3 +1973,236 @@ Light heels
 Spin faster
 Shed the weight
 """
+
+[[songs]]
+id = "room-in-the-ribcage"
+title = "Room In The Ribcage"
+form = "confession"
+groups = ["psy"]
+model = "B"
+family = "awakening"
+voice = "breathy low female alto, small close verses and a clear sung hook that opens up at the drop"
+about = "a dancer mistakes a tight chest for fear, then finds enough space in each breath to stay with the crowd"
+lyrics = """
+[Intro]
+Two fingers on my ribs
+
+[Verse 1]
+You put your palm up, asking if I want the door
+My mouth says give me time, my shoes stay on the floor
+A blade of white goes through the smoke above your face
+I count the kick and let my shoulders drop in place
+You catch my eye and let the question leave your face
+A little circle opens where we used to stand
+I pull my sleeve up, feel the cold against my skin
+I turn to face the room and let the sound come in
+
+[Chorus]
+Room in the ribcage
+One breath and I can stay
+Room in the ribcage
+I let you see me shake
+
+[Drop]
+
+[Verse 2]
+The stranger at my elbow leaves a little space
+I take it and I give the next one just the same
+The light runs down our sleeves and lands across our feet
+I stop trying to hide the tremor from the beat
+I feel my weight go from my toes back to my heels
+You move beside me so I know the space is real
+The next low note goes through my ribs and down my spine
+I reach for you before I have to ask for time
+
+[Bridge]
+You wait beside me
+I raise my head
+And all that air
+Goes where it needs to
+
+[Verse 3]
+I take the door at last and feel the cold across my face
+The kick is still a little tremor under all the cars
+You stand just far enough away to let me test my feet
+I count my breaths and watch the people coming in from dark
+One stops beside us, asks if there is somewhere they can stand
+I point inside and say there is a room beyond the light
+I hold the door and let them through, then take your hand again
+I came out here to breathe and now I'm going back to dance
+
+[Final Chorus]
+Room in the ribcage
+Now I can breathe and dance
+Room in the ribcage
+Take both of my hands
+
+[Outro]
+Two fingers on my ribs
+I feel the floor come back
+You count me in with a tap on the palm
+"""
+
+[[songs]]
+id = "follow-the-current"
+title = "Follow The Current"
+form = "dialogue"
+groups = ["psy"]
+model = "A"
+family = "devotion"
+voice = "two close human voices, a low warm tenor answering a brighter alto over a liquid acid line"
+about = "two swimmers use a call and response to find each other through the glare at the surface"
+lyrics = """
+[Intro]
+Call when you surface
+
+[Verse 1]
+Your hand slips out where the water folds silver over your shoulder
+I lose the green of your eyes as the river runs colder
+A flash from the surface is all I can see
+Then your voice comes clear from a little downstream
+There's a branch where the river bends, carving a line in the surface we keep crossing
+I can see where the shallows turn cobalt, where silt drops away with the light
+I lift up one elbow to balance and hear you say keep on your left side
+I follow the sound when your face disappears under silver and white
+
+[Chorus]
+Follow the current
+I'm right past the bend
+Follow the current
+I'll call out again
+
+[Drop]
+
+[Verse 2]
+I hear you now and I turn so the river can carry my weight
+You reach back once from the bank and my fingers find where to wait
+The water goes clear and our heels find the stone
+I listen for you in the rush and you answer in tone
+The water runs quick round the stone but the grip of your fingers is evenly paced
+I can hear little rocks rolling under the rush while I move to the place that you point
+There's a shelf just below where the foam breaks, I set both my feet on the shale
+We stand with the pull at our backs and I finally hear the whole breath that you take
+
+[Bridge]
+I hear you
+Wait there
+I see you
+I'm here
+
+[Final Chorus]
+Follow the current
+We come up for air
+Follow the current
+Your hand is still there
+
+[Outro]
+Call when you surface
+I know where you are
+"""
+
+[[songs]]
+id = "take-back-the-floor"
+title = "Take Back The Floor"
+form = "revolt"
+groups = ["psy"]
+model = "A"
+family = "defiance"
+voice = "smoky contralto with clipped internal rhymes in the verses and a group answer on the hook"
+about = "the lights cut and the room keeps dancing, building its own beat from heels and hands"
+lyrics = """
+[Intro]
+The speakers go quiet
+
+[Verse 1]
+Your heel hits the boards and the sound comes back through the wall
+You do it again and a stranger comes in on the fall
+My palms catch the offbeat, your shoulders are close to mine
+A row at the back brings it round and the room stays in time
+The empty tin rail catches taps from the fingers that couldn't reach down to the ground
+I can hear the boards answer a heel from the far side a half of a heartbeat behind
+The man by the door puts his heel on the sill and the echo rolls into the street
+You rock on the ball of your foot till the people behind you can follow your lead
+
+[Chorus]
+Take back the floor
+Give me four, give me four
+Take back the floor
+I hear you, give me more
+
+[Drop]
+
+[Verse 2]
+The light from the door draws a strip of gold under our toes
+The line starts to turn and the whole room goes where it goes
+When power comes back, we are louder than we were before
+You hold up your hand and the kick finds its way to the floor
+The bass comes back slowly enough that I hear where your handclap still sits in the space
+A circle turns under the lights and we leave room for people to come through the side
+The sound from our feet carries on even when the fader comes back to its place
+You look down at the boards when the room falls quiet, and stamp with me one more time
+
+[Bridge]
+Heel, palm
+Heel, palm
+Leave it open
+Bring it in
+
+[Final Chorus]
+Take back the floor
+We found the pulse in the boards
+Take back the floor
+Keep that beat through the door
+
+[Outro]
+The speakers go quiet
+And your heel hits again
+"""
+
+[[songs]]
+id = "leave-the-silt"
+title = "Leave The Silt"
+form = "vibe"
+groups = ["psy"]
+model = "A"
+family = "escape"
+voice = "close dry tenor, lightly sung lines with a little air at the ends, spacious hook in chest voice"
+about = "a dancer steps off a muddy bank into clear water and feels the drag lift away"
+lyrics = """
+[Intro]
+Mud up to my ankles
+
+[Verse 1]
+You hold the reed back while I find the stone
+The bank pulls once and then it lets me go
+My heel sends gold into the quiet blue
+I watch it settle while I drift to you
+
+[Chorus]
+Leave the silt
+Leave the silt
+Let the soft sand slip away
+
+[Drop]
+
+[Verse 2]
+A ripple bends the branches on the top
+I turn my face up and the pulling stops
+You make a wake and I can feel it move
+I let the water set the pace with you
+
+[Bridge]
+One slow turn
+A silver ring
+Open water
+Let me in
+
+[Final Chorus]
+Leave the silt
+Leave the silt
+I can see the riverbed
+
+[Outro]
+Mud up to my ankles
+A print the water fills
+"""

@@ -135,7 +135,7 @@ jobs:
             TODAY="$(date -u +%F)"
             SINCE="$(date -u -d '20 hours ago' +%FT%TZ)"
             for RID in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=completed&per_page=30" \
-                -q ".workflow_runs[] | select(.created_at > \"$SINCE\" and (.conclusion == \"success\" or .conclusion == \"failure\")) | .id"); do
+                -q ".workflow_runs[] | select(.created_at > \"$SINCE\" and (.conclusion == \"success\" or .conclusion == \"failure\" or .conclusion == \"cancelled\")) | .id"); do
               MADE="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/artifacts" -q '.artifacts[] | select(.expired | not) | .name' \
                 | sed -n "s/^drop-\($TODAY\(-[0-9]\)\{0,1\}\)$/\1/p" | sort -u)"
               WANT=""
@@ -574,8 +574,8 @@ jobs:
           print(f"- Cover: {m['art']['source']}")
           EOF
 
-      - name: Send full song video & audio to WhatsApp from Mac (when linked in ~/anchor-gpu/whatsapp-auth)
-        if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac'
+      - name: Send the full video and Short for WhatsApp review from the linked Mac
+        if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac' && inputs.dry_run != true
         continue-on-error: true
         env:
           DATE: ${{ steps.day.outputs.date }}
@@ -584,10 +584,12 @@ jobs:
           [ -f "$HOME/anchor-gpu/whatsapp-auth/creds.json" ] || exit 0
           f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'].get(sys.argv[1], ''))" "$1"; }
           SHORT="$(f short)"; MP3="$(f mp3)"; FULL169="$(f full_169)"
-          python -m anchor whatsapp-preview --drop "build/$DATE" \
-            ${SHORT:+--video-path "build/$DATE/$SHORT"} \
+          test -n "$SHORT" && test -f "build/$DATE/$SHORT"
+          test -n "$FULL169" && test -f "build/$DATE/$FULL169"
+          python -m anchor whatsapp-preview --drop "build/$DATE" --require-delivery \
+            --video-path "build/$DATE/$SHORT" \
             ${MP3:+--audio-path "build/$DATE/$MP3"} \
-            ${FULL169:+--doc-path "build/$DATE/$FULL169"}
+            --doc-path "build/$DATE/$FULL169" && touch "build/$DATE/whatsapp_submitted"
 
       - name: Carry the queue stamp out of this job
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true'
@@ -644,6 +646,7 @@ jobs:
             build/${{ steps.day.outputs.date }}/poster.jpg
             build/${{ steps.day.outputs.date }}/title.txt
             build/${{ steps.day.outputs.date }}/release_pending
+            build/${{ steps.day.outputs.date }}/whatsapp_submitted
 
   pages:
     needs: [plan, make]
@@ -774,7 +777,7 @@ jobs:
           for d in dl/drop-*; do mv "$d" "build/${d#dl/drop-}"; done
           ls build
 
-      - name: Send full song preview to WhatsApp (when WHATSAPP_* secrets are set)
+      - name: Send WhatsApp review when the Mac did not submit it
         continue-on-error: true
         env:
           WHATSAPP_TOKEN: ${{ secrets.WHATSAPP_TOKEN }}
@@ -782,17 +785,20 @@ jobs:
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
           WHATSAPP_WEBHOOK_URL: ${{ secrets.WHATSAPP_WEBHOOK_URL }}
         run: |
+          REVIEW_FAILED=0
           for DATE in $MADE; do
-            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'].get(sys.argv[1], ''))" "$1"; }
+            [ ! -f "build/$DATE/whatsapp_submitted" ] || continue
+            [ "$(python -m anchor has-drop --date "$DATE")" != "yes" ] || continue
+            f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
             SHORT="$(f short)"; FULL169="$(f full_169)"; MP3="$(f mp3)"
             REL="https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE"
-            SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
-            FULL_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
-            python -m anchor whatsapp-preview --drop "build/$DATE" \
-              --video-url "${SHORT_URL:-$REL/$SHORT}" \
-              --full-url "${FULL_URL:-$REL/$FULL169}" \
-              ${MP3:+--audio-url "$REL/$MP3"}
+            if ! python -m anchor whatsapp-preview --drop "build/$DATE" --require-delivery \
+              --video-url "$REL/$SHORT" --full-url "$REL/$FULL169" --audio-url "$REL/$MP3"; then
+              echo "::warning::$DATE: WhatsApp review could not be submitted."
+              REVIEW_FAILED=1
+            fi
           done
+          exit "$REVIEW_FAILED"
 
       - name: Refresh earlier posts (YouTube status and links)
         env:
@@ -839,11 +845,7 @@ jobs:
             fi
             f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
             FULL169="$(f full_169)"; SHORT="$(f short)"; FULL916="$(f full_916)"
-            FLAGS=()
-            if [ -z "$BUFFER_API_KEY" ] && [ -z "$YT_REFRESH_TOKEN" ]; then
-              FLAGS+=(--site-only)
-              echo "::warning::neither YT_* nor BUFFER_API_KEY is set: releasing on the website only."
-            fi
+            FLAGS=(--require-youtube)
             [ "${{ inputs.publish_now }}" = "true" ] && FLAGS+=(--now)
             MEDIA_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
             SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
@@ -851,7 +853,7 @@ jobs:
             if ! python -m anchor publish --drop "build/$DATE" --media-url "${MEDIA_URL:-https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE/$FULL169}" \
                  ${SHORT_URL:+--short-url "$SHORT_URL"} ${REEL_URL:+--reel-url "$REEL_URL"} "${FLAGS[@]}"; then
               echo "PUBLISH_FAILED=1" >> "$GITHUB_ENV"
-              echo "::error::$DATE: publishing failed on at least one platform; see publish.json in the drop artifact."
+              echo "::error::$DATE: publishing failed on at least one platform; see the release log and ledger."
             fi
             python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
               ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"

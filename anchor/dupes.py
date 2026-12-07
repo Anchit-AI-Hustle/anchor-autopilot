@@ -174,13 +174,12 @@ def audit(videos: list[dict], catalog: dict, uploads: dict, channel: dict, dupes
 
 
 def is_reupload(title: str, videos: list[dict], channel: dict | None = None, dupes: dict | None = None,
-                replaces: list[str] | tuple[str, ...] = (), catalog: dict | None = None) -> str | None:
-    """The id of a public full video of the same music already on the channel (None when the
-    song has none, or when that video is one this upload declares it replaces)."""
+                replaces: list[str] | tuple[str, ...] = (), catalog: dict | None = None, *, short: bool = False) -> str | None:
+    """Find a public upload of the requested format for the same song, excluding replacements."""
     merge = merges(channel or {}, dupes or {}, catalog)
     song = song_of(title, merge)
     for v in videos:
-        if (v.get("privacy") == "public" and not is_short(v) and v["id"] not in set(replaces)
+        if (v.get("privacy") == "public" and is_short(v) == short and v["id"] not in set(replaces)
                 and song_of(v["title"], merge) == song):
             return v["id"]
     return None

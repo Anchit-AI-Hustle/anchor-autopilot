@@ -1,6 +1,6 @@
 """Send a rendered song video preview to WhatsApp for testing before or alongside publishing.
 
-Supports two zero-dependency delivery modes (configured via environment variables / GitHub secrets):
+Supports Cloud API, webhook and linked Mac delivery:
   1. Official Meta WhatsApp Cloud API:
        WHATSAPP_TOKEN            - Meta Graph API bearer token
        WHATSAPP_PHONE_NUMBER_ID  - WhatsApp Business phone number ID
@@ -23,23 +23,24 @@ from .util import log
 GRAPH_VERSION = "v21.0"
 
 
-def build_caption(meta: dict, full_url: str = "") -> str:
-    """Compact WhatsApp test caption with title, lane, BPM, QC status, and full-video link."""
+def build_caption(meta: dict, full_url: str = "", short_url: str = "", audio_url: str = "") -> str:
+    """Build review copy with clearly labeled media."""
     brief = meta.get("brief") or {}
     title = brief.get("title") or meta.get("title") or "Untitled"
     lane = brief.get("lane_name") or brief.get("lane") or ""
     bpm = brief.get("bpm") or ""
     drop_id = brief.get("id") or ""
     idea = (brief.get("theme_idea") or brief.get("theme_line") or "").strip()
-    lines = [f"ANCHOR test preview: {title}"]
+    lines = [f"ANCHOR release review: {title}"]
     meta_bits = [x for x in (drop_id, lane, f"{bpm} BPM" if bpm else "") if x]
     if meta_bits:
         lines.append(" · ".join(meta_bits))
+    for label, url in (("Full video (16:9)", full_url), ("Short (9:16)", short_url), ("Full audio", audio_url)):
+        if url:
+            lines.append(f"{label}: {url}")
     if idea:
         lines.append(idea[:240])
-    if full_url:
-        lines.append(f"Full 16:9 video: {full_url}")
-    return "\n".join(lines)[:1024]
+    return "\n".join(lines)
 
 
 def _post_json(url: str, payload: dict, headers: dict[str, str] | None = None, timeout: int = 20) -> dict:
@@ -63,7 +64,7 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
     e = os.environ if env is None else env
     meta_path = Path(drop_dir) / "meta.json"
     meta = json.loads(meta_path.read_text()) if meta_path.exists() else {}
-    caption = build_caption(meta, full_url=full_url)
+    caption = build_caption(meta, full_url, video_url, audio_url)
     brief = meta.get("brief") or {}
 
     token = (e.get("WHATSAPP_TOKEN") or "").strip()
@@ -73,29 +74,23 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
 
     if token and phone_id and to:
         url = f"https://graph.facebook.com/{GRAPH_VERSION}/{phone_id}/messages"
-        # Cloud API caps video at 16 MB; send full MP3 audio (~8 MB) when available so the entire song plays, plus caption with full 16:9 link
-        if audio_url:
-            payload = {
-                "messaging_product": "whatsapp",
-                "recipient_type": "individual",
-                "to": to,
-                "type": "audio",
-                "audio": {"link": audio_url},
-            }
-        else:
-            payload = {
-                "messaging_product": "whatsapp",
-                "recipient_type": "individual",
-                "to": to,
-                "type": "video",
-                "video": {"link": full_url or video_url, "caption": caption},
-            }
+        # Full videos can exceed the media size cap. Give the review both video links
+        # and keep the playable audio attachment when a master is available.
+        if not (full_url or video_url):
+            return {"status": "error", "via": "cloud_api", "error": "missing video URLs"}
+        payload = {"messaging_product": "whatsapp", "recipient_type": "individual", "to": to,
+                   "type": "text", "text": {"body": caption}}
         try:
-            res = post(url, payload, {"Authorization": f"Bearer {token}"})
-            if audio_url and caption:
-                post(url, {"messaging_product": "whatsapp", "recipient_type": "individual",
-                           "to": to, "type": "text", "text": {"body": caption}},
-                     {"Authorization": f"Bearer {token}"})
+            headers = {"Authorization": f"Bearer {token}"}
+            if audio_url:
+                audio = {**payload, "type": "audio", "audio": {"link": audio_url}}
+                del audio["text"]
+                audio_response = post(url, audio, headers)
+                if not (audio_response.get("messages") or [{}])[0].get("id"):
+                    raise RuntimeError("Cloud API returned no WhatsApp audio message ID")
+            res = post(url, payload, headers)
+            if not (res.get("messages") or [{}])[0].get("id"):
+                raise RuntimeError("Cloud API returned no WhatsApp review message ID")
             log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via Cloud API")
             return {"status": "sent", "via": "cloud_api", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
@@ -117,6 +112,8 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
         }
         try:
             res = post(webhook, payload, {})
+            if res.get("error") or res.get("success") is False or res.get("status") in ("error", "failed"):
+                raise RuntimeError("webhook reported a delivery failure")
             log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via webhook")
             return {"status": "sent", "via": "webhook", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
@@ -141,7 +138,7 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
         try:
             proc = subprocess.run(
                 cmd,
-                capture_output=True, text=True, timeout=180, check=True,
+                capture_output=True, text=True, timeout=180, check=True, env=e,
             )
             log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via Baileys")
             return {"status": "sent", "via": "baileys_local", "stdout": proc.stdout.strip()[:200]}

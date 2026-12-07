@@ -7,7 +7,7 @@ import time
 from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import catalog, craft, gapfill, ledger, lyriccheck, lyrics, originality, songgate
+from . import catalog, craft, gapfill, ledger, lyriccheck, lyrics, originality, quota, songgate
 from .art import make_cover, og_card
 from .audio import (same_octave, analyze, arc, beat_phase, best_window, cut, decode, encode_flac, encode_mp3,
                     estimate_key, master, quality_gate)
@@ -911,7 +911,7 @@ NEEDS_YT_NOTE = ("Buffer publishes YouTube Shorts only; full-length videos go up
 
 def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool = False,
             now: bool = False, site_only: bool = False, reel_url: str | None = None,
-            short_url: str | None = None) -> dict:
+            short_url: str | None = None, require_youtube: bool = False) -> dict:
     """Every day, three posts from one record: the full 16:9 track to YouTube as a song
     video, the strongest 45 s to YouTube as a Short (the preview), and the 9:16 full track
     to Instagram as a Reel.
@@ -939,7 +939,7 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
                      due_at=due, ai_generated=bool(yt["ai_generated"]))
     result = {"dry_run": dry_run, "site_only": site_only, "created_at": iso(utcnow()), "youtube": None,
               "youtube_short": None, "instagram": None}
-    if dry_run or site_only:
+    if dry_run or (site_only and not require_youtube):
         result["payload"] = {"youtube": build_post_input("NOT_SENT", **yt_common),
                              "youtube_short": build_post_input("NOT_SENT", **{**short_common, "video_url": short_url or "https://not-sent"}),
                              "instagram": build_reel_input("NOT_SENT", **{**ig_common, "video_url": reel_url or "https://not-sent"})}
@@ -953,6 +953,19 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
     buf = Buffer(key) if key else None
     errors = []
     ch = None
+    if require_youtube:
+        result["require_youtube"] = True
+        for earlier in (catalog.load(CATALOG_PATH, profile).get("drops") or []):
+            if earlier.get("id") != brief.get("id") or earlier.get("seed") != brief.get("seed"):
+                continue
+            delivery = earlier.get("youtube_delivery") or {}
+            for role, status_field in (("youtube", "status"), ("youtube_short", "short_status")):
+                post = delivery.get(role) or {}
+                if post.get("post_id") and not post.get("error") and earlier.get(status_field) not in ("error", "failed", "removed"):
+                    result[role] = post
+            if earlier.get("instagram_status") == "sent" and earlier.get("instagram_url"):
+                result["instagram"] = {"status": "sent", "external_link": earlier["instagram_url"]}
+            break
     if youtube_configured():
         # the channel's own credentials: upload from disk, with tags, thumbnail, playlist and
         # a scheduled publish time; the Short then links the full track by id
@@ -974,31 +987,39 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
         # Buffer publishes YouTube Shorts only (support.buffer.com, checked 2026-09-27): a
         # full-length video sent through it never reaches the channel. The full video waits for
         # the channel's own credentials; it is on the site and in the release meanwhile.
-        result["youtube"] = {"status": NEEDS_YT, "error": None, "via": None, "note": NEEDS_YT_NOTE}
-        log(f"publish: full video not sent: {NEEDS_YT_NOTE}")
-        if not short_url:
-            errors.append("youtube short: no Short to send, and Buffer can post nothing else to YouTube")
-            result["youtube_short"] = {"error": errors[-1]}
-        else:
-            try:
-                media = verify_media_url(short_url, expect_min_bytes=int(meta["video"]["size_bytes"] * 0.9))
-                short_common["video_url"] = media["url"]
-                ch = ch or buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
-                post = buf.create_short(ch["id"], **short_common)
-                result["youtube_short"] = {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
-                                           "external_link": post.get("externalLink"),
-                                           "channel": {"id": ch["id"], "name": ch.get("name")}, "media": media, "via": "buffer"}
-                log(f"publish: YouTube Short {post['id']} {post.get('status')} due {post.get('dueAt')}")
-            except BufferError as exc:
-                errors.append(f"youtube short: {exc}")
-                result["youtube_short"] = {"error": str(exc)[:500]}
+        if not result["youtube"]:
+            result["youtube"] = {"status": NEEDS_YT, "error": None, "via": None, "note": NEEDS_YT_NOTE}
+            log(f"publish: full video not sent: {NEEDS_YT_NOTE}")
+        if not result["youtube_short"]:
+            if not short_url:
+                errors.append("youtube short: no Short to send, and Buffer can post nothing else to YouTube")
+                result["youtube_short"] = {"error": errors[-1]}
+            else:
+                try:
+                    media = verify_media_url(short_url, expect_min_bytes=int(meta["video"]["size_bytes"] * 0.9))
+                    short_common["video_url"] = media["url"]
+                    ch = ch or buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
+                    post = buf.create_short(ch["id"], **short_common)
+                    result["youtube_short"] = {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
+                                               "external_link": post.get("externalLink"),
+                                               "channel": {"id": ch["id"], "name": ch.get("name")}, "media": media, "via": "buffer"}
+                    log(f"publish: YouTube Short {post['id']} {post.get('status')} due {post.get('dueAt')}")
+                except BufferError as exc:
+                    errors.append(f"youtube short: {exc}")
+                    result["youtube_short"] = {"error": str(exc)[:500]}
     else:
         errors.append("youtube: neither YT_* credentials nor BUFFER_API_KEY are set")
-        result["youtube"] = {"error": errors[-1]}
-    if reel_url and not buf:
+        if not result["youtube"]:
+            result["youtube"] = {"error": errors[-1]}
+    if require_youtube:
+        for role, label in (("youtube", "full video"), ("youtube_short", "Short")):
+            post = result[role] or {}
+            if not post.get("post_id") or post.get("error") or post.get("status") in ("error", "failed", "removed"):
+                errors.append(f"YouTube {label}: no successful upload or accepted scheduled post")
+    if reel_url and not result["instagram"] and not buf:
         result["instagram"] = {"status": "not connected", "error": None}
         log("publish: Instagram skipped: BUFFER_API_KEY is not set")
-    elif reel_url:
+    elif reel_url and not result["instagram"]:
         try:
             media = verify_media_url(reel_url, expect_min_bytes=int(meta["full"]["full_916"]["size_bytes"] * 0.9))
             ig_common["video_url"] = media["url"]
@@ -1080,48 +1101,56 @@ def publish_youtube_api(profile: Profile, drop_dir: Path, meta: dict, brief: dic
     common = dict(category_id=str(yt["category_id"]), publish_at=publish_at, privacy=yt["privacy"],
                   ai_generated=bool(yt["ai_generated"]))
     tags = list(brief.get("tags") or [])
-    full = None
-    # never the same song twice on the channel (Anchit, 2026-11-10: "ensure old songs arent
-    # reuploaded again and again"): a re-run, a retry or a remake finds the song already up
+    saved_full = result.get("youtube") or {}
+    saved_short = result.get("youtube_short") or {}
+    full = {"id": saved_full["post_id"], "url": saved_full.get("external_link")} if saved_full else None
+    # Recover public uploads from interrupted runs without creating a second copy.
     try:
         from . import dupes
         videos = api.channel_videos(profile.artist["youtube_channel_id"])
         channel = read_json(dupes.CATALOG_PATH.parent / "channel.json", {}) or {}
         catalog = read_json(dupes.CATALOG_PATH, {}) or {}
-        same = dupes.is_reupload(brief["youtube_title"], videos, channel, dupes.load(), catalog=catalog)
-        # a queued song is also checked under its own Suno name: Pressure Spiral was up since
-        # September and went out again as "Start It Tonight" (2026-11-11)
-        if not same and brief.get("source_file"):
+        known_dupes = dupes.load()
+        titles = [brief["youtube_title"]]
+        if brief.get("source_file"):
             from .queue import _title_from
-            same = dupes.is_reupload(_title_from(brief["source_file"]), videos, channel, dupes.load(), catalog=catalog)
-    except Exception as exc:              # noqa: BLE001 - the check never blocks a new song on an API hiccup
+            titles.append(_title_from(brief["source_file"]))
+        for role, existing, short in (("youtube", saved_full, False), ("youtube_short", saved_short, True)):
+            if existing:
+                continue
+            for title in titles:
+                match = dupes.is_reupload(title, videos, channel, known_dupes, catalog=catalog, short=short)
+                if match:
+                    result[role] = {"post_id": match, "status": "already on the channel",
+                                    "external_link": f"https://youtu.be/{match}", "via": "duplicate check"}
+                    log(f"publish: {title} already has a {'Short' if short else 'full video'} as {match}")
+                    break
+        if not full and result.get("youtube"):
+            found = result["youtube"]
+            full = {"id": found["post_id"], "url": found["external_link"]}
+    except Exception as exc:  # noqa: BLE001 - a channel lookup outage must not stop the upload
         log(f"publish: duplicate check skipped: {exc}")
-        same = None
-    if same:
-        result["youtube"] = {"post_id": same, "status": "already on the channel", "external_link": f"https://youtu.be/{same}",
-                             "via": "duplicate check"}
-        log(f"publish: {brief['youtube_title']} is already on the channel as {same}; not uploaded again")
+    if not full:
+        try:
+            full = api.upload(drop_dir / files["full_169"], title=brief["youtube_title"], description=brief["description"],
+                              tags=tags, notify=bool(yt["notify_subscribers"]), **common)
+            result["youtube"] = {"post_id": full["id"], "status": full["status"], "due_at": full["publish_at"],
+                                 "external_link": full["url"], "via": "youtube_api"}
+            thumb = drop_dir / files["thumbnail"] if files.get("thumbnail") else None
+            for step, fn in (("thumbnail", lambda: api.set_thumbnail(full["id"], thumb) if thumb and thumb.exists() else None),
+                             ("playlist", lambda: api.add_to_playlist(full["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None)):
+                try:
+                    fn()
+                except YouTubeError as exc:      # cosmetic legs: logged, never a failed drop
+                    log(f"publish: youtube {step} failed: {exc}")
+                    result["youtube"][step + "_error"] = str(exc)[:300]
+        except YouTubeError as exc:
+            errors.append(f"youtube: {exc}")
+            result["youtube"] = {"error": str(exc)[:500], "via": "youtube_api"}
+    if result.get("youtube_short") or not files.get("short"):
         return
     try:
-        full = api.upload(drop_dir / files["full_169"], title=brief["youtube_title"], description=brief["description"],
-                          tags=tags, notify=bool(yt["notify_subscribers"]), **common)
-        result["youtube"] = {"post_id": full["id"], "status": full["status"], "due_at": full["publish_at"],
-                             "external_link": full["url"], "via": "youtube_api"}
-        thumb = drop_dir / files["thumbnail"] if files.get("thumbnail") else None
-        for step, fn in (("thumbnail", lambda: api.set_thumbnail(full["id"], thumb) if thumb and thumb.exists() else None),
-                         ("playlist", lambda: api.add_to_playlist(full["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None)):
-            try:
-                fn()
-            except YouTubeError as exc:      # cosmetic legs: logged, never a failed drop
-                log(f"publish: youtube {step} failed: {exc}")
-                result["youtube"][step + "_error"] = str(exc)[:300]
-    except YouTubeError as exc:
-        errors.append(f"youtube: {exc}")
-        result["youtube"] = {"error": str(exc)[:500], "via": "youtube_api"}
-    if not files.get("short"):
-        return
-    try:
-        if full:
+        if full and full.get("url"):
             brief["full_video_url"] = full["url"]
             brief["description_short"] = seo_description(profile, brief, "short")
         if short_sender is not None:
@@ -1284,6 +1313,13 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         "art_source": meta["art"]["source"],
         "created_at": meta["made_at"],
     }
+    if pub.get("require_youtube"):
+        drop["youtube_delivery"] = {role: pub.get(role) for role in ("youtube", "youtube_short")}
+        full_post = pub.get("youtube") or {}
+        drop["status"] = full_post.get("status") or "error"
+        drop["buffer_post_id"] = full_post.get("post_id")
+        drop["youtube_url"] = full_post.get("external_link")
+        drop["youtube_full_url"] = full_post.get("external_link")
     cat = catalog.load(catalog_path, profile)
     catalog.upsert(cat, drop)
     catalog.save(cat, catalog_path)
@@ -1296,10 +1332,13 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         og_card(drop_dir / "cover.jpg", brief["title"], f"{brief['lane_name']}",
                 profile.family(brief["family"]).accent, site_dir / "og.jpg", profile.artist["name"])
     next_day = (Date.fromisoformat(brief["date"]) + timedelta(days=1)).isoformat()
+    delivery_failed = pub.get("require_youtube") and not quota.drop_complete(drop)
     catalog.update_status(
         status_path,
-        last_run={"result": "ok" if status != "dry-run" else "dry-run", "stage": "done", "drop_id": brief["id"],
-                  "title": brief["title"], "finished_at": iso(utcnow()), "run_url": run_url, "error": None},
+        last_run={"result": "failed" if delivery_failed else ("dry-run" if status == "dry-run" else "ok"),
+                  "stage": "publish" if delivery_failed else "done", "drop_id": brief["id"],
+                  "title": brief["title"], "finished_at": iso(utcnow()), "run_url": run_url,
+                  "error": pub.get("error") if delivery_failed else None},
         next_post_at=iso(post_time(profile, next_day)),
         streak=catalog.streak(cat),
         totals={"drops": len(cat["drops"])},

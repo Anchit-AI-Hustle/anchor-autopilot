@@ -282,7 +282,7 @@ def test_quality_guardrails_full_song_whatsapp_and_sft_cpu(tmp_path, monkeypatch
         full_url="https://example.com/full-169.mp4",
         audio_url="https://example.com/full.mp3",
         env={"WHATSAPP_TOKEN": "tok", "WHATSAPP_PHONE_NUMBER_ID": "123", "WHATSAPP_TO": "+919800000000"},
-        post=lambda url, payload, headers: sent.append(payload) or {"ok": True},
+        post=lambda url, payload, headers: sent.append(payload) or {"messages": [{"id": "test-message"}]},
     )
     assert res["status"] == "sent" and res["via"] == "cloud_api"
     assert sent[0]["type"] == "audio" and sent[0]["audio"]["link"] == "https://example.com/full.mp3"
