@@ -55,6 +55,21 @@ def _post_json(url: str, payload: dict, headers: dict[str, str] | None = None, t
             return {"status": resp.status, "raw": raw[:200]}
 
 
+def _message_id(response: dict) -> str | None:
+    messages = response.get("messages") if isinstance(response, dict) else None
+    if isinstance(messages, list) and messages and isinstance(messages[0], dict):
+        return messages[0].get("id")
+    return None
+
+
+def _failure_reason(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    if isinstance(exc, OSError):
+        return type(exc).__name__
+    return str(exc)
+
+
 def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "",
                  audio_url: str = "", video_path: Path | str | None = None,
                  audio_path: Path | str | None = None,
@@ -72,12 +87,11 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
     to = "".join(ch for ch in (e.get("WHATSAPP_TO") or "") if ch.isdigit())
     webhook = (e.get("WHATSAPP_WEBHOOK_URL") or "").strip()
 
-    if token and phone_id and to:
+    cloud_error = None
+    if token and phone_id and to and (full_url or video_url):
         url = f"https://graph.facebook.com/{GRAPH_VERSION}/{phone_id}/messages"
         # Full videos can exceed the media size cap. Give the review both video links
         # and keep the playable audio attachment when a master is available.
-        if not (full_url or video_url):
-            return {"status": "error", "via": "cloud_api", "error": "missing video URLs"}
         payload = {"messaging_product": "whatsapp", "recipient_type": "individual", "to": to,
                    "type": "text", "text": {"body": caption}}
         try:
@@ -85,19 +99,27 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
             if audio_url:
                 audio = {**payload, "type": "audio", "audio": {"link": audio_url}}
                 del audio["text"]
-                audio_response = post(url, audio, headers)
-                if not (audio_response.get("messages") or [{}])[0].get("id"):
-                    raise RuntimeError("Cloud API returned no WhatsApp audio message ID")
+                try:
+                    audio_response = post(url, audio, headers)
+                    if not _message_id(audio_response):
+                        log("whatsapp: audio attachment rejected; the review includes its link")
+                except (OSError, RuntimeError):
+                    log("whatsapp: audio attachment failed; the review includes its link")
             res = post(url, payload, headers)
-            if not (res.get("messages") or [{}])[0].get("id"):
+            if not _message_id(res):
                 raise RuntimeError("Cloud API returned no WhatsApp review message ID")
             log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via Cloud API")
             return {"status": "sent", "via": "cloud_api", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
-            log(f"whatsapp: Cloud API send failed: {exc}")
-            return {"status": "error", "via": "cloud_api", "error": str(exc)}
+            cloud_error = {"status": "error", "via": "cloud_api", "error": _failure_reason(exc)}
+            log(f"whatsapp: Cloud API send failed: {cloud_error['error']}")
+            # A transport timeout may follow acceptance. Avoid a second message via the bridge
+            # unless the provider definitively rejected this request.
+            rejected = isinstance(exc, urllib.error.HTTPError) and 400 <= exc.code < 500
+            if not webhook or not rejected:
+                return cloud_error
 
-    if webhook:
+    if webhook and (full_url or video_url):
         payload = {
             "to": to or None,
             "drop_id": brief.get("id"),
@@ -112,13 +134,15 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
         }
         try:
             res = post(webhook, payload, {})
-            if res.get("error") or res.get("success") is False or res.get("status") in ("error", "failed"):
+            if (not isinstance(res, dict) or res.get("error") or res.get("success") is False
+                    or res.get("status") in ("error", "failed")):
                 raise RuntimeError("webhook reported a delivery failure")
             log(f"whatsapp: sent full song for {brief.get('title') or drop_dir} via webhook")
             return {"status": "sent", "via": "webhook", "response": res}
         except (urllib.error.URLError, OSError, RuntimeError) as exc:
-            log(f"whatsapp: webhook send failed: {exc}")
-            return {"status": "error", "via": "webhook", "error": str(exc)}
+            reason = _failure_reason(exc)
+            log(f"whatsapp: webhook send failed: {reason}")
+            return {"status": "error", "via": "webhook", "error": reason}
 
     # Free local Mac sender via open-source Baileys (tools/whatsapp-send.mjs) when auth session exists
     auth_dir = Path(e.get("WHATSAPP_AUTH_DIR") or (Path.home() / "anchor-gpu" / "whatsapp-auth"))
@@ -145,6 +169,9 @@ def send_preview(drop_dir: Path | str, video_url: str = "", *, full_url: str = "
         except (subprocess.SubprocessError, OSError) as exc:
             log(f"whatsapp: local Baileys send failed: {exc}")
             return {"status": "error", "via": "baileys_local", "error": str(exc)}
+
+    if (token and phone_id and to) or webhook:
+        return cloud_error or {"status": "error", "reason": "missing video URLs"}
 
     log("whatsapp: skipped (set WHATSAPP_TOKEN + WHATSAPP_PHONE_NUMBER_ID + WHATSAPP_TO, WHATSAPP_WEBHOOK_URL, or link local tools/whatsapp-send.mjs)")
     return {"status": "skipped", "reason": "not configured"}

@@ -103,3 +103,41 @@ def test_whatsapp_review_includes_both_formats(tmp_path):
 def test_required_whatsapp_review_exposes_provider_failure(tmp_path, monkeypatch):
     monkeypatch.setattr(whatsapp, "send_preview", lambda *args, **kwargs: {"status": "skipped"})
     assert main(["whatsapp-preview", "--drop", str(tmp_path), "--require-delivery"]) == 1
+
+
+def test_whatsapp_audio_failure_still_submits_video_review(tmp_path):
+    import urllib.error
+
+    calls = []
+    env = {"WHATSAPP_TOKEN": "test", "WHATSAPP_PHONE_NUMBER_ID": "1", "WHATSAPP_TO": "919999999999"}
+
+    def post(url, payload, headers):
+        calls.append(payload["type"])
+        if payload["type"] == "audio":
+            raise urllib.error.HTTPError(url, 400, "unsupported media", None, None)
+        return {"messages": [{"id": "review"}]}
+
+    result = whatsapp.send_preview(tmp_path, "https://host/short.mp4", full_url="https://host/full.mp4",
+                                   audio_url="https://host/song.mp3", env=env, post=post)
+    assert calls == ["audio", "text"]
+    assert result["status"] == "sent"
+
+
+def test_whatsapp_bridge_covers_definitive_cloud_rejection(tmp_path):
+    import urllib.error
+
+    calls = []
+    env = {"WHATSAPP_TOKEN": "test", "WHATSAPP_PHONE_NUMBER_ID": "1", "WHATSAPP_TO": "919999999999",
+           "WHATSAPP_WEBHOOK_URL": "https://bridge.example/review"}
+
+    def post(url, payload, headers):
+        calls.append(url)
+        if "facebook" in url:
+            raise urllib.error.HTTPError(url, 403, "forbidden", None, None)
+        return {"success": True}
+
+    result = whatsapp.send_preview(tmp_path, "https://host/short.mp4", full_url="https://host/full.mp4",
+                                   env=env, post=post)
+    assert len(calls) == 2
+    assert result["via"] == "webhook"
+    assert result["status"] == "sent"

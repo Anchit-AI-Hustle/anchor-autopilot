@@ -143,6 +143,7 @@ def main(argv: list[str] | None = None) -> int:
     rs.add_argument("--plan", required=True, help="the JSON list from plan-drops")
     rs.add_argument("--drop", required=True)
     sub.add_parser("quota-ok", help="print yes/no: does one more song fit today's YouTube quota budget (the reason goes to stderr)")
+    sub.add_parser("quota-reset-wait", help="print seconds until the next Pacific quota reset")
     wa = sub.add_parser("whatsapp-preview", help="send a rendered full song video/audio preview to WhatsApp")
     wa.add_argument("--drop", required=True)
     wa.add_argument("--video-url", default="")
@@ -394,6 +395,9 @@ def main(argv: list[str] | None = None) -> int:
                                        shorts_via_buffer=profile.youtube.get("shorts_via", "buffer") == "buffer")
         print(why, file=sys.stderr)
         print(drop_id or "none")
+    elif args.cmd == "quota-reset-wait":
+        from datetime import datetime, timezone
+        print(quota.seconds_until_reset(datetime.now(timezone.utc)))
     elif args.cmd in ("plan-drops", "quota-ok"):
         from datetime import datetime, timezone
         sched = profile.schedule
