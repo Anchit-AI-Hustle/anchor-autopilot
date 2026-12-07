@@ -7,7 +7,7 @@ import os
 import sys
 from pathlib import Path
 
-from . import catalog, ledger, lyriccheck, pipeline, queue
+from . import catalog, ledger, lyriccheck, pipeline, queue, quota
 from .brief import make_brief
 from .config import CATALOG_PATH, LEDGER_PATH, STATUS_PATH, env, load_profile
 from .util import read_json, write_json as save_json
@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--media-url", required=True)
     pb.add_argument("--dry-run", action="store_true")
     pb.add_argument("--now", action="store_true", help="publish immediately instead of at post_time_utc")
+    pb.add_argument("--require-youtube", action="store_true", help="fail if either YouTube format is missing")
     pb.add_argument("--site-only", action="store_true", help="release on the website only (no Buffer key)")
     pb.add_argument("--reel-url", default=None, help="public https URL of the 9:16 file for Instagram")
     pb.add_argument("--short-url", default=None, help="public https URL of the 45 s cut for the YouTube Short")
@@ -150,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
     wa.add_argument("--audio-path", default="")
     wa.add_argument("--doc-path", default="")
     wa.add_argument("--full-url", default="")
+    wa.add_argument("--require-delivery", action="store_true",
+                    help="exit nonzero if the WhatsApp review could not be submitted")
     qs = sub.add_parser("queue-stamp", help="carry the released_at stamp of a published queued Suno song into queue/queue.json")
     qs.add_argument("--drops", nargs="*", default=[], help="drop ids that were published in this run")
     qs.add_argument("--build", default="build")
@@ -195,7 +198,8 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"out": str(out), "title": meta["brief"]["title"], "files": meta["files"]}))
     elif args.cmd == "publish":
         res = pipeline.publish(profile, Path(args.drop), args.media_url, dry_run=args.dry_run, now=args.now,
-                               site_only=args.site_only, reel_url=args.reel_url, short_url=args.short_url)
+                               site_only=args.site_only, reel_url=args.reel_url, short_url=args.short_url,
+                               require_youtube=args.require_youtube)
         print(json.dumps(res, indent=2))
     elif args.cmd == "record":
         drop = pipeline.record(profile, Path(args.drop), repo=args.repo, short_url=args.short_url,
@@ -381,7 +385,6 @@ def main(argv: list[str] | None = None) -> int:
         print("yes" if pipeline.is_release_day(profile, day) else "no")
     elif args.cmd == "next-drop":
         from datetime import datetime, timezone
-        from . import quota
         day = args.date or pipeline.today_utc()
         sched = profile.schedule
         slots = min(1 + len(sched.get("extra_post_times_utc", [])), int(sched.get("max_drops_per_day", 9)))
@@ -393,7 +396,6 @@ def main(argv: list[str] | None = None) -> int:
         print(drop_id or "none")
     elif args.cmd in ("plan-drops", "quota-ok"):
         from datetime import datetime, timezone
-        from . import quota
         sched = profile.schedule
         slots = min(1 + len(sched.get("extra_post_times_utc", [])), int(sched.get("max_drops_per_day", 9)))
         # the day's spend counts the one-off uploads too (lyric re-cuts, motion videos)
@@ -444,11 +446,11 @@ def main(argv: list[str] | None = None) -> int:
             audio_path=args.audio_path or None, doc_path=args.doc_path or None,
         )
         print(json.dumps(res))
-        return 0
+        return int(res["status"] == "error" or (args.require_delivery and res["status"] != "sent"))
     elif args.cmd == "has-drop":
         day = args.date or pipeline.today_utc()
         drops = catalog.load(CATALOG_PATH).get("drops", [])
-        done = any(d.get("id") == day and d.get("status") not in ("dry-run", "error", "planned") for d in drops)
+        done = any(d.get("id") == day and quota.drop_complete(d) for d in drops)
         if not done and lyriccheck.unchecked(Path("build") / day):
             # a take rendered before every take was listened to (Anchit, 2026-10-26): it is not
             # posted unless it was heard by hand and listed in site/data/lyrics_verified.json

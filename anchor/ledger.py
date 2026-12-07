@@ -91,8 +91,9 @@ def _uploads(meta: dict, pub: dict, drop: dict) -> list[dict]:
     status = drop.get("status") or pub.get("status") or "made"
     rows = [
         {"target": "youtube_full", "file": files.get("full_169"), "status": status,
-         "url": drop.get("youtube_url") or y.get("external_link"), "post_id": y.get("post_id") or pub.get("post_id"),
-         "due_at": y.get("due_at") or pub.get("due_at"), "error": y.get("error") or pub.get("error")},
+         "url": drop.get("youtube_url") or y.get("external_link"), "post_id": y.get("post_id") if pub.get("require_youtube") else y.get("post_id") or pub.get("post_id"),
+         "due_at": y.get("due_at") if pub.get("require_youtube") else y.get("due_at") or pub.get("due_at"),
+         "error": y.get("error") if pub.get("require_youtube") else y.get("error") or pub.get("error")},
         {"target": "youtube_short", "file": files.get("short"),
          "status": ("error" if ys.get("error") else drop.get("short_status") or ys.get("status")) or ("not sent" if not ys else None),
          "url": drop.get("youtube_short_url") or ys.get("external_link"), "post_id": ys.get("post_id"),

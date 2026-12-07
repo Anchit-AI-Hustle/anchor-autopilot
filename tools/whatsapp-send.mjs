@@ -60,7 +60,7 @@ try { ({ version } = await fetchLatestBaileysVersion()); } catch {}
 const sock = makeWASocket({ auth: state, ...(version ? { version } : {}) });
 sock.ev.on("creds.update", saveCreds);
 
-sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
+async function onConnectionUpdate({ connection, lastDisconnect, qr }) {
   if (qr) {
     console.log("Scan this QR code in WhatsApp -> Linked Devices:");
     if (qrcode) qrcode.generate(qr, { small: true });
@@ -79,9 +79,9 @@ sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
       const stat = fs.statSync(videoPath);
       const buf = fs.readFileSync(videoPath);
       if (stat.size <= 60 * 1024 * 1024) {
-        await sock.sendMessage(jid, { video: buf, mimetype: "video/mp4", caption });
+        await sock.sendMessage(jid, { video: buf, mimetype: "video/mp4", caption: `Short (9:16)\n${caption}` });
       } else {
-        await sock.sendMessage(jid, { document: buf, mimetype: "video/mp4", fileName: path.basename(videoPath), caption });
+        await sock.sendMessage(jid, { document: buf, mimetype: "video/mp4", fileName: path.basename(videoPath), caption: `Short (9:16)\n${caption}` });
       }
       console.log("Sent video to", jid);
     }
@@ -104,8 +104,15 @@ sock.ev.on("connection.update", async ({ connection, lastDisconnect, qr }) => {
     // Baileys often asks for a restart right after scanning the QR code (code 515)
     if (code === DisconnectReason.restartRequired) {
       console.log("Linked! Restarting once to finish handshake...");
-      process.exit(0);
+      process.exit(loginOnly ? 0 : 1);
     }
     process.exit(1);
   }
+}
+
+sock.ev.on("connection.update", (update) => {
+  onConnectionUpdate(update).catch((error) => {
+    console.error("WhatsApp send failed:", error.message);
+    process.exit(1);
+  });
 });

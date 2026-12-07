@@ -1,0 +1,105 @@
+import json
+
+import pytest
+
+from anchor import pipeline, quota, whatsapp
+from anchor.__main__ import main
+from anchor.brief import make_brief
+from anchor.config import load_profile
+from anchor.publish import BufferError
+
+
+@pytest.fixture
+def release(tmp_path, monkeypatch):
+    profile = load_profile()
+    brief = make_brief(profile, "2026-12-01", [])
+    files = {"full_169": "full.mp4", "short": "short.mp4"}
+    meta = {"brief": brief, "files": files, "video": {"size_bytes": 10}}
+    (tmp_path / "meta.json").write_text(json.dumps(meta))
+    monkeypatch.setattr(pipeline.catalog, "load", lambda *args: {"drops": []})
+    monkeypatch.delenv("BUFFER_API_KEY", raising=False)
+    return profile, meta
+
+
+def test_existing_full_video_releases_missing_short(release, tmp_path, monkeypatch):
+    profile, meta = release
+    brief = meta["brief"]
+    uploads = []
+
+    class Channel:
+        def channel_videos(self, channel_id):
+            return [{"id": "existing-full", "title": brief["youtube_title"],
+                     "privacy": "public", "duration": "PT4M"}]
+
+        def upload(self, video, **kwargs):
+            uploads.append((video.name, kwargs))
+            return {"id": "new-short", "url": "https://youtu.be/new-short", "status": "public", "publish_at": None}
+
+    monkeypatch.setattr(pipeline, "YouTube", Channel)
+    monkeypatch.setattr(pipeline, "youtube_configured", lambda: True)
+    result = pipeline.publish(profile, tmp_path, "https://host/full.mp4", require_youtube=True)
+    assert result["youtube"]["post_id"] == "existing-full"
+    assert result["youtube_short"]["post_id"] == "new-short"
+    assert [name for name, _ in uploads] == ["short.mp4"]
+    assert "https://youtu.be/existing-full" in uploads[0][1]["description"]
+    assert not uploads[0][1]["notify"]
+
+
+def test_incomplete_release_is_retried_without_reposting_recorded_short(release, tmp_path, monkeypatch):
+    profile, meta = release
+    brief = meta["brief"]
+    posted_short = {"post_id": "queued-short", "status": "buffer", "via": "buffer"}
+    row = {"id": brief["id"], "seed": brief["seed"], "status": "error", "short_status": "buffer",
+           "youtube_delivery": {"youtube": None, "youtube_short": posted_short}}
+    monkeypatch.setattr(pipeline.catalog, "load", lambda *args: {"drops": [row]})
+    monkeypatch.setattr(pipeline, "youtube_configured", lambda: False)
+
+    with pytest.raises(BufferError, match="YouTube full video"):
+        pipeline.publish(profile, tmp_path, "https://host/full.mp4", require_youtube=True)
+    pending = json.loads((tmp_path / "publish.json").read_text())
+    assert pending["youtube_short"] == posted_short
+    assert not quota.drop_complete(row)
+
+    class Channel:
+        def channel_videos(self, channel_id):
+            return []
+
+        def upload(self, video, **kwargs):
+            assert video.name == "full.mp4"
+            return {"id": "new-full", "url": "https://youtu.be/new-full", "status": "public", "publish_at": None}
+
+        def add_to_playlist(self, *_):
+            pass
+
+    monkeypatch.setattr(pipeline, "YouTube", Channel)
+    monkeypatch.setattr(pipeline, "youtube_configured", lambda: True)
+    result = pipeline.publish(profile, tmp_path, "https://host/full.mp4", require_youtube=True)
+    assert result["youtube"]["post_id"] == "new-full"
+    assert result["youtube_short"] == posted_short
+    row.update(status="public", youtube_delivery={role: result[role] for role in ("youtube", "youtube_short")})
+    assert quota.drop_complete(row)
+    row["short_status"] = "error"
+    assert not quota.drop_complete(row)
+
+
+def test_whatsapp_review_includes_both_formats(tmp_path):
+    calls = []
+    env = {"WHATSAPP_TOKEN": "test", "WHATSAPP_PHONE_NUMBER_ID": "1", "WHATSAPP_TO": "919999999999"}
+
+    def post(url, payload, headers):
+        calls.append(payload)
+        return {"messages": [{"id": "submitted"}]}
+
+    result = whatsapp.send_preview(tmp_path, "https://host/short.mp4", full_url="https://host/full.mp4",
+                                   audio_url="https://host/song.mp3", env=env, post=post)
+    assert result["status"] == "sent"
+    assert [call["type"] for call in calls] == ["audio", "text"]
+    text = calls[1]["text"]["body"]
+    assert "Full video (16:9): https://host/full.mp4" in text
+    assert "Short (9:16): https://host/short.mp4" in text
+    assert "Full audio: https://host/song.mp3" in text
+
+
+def test_required_whatsapp_review_exposes_provider_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr(whatsapp, "send_preview", lambda *args, **kwargs: {"status": "skipped"})
+    assert main(["whatsapp-preview", "--drop", str(tmp_path), "--require-delivery"]) == 1

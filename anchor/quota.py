@@ -79,10 +79,22 @@ def next_cost(drops: list[dict], shorts_via_buffer: bool = True) -> int:
     return COST_BUFFER_SHORT
 
 
+def drop_complete(drop: dict) -> bool:
+    """For daily releases, both YouTube formats must have a successful post."""
+    delivery = drop.get("youtube_delivery")
+    if delivery is None:
+        return drop.get("status") not in ("dry-run", "error", "planned")
+    for role, status_field in (("youtube", "status"), ("youtube_short", "short_status")):
+        post = delivery.get(role) or {}
+        if not post.get("post_id") or post.get("error") or (drop.get(status_field) or post.get("status")) in ("error", "failed", "removed"):
+            return False
+    return True
+
+
 def next_drop(drops: list[dict], day: str, slots: int, budget: int, now: datetime,
               shorts_via_buffer: bool = True) -> tuple[str | None, str]:
     """The drop id the next run should make for ``day``, or None and why not."""
-    done = {d.get("id") for d in drops if d.get("status") not in ("dry-run", "error", "planned")}
+    done = {d.get("id") for d in drops if drop_complete(d)}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = next((i for i in ids if i not in done), None)
     if todo is None:
@@ -99,7 +111,7 @@ def plan(drops: list[dict], day: str, slots: int, budget: int, now: datetime,
     """Every drop id one run should make for ``day`` at once, in order: the day's missing
     slots, as many as the quota budget still has room for (renders run side by side, so a
     late start never costs the day its songs)."""
-    done = {d.get("id") for d in drops if d.get("status") not in ("dry-run", "error", "planned")}
+    done = {d.get("id") for d in drops if drop_complete(d)}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = [i for i in ids if i not in done]
     if not todo:
