@@ -1370,6 +1370,19 @@ def fail(stage: str, error: str, run_url: str | None = None, status_path: Path =
                                                  "finished_at": iso(utcnow()), "run_url": run_url})
 
 
+def report_run_outcome(stages: list[tuple[str, str]], run_url: str, status_path: Path = STATUS_PATH) -> None:
+    """Record real failures before cancellations; a skipped downstream job isn't a failure."""
+    for conclusion, result, verb in (("failure", "failed", "failed"), ("cancelled", "cancelled", "was cancelled")):
+        stage = next((name for name, outcome in stages if outcome == conclusion), None)
+        if stage:
+            catalog.update_status(status_path, last_run={
+                "result": result, "stage": stage,
+                "error": f"The {stage} stage {verb}. Open the run log for details.",
+                "finished_at": iso(utcnow()), "run_url": run_url,
+            })
+            return
+
+
 def is_release_day(profile: Profile, day: str) -> bool:
     """Every ``schedule.every_days`` days counted from ``schedule.anchor_date`` (both in the
     profile). The cron still fires daily; this is what turns the off-days into no-ops.

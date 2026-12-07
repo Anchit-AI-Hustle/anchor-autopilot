@@ -926,14 +926,17 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Mark the failed run on the status page
+      - name: Record the failed or cancelled stage on the status page
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          STAGE: ${{ (needs.make.result != 'success' && needs.make.result != 'skipped') && 'make' || (needs.pages.result != 'success' && 'pages' || 'publish') }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          MAKE_RESULT: ${{ needs.make.result }}
+          PAGES_RESULT: ${{ needs.pages.result }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
         run: |
-          python -m anchor fail --stage "$STAGE" --error "The $STAGE stage failed. Open the run log for details." --run-url "$RUN_URL"
+          python -m anchor report-run --plan "$PLAN_RESULT" --make "$MAKE_RESULT" --pages "$PAGES_RESULT" --publish "$PUBLISH_RESULT" --run-url "$RUN_URL"
           git config user.name "$ROBOT_NAME"
           git config user.email "$ROBOT_EMAIL"
           git add site/data/status.json
-          git commit -m "status: run failed at $STAGE" || exit 0
+          git commit -m "status: record an interrupted run" || exit 0
           for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
