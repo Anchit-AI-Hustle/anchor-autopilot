@@ -28,8 +28,24 @@ def day_start(now: datetime) -> datetime:
     return local.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
 
 
+def seconds_until_reset(now: datetime) -> int:
+    """Time until the next Pacific midnight, with a five-minute reset buffer."""
+    local = now.astimezone(PACIFIC)
+    reset = local.replace(hour=0, minute=5, second=0, microsecond=0)
+    if local >= reset:
+        reset += timedelta(days=1)
+    return int((reset.astimezone(timezone.utc) - now).total_seconds())
+
+
 def cost(drop: dict) -> int:
     """Estimated API units a published drop used."""
+    delivery = drop.get("youtube_delivery")
+    if delivery is not None:
+        full = delivery.get("youtube") or {}
+        short = delivery.get("youtube_short") or {}
+        full_cost = COST_BUFFER_SHORT if full.get("via") == "youtube_api" and full.get("post_id") else 0
+        short_cost = UPLOAD if short.get("via") == "youtube_api" and short.get("post_id") else 0
+        return full_cost + short_cost
     if drop.get("youtube_via") != "youtube_api":
         return 0                                  # Buffer-only drops never touch the API
     return COST_BUFFER_SHORT if drop.get("short_via") == "buffer" else COST_API_SHORT

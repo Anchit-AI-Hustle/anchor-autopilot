@@ -284,3 +284,20 @@ def test_a_song_counts_on_the_day_it_went_up_and_one_off_uploads_count_too():
     ups = quota.from_uploads({"uploads": [{"uploaded_at": "2026-11-10T12:25:00Z", "youtube_url": "u"},
                                           {"uploaded_at": "2026-11-10T12:30:00Z"}]})
     assert quota.used(ups, now) == quota.COST_BUFFER_SHORT
+
+
+def test_reset_uses_pacific_daylight_saving_and_the_reset_buffer():
+    before_summer_reset = datetime(2026, 7, 12, 6, 55, tzinfo=timezone.utc)
+    before_winter_reset = datetime(2026, 12, 12, 7, 55, tzinfo=timezone.utc)
+    just_after_midnight = datetime(2026, 12, 12, 8, 2, tzinfo=timezone.utc)
+    assert quota.seconds_until_reset(before_summer_reset) == 600
+    assert quota.seconds_until_reset(before_winter_reset) == 600
+    assert quota.seconds_until_reset(just_after_midnight) == 180
+
+
+def test_partial_delivery_counts_only_the_formats_uploaded():
+    full = {"via": "youtube_api", "post_id": "full"}
+    short = {"via": "youtube_api", "post_id": "short"}
+    assert quota.cost({"youtube_delivery": {"youtube": full}}) == quota.COST_BUFFER_SHORT
+    assert quota.cost({"youtube_delivery": {"youtube_short": short}}) == quota.UPLOAD
+    assert quota.cost({"youtube_delivery": {"youtube": full, "youtube_short": short}}) == quota.COST_API_SHORT

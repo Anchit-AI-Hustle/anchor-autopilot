@@ -574,6 +574,15 @@ jobs:
           print(f"- Cover: {m['art']['source']}")
           EOF
 
+      - name: Keep song gate diagnostics
+        if: steps.make.outputs.held == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: held-${{ steps.day.outputs.date }}
+          retention-days: 14
+          if-no-files-found: error
+          path: build/${{ steps.day.outputs.date }}/held.json
+
       - name: Send the full video and Short for WhatsApp review from the linked Mac
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac' && inputs.dry_run != true
         continue-on-error: true
@@ -727,16 +736,20 @@ jobs:
           printf '<!doctype html><meta charset="utf-8"><title>ANCHOR media</title><meta http-equiv="refresh" content="0;url=https://anchor.anchit-tandon.com/">' > public/index.html
           ls -la public/media
 
-      - uses: actions/configure-pages@v5
+      - id: configure-pages
+        uses: actions/configure-pages@v5
         if: steps.media.outputs.made != ''
+        continue-on-error: true
 
-      - uses: actions/upload-pages-artifact@v3
-        if: steps.media.outputs.made != ''
+      - id: upload-pages
+        uses: actions/upload-pages-artifact@v3
+        if: steps.configure-pages.outcome == 'success'
+        continue-on-error: true
         with:
           path: public
 
       - id: deploy
-        if: steps.media.outputs.made != ''
+        if: steps.upload-pages.outcome == 'success'
         # the site copy is not what posts a song: a deploy that fails on GitHub's side (2026-11-29
         # 21:30 UTC, "Fetching artifact metadata failed") left Hinges Give Way made and never posted
         continue-on-error: true
@@ -795,6 +808,7 @@ jobs:
             if ! python -m anchor whatsapp-preview --drop "build/$DATE" --require-delivery \
               --video-url "$REL/$SHORT" --full-url "$REL/$FULL169" --audio-url "$REL/$MP3"; then
               echo "::warning::$DATE: WhatsApp review could not be submitted."
+              printf '### %s WhatsApp review pending\n\nNeither the linked Mac nor the hosted sender submitted the previews.\n\n' "$DATE" >> "$GITHUB_STEP_SUMMARY"
               REVIEW_FAILED=1
             fi
           done
@@ -807,22 +821,6 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
         run: python -m anchor sync
-
-      # Each song in turn: YouTube with the channel's own credentials (YT_*), the Short through
-      # Buffer, then recorded at once so the quota check before the next song counts it.
-      # Songs made between midnight UTC and the quota reset (08:00 UTC, midnight Pacific) would
-      # land on a quota day the earlier runs have already spent: wait for the reset instead of
-      # failing (Anchit, 2026-11-09: "complete right now" at 07:00 IST). Never waits past what
-      # the job allows; a longer wait leaves the quota check below to hold the song.
-      - name: Wait for the YouTube quota reset when it is minutes or hours away
-        run: |
-          NOW=$(date -u +%s)
-          RESET=$(date -u -d "$(date -u +%F) 08:05" +%s)
-          WAIT=$(( RESET - NOW ))
-          if [ "$WAIT" -gt 0 ] && [ "$WAIT" -le 14400 ]; then
-            echo "::notice::Waiting $(( WAIT / 60 )) min for the YouTube quota reset (08:05 UTC) before posting"
-            sleep "$WAIT"
-          fi
 
       - name: Publish each song to YouTube (full track and Short) and Instagram, and record it
         env:
@@ -840,8 +838,15 @@ jobs:
               continue
             fi
             if [ "$(python -m anchor quota-ok 2>quota.txt)" != "yes" ]; then
-              echo "::warning::$DATE not posted: YouTube quota $(tail -n 1 quota.txt). It is on the release page; post it after the reset."
-              continue
+              WAIT="$(python -m anchor quota-reset-wait)"
+              if [ "$WAIT" -gt 0 ] && [ "$WAIT" -le 14400 ]; then
+                echo "::notice::Waiting $(( WAIT / 60 )) min for the Pacific YouTube quota reset."
+                sleep "$WAIT"
+              fi
+              if [ "$(python -m anchor quota-ok 2>quota.txt)" != "yes" ]; then
+                echo "::warning::$DATE deferred: $(tail -n 1 quota.txt). The rendered files are in the release."
+                continue
+              fi
             fi
             f() { python -c "import json,sys;print(json.load(open('build/$DATE/meta.json'))['files'][sys.argv[1]])" "$1"; }
             FULL169="$(f full_169)"; SHORT="$(f short)"; FULL916="$(f full_916)"
@@ -879,7 +884,15 @@ jobs:
           git config user.name "$ROBOT_NAME"
           git config user.email "$ROBOT_EMAIL"
           BRANCH="${GITHUB_REF_NAME:-main}"
-          TITLES="$(for DATE in $(cat published.txt); do python -c "import json;print(json.load(open('build/$DATE/meta.json'))['brief']['title'])"; done | paste -sd ',' | sed 's/,/, /g')"
+          TITLES="$(python - <<'PY'
+          import json
+          from pathlib import Path
+
+          drops = Path("published.txt").read_text().split()
+          print(", ".join(json.loads((Path("build") / drop / "meta.json").read_text())["brief"]["title"]
+                          for drop in drops))
+          PY
+          )"
           for i in 1 2 3 4 5; do
             # queue too: a released song is stamped in queue/queue.json, and if that stamp
             # is not committed the next run fetches and posts the same track again
