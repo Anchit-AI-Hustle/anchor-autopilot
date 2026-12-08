@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-08",
-    "title": "Sprint For The Wall",
-    "finished_at": "2026-12-08T06:54:27Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48005714653",
-    "error": null
+    "result": "cancelled",
+    "stage": "make",
+    "error": "The make stage was cancelled. Open the run log for details.",
+    "finished_at": "2026-12-08T07:56:17Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48011889573"
   },
   "next_post_at": "2026-12-09T17:30:00Z",
   "streak": 1,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-08T06:54:27Z",
+  "updated_at": "2026-12-08T07:56:17Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
