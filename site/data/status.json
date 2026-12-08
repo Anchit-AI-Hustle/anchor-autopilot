@@ -1,30 +1,31 @@
 {
   "last_run": {
-    "result": "cancelled",
-    "stage": "make",
-    "error": "The make stage was cancelled. Open the run log for details.",
-    "finished_at": "2026-12-08T07:56:17Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48011889573"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-08-5",
+    "title": "Starve The Envy",
+    "finished_at": "2026-12-08T16:32:51Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48021077856",
+    "error": null
   },
   "next_post_at": "2026-12-09T17:30:00Z",
-  "streak": 1,
+  "streak": 2,
   "totals": {
-    "drops": 138
+    "drops": 139
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-08T07:56:17Z",
+  "updated_at": "2026-12-08T16:32:51Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 10,
-    "steps": 50,
-    "model": "acestep-v15-xl-sft-Q8_0.gguf",
+    "threads": 4,
+    "steps": 32,
+    "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 45183,
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
-    "dit_ms": 686596,
-    "vae_ms": 53007,
-    "total_s": 866.7
+    "lm_ms": 157887,
+    "dit_ms": 7150654,
+    "vae_ms": 419664,
+    "total_s": 7753.5
   }
 }
