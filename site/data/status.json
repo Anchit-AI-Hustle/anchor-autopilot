@@ -2,11 +2,9 @@
   "last_run": {
     "result": "failed",
     "stage": "publish",
-    "drop_id": "2026-12-09-3",
-    "title": "Take Back The Floor",
-    "finished_at": "2026-12-09T02:35:30Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48210049499",
-    "error": "YouTube Short: no successful upload or accepted scheduled post"
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-09T02:35:54Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48210049499"
   },
   "next_post_at": "2026-12-10T17:30:00Z",
   "streak": 2,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-09T02:35:30Z",
+  "updated_at": "2026-12-09T02:35:54Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
