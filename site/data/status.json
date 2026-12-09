@@ -1,10 +1,10 @@
 {
   "last_run": {
     "result": "failed",
-    "stage": "publish",
-    "error": "The publish stage failed. Open the run log for details.",
-    "finished_at": "2026-12-09T02:35:54Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48210049499"
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-09T12:23:21Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48283404366"
   },
   "next_post_at": "2026-12-10T17:30:00Z",
   "streak": 2,
@@ -14,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-09T02:35:54Z",
+  "updated_at": "2026-12-09T12:23:21Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
