@@ -1,29 +1,31 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-08T21:41:15Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48157832492"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-08-4",
+    "title": "Leaving The Shoreline",
+    "finished_at": "2026-12-09T02:32:29Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48167884197",
+    "error": null
   },
   "next_post_at": "2026-12-09T17:30:00Z",
   "streak": 2,
   "totals": {
-    "drops": 139
+    "drops": 141
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-08T21:41:15Z",
+  "updated_at": "2026-12-09T02:32:29Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 157887,
-    "dit_ms": 7150654,
-    "vae_ms": 419664,
-    "total_s": 7753.5
+    "lm_ms": 103544,
+    "dit_ms": 4152554,
+    "vae_ms": 383894,
+    "total_s": 4654.3
   }
 }
