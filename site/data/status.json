@@ -1,31 +1,31 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-08-4",
-    "title": "Leaving The Shoreline",
-    "finished_at": "2026-12-09T02:32:29Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48167884197",
-    "error": null
+    "result": "failed",
+    "stage": "publish",
+    "drop_id": "2026-12-09-3",
+    "title": "Take Back The Floor",
+    "finished_at": "2026-12-09T02:35:30Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48210049499",
+    "error": "YouTube Short: no successful upload or accepted scheduled post"
   },
-  "next_post_at": "2026-12-09T17:30:00Z",
+  "next_post_at": "2026-12-10T17:30:00Z",
   "streak": 2,
   "totals": {
-    "drops": 141
+    "drops": 142
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-09T02:32:29Z",
+  "updated_at": "2026-12-09T02:35:30Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 4,
-    "steps": 32,
-    "model": "acestep-v15-sft-Q8_0.gguf",
+    "threads": 10,
+    "steps": 50,
+    "model": "acestep-v15-xl-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 103544,
-    "dit_ms": 4152554,
-    "vae_ms": 383894,
-    "total_s": 4654.3
+    "lm_ms": 42792,
+    "dit_ms": 463228,
+    "vae_ms": 43710,
+    "total_s": 576.8
   }
 }
