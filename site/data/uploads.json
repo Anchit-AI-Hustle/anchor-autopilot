@@ -16,7 +16,11 @@
         "ANCHOR"
       ],
       "notify": false,
-      "playlist": true
+      "playlist": true,
+      "youtube_url": "https://www.youtube.com/watch?v=QiLgWQwNTQs",
+      "uploaded_at": "2026-12-10T21:54:45Z",
+      "retry": [],
+      "replaced": true
     },
     {
       "id": "manual-2026-12-11-built-through-the-fire",
@@ -33,7 +37,11 @@
         "ANCHOR"
       ],
       "notify": false,
-      "playlist": true
+      "playlist": true,
+      "youtube_url": "https://www.youtube.com/watch?v=sYZMV1WTfEM",
+      "uploaded_at": "2026-12-10T21:54:56Z",
+      "retry": [],
+      "replaced": true
     },
     {
       "id": "manual-2026-12-11-lost",
@@ -49,7 +57,11 @@
         "ANCHOR"
       ],
       "notify": false,
-      "playlist": true
+      "playlist": true,
+      "youtube_url": "https://www.youtube.com/watch?v=ptzxV1uT0y8",
+      "uploaded_at": "2026-12-10T21:55:04Z",
+      "retry": [],
+      "replaced": true
     },
     {
       "id": "manual-2026-12-11-the-vibe",
@@ -65,7 +77,11 @@
         "ANCHOR"
       ],
       "notify": false,
-      "playlist": true
+      "playlist": true,
+      "youtube_url": "https://www.youtube.com/watch?v=vCQRVU6ldZA",
+      "uploaded_at": "2026-12-10T21:55:14Z",
+      "retry": [],
+      "replaced": true
     },
     {
       "id": "kindness-needs-truth-lyric-video",
