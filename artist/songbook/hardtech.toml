@@ -2030,3 +2030,46 @@ Step to the kick and grin at the morning, we kept the spark burning bright
 I saw your shoulders rise when the bass hit and you caught your breath in the hall
 Whenever the wind tries to steal your fire, you don't have to guard it alone at all
 """
+
+[[songs]]
+id = "cut-the-cable"
+title = "Cut The Cable"
+form = "vibe"
+model = "A"
+family = "escape"
+groups = ["hardtech"]
+voice = "dry low tenor in short clipped phrases, with a louder crowd answer on the last word"
+about = "severing the line that keeps pulling you back, then finding your own rhythm on the other side"
+lyrics = """
+[Intro]
+The wire hums.
+
+[Verse 1]
+You pull the line, I feel it at my heel.
+The sparks run down the rail and leave a mark.
+
+[Chorus]
+Cut the cable.
+I can move now.
+Cut the cable.
+Let it fall.
+
+[Drop]
+Let it fall.
+
+[Breakdown]
+The room goes still.
+My feet keep time.
+
+[Final Chorus]
+Cut the cable.
+I can move now.
+Cut the cable.
+Hear my step.
+
+[Drop]
+Hear my step.
+
+[Outro]
+No wire hums.
+"""

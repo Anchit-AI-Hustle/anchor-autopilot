@@ -25,6 +25,8 @@ auto = true
 min_rating = 6.0
 never_words = ["birthday", "happy birthday", "anniversary", "wedding", "mom", "mum", "mummy", "dad", "papa", "father", "mother", "sister", "brother", "family", "my love", "wife", "husband", "girlfriend", "boyfriend", "baby girl", "baby boy", "valentine", "proposal"]
 never_titles = []
+# Supplied alternate takes are on hold until a winner is verified and can be selected by source ID.
+review_hold_titles = ["Lucky Drawer", "Lost", "Strive For Success", "The Vibe"]
 
 [schedule]
 # Publish time in UTC. 17:30 UTC = 23:00 IST = 19:30 CEST = 13:30 ET.
