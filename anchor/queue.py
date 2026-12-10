@@ -11,7 +11,8 @@ import re
 import shutil
 from pathlib import Path
 
-from .config import ROOT
+from . import lyric_dupes
+from .config import ROOT, load_profile
 from .util import log, read_json
 
 QUEUE = ROOT / "queue"
@@ -39,9 +40,13 @@ def _already_posted(name: str, title: str | None, queue_dir: Path) -> bool:
     if name in spent(queue_dir):
         return True
     meta = read_json(Path(queue_dir) / "queue.json", {}) or {}
-    if (meta.get(name) or {}).get("force"):       # you said release it anyway; the audio gate still runs
-        return False
     entry = meta.get(name) or {}
+    if lyric_dupes.review_held(load_profile(), title, _title_from(name)):
+        return True
+    if lyric_dupes.matching_lyrics(entry.get("lyrics"), _drops()):
+        return True
+    if entry.get("force"):       # the title guard may be overridden; review and lyric holds still apply
+        return False
     sid = str(entry.get("suno_id") or "")[:8].lower()
     m = re.search(r"-([0-9a-f]{8})\.[a-z0-9]+$", name, flags=re.I)
     sid = sid or (m.group(1).lower() if m else "")

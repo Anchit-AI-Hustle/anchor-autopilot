@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+from . import lyric_dupes
 from .config import Profile
 from .util import log
 
@@ -54,6 +55,8 @@ def decide(song: dict, profile: Profile, *, released_ids: dict, posted_ideas: se
         return {"verdict": "released", "reason": f"released {when[:10]}" if when and when[0].isdigit() else "released (on the site)"}
     queued = sid in queued_ids
     tail = " (it is in the queue, and the guard will skip it)" if queued else ""
+    if lyric_dupes.review_held(profile, song.get("title")):
+        return {"verdict": "held", "reason": "awaiting alternate-take review"}
     why = _personal(song, q)
     if why:
         return {"verdict": "held", "reason": why}
@@ -86,10 +89,22 @@ def plan(profile: Profile, songs: list[dict], queue_dir: Path | None = None, cat
     from .suno import title_key
     queued_ideas = {title_key(s.get("title") or "") for s in songs if s["id"] in queued_ids}
     queued_groups = {s.get("group") for s in songs if s.get("group") and s["id"] in queued_ids}
+    history = qmod._drops(catalog_path)
+    references = [*history, *(e for e in meta.values() if e.get("released_at")),
+                  *(s for s in songs if s["id"] in released_ids)]
+    pending = [e for e in meta.values() if not e.get("released_at")]
     out = []
     for s in sorted(songs, key=lambda s: -(s.get("rating") or 0)):
         d = decide(s, profile, released_ids=released_ids, posted_ideas=posted, queued_ids=queued_ids, released_groups=released_groups,
                    queued_ideas=queued_ideas, queued_groups=queued_groups)
+        if d["verdict"] in ("eligible", "queued"):
+            other = [*references, *pending] if d["verdict"] == "eligible" else references
+            contenders = [row for row in other if row.get("suno_id") != s["id"] and row.get("id") != s["id"]]
+            match = lyric_dupes.matching_lyrics(s.get("lyrics"), contenders)
+            if match:
+                d = {"verdict": "held", "reason": f"lyrics match {match.get('title') or 'another take'}"}
+            elif d["verdict"] == "eligible":
+                references.append(s)
         out.append({"id": s["id"], "title": s.get("title"), "rating": s.get("rating"), "duration_s": s.get("duration_s"), **d})
     return out
 

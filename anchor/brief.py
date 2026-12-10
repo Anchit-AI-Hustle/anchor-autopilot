@@ -550,24 +550,43 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
                  if lane.voice == "rap" and "instrumental" not in voice_short
                  else "tight low end, clear mids and highs, not boomy")
     shape_cues = {
-        "classic": "intro, builds, two drops and a breakdown, evolving every 8 bars",
-        "early": "short intro into an early first drop, deep breakdown, second drop, two drops and a breakdown",
-        "peak": "rising build into extended peak, late breakdown, final drop, two drops and a breakdown",
-        "twice": "intro, build, two drops and a breakdown with a double return and fresh synth layers",
+        "classic": "two contrasting drops with a breakdown",
+        "early": "early drop, sparse breakdown, changed second drop",
+        "peak": "long build, sustained peak, late breakdown",
+        "twice": "two drops, second drop returns with new layers",
     }
     shape_short = shape_cues.get(shape, shape_cues["classic"])
-    sound_short = f"{sound['lead']}, {sound['bass']}" if sound else f"{t0}, {t1}"
-    mood_short = mood.split(",")[0].strip() if mood else ""
-    parts = [lane.caption, f"{bpm} BPM", voice_short, sound_short, mood_short,
-             f"the story: {story}" if story else "", mix_short, shape_short]
-    for drop in (None, 4, 5, 3):                    # mood first, then story, then palette
-        if drop is not None:
-            parts[drop] = ""
-        engine_caption = ". ".join(x.rstrip(".") for x in parts if x) + "."
-        if len(engine_caption) <= ENGINE_CAPTION_MAX:
-            break
+    genre = lane.genre_line.split(",")[0]
+    timing = ""
+    if lane.voice == "rap" and "instrumental" not in voice_short:
+        # Keep the pocket in the caption ACE-Step actually sees, along with room for every rhyme.
+        if lane.group == "hiphop":
+            timing = f"backbeat at {round(bpm / 2)} BPM, leave a breath after each rhyme"
+        else:
+            timing = f"four-on-floor through rap, one short line per {rap_span(bpm)}, breathe at rhymes"
+        space = {
+            "acidrap": "303 answers between lines",
+            "psyrap": "delay tails between lines",
+            "hardtechrap": "metal stabs after rhymes",
+            "allgenresrap": "change textures between verses",
+        }.get(lane.id, "pull the lead back under words")
+        timing += f", {space}"
+        voice_short = songbook.short(voice_short.split(",")[0], 48) + ", clear rap and chanted hook"
+    if sound:
+        # The previous compact caption preserved only lead and bass, and could discard even
+        # those. Budget every layer so drum feel, melody and harmony reach the renderer.
+        limits = {"drums": 48, "bass": 44, "lead": 35, "melody": 57, "chords": 38}
+        timbre = [songbook.short(sound.get(part) or "", limit) for part, limit in limits.items()]
     else:
-        engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
+        genre = songbook.short(lane.caption, 144)
+        timbre = [songbook.short(f"{t0}, {t1}", 72)]
+    parts = [songbook.short(genre, 80), f"{bpm} BPM", timing, songbook.short(voice_short, 78),
+             *timbre, shape_short]
+    engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
+    if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:
+        engine_caption += f" {mix_short}"
+    # Custom lanes still have a hard byte-independent character limit.
+    engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
             "textures": list(textures), "mood": mood, "special": special}
 

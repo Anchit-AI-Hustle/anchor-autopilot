@@ -7,7 +7,7 @@ import time
 from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import catalog, craft, gapfill, ledger, lyriccheck, lyrics, originality, quota, songgate
+from . import catalog, craft, gapfill, ledger, lyric_dupes, lyriccheck, lyrics, originality, quota, songgate
 from .art import make_cover, og_card
 from .audio import (same_octave, analyze, arc, beat_phase, best_window, cut, decode, encode_flac, encode_mp3,
                     estimate_key, master, quality_gate)
@@ -15,7 +15,7 @@ from .brief import describe, make_brief, post_time
 from .copy import write as write_copy
 from .config import CATALOG_PATH, SITE, STATUS_PATH, Profile, env
 from .music import get_engine
-from .queue import QUEUE, mark_done, next_track
+from .queue import QUEUE, _title_from, mark_done, next_track
 from .publish import Buffer, BufferError, build_post_input, build_reel_input, schedule_for, verify_media_url
 from .seo import description as seo_description, genre_phrase, hook_title
 from .youtube import YouTube, YouTubeError, configured as youtube_configured, playlist_id
@@ -408,7 +408,7 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     use_queue = use_queue and brief_fn is None
     queued = next_track(queue_dir) if use_queue and engine_name not in ("fixture",) else None
     if queued:
-        return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist)
+        return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist, catalog_path=catalog_path)
     engine = get_engine(profile.music, engine_name)
     takes, best_of = take_plan(profile, retries)
     # a slot held by an earlier run gets new seeds in the next one, never the same takes again
@@ -441,6 +441,10 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
         # "ensure first song creation follows all checks before rendering itself"): a brief that
         # would fail later costs seconds here, not a 40 minute render
         wrong = preflight(profile, brief)
+        match = lyric_dupes.matching_lyrics(brief.get("lyrics"), hist, exclude_id=day)
+        if match:
+            wrong.append(f"lyrics match {match.get('title') or match.get('id')}")
+            misheard_titles.append(brief["title"])
         if wrong:
             log(f"preflight: take {attempt + 1} not rendered: {'; '.join(wrong)}")
             attempts_log.append({"attempt": attempt, "title": brief["title"], "preflight": wrong})
@@ -789,9 +793,12 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
 
 
 def make_from_queue(profile: Profile, day: str, out_dir: Path, queued: dict, *,
-                    art_mode: str | None = None, hist: list | None = None) -> dict:
+                    art_mode: str | None = None, hist: list | None = None,
+                    catalog_path: Path = CATALOG_PATH) -> dict:
     """Release a track you made yourself: master, cover, Short, notes - no generation."""
     src = Path(queued["file"])
+    if lyric_dupes.review_held(profile, queued.get("title"), _title_from(src.name)):
+        raise SongGateHeld("awaiting alternate-take review", [{"fail": ["awaiting alternate-take review"]}])
     raw = out_dir / f"queued{src.suffix.lower()}"
     shutil.copy(src, raw)
     audio = decode(raw)
@@ -871,6 +878,15 @@ def make_from_queue(profile: Profile, day: str, out_dir: Path, queued: dict, *,
             warn.append(f"your Suno song sings what look like production notes: {'; '.join(heard['notes'][:4])}")
     attempts_log = [{"attempt": 0, "seed": brief["seed"], "ok": True, "fail": [], "warn": warn,
                      "source": src.name, "heard": (heard.get("heard") or "")[:600] or None}]
+    match = lyric_dupes.matching_lyrics(queued.get("lyrics") or heard.get("heard"), hist or [],
+                                       exclude_id=day)
+    _, twin, score = check_audio(raw, catalog_path, out_dir / "unique-audio")
+    rejection = f"lyrics match {match.get('title') or match.get('id')}" if match else None
+    if twin and is_same_record(score):
+        rejection = f"same recording as released drop {twin}"
+    if rejection:
+        attempts_log[0].update(ok=False, fail=[rejection])
+        raise SongGateHeld(rejection, attempts_log)
     # your own Suno songs set the gate's limits (all nine pass), so for them the gate is a note
     mastered = master_take(profile, raw, out_dir / "take-queue")
     gate = gate_take(mastered, "queue")
@@ -948,6 +964,19 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
         log("publish: " + ("dry run" if dry_run else "site-only release (BUFFER_API_KEY not set)")
             + ", nothing sent to Buffer")
         return result
+
+    source_title = _title_from(brief["source_file"]) if brief.get("source_file") else None
+    if lyric_dupes.review_held(profile, brief.get("title"), brief.get("suno_title"), source_title):
+        result.update(status="error", error="awaiting alternate-take review")
+        write_json(drop_dir / "publish.json", result)
+        raise BufferError(result["error"])
+    history = catalog.load(CATALOG_PATH, profile).get("drops", [])
+    match = lyric_dupes.matching_lyrics(brief.get("lyrics_sung") or brief.get("lyrics"), history,
+                                       exclude_id=brief.get("id"))
+    if match:
+        result.update(status="error", error=f"lyrics match {match.get('title') or match.get('id')}")
+        write_json(drop_dir / "publish.json", result)
+        raise BufferError(result["error"])
 
     key = env("BUFFER_API_KEY") or ""
     buf = Buffer(key) if key else None
