@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-10-4",
-    "title": "Tear The Rulebook Down",
-    "finished_at": "2026-12-10T01:07:05Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48445250823",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-10T12:49:31Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48505604751"
   },
   "next_post_at": "2026-12-11T17:30:00Z",
   "streak": 3,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-10T01:07:05Z",
+  "updated_at": "2026-12-10T12:49:31Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
