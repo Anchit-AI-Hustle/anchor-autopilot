@@ -2017,3 +2017,66 @@ prompt = "Wide shot of the whole warehouse crowd seen from behind raising arms i
 part = "Outro"
 hook = false
 prompt = "Two friends seen from behind walking lightly down a quiet sunlit street at dawn, empty hands swinging easy at their sides as warm golden light reflects off the windows, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "cut-the-cable"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Static close-up of a taut power cable vibrating over a steel grate under a weak blue lamp, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Tracking shot following a heavy boot past a cable stretched tight along a warehouse floor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Close lateral dolly following tiny sparks across the rail toward the concrete loading dock, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Wide low angle of the dancer dropping a severed cable onto steel and stepping into open space, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Orbit around two dancers returning to the movement as the end of the cable falls below frame, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast tracking shot across the open floor as hard white light catches the falling cable, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Locked high angle of the warehouse standing still under one deep blue lamp suspended overhead, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Slow close-up of a dancer's two feet marking time in a small pool of light, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Widening dolly shot as dancers step onto the floor in a staggered line of moving silhouettes, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Low camera sweeping past boots as thin amber reflections travel quickly across the open steel floor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Overhead shot of a moving crowd cutting across the space once divided by the cable, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Static close-up of the loose cable coiled beside a closed loading door while the room fades, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"

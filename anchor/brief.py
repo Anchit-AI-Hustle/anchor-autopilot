@@ -551,7 +551,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
                  else "tight low end, clear mids and highs, not boomy")
     shape_cues = {
         "classic": "two contrasting drops with a breakdown",
-        "early": "early drop, sparse breakdown, changed second drop",
+        "early": "early first drop, two drops and a breakdown",
         "peak": "long build, sustained peak, late breakdown",
         "twice": "two drops, second drop returns with new layers",
     }

@@ -242,6 +242,8 @@ def test_a_song_goes_live_the_moment_it_is_uploaded(monkeypatch, tmp_path):
     from anchor import pipeline, youtube
     from anchor.brief import make_brief
 
+    monkeypatch.setattr(pipeline, "CATALOG_PATH", tmp_path / "catalog.json")
+
     def run(mode):
         g = FakeGoogle()
         monkeypatch.setattr(youtube, "_http", g)

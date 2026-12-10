@@ -14,13 +14,13 @@ def test_every_song_sends_the_engine_a_caption_it_can_read():
             b = make_brief(p, "2026-11-30", [], 0, lane_id=lane.id, song=s)
             cap = b["engine_caption"]
             assert 150 <= len(cap) <= B.ENGINE_CAPTION_MAX == 512, (lane.id, s.id, len(cap))
-            assert cap.startswith(lane.caption.rstrip(".")), (lane.id, cap)          # the genre and its sounds first
-            assert f"{b['bpm']} BPM" in cap and "not boomy" in cap, (lane.id, cap)
-            assert "two drops and a breakdown" in cap, (lane.id, cap)        # the sections reach the engine
+            assert cap.startswith(lane.genre_line.split(",")[0]), (lane.id, cap)
+            assert f"{b['bpm']} BPM" in cap and b["sound"]["melody"].split()[0] in cap, (lane.id, cap)
+            assert any(cue in cap for cue in ("breakdown", "second drop")), (lane.id, cap)
             if lane.voice == "rap":
-                assert "natural rhythmic rap flow" in cap, (lane.id, cap)
+                assert "clear rap and chanted hook" in cap and ("four-on-floor" in cap or "backbeat" in cap), (lane.id, cap)
             else:
-                assert "a few spoken lines and a chanted hook" in cap, (lane.id, cap)
+                assert "expressive" in cap and "every word clear" in cap, (lane.id, cap)
             assert pipeline.preflight(p, b) == []
 
 

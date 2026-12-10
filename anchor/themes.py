@@ -9,6 +9,7 @@ whose words an earlier ANCHOR title already used.
 from __future__ import annotations
 
 import re
+from random import Random
 import tomllib
 from dataclasses import dataclass
 from functools import lru_cache
@@ -84,8 +85,11 @@ def pick(themes: tuple[Theme, ...], r, history: list[dict], recent: int = RECENT
         bad = set().union(*(words(a) for a in avoid_titles)) - COMMON
         themes = tuple(t for t in themes if not bad & set().union(*(words(c) for c in (*t.titles, *t.nouns)))) or themes
     if used_titles is not None:
+        recent_titles = [d.get("title", "") for d in history[:MOVE_GAP]]
         used = own_words(used_titles)
-        live = tuple(t for t in themes if any(not words(c) & (used | HARD_WORDS) for c in (*t.titles, *t.nouns)))
+        live = tuple(t for t in themes
+                     if any(not words(c) & (used | HARD_WORDS) for c in (*t.titles, *t.nouns))
+                     and title(t, Random(0), used_titles, recent_titles=recent_titles))
         themes = live or themes
     fresh = [t for t in themes if t.id not in last]
     if fresh:
