@@ -1,0 +1,46 @@
+{
+  "lucky-drawer": {
+    "duration_s": 315.881,
+    "estimated_bpm": 152.79,
+    "onset_support": 0.864,
+    "detected_words": 402,
+    "integrated_lufs": -14.17,
+    "true_peak_dbtp": -0.97,
+    "loudness_range_lu": 4.1,
+    "silence_holes": 0,
+    "relative_level_breaks": 3
+  },
+  "built-through-the-fire": {
+    "duration_s": 273.291667,
+    "estimated_bpm": 159.9,
+    "onset_support": 0.736,
+    "detected_words": 454,
+    "integrated_lufs": -14.45,
+    "true_peak_dbtp": -0.66,
+    "loudness_range_lu": 5.5,
+    "silence_holes": 0,
+    "relative_level_breaks": 2
+  },
+  "lost": {
+    "duration_s": 180.0,
+    "estimated_bpm": 159.87,
+    "onset_support": 0.674,
+    "detected_words": 0,
+    "integrated_lufs": -12.77,
+    "true_peak_dbtp": 1.36,
+    "loudness_range_lu": 9.0,
+    "silence_holes": 0,
+    "relative_level_breaks": 4
+  },
+  "the-vibe": {
+    "duration_s": 273.216,
+    "estimated_bpm": 149.97,
+    "onset_support": 0.731,
+    "detected_words": 0,
+    "integrated_lufs": -13.13,
+    "true_peak_dbtp": -1.27,
+    "loudness_range_lu": 7.9,
+    "silence_holes": 0,
+    "relative_level_breaks": 0
+  }
+}

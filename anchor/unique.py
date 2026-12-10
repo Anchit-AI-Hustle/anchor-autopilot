@@ -211,7 +211,14 @@ def check_audio(wav: Path, catalog_path: Path, work: Path) -> tuple[float, str |
     from .audio import decode
     mine = prints(decode(wav).mean(axis=1))
     worst: tuple[float, str | None, dict] = (0.0, None, {"envelope": 0.0, "sequence": 0.0})
-    for did, pr in released_prints(catalog_path, work).items():
+    # Manually released reference songs are not necessarily in the daily catalogue.
+    # Compare them in the same release gate, using compact measured fingerprints.
+    refs = Path(__file__).resolve().parent.parent / "artist" / "reference"
+    previous = released_prints(catalog_path, work)
+    for file in sorted(refs.glob("*.npz")):
+        with np.load(file, allow_pickle=False) as z:
+            previous["reference-" + file.stem] = {"env": z["env"], "seq": z["seq"]}
+    for did, pr in previous.items():
         score = similarity(mine, pr)
         if max(score.values()) > worst[0]:
             worst = (max(score.values()), did, score)

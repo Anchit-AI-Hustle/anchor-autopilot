@@ -19,7 +19,7 @@ import colorsys
 
 import numpy as np
 
-from . import viz
+from . import viz, choreography
 from .audio import SR
 
 PULSE_DECAY = 5.0
@@ -54,6 +54,8 @@ class Layer:
         self.beat = 60.0 / bpm
         self.secs = secs
         self.mono = mono.astype(np.float32)
+        self.beat_times = choreography.beat_times(self.mono, SR, bpm, offset)
+        self.style = style
         self.levels = viz.band_levels(self.mono, fps, n_frames)
         self.base = base // 2
         yy, xx = np.mgrid[0:self.h, 0:self.w].astype(np.float32)
@@ -100,7 +102,7 @@ class Layer:
         t = k / self.fps
         sc = self.section(t)
         kind = sc["kind"]
-        ph = (t - self.offset) / self.beat
+        ph = choreography.phase_at(t, self.beat_times)
         frac = ph - np.floor(ph)
         beat_i = int(np.floor(ph))
         p = float(np.exp(-PULSE_DECAY * frac))
@@ -204,6 +206,8 @@ class Layer:
         out = np.empty((self.h, self.w, 4), dtype=np.uint8)
         out[..., :3] = np.clip(acc, 0, 255).astype(np.uint8)
         out[..., 3] = (np.clip(acc.max(axis=2) / 140.0, 0, 1) * 255).astype(np.uint8)
+        strength = 1.0 if hit else (0.65 if kind == "build" else 0.28)
+        out = choreography.character(out, ph, strength, main, self.style)
         return out.tobytes()
 
 

@@ -13,7 +13,7 @@ site_url = "https://anchor.anchit-tandon.com"
 tagline = "Official tracks and releases by ANCHOR"
 bio = "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
 # Titles already on the channel. The robot never reuses them.
-existing_titles = ["Pull Under", "Apex Ascent", "Initiate Mayhem", "Fall Inside"]
+existing_titles = ["Pull Under", "Apex Ascent", "Initiate Mayhem", "Fall Inside", "Lucky Drawer", "Built Through the Fire", "Lost", "The Vibe"]
 
 [queue]
 # Your own Suno songs go out first: every day the robot reads the public profile and queues

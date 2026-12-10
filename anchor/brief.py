@@ -550,10 +550,10 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
                  if lane.voice == "rap" and "instrumental" not in voice_short
                  else "tight low end, clear mids and highs, not boomy")
     shape_cues = {
-        "classic": "two contrasting drops with a breakdown",
+        "classic": "memorable evolving motif, contrasting drops, breakdown",
         "early": "early first drop, two drops and a breakdown",
-        "peak": "long build, sustained peak, late breakdown",
-        "twice": "two drops, second drop returns with new layers",
+        "peak": "layered build, melodic variation, breakdown",
+        "twice": "second drop, transformed melodic reprise",
     }
     shape_short = shape_cues.get(shape, shape_cues["classic"])
     genre = lane.genre_line.split(",")[0]
@@ -571,7 +571,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             "allgenresrap": "change textures between verses",
         }.get(lane.id, "pull the lead back under words")
         timing += f", {space}"
-        voice_short = songbook.short(voice_short.split(",")[0], 48) + ", clear rap and chanted hook"
+        voice_short = songbook.short(voice_short.split(",")[0], 24) + ", whispers, clear rap and chanted hook"
     if sound:
         # The previous compact caption preserved only lead and bass, and could discard even
         # those. Budget every layer so drum feel, melody and harmony reach the renderer.

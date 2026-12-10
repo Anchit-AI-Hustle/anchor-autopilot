@@ -262,10 +262,7 @@ def write_ass(path: Path, accent: str, W: int, H: int, secs: list[dict], lines: 
             "Format: Name,Fontname,Fontsize,PrimaryColour,SecondaryColour,OutlineColour,BackColour,Bold,Italic,"
             "Underline,StrikeOut,ScaleX,ScaleY,Spacing,Angle,BorderStyle,Outline,Shadow,Alignment,MarginL,MarginR,"
             "MarginV,Encoding",
-            # kinetic lyrics (Anchit, 2026-10-30: "improve lyrical videos", after a 4K kinetic-type
-            # reference): the sung line runs small as a karaoke eyebrow, and every word lands huge
-            # beneath it the moment it is sung. A soft dark halo under both keeps them readable over
-            # any scene, even one in the song's own accent colour
+            # Stable full-line karaoke; no per-word motion over the background.
             f"Style: Cap,Anton,{cap},{lyr._bgr(accent)},&H00FFFFFF,&H50000000,&H64000000,0,0,0,0,100,100,2,0,1,4,2,7,"
             f"0,0,0,1",
             f"Style: Hero,Anton,{hero},&H00FFFFFF,&H00FFFFFF,&H30000000,&H64000000,0,0,0,0,100,100,1,0,1,6,4,7,"
@@ -300,11 +297,12 @@ def write_ass(path: Path, accent: str, W: int, H: int, secs: list[dict], lines: 
         ev.append(f"Dialogue: 3,{lyr._t(sc['start'] + 0.05)},{lyr._t(min(sc['end'], sc['start'] + 2.6))},Tag,,0,0,0,,"
                   f"{{\\fad(120,300)}}// {label}{n}")
     for i, ln in enumerate(lines):
-        t0_ = ln["start"] - 0.2
+        t0_ = max(0.0, ln["start"] - 0.2)
         last = max(e for _w, _s, e in ln["words"])
         # off the screen once it has been sung: through an instrumental stretch the frame stays clear
         t1_ = min((lines[i + 1]["start"] - 0.2) if i + 1 < len(lines) else 1e9, last + LINGER)
-        t1_ = max(t1_, t0_ + 0.4)
+        if t1_ <= t0_:
+            continue
         parts, cursor = [], t0_                 # karaoke time counts from the event start, not the first word
         for wd, s, e in ln["words"]:
             lead = max(0, round((s - cursor) * 100))
@@ -313,8 +311,8 @@ def write_ass(path: Path, accent: str, W: int, H: int, secs: list[dict], lines: 
             parts.append(f"{{\\kf{max(1, round((e - s) * 100))}}}{lyr._esc(wd).upper()} ")
             cursor = e
         ev.append(f"Dialogue: 4,{lyr._t(t0_)},{lyr._t(t1_)},Cap,,0,0,0,,"
-                  f"{{\\pos({left},{eye_y})\\fad(150,100)}}{''.join(parts)}")
-        ev += hero_words(ln, t1_, left, hero_y, W, hero, accent, title)
+                  f"{{\\an8\\pos({W // 2},{int(H * 0.78)})\\bord5}}{''.join(parts)}")
+        # No per-word scale, position or opacity animation: only karaoke colour changes.
     path.write_text("\n".join(head + ev) + "\n", encoding="utf-8")
     return path
 
