@@ -7,8 +7,78 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-09T02:35:30Z",
+  "updated_at": "2026-12-10T01:07:05Z",
   "drops": [
+    {
+      "id": "2026-12-10-4",
+      "date": "2026-12-10",
+      "title": "Tear The Rulebook Down",
+      "lane": "allgenresrap",
+      "lane_name": "Multi-Genre Techno Rap",
+      "bpm": 188,
+      "key": "D major",
+      "family": "void",
+      "family_name": "Void",
+      "duration_s": 224,
+      "short_s": 45,
+      "cover": "covers/2026-12-10-4.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-10-4/ANCHOR-2026-12-10-tear-the-rulebook-down.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-10-4",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-10-tear-the-rulebook-down-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-10-4/ANCHOR-2026-12-10-tear-the-rulebook-down-short.mp4",
+      "youtube_url": "https://youtu.be/TZoE7nLTs8M",
+      "buffer_post_id": "TZoE7nLTs8M",
+      "status": "public",
+      "post_at": "2026-12-10T01:06:50Z",
+      "qc": {
+        "bpm_est": 187.5,
+        "lufs": -14.1,
+        "warnings": [
+          "mended 2 short gap(s) with the bar before",
+          "key is not clearly audible; kept the requested one"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-09T10:38:43Z",
+      "genre_line": "Multi-Genre Techno Rap, Techno Rap, Hard Techno",
+      "style_line": "Techno Rap, Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno",
+      "error": null,
+      "accent": "#f2f2f2",
+      "caption": "hard rap over hard, acid, psychedelic, warehouse and industrial techno in one track, the kick under every verse, rolling bouncing off-beat bass, 303 acid line between the rap lines, concrete room reverb. Mood: focused bars, exploding into a hook the crowd screams back, the story: a woman handed a book of rules for staying small strikes a match. Feel: hungry, defiant, hard and trippy, never dark. 189 BPM, heavy distorted kick with a rumbling tail, the kick on every beat, rolling off-beat bass, straight sixteenth hats, claps on two and four as the rap's backbeat, the 303 in eighth notes with slides, one acid phrase per bar, rap locked to the kick, one short line per half-time bar at 94 BPM, six to eight syllables, a breath after each line. Instruments: heavy distorted kick with a rumbling tail, straight sixteenth hats, claps, rolling off-beat bass under a kick rumble, screaming distorted 303 lead playing a 303 phrase that answers each rap line over no chords, only acid and stabs; resonance peaks intro, warehouse room reverb build, snare rolls into hooks breakdown. Vocals: loud raspy female hip hop MC with a punk edge, gritty rhythmic flow, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook; the drops are kick and bass with one shouted chant. Production: Rap dry, loud and centred, a concrete room around a dry kick, delays wide; club master, rap loud and clear over a tight low end, not boomy.",
+      "seed": 1292397622,
+      "visual_world": "vhs tape",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 7280.8,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-10-4/ANCHOR-2026-12-10-tear-the-rulebook-down-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-10-4/ANCHOR-2026-12-10-tear-the-rulebook-down-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nDog-eared pages of how to stay quiet\nrip the spine out\ntear the rulebook down\n\n[Verse 1]\nPage one said sit down\nand keep your voice in your pocket\nkeep your head at the height of the crowd\nPage two said smile\nwhen they step on your fingers\nand never, not ever\nbe angry out loud\n\n[Hook]\nTear the rulebook down\ntear it down\nNobody kneels in this crowd\n\n[Drop]\nStrike\n\n[Verse 2]\nEvery girl who was told\nto sit pretty is standing\non chairs with a match and a grin\nTear the rulebook down\nthe pages are curling\nthe fire's a door\nand we're all walking in\n\n[Final Hook]\nTore the rulebook down\ntore it down\nNow we write the law out loud\n\n[Drop]\nStrike\n\n[Outro]\nPage one\nIs blank\n",
+      "youtube_full_url": "https://youtu.be/TZoE7nLTs8M",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=s8UdngopO48",
+      "buffer_short_post_id": "6b19fb3459e95c3019603f37",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "tear-the-rulebook-down",
+      "sound": {
+        "lead": "screaming distorted 303 lead",
+        "bass": "rolling off-beat bass under a kick rumble",
+        "drums": "heavy distorted kick with a rumbling tail, straight sixteenth hats, claps",
+        "melody": "a 303 phrase that answers each rap line",
+        "chords": "no chords, only acid and stabs"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
     {
       "id": "2026-12-09-3",
       "date": "2026-12-09",
@@ -28,7 +98,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-09-3/ANCHOR-2026-12-09-take-back-the-floor-short.mp4",
       "youtube_url": "https://youtu.be/86cgnuaHttM",
       "buffer_post_id": "86cgnuaHttM",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-09T02:35:15Z",
       "qc": {
         "bpm_est": 170.0,
@@ -8837,7 +8907,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-09T17:03:47Z",
+    "checked_at": "2026-12-10T01:07:06Z",
     "total": 38,
     "postable": 27,
     "families": 15,
@@ -11402,7 +11472,7 @@
         "tags": "Hardtechno with psychedelic acid-trance pressure, 155 BPM warehouse drive, distorted kick and rumbling sub, hypnotic 303 sequences, jagged synth stabs, industrial percussion, evolving stereo modulation, sudden tension drops and explosive returns, commanding male rap verses with clipped rhythmic delivery, sparse shouted hook, saturated club mix with controlled low end and abrasive high percussion",
         "lyrics": "[Intro]\nRed coil turning under the floor\nPressure in the walls, then the room wants more\n\n[Verse 1]\nI walk in with the voltage biting my tongue\nSteel-toe rhythm, every bar gets sprung\nAcid on the ceiling, colors split in two\nI keep one eye on the clock, one eye on you\n\nNo soft landing, no polite retreat\nBoot prints stamped where the kick drum meets\nMind bends sideways when the sirens arrive\nI make a pulse out of everything alive\n\n[Hook]\nPush it past the limit, let the whole place shake\nCut the cord clean, watch the circuit wake\nPush it past the limit, no way back tonight\nRed heat, black room, teeth against the light\n\n[Verse 2]\nNumbers melt down on a cracked display\nI count four beats, then I throw them away\nA green line crawls through the smoke in my head\nEvery turn gets stranger, every rule is dead\n\nYou want calm? I brought the opposite here\nA hard little truth that you can feel in your ear\nWhen the floor starts folding and the crowd starts grinning\nThat’s the exact moment the real night’s beginning\n\n[Bridge]\nLose the map\nLose the name\nLet the spiral rearrange\nHold your breath\nFeel it climb\nOne more hit and cross the line\n\n[Hook]\nPush it past the limit, let the whole place shake\nCut the cord clean, watch the circuit wake\nPush it past the limit, no way back tonight\nRed heat, black room, teeth against the light\n\n[Outro]\nThe coil keeps turning after we leave\nA pulse in the concrete, a mark on the sleeve",
         "model": "v6-mini",
-        "plays": 7,
+        "plays": 8,
         "upvotes": 0,
         "created_at": "2026-09-12T23:30:18.524Z",
         "image": "https://cdn2.suno.ai/image_large_56f381b9-75d1-4ed3-88a5-459f721e6744.jpeg",
@@ -11436,7 +11506,7 @@
             "name": "Traction",
             "score": 0.2,
             "max": 1.5,
-            "note": "7 plays and 0 upvotes on Suno"
+            "note": "8 plays and 0 upvotes on Suno"
           }
         ],
         "checks": [
