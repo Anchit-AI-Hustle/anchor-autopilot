@@ -2,6 +2,72 @@
   "note": "One-off videos uploaded once with the channel's own credentials (anchor/uploads.py). Put the file and its thumbnail in the named GitHub release first; youtube_url is written back after the upload.",
   "uploads": [
     {
+      "id": "manual-2026-12-11-lucky-drawer",
+      "release": "manual-cinematic-2026-12-11",
+      "file": "Lucky_Drawer_Extended_Official.mp4",
+      "thumbnail": "Lucky_Drawer_Extended_Official.jpg",
+      "title": "Lucky Drawer | Extended Mix | ANCHOR",
+      "description": "Two takes brought together in one extended mix. Hard-driving rhythm, rap and a continuous groove.\n153 BPM\n\nOriginal code-generated cinematic animation.\nMusic as freedom. Live every beat.\nhttps://anchor.anchit-tandon.com/\nMade with AI-assisted music tools.",
+      "tags": [
+        "techno",
+        "rap",
+        "extended mix",
+        "lucky drawer",
+        "ANCHOR"
+      ],
+      "notify": false,
+      "playlist": true
+    },
+    {
+      "id": "manual-2026-12-11-built-through-the-fire",
+      "release": "manual-cinematic-2026-12-11",
+      "file": "Built_Through_The_Fire_Extended_Official.mp4",
+      "thumbnail": "Built_Through_The_Fire_Extended_Official.jpg",
+      "title": "Built Through the Fire | Extended Mix | ANCHOR",
+      "description": "A hard techno and acid rap journey through setbacks, perseverance and the determination to rise again. Two performances, one extended mix.\n160 BPM\n\nOriginal code-generated cinematic animation.\nMusic as freedom. Live every beat.\nhttps://anchor.anchit-tandon.com/\nMade with AI-assisted music tools.",
+      "tags": [
+        "hard techno",
+        "acid techno",
+        "techno rap",
+        "extended mix",
+        "ANCHOR"
+      ],
+      "notify": false,
+      "playlist": true
+    },
+    {
+      "id": "manual-2026-12-11-lost",
+      "release": "manual-cinematic-2026-12-11",
+      "file": "Lost_Official.mp4",
+      "thumbnail": "Lost_Official.jpg",
+      "title": "Lost | Official Music Video | ANCHOR",
+      "description": "A full-length track with an code-generated cinematic story.\n\nOriginal code-generated cinematic animation.\nMusic as freedom. Live every beat.\nhttps://anchor.anchit-tandon.com/\nMade with AI-assisted music tools.",
+      "tags": [
+        "electronic music",
+        "techno",
+        "lost",
+        "ANCHOR"
+      ],
+      "notify": false,
+      "playlist": true
+    },
+    {
+      "id": "manual-2026-12-11-the-vibe",
+      "release": "manual-cinematic-2026-12-11",
+      "file": "The_Vibe_Official.mp4",
+      "thumbnail": "The_Vibe_Official.jpg",
+      "title": "The Vibe | Official Music Video | ANCHOR",
+      "description": "A full-length track with a code-generated cinematic story.\n\nOriginal code-generated cinematic animation.\nMusic as freedom. Live every beat.\nhttps://anchor.anchit-tandon.com/\nMade with AI-assisted music tools.",
+      "tags": [
+        "electronic music",
+        "techno",
+        "the vibe",
+        "ANCHOR"
+      ],
+      "notify": false,
+      "playlist": true
+    },
+    {
       "id": "kindness-needs-truth-lyric-video",
       "release": "extras-2026-09-28",
       "file": "ANCHOR-Kindness-Needs-Truth-Lyric-Video-2026-09-28.mp4",
