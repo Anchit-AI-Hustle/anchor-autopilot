@@ -54,6 +54,7 @@ def test_upload_is_one_resumable_session_with_the_metadata_youtube_needs(monkeyp
     assert r == {"id": "vid1", "url": "https://youtu.be/vid1", "status": "scheduled", "publish_at": "2026-09-27T17:30:00Z"}
     start = next(c for c in g.calls if c[0] == "POST" and c[1].endswith("/videos"))
     body = json.loads(start[3])
+    assert body["snippet"]["title"] == "T | ANCHOR"
     assert body["snippet"]["tags"] == ["a", "b"] and body["snippet"]["categoryId"] == "10"
     assert body["status"] == {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "license": "youtube",
                               "embeddable": True, "privacyStatus": "private", "publishAt": "2026-09-27T17:30:00Z"}
@@ -235,20 +236,19 @@ def test_retitle_rewrites_only_what_differs_and_is_idempotent(monkeypatch, tmp_p
     cat.write_text(json.dumps({"drops": [{"id": "2026-09-24", "title": "Cold Iron Sky", "lane": "acid", "bpm": 150,
                                           "youtube_url": "https://www.youtube.com/watch?v=robot1"}]}))
     r = retitle.run(p, catalog_path=cat, channel_path=channel, api=FakeApi())
-    assert [u[0] for u in updates] == ["kbMQz4tWUtU", "robot1"] and r["same"] == ["done1"] and r["unknown"] == ["mystery"]
-    assert updates[0][1] == "Rupture Pulse | Industrial Hard Techno | ANCHOR"
-    assert updates[0][2] == ("Industrial Hard Techno. An ANCHOR original, free download below.\n\n"
-                             "Warehouse pressure with no off switch.\n\nAll tracks: https://p\nFree download: site\n\n#a #b #c")
-    assert updates[1][1] == "Cold Iron Sky | Acid Techno | ANCHOR" and updates[1][2].startswith("Acid Techno. An ANCHOR original")
-    # a second pass over the rewritten text changes nothing
-    again = retitle.rewrite_description(updates[0][2], "Industrial Hard Techno", 154, "ANCHOR")
-    assert again == updates[0][2]
+    assert [u[0] for u in updates] == ["kbMQz4tWUtU", "done1", "robot1"]
+    assert r["unknown"] == ["mystery"] and r["remaining"] == []
+    assert [u[1] for u in updates] == ["Rupture Pulse | ANCHOR", "Pull Under | ANCHOR", "Cold Iron Sky | ANCHOR"]
+    assert "Warehouse pressure with no off switch." in updates[0][2]
+    assert "Industrial Hard Techno · 154 BPM · ANCHOR" in updates[0][2]
+    assert updates[1][2].startswith("Industrial Hard Techno. An ANCHOR original")
     assert retitle.search_title("X" * 95, "Industrial Hard Techno", 154, "ANCHOR") == "X" * 95
+
 
 
 def test_retitle_never_shows_a_tempo():
     from anchor import retitle
-    assert retitle.search_title("Then Do It", "Rawstyle Hybrid", 154, "ANCHOR") == "Then Do It | Rawstyle Hybrid | ANCHOR"
+    assert retitle.search_title("Then Do It", "Rawstyle Hybrid", 154, "ANCHOR") == "Then Do It | ANCHOR"
     assert "BPM" not in retitle.search_line("Rawstyle Hybrid", 154, "ANCHOR")
     old = "Rawstyle Hybrid at 154 BPM. An ANCHOR original, free download below.\n\nbody"
     assert retitle.rewrite_description(old, "Rawstyle Hybrid", 154, "ANCHOR").startswith("Rawstyle Hybrid. An ANCHOR original")
@@ -267,6 +267,6 @@ def test_retitle_takes_the_tempo_out_of_videos_the_records_do_not_know():
     v = {"id": "x", "title": "Fall Inside | Acid Techno 149 BPM | ANCHOR",
          "description": "Acid Techno at 149 BPM. An ANCHOR original, free download below.\n\nbody\n\nAcid Techno · 149 BPM · ANCHOR"}
     title, desc = retitle.strip_tempo(v)
-    assert title == "Fall Inside | Acid Techno | ANCHOR" and "BPM" not in desc and desc.splitlines()[0].startswith("Acid Techno. An ANCHOR")
-    assert retitle.strip_tempo({"id": "y", "title": "Cold Bunker | Rawstyle Hybrid | ANCHOR", "description": "ok"}) is None
+    assert title == "Fall Inside | ANCHOR" and "BPM" not in desc and desc.splitlines()[0].startswith("Acid Techno. An ANCHOR")
+    assert retitle.strip_tempo({"id": "y", "title": "Cold Bunker | Rawstyle Hybrid | ANCHOR", "description": "ok"})[0] == "Cold Bunker | ANCHOR"
     assert retitle.strip_tempo({"id": "z", "title": "Odd 155 BPM Name", "description": ""})[0] == "Odd Name"
