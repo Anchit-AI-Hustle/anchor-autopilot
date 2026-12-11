@@ -158,7 +158,8 @@ class YouTube:
                language: str = "en", notify: bool = True) -> dict:
         """One resumable-upload session, sent in one request. Scheduled videos go up private
         with ``publishAt``; YouTube flips them public at that time."""
-        snippet = {"title": clean_text(title)[:100], "description": clean_text(description)[:4900], "tags": clean_tags(tags),
+        from .seo import genre_free_title
+        snippet = {"title": genre_free_title(clean_text(title)), "description": clean_text(description)[:4900], "tags": clean_tags(tags),
                    "categoryId": str(category_id), "defaultLanguage": language}
         status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": bool(ai_generated),
                   "license": "youtube", "embeddable": True}
