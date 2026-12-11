@@ -211,6 +211,8 @@ def run(profile: Profile, *, repo: str, work: Path, api=None, path: Path = UPLOA
             continue
         try:
             video = fetch(RELEASES.format(repo=repo, tag=e["release"], file=e["file"]), work / e["file"], 1_000_000)
+            from .seo import genre_free_title
+            e["title"] = genre_free_title(e["title"])
             up = api.upload(video, title=e["title"], description=e["description"], tags=e.get("tags") or [],
                             category_id=str(yt["category_id"]), privacy="public",
                             ai_generated=bool(yt["ai_generated"]), notify=bool(e.get("notify", yt["notify_subscribers"])))
