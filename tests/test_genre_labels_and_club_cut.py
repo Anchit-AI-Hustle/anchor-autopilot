@@ -26,7 +26,7 @@ def test_every_listing_says_the_lanes_own_genre():
         allowed = {gs[g].name.lower() for g in genres.for_lane(P, lane.id)} | {"hardtek"}
         extra = [x for x in phrases[1:] if x.lower() not in allowed]
         assert not extra, f"{lane.id} lists genres it is not built from: {extra}"
-        assert seo.youtube_title("Song", lane, 170, "ANCHOR") == f"Song | {lane.name} | ANCHOR"
+        assert seo.youtube_title("Song", lane, 170, "ANCHOR") == "Song | ANCHOR"
 
 
 def test_a_suno_song_is_listed_under_the_lane_it_is_filed_in():
