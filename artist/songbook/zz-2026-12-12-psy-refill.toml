@@ -1,0 +1,123 @@
+# Original music-led pieces, December 2026. Sparse vocals leave room for evolving melodies.
+[[songs]]
+id = "beneath-the-tide"
+title = "Beneath the Tide"
+form = "vibe"
+groups = ["psy"]
+model = "A"
+family = "escape"
+voice = "close-miked female contralto, soft spoken opening, clear airy sustained vowels"
+about = "Letting go of the weight of the past, swimming towards an open horizon."
+lyrics = """
+[Intro]
+Salt on my lips
+I loosen my grip
+
+[Verse]
+The waves don't ask me where I've been
+I let the water take me in
+I leave the shore, I leave the weight
+The morning doesn't have to wait
+
+[Hook]
+Beneath the tide
+I come alive
+
+[Drop]
+
+[Breakdown]
+One breath
+Then another
+
+[Hook]
+Beneath the tide
+I come alive
+
+[Drop]
+
+[Outro]
+The shore is gone
+I'm still here
+"""
+
+[[songs]]
+id = "borrowed-breath"
+title = "Borrowed Breath"
+form = "vibe"
+groups = ["psy"]
+model = "A"
+family = "devotion"
+voice = "warm male high tenor, whispered pickup phrases, rising open chest voice on the refrain"
+about = "Two people holding a fleeting moment while the world keeps moving around them."
+lyrics = """
+[Intro]
+Your hand is warm
+The room falls still
+
+[Verse]
+We stand between the rain and light
+A little shelter in the night
+You lean against my beating chest
+For once the world can wait and rest
+
+[Hook]
+Borrowed breath
+Nothing left to prove
+
+[Drop]
+
+[Breakdown]
+If the morning calls
+Stay until it does
+
+[Hook]
+Borrowed breath
+Nothing left to prove
+
+[Drop]
+
+[Outro]
+The rain has stopped
+Your hand is warm
+"""
+
+[[songs]]
+id = "unfold-the-sky"
+title = "Unfold the Sky"
+form = "vibe"
+groups = ["psy"]
+model = "A"
+family = "awakening"
+voice = "light female mezzo-soprano, gently spoken lower notes, soaring clear refrain with natural breaths"
+about = "The first moment of freedom after a long period of doubt, expressed through sunlight and motion."
+lyrics = """
+[Intro]
+I see the light
+Through half-closed eyes
+
+[Verse]
+I walk beyond the place I knew
+The ground is wet, the air is new
+The wind pulls at my open hands
+I don't need walls to know where I stand
+
+[Hook]
+Unfold the sky
+Let the light come through
+
+[Drop]
+
+[Breakdown]
+I used to count the falling rain
+Now every drop can start again
+
+[Hook]
+Unfold the sky
+Let the light come through
+
+[Drop]
+
+[Outro]
+I open my eyes
+The morning is mine
+"""
