@@ -613,7 +613,8 @@ def apply_overrides(out: dict, ov: dict) -> dict:
     """What was typed on the Sync with Suno page wins: the YouTube title, the description (the
     Short and the Reel keep their own pointer lines) and the hashtags (the last line of each)."""
     if ov.get("youtube_title"):
-        out["youtube_title"] = ov["youtube_title"].strip()[:100]
+        from .seo import genre_free_title
+        out["youtube_title"] = genre_free_title(ov["youtube_title"].strip())
     if ov.get("description"):
         out["description"] = ov["description"].strip()[:4900]
     tags = " ".join(t if t.startswith("#") else f"#{t}" for t in str(ov.get("hashtags") or "").replace(",", " ").split())
