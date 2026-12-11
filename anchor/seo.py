@@ -5,7 +5,7 @@ Measured on 2026-09-20 with vidIQ on this channel: the bare title "Pressure Spir
 demand the same day: "industrial techno" 105k searches/month at competition 18.5 (the
 channel's exact lane, and the lowest competition of anything related), "berlin techno" up
 54% in 30 days, "peak time techno" up 68%, "hard techno" 318k/month at competition 37.
-So every title carries the lane's genre phrase, every description says it again in the first
+Titles now contain only the song name and artist; descriptions carry genre in the first
 two lines (the part YouTube shows before "more"), and the hashtags are the three phrases
 with the best demand-to-competition ratio.
 
@@ -81,20 +81,44 @@ def genre_phrase(lane: Lane) -> str:
     return lane.genre_line.split(",")[0].strip()
 
 
-def youtube_title(title: str, lane: Lane | None = None, bpm: int | None = None, artist: str | None = None) -> str:
-    """The track's name, then the search phrase: 'Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR'.
+# Strip metadata segments, not words in the actual song name.
+_GENRE_SUFFIX = re.compile(
+    r"\b(?:techno|trance|house|hardstyle|rawstyle|hardcore|hard\s*tech|hip[ -]?hop|rap|"
+    r"psytrance|dubstep|drum\s*(?:and|&|n)\s*bass|dnb|edm|electronic|rave|acid|"
+    r"industrial|psychedelic|pop|rock|ambient|dance|trap|breakbeat)\b", re.I)
+_TEMPO_SUFFIX = re.compile(r"\b\d{2,3}\s*BPM\b", re.I)
 
-    Measured 2026-09-23 with vidIQ on this channel: the bare name scored 62, this form 70.
-    A channel with eleven subscribers gets its first views from search, and search matches
-    the words in the title; the name alone matches nothing anyone types. The name still
-    comes first, so a phone shows it whole."""
-    parts = [title]
-    if lane is not None:
-        parts.append(genre_phrase(lane))
-    if artist:
-        parts.append(artist)
-    out = " | ".join(parts)
-    return out if len(out) <= MAX_TITLE else title[:MAX_TITLE]
+
+def genre_free_title(title: str) -> str:
+    """Remove appended genre/tempo labels from old or externally supplied track titles.
+
+    Preserve the song name, artist, version and official/lyric video qualifiers.
+    A genre word in the actual song name (e.g. Acid Rain) is not a metadata label.
+    """
+    parts = [p.strip() for p in re.split(r"\s*\|\s*", title or "") if p.strip()]
+    if not parts:
+        return ""
+    head = parts[0]
+    # Older search titles used a spaced dash before the genre.
+    dash = re.split(r"\s+[-–—]\s+", head)
+    if len(dash) > 1 and _GENRE_SUFFIX.search(dash[-1]):
+        head = " - ".join(dash[:-1])
+    # Preserve a leading artist credit, stripping only explicitly separated metadata.
+    rest = []
+    for part in parts[1:]:
+        if _GENRE_SUFFIX.search(part) or _TEMPO_SUFFIX.search(part):
+            continue
+        rest.append(part)
+    return " | ".join([head, *rest])[:MAX_TITLE]
+
+
+def youtube_title(title: str, lane: Lane | None = None, bpm: int | None = None, artist: str | None = None) -> str:
+    """Song name and artist only. Genre and tempo never belong in the title."""
+    name = genre_free_title(title)
+    if artist and not name.casefold().endswith(" | " + artist.casefold()):
+        out = f"{name} | {artist}"
+        return out if len(out) <= MAX_TITLE else name[:MAX_TITLE]
+    return name[:MAX_TITLE]
 
 
 def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
