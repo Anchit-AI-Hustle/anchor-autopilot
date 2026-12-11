@@ -67,8 +67,10 @@ def test_upload_is_one_resumable_session_with_the_metadata_youtube_needs(monkeyp
     assert youtube.playlist_id("https://www.youtube.com/playlist?list=PLSA3gW62zSYE") == "PLSA3gW62zSYE"
 
 
-def test_publish_takes_the_api_road_when_the_channel_credentials_are_set(monkeypatch, tmp_path):
+def test_publish_takes_the_api_road_when_the_channel_credentials_are_set(monkeypatch, tmp_path, site_dir):
     """Full track first, then the Short linking it by id; tags, thumbnail and playlist along the way."""
+    # Exercise the real lyric gate against an isolated catalogue, not the changing live releases.
+    monkeypatch.setattr(pipeline, "CATALOG_PATH", site_dir / "data" / "catalog.json")
     g = FakeGoogle()
     monkeypatch.setattr(youtube, "_http", g)
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
