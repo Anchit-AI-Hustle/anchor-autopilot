@@ -17,7 +17,7 @@ from .config import CATALOG_PATH, SITE, STATUS_PATH, Profile, env
 from .music import get_engine
 from .queue import QUEUE, _title_from, mark_done, next_track
 from .publish import Buffer, BufferError, build_post_input, build_reel_input, schedule_for, verify_media_url
-from .seo import description as seo_description, genre_phrase, hook_title
+from .seo import description as seo_description, genre_phrase, hook_title, genre_free_title
 from .youtube import YouTube, YouTubeError, configured as youtube_configured, playlist_id
 from .unique import COVER_MIN_DISTANCE, check_audio, is_same_record, nearest_cover, sounds_alike
 from .util import iso, log, read_json, seed_from, split_drop_id, utcnow, write_json
@@ -944,7 +944,9 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
     # not at its slot time; "scheduled" keeps the post times
     when_ready = str(profile.schedule.get("go_live", "scheduled")) == "when_ready"
     due = None if (now or when_ready) else schedule_for(post_at)
-    yt_common = dict(title=brief["youtube_title"], description=brief["description"], video_url=media_url,
+    from .seo import genre_free_title
+    brief["youtube_title"] = genre_free_title(brief["youtube_title"])
+    yt_common = dict(title=genre_free_title(brief["youtube_title"]), description=brief["description"], video_url=media_url,
                      due_at=due, category_id=str(yt["category_id"]), privacy=yt["privacy"],
                      ai_generated=bool(yt["ai_generated"]), notify=bool(yt["notify_subscribers"]))
     # the Short: same title, the preview copy, the same slot; a 45 s vertical file is a Short
@@ -1189,7 +1191,7 @@ def publish_youtube_api(profile: Profile, drop_dir: Path, meta: dict, brief: dic
             except BufferError as exc:
                 log(f"publish: Short via Buffer failed ({exc}); sending it through the API")
                 result["short_buffer_error"] = str(exc)[:300]
-        short = api.upload(drop_dir / files["short"], title=brief["youtube_title"],
+        short = api.upload(drop_dir / files["short"], title=genre_free_title(brief["youtube_title"]),
                            description=brief.get("description_short") or brief["description"],
                            tags=[*tags, "shorts"], notify=False, **common)
         result["youtube_short"] = {"post_id": short["id"], "status": short["status"], "due_at": short["publish_at"],
