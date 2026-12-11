@@ -148,6 +148,7 @@ def build_post_input(channel_id: str, *, title: str, description: str, video_url
                      ai_generated: bool = True, notify: bool = True) -> dict:
     if not video_url.startswith("https://"):
         raise BufferError("video URL must be https")
+    from .seo import genre_free_title
     inp = {
         "channelId": channel_id,
         "text": description[:4900],
@@ -155,7 +156,7 @@ def build_post_input(channel_id: str, *, title: str, description: str, video_url
         "mode": "customScheduled" if due_at else "shareNow",
         "assets": [{"video": {"url": video_url}}],
         "metadata": {"youtube": {
-            "title": title[:100],
+            "title": genre_free_title(title),
             "categoryId": category_id,
             "privacy": privacy,
             "madeForKids": False,
