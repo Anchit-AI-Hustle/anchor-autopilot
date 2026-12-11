@@ -21,6 +21,7 @@ from . import craft
 from .audio import SR, beat_phase, decode, encode_flac, encode_mp3, master
 from .config import CATALOG_PATH, Profile
 from .ledger import clean_title
+from .seo import genre_free_title
 from .music import write_wav
 from .unique import envelope
 from .util import iso, log, read_json, run, utcnow, write_json
@@ -220,7 +221,7 @@ def publish(profile: Profile, entry: dict, meta: dict, work: Path, api=None) -> 
         frame = fetch(f"https://i.ytimg.com/vi/{yt['full']}/maxresdefault.jpg", work / "frame.jpg", 20_000)
         video = work / f"{meta['base']}-full-169.mp4"
         render_motion(frame, work / meta["files"]["mp3"], video, entry.get("accent", "#d8742f"), crf=23, timeout=3600)
-        full = api.upload(video, title=f["title"], description=f["description"], tags=f["tags"], category_id=f["categoryId"],
+        full = api.upload(video, title=genre_free_title(f["title"]), description=f["description"], tags=f["tags"], category_id=f["categoryId"],
                           ai_generated=True, notify=False)
         state["full"] = {"id": full["id"], "url": full["url"]}
         try:
@@ -235,7 +236,7 @@ def publish(profile: Profile, entry: dict, meta: dict, work: Path, api=None) -> 
         sdesc = "\n".join(f"Full track: {full['url']}" if line.startswith("Full track:") else line for line in s["description"].split("\n"))
         if "Full track:" not in sdesc:
             sdesc = sdesc.replace("\n\n", f"\n\nFull track: {full['url']}\n", 1)
-        short = api.upload(work / meta["files"]["short"], title=s["title"], description=sdesc, tags=s["tags"],
+        short = api.upload(work / meta["files"]["short"], title=genre_free_title(s["title"]), description=sdesc, tags=s["tags"],
                            category_id=s["categoryId"], ai_generated=True, notify=False)
         state["short"] = {"id": short["id"], "url": short["url"]}
     for vid in (yt["full"], yt["short"]):
