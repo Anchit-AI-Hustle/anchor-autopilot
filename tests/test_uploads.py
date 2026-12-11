@@ -109,7 +109,7 @@ def test_fall_inside_full_track_and_short_are_ready_to_go():
     short = next(x for x in data["uploads"] if x["id"] == "fall-inside-short")
     for e in (full, short):
         assert e["release"] == "drop-2026-10-04" and e["file"].startswith("ANCHOR-2026-10-04-fall-inside-")
-        assert e["title"] == "Fall Inside | Acid Techno | ANCHOR"   # no tempo in a title
+        assert e["title"] == "Fall Inside | ANCHOR"   # no tempo in a title
         assert len(e["description"]) <= 5000 and not any(c in e["description"] for c in "\u2013\u2014<>")
         assert "AI use disclosed" in e["description"]
     assert full["file"].endswith("-full-169.mp4") and full["thumbnail"].endswith("-frame-169.jpg")
@@ -179,7 +179,7 @@ def test_older_songs_get_motion_videos_and_keep_their_genre(tmp_path, monkeypatc
     data = {"uploads": []}
     uploads.queue_motion(p, data, {"drops": []}, "o/r", videos, exists=lambda url: "kindness" in url)
     e = data["uploads"][0]
-    assert e["title"] == "Kindness Needs Truth | Industrial Techno | ANCHOR" and e["replaces"] == ["OLDK"]   # the lyric video stays
+    assert e["title"] == "Kindness Needs Truth | ANCHOR" and e["replaces"] == ["OLDK"]   # the lyric video stays
     assert e["description"].startswith("Industrial Techno. An ANCHOR original") and "BPM" not in e["description"]
     assert e["release"] == "drop-legacy-kindness-needs-truth" and e["file"] == "ANCHOR-legacy-kindness-needs-truth-full-169.mp4"
 
