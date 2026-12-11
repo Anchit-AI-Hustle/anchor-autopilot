@@ -1,11 +1,4 @@
-"""Every upload on the channel carries the search phrase, whoever made it.
-
-``retitle`` reads the channel through the Data API, works out each video's genre phrase and
-tempo (robot drops from the catalog, the hand uploads from site/data/channel.json), and
-rewrites the title to 'Name | Genre | ANCHOR' and the description to open with the
-search line. It changes only what differs, so running it every week costs nothing when the
-channel is already right, and a title edited by hand into the same form is left alone.
-"""
+"""Remove genre and tempo labels from existing uploads in place, without changing their IDs or descriptions."""
 from __future__ import annotations
 
 import re
@@ -13,7 +6,7 @@ from pathlib import Path
 
 from .config import CATALOG_PATH, Profile
 from .ledger import clean_title
-from .seo import MAX_TITLE
+from .seo import MAX_TITLE, genre_free_title, youtube_title
 from .util import log, read_json
 from .youtube import YouTube
 
@@ -23,8 +16,7 @@ SEARCH_LINE = re.compile(r"^.+?(?: at \d+ BPM)?\. An [A-Z]+ original, free downl
 
 
 def search_title(name: str, genre: str, bpm: int | None, artist: str) -> str:
-    out = f"{name} | {genre} | {artist}"          # no tempo on any listener surface (2026-10-17)
-    return out if len(out) <= MAX_TITLE else name[:MAX_TITLE]
+    return youtube_title(name, artist=artist)
 
 
 def search_line(genre: str, bpm: int | None, artist: str) -> str:
@@ -48,7 +40,7 @@ def strip_tempo(video: dict) -> tuple[str, str] | None:
     """For a video the records do not know (a hand upload, a full video made before the catalogue kept its id):
     take the tempo out of the words it already has. None when there is no tempo to take out."""
     m = TEMPO_TITLE.match(video["title"])
-    title = f"{m['name']} | {m['genre']} | {m['artist']}" if m else TEMPO_WORDS.sub("", video["title"]).strip()
+    title = genre_free_title(video["title"]) if m else genre_free_title(TEMPO_WORDS.sub("", video["title"]).strip())
     lines = [re.sub(r" at \d{2,3} BPM(?=\. An )", "", l) if SEARCH_LINE.match(l.strip()) else l
              for l in video["description"].split("\n")]
     desc = "\n".join(re.sub(r"( · )\d{2,3} BPM · ", r"\1", l) for l in lines)
@@ -78,36 +70,41 @@ def facts(profile: Profile, video: dict, catalog: dict, channel: dict) -> tuple[
 
 
 def run(profile: Profile, *, catalog_path: Path = CATALOG_PATH, channel_path: Path = CHANNEL_PATH,
-        api: YouTube | None = None, dry_run: bool = False, max_updates: int = 40) -> dict:
-    """At most ``max_updates`` changes a run (50 quota units each): the rest wait for the next run."""
+        api: YouTube | None = None, dry_run: bool = False, max_updates: int = 150) -> dict:
+    """Retitle the complete channel in quota-bounded batches; never rewrite genre descriptions."""
+    from .youtube import YouTubeError
     api = api or YouTube()
     catalog = read_json(catalog_path, {}) or {}
     channel = read_json(channel_path, {}) or {}
     artist = profile.artist["name"]
     videos = api.channel_videos(profile.artist["youtube_channel_id"])
-    changed, same, unknown = [], [], []
+    changed, same, unknown, remaining = [], [], [], []
+    quota_exhausted = False
     for v in videos:
-        if len(changed) >= max_updates:
-            break
         f = facts(profile, v, catalog, channel)
-        if not f:
-            fallback = strip_tempo(v)
-            if not fallback:
-                unknown.append(v["id"])
-                continue
-            title, desc = fallback
-            if not dry_run:
-                api.update_video(v, title=title, description=desc)
-            changed.append({"id": v["id"], "from": v["title"], "to": title})
+        original = v["title"]
+        # Preserve lyric/official video and remix qualifiers; do not guess a genre.
+        title = genre_free_title(original)
+        if f and title == original and " | " not in original:
+            name = f[0]
+            if original.casefold() == name.casefold():
+                title = youtube_title(name, artist=artist)
+        if title == original:
+            (same if f else unknown).append(v["id"])
             continue
-        name, genre, bpm = f
-        title = search_title(name, genre, bpm, artist)
-        desc = rewrite_description(v["description"], genre, bpm, artist)
-        if title == v["title"] and desc == v["description"]:
-            same.append(v["id"])
+        if len(changed) >= max_updates or quota_exhausted:
+            remaining.append(v["id"])
             continue
         if not dry_run:
-            api.update_video(v, title=title, description=desc)
-        changed.append({"id": v["id"], "from": v["title"], "to": title})
-    log(f"retitle: {len(changed)} updated, {len(same)} already right, {len(unknown)} unknown{' (dry run)' if dry_run else ''}")
-    return {"changed": changed, "same": same, "unknown": unknown}
+            try:
+                api.update_video(v, title=title, description=v["description"])
+            except YouTubeError as exc:
+                if "quotaExceeded" not in str(exc) and "dailyLimitExceeded" not in str(exc):
+                    raise
+                quota_exhausted = True
+                remaining.append(v["id"])
+                continue
+        changed.append({"id": v["id"], "from": original, "to": title})
+    log(f"retitle: {len(changed)} updated, {len(same)} already right, {len(unknown)} unchanged unclassified, {len(remaining)} remaining")
+    return {"changed": changed, "same": same, "unknown": unknown, "remaining": remaining,
+            "quota_exhausted": quota_exhausted, "scanned": len(videos)}
