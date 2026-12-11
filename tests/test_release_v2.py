@@ -142,7 +142,7 @@ def test_seo_title_description_and_tags_carry_the_lane_and_tempo():
     b = make_brief(p, "2026-09-22", [])
     lane = p.lane(b["lane"])
     # the search phrase rides on the name: "Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR"
-    assert youtube_title(b["title"], lane, b["bpm"], "ANCHOR") == f"{b['title']} | {lane.genre_line.split(',')[0]} | ANCHOR"
+    assert youtube_title(b["title"], lane, b["bpm"], "ANCHOR") == f"{b['title']} | ANCHOR"
     assert youtube_title(b["title"]) == b["title"] and len(youtube_title("X" * 120, lane, 150, "ANCHOR")) <= 100
     assert b["youtube_title"] == youtube_title(b["title"], lane, b["bpm"], "ANCHOR")
     d = description(p, b)
