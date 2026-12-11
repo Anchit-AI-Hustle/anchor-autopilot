@@ -183,7 +183,7 @@ def test_publish_uploads_the_new_pair_with_the_old_words_and_sets_the_old_pair_p
     pub = versions.publish(load_profile(), entry, meta, tmp_path, api=api)
     ups = [c for c in api.calls if c[0] == "upload"]
     assert [u[1] for u in ups] == ["b-full-169.mp4", "b-short.mp4"]
-    assert ups[0][2]["title"] == "Test Record | Hypnotic Techno 150 BPM | ANCHOR" and ups[0][2]["tags"] == ["techno"]
+    assert ups[0][2]["title"] == "Test Record | ANCHOR" and ups[0][2]["tags"] == ["techno"]
     assert "Full track: https://youtu.be/NEW1" in ups[1][2]["description"] and "OLDFULL" not in ups[1][2]["description"]
     assert ups[1][2]["description"].startswith("Hook line") and ups[1][2]["description"].endswith("#techno")
     privacy = [c for c in api.calls if c[0] == "privacy"]
