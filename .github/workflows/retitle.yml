@@ -1,12 +1,12 @@
-name: Retitle (search-led titles on every upload)
+name: Remove genre labels from all song titles
 
-# Every Monday, and on demand: every video and Short on the channel gets the title
-# 'Name | Genre 154 BPM | ANCHOR' and a description that opens with the search line. It
-# changes only what differs, so a clean channel costs one read. Needs the channel's own
-# credentials (YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN).
+# Correct titles in place, preserve descriptions, tags, video IDs and engagement.
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/retitle.yml']
   schedule:
-    - cron: "37 9 * * *"   # daily while labels change; 40 updates (2,000 units) at most a run
+    - cron: "37 9 * * *"   # daily quota-bounded migration and enforcement
   workflow_dispatch:
     inputs:
       dry_run:
@@ -41,8 +41,9 @@ jobs:
           FLAGS=()
           [ "${{ inputs.dry_run }}" = "true" ] && FLAGS+=(--dry-run)
           python -m anchor retitle "${FLAGS[@]}" | tee retitle.json
-          python - >> "$GITHUB_STEP_SUMMARY" <<EOF
+          python - >> "$GITHUB_STEP_SUMMARY" <<'EOF'
           import json; r = json.load(open("retitle.json"))
+          print(f"Scanned: {r.get('scanned', 0)}; remaining: {len(r.get('remaining', []))}; quota exhausted: {r.get('quota_exhausted', False)}")
           print(f"### Retitle\n\n{len(r['changed'])} updated, {len(r['same'])} already right, {len(r['unknown'])} unknown\n")
           for c in r["changed"]: print(f"- {c['id']}: {c['from']!r} -> {c['to']!r}")
           EOF
