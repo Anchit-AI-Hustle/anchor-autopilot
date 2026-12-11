@@ -70,6 +70,9 @@ def test_measured_tempo_overrides_requested_bpm(fast_profile, site_dir, tmp_path
             write_wav(wav, synth_techno(float(brief["duration_s"]), 150, 9))  # model "chose" 150
             return wav, {"engine": "fixture", "total_s": 0.0}
     monkeypatch.setattr(pl, "get_engine", lambda *a, **k: OffTempo())
+    # Synthetic tempo fixture: isolate from the production reference catalogue.
+    # Reference duplicate rejection is independently tested in test_reference_learning.py.
+    monkeypatch.setattr(pl, "check_audio", lambda *a, **k: (0.0, None, {"envelope": 0.0, "sequence": 0.0}))
     brief = pl.make_brief(fast_profile, "2026-09-23", [])
     assert abs(brief["bpm"] - 150) > 1, "pick a date whose brief asks for a tempo other than 150"
     meta = pl.make(fast_profile, "2026-09-23", tmp_path / "d", art_mode="procedural",
