@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-12",
-    "title": "Ribs Like Wings",
-    "finished_at": "2026-12-12T10:08:37Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48950962520",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-12T18:12:51Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48974298282"
   },
   "next_post_at": "2026-12-13T17:30:00Z",
   "streak": 5,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-12T10:08:37Z",
+  "updated_at": "2026-12-12T18:12:51Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 10,
