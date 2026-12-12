@@ -1,29 +1,32 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "publish",
-    "error": "The publish stage failed. Open the run log for details.",
-    "finished_at": "2026-12-11T15:14:30Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48761456165"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-12",
+    "title": "Ribs Like Wings",
+    "finished_at": "2026-12-12T10:08:37Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48950962520",
+    "error": null
   },
-  "next_post_at": "2026-12-12T17:30:00Z",
-  "streak": 4,
+  "next_post_at": "2026-12-13T17:30:00Z",
+  "streak": 5,
   "totals": {
-    "drops": 145
+    "drops": 146
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-11T15:14:30Z",
+  "updated_at": "2026-12-12T10:08:37Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 4,
-    "steps": 32,
-    "model": "acestep-v15-sft-Q8_0.gguf",
+    "threads": 10,
+    "steps": 50,
+    "model": "acestep-v15-xl-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 137427,
-    "dit_ms": 6769243,
-    "vae_ms": 617194,
-    "total_s": 7545.1
+    "lm_ms": 62970,
+    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
+    "dit_ms": 1073288,
+    "vae_ms": 94611,
+    "total_s": 1352.7
   }
 }
