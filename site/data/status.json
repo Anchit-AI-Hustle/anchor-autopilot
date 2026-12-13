@@ -2,11 +2,9 @@
   "last_run": {
     "result": "failed",
     "stage": "publish",
-    "drop_id": "2026-12-13-3",
-    "title": "Dancing Your Half",
-    "finished_at": "2026-12-13T00:31:59Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49045868429",
-    "error": "YouTube Short: no successful upload or accepted scheduled post"
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-13T00:32:21Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49045868429"
   },
   "next_post_at": "2026-12-14T17:30:00Z",
   "streak": 6,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-13T00:31:59Z",
+  "updated_at": "2026-12-13T00:32:21Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
