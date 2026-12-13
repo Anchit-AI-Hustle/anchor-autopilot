@@ -1,6 +1,740 @@
 {
   "entries": [
     {
+      "id": "2026-12-13-3",
+      "date": "2026-12-13",
+      "title": "Dancing Your Half",
+      "source": "pipeline",
+      "made_at": "2026-12-12T18:03:16Z",
+      "recorded_at": "2026-12-13T00:31:59Z",
+      "lane": "Hard Techno",
+      "bpm": 170,
+      "family": "Prism",
+      "accent": "#f4f4f6",
+      "cover": "covers/2026-12-13-3.jpg",
+      "engine": {
+        "name": "acestep_cpp",
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "render_s": 6810.2,
+        "fallback_from": null
+      },
+      "variants": [
+        {
+          "kind": "audio",
+          "label": "attempt 0",
+          "seed": 1486529229,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "too many dropouts mended (4, max 2)"
+          ],
+          "warn": [
+            "mended 4 short gap(s) with the bar before"
+          ],
+          "nearest": "2026-12-05-2",
+          "score": 0.517,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 1",
+          "seed": 112305531,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [
+            "mended 2 short gap(s) with the bar before"
+          ],
+          "nearest": "2026-10-24-2",
+          "score": 0.55,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 112305531",
+          "seed": 112305531,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "motif too close to 2026-11-25 (70/256)"
+          ],
+          "warn": [],
+          "nearest": "2026-11-25",
+          "score": 69.5,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 112305532",
+          "seed": 112305532,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "motif too close to 2026-12-08-5 (69/256)"
+          ],
+          "warn": [],
+          "nearest": "2026-12-08-5",
+          "score": 69.0,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 112305533",
+          "seed": 112305533,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "motif too close to 2026-11-28-4 (80/256)"
+          ],
+          "warn": [],
+          "nearest": "2026-11-28-4",
+          "score": 80.5,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 112305534",
+          "seed": 112305534,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [],
+          "nearest": "2026-10-29-5",
+          "score": 103.0,
+          "note": null
+        }
+      ],
+      "files": [
+        {
+          "role": "master",
+          "file": "ANCHOR-2026-12-13-dancing-your-half.mp3",
+          "spec": "MP3 320k, ID3 tagged, -14.27 LUFS"
+        },
+        {
+          "role": "master (lossless)",
+          "file": "ANCHOR-2026-12-13-dancing-your-half.flac",
+          "spec": "FLAC, same master"
+        },
+        {
+          "role": "short 9:16",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-short.mp4",
+          "spec": "1080x1920 30.0 fps, 45 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-full-169.mp4",
+          "spec": "1920x1080, 210 s"
+        },
+        {
+          "role": "reel 9:16",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-full-916.mp4",
+          "spec": "1080x1920, 210 s"
+        },
+        {
+          "role": "cover",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-cover.jpg",
+          "spec": "1440x1440 square, type set"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame, type over the raw art"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/fFHBdgPXexE",
+          "post_id": "fFHBdgPXexE",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "youtube_short",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-short.mp4",
+          "status": "error",
+          "url": null,
+          "post_id": "6b1de77d4e5641fbcc90db12",
+          "due_at": "2026-12-13T00:31:57.219Z",
+          "error": null
+        },
+        {
+          "target": "instagram_reel",
+          "file": "ANCHOR-2026-12-13-dancing-your-half-full-916.mp4",
+          "status": "error",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-2026-12-13-dancing-your-half.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-13-3",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "source",
+          "value": "generated by acestep_cpp (acestep-v15-sft-Q8_0.gguf)",
+          "rule": "Nothing queued, so the engine generated the record from the brief.",
+          "evidence": "2 attempt(s); chosen seed 112305531",
+          "group": "record"
+        },
+        {
+          "field": "sound lane",
+          "value": "Hard Techno",
+          "rule": "Weighted pick from the profile's lanes: never the lane of the previous drop, lanes used in the last three drops down-weighted. Seeded by the date, so a rerun picks the same lane.",
+          "evidence": "lane weight 3; genre line: Hard Techno",
+          "group": "record"
+        },
+        {
+          "field": "bpm",
+          "value": 170,
+          "rule": "Random tempo inside the lane's BPM range; the published tempo follows the audio when the measured tempo differs by more than 1 BPM (the model treats BPM as guidance).",
+          "evidence": "asked 165 BPM, audio measured 170.0",
+          "group": "record"
+        },
+        {
+          "field": "key",
+          "value": "F major",
+          "rule": "Random key not used in the last three drops; replaced by the key actually heard in the audio when the detector is confident (>= 0.25). Kept off every public surface.",
+          "evidence": "confidence 0.29",
+          "group": "record"
+        },
+        {
+          "field": "duration",
+          "value": "215 s",
+          "rule": "Drawn for the day inside the profile's duration range; every drop is a complete arrangement whose shape is also drawn for the day, so no two records share a timeline.",
+          "evidence": "shape classic",
+          "group": "record"
+        },
+        {
+          "field": "quality gate",
+          "value": "pass",
+          "rule": "Each attempt must be finite audio at the right length, no dropouts, no clipping, tempo near the brief, and must not resemble a released drop: loudness envelope correlation <= 0.8 and spectral-sequence correlation <= 0.75 against every released master. A fail is regenerated with the next seed.",
+          "evidence": "nearest released audio 2026-10-24-2 at envelope 0.55, spectral sequence 0.032; warnings: mended 2 short gap(s) with the bar before",
+          "group": "record"
+        },
+        {
+          "field": "craft",
+          "value": "phone share 0.34, width 0.283, 5 breakdown(s)",
+          "rule": "What the channel's best records share (measured 2026-09-23): a generated take needs a breakdown of 8 s or more at least 8 dB under the peak and a sound that moves, or it is regenerated while seeds remain; every record then gets the finishing pass (bass harmonics where a phone plays them, the kick's click and air lifted, wider above 250 Hz, mono below), only as much as it needs.",
+          "evidence": "before the pass: phone share 0.34, width 0.17; pass tone 0.0, width 0.28",
+          "group": "record"
+        },
+        {
+          "field": "master loudness",
+          "value": "-14.27 LUFS / -1.77 dBTP",
+          "rule": "Mastered to -14.0 LUFS integrated with a -1.5 dBTP ceiling (YouTube plays everything at -14, so the master sits at that level with headroom for the AAC encoder instead of being turned down) and a 3.0 s outro fade.",
+          "evidence": "before -18.06 LUFS; gain 4.06 dB",
+          "group": "record"
+        },
+        {
+          "field": "title",
+          "value": "Dancing Your Half",
+          "rule": "Named from the songbook song's own hook and theme; each song is used once and checked against existing catalogues.",
+          "evidence": "songbook id 'dancing-your-half', form confession",
+          "group": "content"
+        },
+        {
+          "field": "youtube title",
+          "value": "Dancing Your Half | ANCHOR",
+          "rule": "The track's name first, then the lane's genre phrase and the tempo, then the artist ('Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR'): search matches the words in the title, and the bare name scored 62 against 70 for this form (vidIQ, 2026-09-23).",
+          "evidence": "26 chars; genre phrase 'Hard Techno'",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Hard Techno. An ANCHOR original, free download below.\n\nThe story: I confess I stayed away from the floor after my friend was gone, then I come back and dance their half of the night until the whole room joins in.\n\nPeak-hour distortion with no off switch and a kick built for the front row. Focused and driving, tightening into a full-room stomp, ending on one big hit. Turn it up and let it take the week off your hands.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #techno",
+          "rule": "One search line first (genre phrase, tempo, artist), because that is the line YouTube shows under the title; then the vibe and the theme of the record in two to four sentences that build like an intro, nothing mechanical (no timestamps, no section names); then the playlist, site and Instagram, the AI disclosure, ©, three hashtags. Gemini writes the vibe from the brief's mood and theme and any clock time or hype word is rejected; the template writes it when there is no key.",
+          "evidence": "written by template; arc: 4 drop(s), 3 breakdown(s); mood: 'focused and driving, tightening into a full-room stomp, ending on one big hit'",
+          "group": "content"
+        },
+        {
+          "field": "tags",
+          "value": [
+            "hard techno",
+            "peak time techno",
+            "hard techno 2026",
+            "techno",
+            "rave",
+            "techno visualizer",
+            "anchor techno",
+            "techno official visualizer",
+            "170 bpm techno",
+            "techno 2026",
+            "ai techno",
+            "techno full track"
+          ],
+          "rule": "Lane tags first (the niche), then the channel's base tags, the genre phrase, '<BPM> bpm techno', the year, 'ai techno' and 'techno full track'; duplicates removed, order kept so the most specific tags lead.",
+          "evidence": "12 tags",
+          "group": "content"
+        },
+        {
+          "field": "instagram caption",
+          "value": "Hard Techno. An ANCHOR original, free download below.\n\nThe story: I confess I stayed away from the floor after my friend was gone, then I come back and dance their half of the night until the whole room joins in.\n\nPeak-hour distortion with no off switch and a kick built for the front row. Focused and driving, tightening into a full-room stomp, ending on one big hit. Turn it up and let it take the week off your hands.\n\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno #technomusic #psytechno #hardbounce #peaktimetechno #rawtechno #undergroundtechno #technoreel #electronicmusic #aimusic #newmusic #technolovers #rave #clubmusic #technodaily #psychedelictechno #anchortechno",
+          "rule": "The same copy as YouTube, the genre line, the site link, then the channel's Instagram hashtag set (broader than YouTube's three).",
+          "evidence": null,
+          "group": "content"
+        },
+        {
+          "field": "category",
+          "value": "Music (10)",
+          "rule": "YouTube category id from the profile; every drop is a song.",
+          "evidence": "sent as categoryId 10",
+          "group": "platform"
+        },
+        {
+          "field": "privacy",
+          "value": "public",
+          "rule": "Public on publish; Buffer schedules the post for the drop's slot.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "AI disclosure",
+          "value": "on",
+          "rule": "YouTube 'altered or synthetic content' flag and Instagram AI label are always on: the audio is model-generated and the channel says so in every description too.",
+          "evidence": "isAiGenerated=True",
+          "group": "platform"
+        },
+        {
+          "field": "made for kids",
+          "value": "no",
+          "rule": "Club music for adults; never marked for kids (which would strip comments, end screens and personalised ads).",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "notify subscribers",
+          "value": "yes",
+          "rule": "Subscribers get the bell on every drop; the cadence is every second day, so it never spams.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "licence",
+          "value": "Standard YouTube licence",
+          "rule": "Standard, not Creative Commons: the channel keeps its rights; the © line in the description says the same.",
+          "evidence": "set in the channel's upload defaults",
+          "group": "platform"
+        },
+        {
+          "field": "language",
+          "value": "English",
+          "rule": "Title and description language and video language both English (channel default), so YouTube can index and translate the copy.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "post time",
+          "value": "2026-12-13T21:30:00Z",
+          "rule": "17:30 UTC (23:00 IST): late-evening India, afternoon Europe, morning US - the widest awake techno audience. One drop every 1 day(s) from 2026-09-20.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "visual family",
+          "value": "Prism (#f4f4f6)",
+          "rule": "One of the profile's palettes, never one used in the last three drops, so consecutive covers read differently on the channel grid.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "cover",
+          "value": "sound",
+          "rule": "Cloudflare Flux image from the family prompt, seeded by the date; redrawn from the next seed until it is at least 84/256 away from every cover already on the site.",
+          "evidence": "nearest existing cover 2026-10-29-5 at distance 103.0",
+          "group": "visual"
+        },
+        {
+          "field": "thumbnail 16:9",
+          "value": "frame-169.jpg",
+          "rule": "Drawn for the phone: the title in Anton at up to 300 px on a left scrim, the lane and BPM under it at 90 px, hard shadow; no wordmark, because the channel name is printed under the thumbnail anyway. Legible at the 336×189 px a phone shows.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "short window",
+          "value": "162.4 s for 45.2 s",
+          "rule": "The loudest, busiest 45 s of the master snapped to whole bars, with the pulse locked to the beat grid of that cut.",
+          "evidence": "beat offset 0.0111 s",
+          "group": "visual"
+        }
+      ]
+    },
+    {
+      "id": "2026-12-13-2",
+      "date": "2026-12-13",
+      "title": "Leave The Silt",
+      "source": "pipeline",
+      "made_at": "2026-12-12T18:04:36Z",
+      "recorded_at": "2026-12-13T00:31:47Z",
+      "lane": "Warehouse Acid Techno",
+      "bpm": 188,
+      "family": "Void",
+      "accent": "#f2f2f2",
+      "cover": "covers/2026-12-13-2.jpg",
+      "engine": {
+        "name": "acestep_cpp",
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "render_s": 6960.6,
+        "fallback_from": null
+      },
+      "variants": [
+        {
+          "kind": "audio",
+          "label": "attempt 0",
+          "seed": 1530978097,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "song gate: sounds like noise more than notes (noise_score 0.0478, limit 0.0462)",
+            "song gate: too few section changes (section_changes 7, limit 7.1)"
+          ],
+          "warn": [
+            "mended 2 short gap(s) with the bar before",
+            "title word also heard as a variant: silt"
+          ],
+          "nearest": "2026-11-10",
+          "score": 0.546,
+          "note": null
+        },
+        {
+          "kind": "audio",
+          "label": "attempt 1",
+          "seed": 297675162,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [
+            "mended 1 short gap(s) with the bar before"
+          ],
+          "nearest": "2026-12-05-2",
+          "score": 0.524,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 297675162",
+          "seed": 297675162,
+          "ok": false,
+          "chosen": false,
+          "fail": [
+            "motif too close to 2026-11-27 (84/256)"
+          ],
+          "warn": [],
+          "nearest": "2026-11-27",
+          "score": 83.5,
+          "note": null
+        },
+        {
+          "kind": "cover",
+          "label": "cover seed 297675163",
+          "seed": 297675163,
+          "ok": true,
+          "chosen": true,
+          "fail": [],
+          "warn": [],
+          "nearest": "mix-week-2026-11-22",
+          "score": 95.0,
+          "note": null
+        }
+      ],
+      "files": [
+        {
+          "role": "master",
+          "file": "ANCHOR-2026-12-13-leave-the-silt.mp3",
+          "spec": "MP3 320k, ID3 tagged, -14.17 LUFS"
+        },
+        {
+          "role": "master (lossless)",
+          "file": "ANCHOR-2026-12-13-leave-the-silt.flac",
+          "spec": "FLAC, same master"
+        },
+        {
+          "role": "short 9:16",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-short.mp4",
+          "spec": "1080x1920 30.0 fps, 45 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-full-169.mp4",
+          "spec": "1920x1080, 202 s"
+        },
+        {
+          "role": "reel 9:16",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-full-916.mp4",
+          "spec": "1080x1920, 202 s"
+        },
+        {
+          "role": "cover",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-cover.jpg",
+          "spec": "1440x1440 square, type set"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame, type over the raw art"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/kgGu_DBbHc8",
+          "post_id": "kgGu_DBbHc8",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "youtube_short",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-short.mp4",
+          "status": "sent",
+          "url": "https://www.youtube.com/watch?v=3inujDzr7lE",
+          "post_id": "6b1de770cc218f1d9775c1e7",
+          "due_at": "2026-12-13T00:31:44.966Z",
+          "error": null
+        },
+        {
+          "target": "instagram_reel",
+          "file": "ANCHOR-2026-12-13-leave-the-silt-full-916.mp4",
+          "status": "error",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-2026-12-13-leave-the-silt.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-13-2",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "source",
+          "value": "generated by acestep_cpp (acestep-v15-sft-Q8_0.gguf)",
+          "rule": "Nothing queued, so the engine generated the record from the brief.",
+          "evidence": "2 attempt(s); chosen seed 297675162",
+          "group": "record"
+        },
+        {
+          "field": "sound lane",
+          "value": "Warehouse Acid Techno",
+          "rule": "Weighted pick from the profile's lanes: never the lane of the previous drop, lanes used in the last three drops down-weighted. Seeded by the date, so a rerun picks the same lane.",
+          "evidence": "lane weight 2; genre line: Warehouse Acid Techno, Warehouse Techno, Acid Techno",
+          "group": "record"
+        },
+        {
+          "field": "bpm",
+          "value": 188,
+          "rule": "Random tempo inside the lane's BPM range; the published tempo follows the audio when the measured tempo differs by more than 1 BPM (the model treats BPM as guidance).",
+          "evidence": "asked 186 BPM, audio measured 188.0",
+          "group": "record"
+        },
+        {
+          "field": "key",
+          "value": "A# minor",
+          "rule": "Random key not used in the last three drops; replaced by the key actually heard in the audio when the detector is confident (>= 0.25). Kept off every public surface.",
+          "evidence": "asked F# minor, heard A# minor (confidence 0.76)",
+          "group": "record"
+        },
+        {
+          "field": "duration",
+          "value": "206 s",
+          "rule": "Drawn for the day inside the profile's duration range; every drop is a complete arrangement whose shape is also drawn for the day, so no two records share a timeline.",
+          "evidence": "shape classic",
+          "group": "record"
+        },
+        {
+          "field": "quality gate",
+          "value": "pass",
+          "rule": "Each attempt must be finite audio at the right length, no dropouts, no clipping, tempo near the brief, and must not resemble a released drop: loudness envelope correlation <= 0.8 and spectral-sequence correlation <= 0.75 against every released master. A fail is regenerated with the next seed.",
+          "evidence": "nearest released audio 2026-12-05-2 at envelope 0.524, spectral sequence 0.172; warnings: mended 1 short gap(s) with the bar before",
+          "group": "record"
+        },
+        {
+          "field": "craft",
+          "value": "phone share 0.349, width 0.254, 3 breakdown(s)",
+          "rule": "What the channel's best records share (measured 2026-09-23): a generated take needs a breakdown of 8 s or more at least 8 dB under the peak and a sound that moves, or it is regenerated while seeds remain; every record then gets the finishing pass (bass harmonics where a phone plays them, the kick's click and air lifted, wider above 250 Hz, mono below), only as much as it needs.",
+          "evidence": "before the pass: phone share 0.349, width 0.254; pass tone 0, width 0",
+          "group": "record"
+        },
+        {
+          "field": "master loudness",
+          "value": "-14.17 LUFS / -1.79 dBTP",
+          "rule": "Mastered to -14.0 LUFS integrated with a -1.5 dBTP ceiling (YouTube plays everything at -14, so the master sits at that level with headroom for the AAC encoder instead of being turned down) and a 3.0 s outro fade.",
+          "evidence": "before -12.95 LUFS; gain -1.05 dB",
+          "group": "record"
+        },
+        {
+          "field": "title",
+          "value": "Leave The Silt",
+          "rule": "Named from the songbook song's own hook and theme; each song is used once and checked against existing catalogues.",
+          "evidence": "songbook id 'leave-the-silt', form vibe",
+          "group": "content"
+        },
+        {
+          "field": "youtube title",
+          "value": "Leave The Silt | ANCHOR",
+          "rule": "The track's name first, then the lane's genre phrase and the tempo, then the artist ('Rupture Pulse | Industrial Hard Techno 154 BPM | ANCHOR'): search matches the words in the title, and the bare name scored 62 against 70 for this form (vidIQ, 2026-09-23).",
+          "evidence": "23 chars; genre phrase 'Warehouse Acid Techno'",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Warehouse Acid Techno. An ANCHOR original, free download below.\n\nThe story: A dancer steps off a muddy bank into clear water and feels the drag lift away.\n\nConcrete room reverb wrapped around a wild acid line. A hypnotic acid loop that keeps opening up, then a clean cut. Lights off. Let it run.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#warehouseacidtechno #hardtechno #techno",
+          "rule": "One search line first (genre phrase, tempo, artist), because that is the line YouTube shows under the title; then the vibe and the theme of the record in two to four sentences that build like an intro, nothing mechanical (no timestamps, no section names); then the playlist, site and Instagram, the AI disclosure, ©, three hashtags. Gemini writes the vibe from the brief's mood and theme and any clock time or hype word is rejected; the template writes it when there is no key.",
+          "evidence": "written by template; arc: 1 drop(s), 2 breakdown(s); mood: 'a hypnotic acid loop that keeps opening up, then a clean cut'",
+          "group": "content"
+        },
+        {
+          "field": "tags",
+          "value": [
+            "warehouse acid",
+            "warehouse techno",
+            "acid techno",
+            "rave techno",
+            "techno 2026",
+            "techno",
+            "hard techno",
+            "techno visualizer",
+            "anchor techno",
+            "techno official visualizer",
+            "warehouse acid techno",
+            "188 bpm techno",
+            "ai techno",
+            "techno full track"
+          ],
+          "rule": "Lane tags first (the niche), then the channel's base tags, the genre phrase, '<BPM> bpm techno', the year, 'ai techno' and 'techno full track'; duplicates removed, order kept so the most specific tags lead.",
+          "evidence": "14 tags",
+          "group": "content"
+        },
+        {
+          "field": "instagram caption",
+          "value": "Warehouse Acid Techno. An ANCHOR original, free download below.\n\nThe story: A dancer steps off a muddy bank into clear water and feels the drag lift away.\n\nConcrete room reverb wrapped around a wild acid line. A hypnotic acid loop that keeps opening up, then a clean cut. Lights off. Let it run.\n\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #acidtechno #techno #technomusic #psytechno #hardbounce #peaktimetechno #rawtechno #undergroundtechno #technoreel #electronicmusic #aimusic #newmusic #technolovers #rave #clubmusic #technodaily #psychedelictechno #anchortechno",
+          "rule": "The same copy as YouTube, the genre line, the site link, then the channel's Instagram hashtag set (broader than YouTube's three).",
+          "evidence": null,
+          "group": "content"
+        },
+        {
+          "field": "category",
+          "value": "Music (10)",
+          "rule": "YouTube category id from the profile; every drop is a song.",
+          "evidence": "sent as categoryId 10",
+          "group": "platform"
+        },
+        {
+          "field": "privacy",
+          "value": "public",
+          "rule": "Public on publish; Buffer schedules the post for the drop's slot.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "AI disclosure",
+          "value": "on",
+          "rule": "YouTube 'altered or synthetic content' flag and Instagram AI label are always on: the audio is model-generated and the channel says so in every description too.",
+          "evidence": "isAiGenerated=True",
+          "group": "platform"
+        },
+        {
+          "field": "made for kids",
+          "value": "no",
+          "rule": "Club music for adults; never marked for kids (which would strip comments, end screens and personalised ads).",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "notify subscribers",
+          "value": "yes",
+          "rule": "Subscribers get the bell on every drop; the cadence is every second day, so it never spams.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "licence",
+          "value": "Standard YouTube licence",
+          "rule": "Standard, not Creative Commons: the channel keeps its rights; the © line in the description says the same.",
+          "evidence": "set in the channel's upload defaults",
+          "group": "platform"
+        },
+        {
+          "field": "language",
+          "value": "English",
+          "rule": "Title and description language and video language both English (channel default), so YouTube can index and translate the copy.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "post time",
+          "value": "2026-12-13T19:30:00Z",
+          "rule": "17:30 UTC (23:00 IST): late-evening India, afternoon Europe, morning US - the widest awake techno audience. One drop every 1 day(s) from 2026-09-20.",
+          "evidence": null,
+          "group": "platform"
+        },
+        {
+          "field": "visual family",
+          "value": "Void (#f2f2f2)",
+          "rule": "One of the profile's palettes, never one used in the last three drops, so consecutive covers read differently on the channel grid.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "cover",
+          "value": "sound",
+          "rule": "Cloudflare Flux image from the family prompt, seeded by the date; redrawn from the next seed until it is at least 84/256 away from every cover already on the site.",
+          "evidence": "nearest existing cover mix-week-2026-11-22 at distance 95.0",
+          "group": "visual"
+        },
+        {
+          "field": "thumbnail 16:9",
+          "value": "frame-169.jpg",
+          "rule": "Drawn for the phone: the title in Anton at up to 300 px on a left scrim, the lane and BPM under it at 90 px, hard shadow; no wordmark, because the channel name is printed under the thumbnail anyway. Legible at the 336×189 px a phone shows.",
+          "evidence": null,
+          "group": "visual"
+        },
+        {
+          "field": "short window",
+          "value": "121.3 s for 44.7 s",
+          "rule": "The loudest, busiest 45 s of the master snapped to whole bars, with the pulse locked to the beat grid of that cut.",
+          "evidence": "beat offset 0.0129 s",
+          "group": "visual"
+        }
+      ]
+    },
+    {
       "id": "2026-12-12",
       "date": "2026-12-12",
       "title": "Ribs Like Wings",
@@ -175,7 +909,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-12-12-ribs-like-wings-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/v4peCVHQpp4",
           "post_id": "v4peCVHQpp4",
           "due_at": null,
@@ -50676,5 +51410,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-12-12T10:08:37Z"
+  "updated_at": "2026-12-13T00:31:59Z"
 }

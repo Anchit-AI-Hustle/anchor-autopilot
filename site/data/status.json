@@ -1,30 +1,31 @@
 {
   "last_run": {
     "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-12T18:12:51Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/48974298282"
+    "stage": "publish",
+    "drop_id": "2026-12-13-3",
+    "title": "Dancing Your Half",
+    "finished_at": "2026-12-13T00:31:59Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49045868429",
+    "error": "YouTube Short: no successful upload or accepted scheduled post"
   },
-  "next_post_at": "2026-12-13T17:30:00Z",
-  "streak": 5,
+  "next_post_at": "2026-12-14T17:30:00Z",
+  "streak": 6,
   "totals": {
-    "drops": 146
+    "drops": 148
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-12T18:12:51Z",
+  "updated_at": "2026-12-13T00:31:59Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 10,
-    "steps": 50,
-    "model": "acestep-v15-xl-sft-Q8_0.gguf",
+    "threads": 4,
+    "steps": 32,
+    "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 62970,
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
-    "dit_ms": 1073288,
-    "vae_ms": 94611,
-    "total_s": 1352.7
+    "lm_ms": 126709,
+    "dit_ms": 6292802,
+    "vae_ms": 369288,
+    "total_s": 6810.2
   }
 }
