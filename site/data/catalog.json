@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-13T00:31:59Z",
+  "updated_at": "2026-12-13T23:24:53Z",
   "drops": [
     {
       "id": "2026-12-13-3",
@@ -28,7 +28,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13-3/ANCHOR-2026-12-13-dancing-your-half-short.mp4",
       "youtube_url": "https://youtu.be/fFHBdgPXexE",
       "buffer_post_id": "fFHBdgPXexE",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-13T00:31:48Z",
       "qc": {
         "bpm_est": 170.0,
@@ -97,7 +97,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13-2/ANCHOR-2026-12-13-leave-the-silt-short.mp4",
       "youtube_url": "https://youtu.be/kgGu_DBbHc8",
       "buffer_post_id": "kgGu_DBbHc8",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-13T00:31:35Z",
       "qc": {
         "bpm_est": 188.0,
@@ -143,6 +143,75 @@
         "drums": "concrete kick, metal clangs, rolling hats",
         "melody": "an eighth-note acid line with accents on the off-beat",
         "chords": "no chords, only the 303 and stabs"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
+    {
+      "id": "2026-12-13",
+      "date": "2026-12-13",
+      "title": "Pink Sky Stomp",
+      "lane": "hardtech",
+      "lane_name": "Hard Techno",
+      "bpm": 175,
+      "key": "G# minor",
+      "family": "volt",
+      "family_name": "Volt",
+      "duration_s": 194,
+      "short_s": 45,
+      "cover": "covers/2026-12-13.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13/ANCHOR-2026-12-13-pink-sky-stomp.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-13",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-13-pink-sky-stomp-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13/ANCHOR-2026-12-13-pink-sky-stomp-short.mp4",
+      "youtube_url": "https://youtu.be/7uslG00aHpQ",
+      "buffer_post_id": "7uslG00aHpQ",
+      "status": "public",
+      "post_at": "2026-12-13T23:24:40Z",
+      "qc": {
+        "bpm_est": 175.0,
+        "lufs": -14.05,
+        "warnings": [
+          "key is not clearly audible; kept the requested one"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-13T23:14:25Z",
+      "genre_line": "Hard Techno",
+      "style_line": "Hard Techno, Peak Time Techno, Industrial Techno, Driving Techno",
+      "error": null,
+      "accent": "#b6ff00",
+      "caption": "hard techno, peak time techno, heavy distorted kick with a rumbling tail dominant, distorted rumble bass bouncing on the off-beat, sharp off-beat hats, hard industrial stabs, dissonant acid line. Mid-2020s hard techno, straight and relentless, built for the peak hour. Mood: relentless from bar one, every drop harder, then one last big lift, the story: dancing on a roof as the sky turns pink. Feel: hard, driving and euphoric, straight and relentless, never dark. 175 BPM, straight four-on-the-floor with no swing, a distorted rumble bass bouncing on every off-beat, sharp off-beat hats, something new every 8 bars. Instruments: clipped kick with rumble, offbeat open hats, snare rolls into drops, saturated sidechained off-beat bass, distorted acid 303 lead playing a dissonant acid riff that slowly opens its filter over dissonant minor chords; dissonant acid stabs intro, hard industrial stabs build, clanking metal hits breakdown. Vocals: smooth male vocal, relaxed and friendly, natural English, short emotional lines in the quiet parts, a hardcore MC shouting heavy hype bars in the builds, the crowd chanting the title. Production: Loud and saturated, distorted kick up front, mono sub, stabs and acid wide; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> outro; filtered kick alone, no sub bass yet, dissonant acid stabs far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, dissonant acid stabs last, a smooth fade out. Special moment: the acid line opens fully on the final drop.",
+      "seed": 661877133,
+      "visual_world": "vhs tape",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 4587.2,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13/ANCHOR-2026-12-13-pink-sky-stomp-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-13/ANCHOR-2026-12-13-pink-sky-stomp-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nwe climbed up after three\njust the stars, the crew and me\n\n[Build-Up]\nBass so deep you can feel it in your teeth\nGround is shaking from the floor beneath\n\n[Drop]\nPINK SKY STOMP! PINK SKY STOMP!\nHere it comes! Here it comes! Here it comes!\n\n[Breakdown]\nthe sky is turning pink\nit's later than you think\nPink Sky Stomp\n\n[Build-Up]\nNo sleep, no stop, we ride till the light\nHardest crew in the building tonight\nPink Sky Stomp\n\n[Drop]\nPINK SKY STOMP! PINK SKY STOMP!\nHere it comes! Here it comes! Here it comes!\n\n[Outro]\nwe climbed up after three\njust the stars, the crew and me",
+      "youtube_full_url": "https://youtu.be/7uslG00aHpQ",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=mw8ADrbRjcE",
+      "buffer_short_post_id": "6b1f29415764005428a8b48c",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "rooftop-sunrise",
+      "sound": {
+        "lead": "distorted acid 303 lead",
+        "bass": "saturated sidechained off-beat bass",
+        "drums": "clipped kick with rumble, offbeat open hats, snare rolls into drops",
+        "melody": "a dissonant acid riff that slowly opens its filter",
+        "chords": "dissonant minor chords"
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
@@ -9254,7 +9323,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-13T18:04:25Z",
+    "checked_at": "2026-12-13T23:24:54Z",
     "total": 38,
     "postable": 27,
     "families": 15,
