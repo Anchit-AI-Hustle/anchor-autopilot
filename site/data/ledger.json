@@ -1,6 +1,95 @@
 {
   "entries": [
     {
+      "id": "mix-week-2026-12-14",
+      "date": "2026-12-14",
+      "title": "Hard Rap Mix 2026 | ANCHOR Vol. 6 | 12 tracks, 39 min, 160+ BPM warehouse rave",
+      "source": "mix",
+      "made_at": "2026-12-14T05:02:15Z",
+      "recorded_at": "2026-12-14T05:02:53Z",
+      "lane": "mix",
+      "bpm": null,
+      "family": null,
+      "accent": null,
+      "cover": "covers/mix-week-2026-12-14.jpg",
+      "engine": {
+        "name": "mix",
+        "model": null,
+        "render_s": null,
+        "fallback_from": null
+      },
+      "variants": [],
+      "files": [
+        {
+          "role": "mix master",
+          "file": "ANCHOR-week-mix-2026-12-14-vol-6.mp3",
+          "spec": "MP3 320k, -14.11 LUFS, 2341 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-week-mix-2026-12-14-vol-6-full-169.mp4",
+          "spec": "1920x1080, 2341 s"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-week-mix-2026-12-14-vol-6-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/5XjLYhSIhzM",
+          "post_id": "5XjLYhSIhzM",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-week-mix-2026-12-14-vol-6.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/mix-week-2026-12-14/ANCHOR-week-mix-2026-12-14-vol-6.mp3",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "tracks",
+          "value": "Starve The Envy (162 BPM) at 0 s, Take Back The Floor (169 BPM) at 216 s, Shed Without Shame (170 BPM) at 391 s, Dancing Your Half (170 BPM) at 572 s, Ribs Like Wings (166 BPM) at 771 s, Leaving The Shoreline (169 BPM) at 956 s, Pink Sky Stomp (175 BPM) at 1142 s, Tear The Rulebook Down (188 BPM) at 1322 s, Leave The Silt (188 BPM) at 1534 s, Every Spine Unbent (180 BPM) at 1725 s, Sprint For The Wall (173 BPM) at 1938 s, Hunger Arrives (170 BPM) at 2105 s",
+          "rule": "The period's released drops in tempo order, so the set climbs; each matched to -14 LUFS and joined with an eight-bar equal-power crossfade, the incoming record entering on its own downbeat. No time-stretching.",
+          "evidence": null,
+          "group": "record"
+        },
+        {
+          "field": "youtube title",
+          "value": "Hard Rap Mix 2026 | ANCHOR Vol. 6 | 12 tracks, 39 min, 160+ BPM warehouse rave",
+          "rule": "The genre phrase and the year first, then the artist and the volume, then what is inside: a mix is found by search, and every breakout mix in this niche is titled this way.",
+          "evidence": "78 chars",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Hard Rap mix, 39 minutes, 12 original ANCHOR tracks back to back. The week in one set, climbing in tempo and in key. Free downloads of every track below.\n\nTracklist\n0:00 Starve The Envy (162 BPM)\n3:36 Take Back The Floor (169 BPM)\n6:31 Shed Without Shame (170 BPM)\n9:31 Dancing Your Half (170 BPM)\n12:50 Ribs Like Wings (166 BPM)\n15:55 Leaving The Shoreline (169 BPM)\n19:01 Pink Sky Stomp (175 BPM)\n22:01 Tear The Rulebook Down (188 BPM)\n25:33 Leave The Silt (188 BPM)\n28:44 Every Spine Unbent (180 BPM)\n32:17 Sprint For The Wall (173 BPM)\n35:04 Hunger Arrives (170 BPM)\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #technomix #hardrap #psychedelictechno",
+          "rule": "One search line, then the tracklist as chapters (a clock time per track, which is navigation, not hype), then the footer.",
+          "evidence": null,
+          "group": "content"
+        }
+      ]
+    },
+    {
       "id": "2026-12-13-3",
       "date": "2026-12-13",
       "title": "Dancing Your Half",
@@ -51775,5 +51864,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-12-13T23:24:53Z"
+  "updated_at": "2026-12-14T05:02:53Z"
 }
