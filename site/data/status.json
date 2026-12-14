@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-13",
-    "title": "Pink Sky Stomp",
-    "finished_at": "2026-12-13T23:24:53Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49159270569",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-14T18:15:08Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49270670426"
   },
   "next_post_at": "2026-12-14T17:30:00Z",
   "streak": 7,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-13T23:24:53Z",
+  "updated_at": "2026-12-14T18:15:08Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
