@@ -2,11 +2,9 @@
   "last_run": {
     "result": "failed",
     "stage": "publish",
-    "drop_id": "2026-12-16-2",
-    "title": "Room In The Ribcage",
-    "finished_at": "2026-12-16T08:05:18Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49721457049",
-    "error": "YouTube Short: no successful upload or accepted scheduled post"
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-16T08:05:43Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49721457049"
   },
   "next_post_at": "2026-12-17T17:30:00Z",
   "streak": 1,
@@ -16,7 +14,7 @@
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-16T08:05:18Z",
+  "updated_at": "2026-12-16T08:05:43Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
