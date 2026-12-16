@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-16T08:05:18Z",
+  "updated_at": "2026-12-16T13:07:12Z",
   "drops": [
     {
       "id": "2026-12-16-2",
@@ -28,7 +28,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-16-2/ANCHOR-2026-12-16-room-in-the-ribcage-short.mp4",
       "youtube_url": "https://youtu.be/s5Mr0SFXSJQ",
       "buffer_post_id": "s5Mr0SFXSJQ",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-16T08:05:00Z",
       "qc": {
         "bpm_est": 185.0,
@@ -72,6 +72,76 @@
         "drums": "big rumbling kick, raw claps, open hats in room reverb",
         "melody": "a hypnotic acid loop under one raw stab",
         "chords": "one raw minor chord"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+    },
+    {
+      "id": "2026-12-16",
+      "date": "2026-12-16",
+      "title": "Lipstick Wiggle",
+      "lane": "allgenres",
+      "lane_name": "Multi-Genre Techno",
+      "bpm": 188,
+      "key": "G minor",
+      "family": "furnace",
+      "family_name": "Furnace",
+      "duration_s": 199,
+      "short_s": 45,
+      "cover": "covers/2026-12-16.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-16/ANCHOR-2026-12-16-lipstick-wiggle.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-16",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-16-lipstick-wiggle-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-16/ANCHOR-2026-12-16-lipstick-wiggle-short.mp4",
+      "youtube_url": "https://youtu.be/uKkzU_YAslM",
+      "buffer_post_id": "uKkzU_YAslM",
+      "status": "public",
+      "post_at": "2026-12-16T13:06:55Z",
+      "qc": {
+        "bpm_est": 187.5,
+        "lufs": -14.09,
+        "warnings": [
+          "title word also heard as a variant: lipstick",
+          "key is not clearly audible; kept the requested one"
+        ]
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-16T12:22:02Z",
+      "genre_line": "Multi-Genre Techno, Hard Techno, Acid Techno",
+      "style_line": "Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno, Industrial Techno",
+      "error": null,
+      "accent": "#ff3b1f",
+      "caption": "hard, acid, psychedelic, warehouse and industrial techno in one track, heavy distorted kick, rolling bouncing off-beat bass, squelching 303 acid line, metal percussion, concrete room reverb, short chanted hook. Mood: hard and hypnotic, a new sound every eight bars, ending in a full-room peak, the story: dancing a broken heart back together with your friends all around you. Feel: hard, hypnotic and trippy, raw and euphoric, never dark. 186 BPM, heavy distorted kick with a rumbling tail, the kick on every beat, rolling off-beat bass, sharp open hats on every off-beat, a metal hit on two and four, steel pipe percussion, the 303 in eighth notes with slides, one acid phrase per bar, hard industrial stabs answer in the breakdown and join the last drop. Instruments: heavy distorted kick with a rumbling tail, sharp off-beat hats, steel pipe hits, rolling off-beat bass, screaming distorted 303 lead playing an acid phrase that the hard stabs answer over no chords, only acid, stabs and noise; noise risers intro, steel pipe percussion build, resonance peaks breakdown. Vocals: soulful male vocal, warm and a little raspy, natural English, short emotional lines in the quiet parts, a hardcore MC shouting heavy hype bars in the builds, the crowd chanting the title. Production: A huge concrete room around a dry kick, the 303 centred, delays wide; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy.",
+      "seed": 423632128,
+      "visual_world": "vhs tape",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 32,
+        "render_s": 6651.0,
+        "threads": 4,
+        "model": "acestep-v15-sft-Q8_0.gguf",
+        "guidance": 5.0,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-16/ANCHOR-2026-12-16-lipstick-wiggle-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-16/ANCHOR-2026-12-16-lipstick-wiggle-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nI cried till half past two\nnow I'm dancing over you\n\n[Build-Up]\nLights go low and the whole room roars\nFeet hit the ground like a thousand doors\n\n[Drop]\nLIPSTICK WIGGLE! LIPSTICK WIGGLE!\nOver you! Over you! Over you!\n\n[Breakdown]\nI'm stronger than before\nyou won't hear me cry no more\nLipstick Wiggle\n\n[Drop]\nLIPSTICK WIGGLE! LIPSTICK WIGGLE!\nOver you! Over you! Over you!\n\n[Build-Up]\nBuilt for the weekend and made for the noise\nSame old ravers with the same old joys\nLipstick Wiggle\n\n[Drop]\nLIPSTICK WIGGLE! LIPSTICK WIGGLE!\nOver you! Over you! Over you!\n\n[Outro]\nI cried till half past two\nnow I'm dancing over you",
+      "youtube_full_url": "https://youtu.be/uKkzU_YAslM",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://www.youtube.com/watch?v=HYsgAt6msRc",
+      "buffer_short_post_id": "6b228cfb6298dfc414b632a9",
+      "short_status": "sent",
+      "short_via": "buffer",
+      "short_buffer_failed": false,
+      "theme": "over-you",
+      "sound": {
+        "lead": "screaming distorted 303 lead",
+        "bass": "rolling off-beat bass",
+        "drums": "heavy distorted kick with a rumbling tail, sharp off-beat hats, steel pipe hits",
+        "melody": "an acid phrase that the hard stabs answer",
+        "chords": "no chords, only acid, stabs and noise"
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
@@ -9528,7 +9598,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-16T08:05:20Z",
+    "checked_at": "2026-12-16T13:07:13Z",
     "total": 38,
     "postable": 27,
     "families": 15,
