@@ -1,31 +1,31 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-16",
-    "title": "Lipstick Wiggle",
-    "finished_at": "2026-12-16T13:07:12Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49746721371",
-    "error": null
+    "result": "failed",
+    "stage": "publish",
+    "drop_id": "2026-12-16-3",
+    "title": "Monsoon Street Party",
+    "finished_at": "2026-12-16T23:54:39Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49880031377",
+    "error": "YouTube Short: no successful upload or accepted scheduled post"
   },
   "next_post_at": "2026-12-17T17:30:00Z",
   "streak": 2,
   "totals": {
-    "drops": 153
+    "drops": 154
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-16T13:07:12Z",
+  "updated_at": "2026-12-16T23:54:39Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 120617,
-    "dit_ms": 6156001,
-    "vae_ms": 352976,
-    "total_s": 6651.0
+    "lm_ms": 143848,
+    "dit_ms": 6875123,
+    "vae_ms": 629086,
+    "total_s": 7669.5
   }
 }
