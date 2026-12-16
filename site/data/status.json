@@ -1,31 +1,31 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-15-4",
-    "title": "Drum On My Back",
-    "finished_at": "2026-12-15T10:19:24Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49472159401",
-    "error": null
+    "result": "failed",
+    "stage": "publish",
+    "drop_id": "2026-12-16-2",
+    "title": "Room In The Ribcage",
+    "finished_at": "2026-12-16T08:05:18Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49721457049",
+    "error": "YouTube Short: no successful upload or accepted scheduled post"
   },
-  "next_post_at": "2026-12-16T17:30:00Z",
-  "streak": 7,
+  "next_post_at": "2026-12-17T17:30:00Z",
+  "streak": 1,
   "totals": {
-    "drops": 151
+    "drops": 152
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-15T10:19:24Z",
+  "updated_at": "2026-12-16T08:05:18Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 122850,
-    "dit_ms": 6214493,
-    "vae_ms": 371118,
-    "total_s": 6731.1
+    "lm_ms": 110798,
+    "dit_ms": 6319124,
+    "vae_ms": 358721,
+    "total_s": 6806.3
   }
 }
