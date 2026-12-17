@@ -97,7 +97,8 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     fam_pool = [f for f in profile.families if f.id not in recent_fams] or list(profile.families)
     family = r.choice(fam_pool)
 
-    groove_bank = (profile.music.get("grooves") or {}).get(lane.group or "", [])
+    groove_group = "hiphop" if lane.id == "rap" else (lane.group or "")
+    groove_bank = (profile.music.get("grooves") or {}).get(groove_group, [])
     recent_grooves = {d.get("groove_variant") for d in past[:8] if d.get("groove_variant")}
     groove_pool = [g for g in groove_bank if g not in recent_grooves] or list(groove_bank)
     groove_variant = r.choice(groove_pool) if groove_pool else None
