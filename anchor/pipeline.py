@@ -1103,9 +1103,13 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
                 media = verify_media_url(short_url, expect_min_bytes=int(meta["video"]["size_bytes"] * 0.9))
                 chan = buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
                 post = buf.create_short(chan["id"], **{**short_common, "description": description, "video_url": media["url"]})
+                status = str(post.get("status") or "").lower()
+                if not post.get("id") or status in ("error", "failed", "rejected", "removed") or post.get("error"):
+                    reason = post.get("error") or post.get("message") or status or "no post id returned"
+                    raise BufferError(f"Buffer rejected the YouTube Short: {reason}")
                 log(f"publish: YouTube Short {post['id']} via Buffer, {post.get('status')} due {post.get('dueAt')}")
                 return {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
-                        "external_link": post.get("externalLink"),
+                        "external_link": post.get("externalLink"), "error": post.get("error"),
                         "channel": {"id": chan["id"], "name": chan.get("name")}, "media": media, "via": "buffer"}
         publish_youtube_api(profile, drop_dir, meta, brief, publish_at, result, errors, short_sender=short_sender)
     elif buf:
@@ -1125,8 +1129,12 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
                     short_common["video_url"] = media["url"]
                     ch = ch or buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
                     post = buf.create_short(ch["id"], **short_common)
+                    status = str(post.get("status") or "").lower()
+                    if not post.get("id") or status in ("error", "failed", "rejected", "removed") or post.get("error"):
+                        reason = post.get("error") or post.get("message") or status or "no post id returned"
+                        raise BufferError(f"Buffer rejected the YouTube Short: {reason}")
                     result["youtube_short"] = {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
-                                               "external_link": post.get("externalLink"),
+                                               "external_link": post.get("externalLink"), "error": post.get("error"),
                                                "channel": {"id": ch["id"], "name": ch.get("name")}, "media": media, "via": "buffer"}
                     log(f"publish: YouTube Short {post['id']} {post.get('status')} due {post.get('dueAt')}")
                 except BufferError as exc:
