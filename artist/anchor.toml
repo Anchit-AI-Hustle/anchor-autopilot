@@ -922,6 +922,27 @@ negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotu
 # Every genre Anchit asked for, every day (2026-10-24 and 2026-10-29: hard tech, psy, rap, hip hop
 # and their combinations): [schedule] slot_groups gives each of the day's songs a group.
 [[music.lanes]]
+id = "rap"
+group = "rap"
+genres = ["rap", "trap"]
+name = "Rap"
+bpm = ["90", "108"]
+weight = 2
+voice = "rap"
+caption = "modern story-led rap over a half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook; no four-on-the-floor techno"
+textures = ["deep 808 bass", "crisp swung hi-hats", "dry punchy snare", "short vocal chops", "warm keys", "subtle record scratches"]
+genre_line = "Rap, Trap, Alternative Hip-Hop"
+style_line = "Modern Rap, Half-Time 808, Boom-Bap Breaks, Melodic Hook"
+tags = ["rap", "trap", "alternative rap", "storytelling rap", "hip hop"]
+era = "Modern rap with a strong half-time pocket, clear narrative verses and a hook that earns its repeat"
+groove = "half-time kick and snare pocket with rolling 808 bass, swung hats, syncopated stop-start fills and a double-time final verse"
+production = "controlled 808 bass, punchy kick and snare, crisp hats, dry vocal centred, subtle keys and scratches; leave air around the bars"
+mood_arcs = ["pressure and uncertainty turn into earned confidence, ending with a restrained hook", "a close-mic reflective verse grows into a forceful second verse and a clear refrain", "from a setback to a practical next move, with the final hook opening into resolve"]
+special_moments = ["strip to bass and voice for two bars before the drums return", "a short scratched phrase answers the last line of the verse", "the beat switches from half-time to double-time for the final four bars"]
+vocals = "Vocals: {rapper}, clear rhythmic delivery, natural English, conversational story verses with internal rhymes and controlled breath; concise memorable hook, no generic crowd chants"
+negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
+
+[[music.lanes]]
 id = "hardtechrap"
 tempo_like = ["hardtek", "gabber"]
 group = "rap"
