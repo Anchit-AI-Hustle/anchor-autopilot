@@ -309,21 +309,28 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
         sung.append(sung[-1])
     shout = r.choice(pool_s)
     chant = title.upper()
-    quiet_lines = [sung[0], sung[2], sung[0]]      # the intro couplet comes back in the outro
+    quiet_lines = [sung[0], sung[2], sung[1]]
     build = sung[1]
-    if style.get("mantras"):
-        # psy: the quiet parts whisper and chant shlokas, the build sings the theme's couplet
-        m = _couplets(style["mantras"], r, 2, rotate=rotate)
-        quiet_lines = [m[0], f"{m[1] if len(m) > 1 else m[0]}\n{sung[2]}", m[0]]
+    # A mantra is an occasional colour, not a compulsory signature on every psy record.
+    # When selected it belongs in the breakdown only; intro and outro stay distinct.
+    include_mantra = bool(style.get("mantras")) and r.random() < 0.30
+    if include_mantra:
+        m = _couplets(style["mantras"], r, 1, rotate=rotate)
+        quiet_lines[1] = f"{m[0]}\n{sung[2]}"
     mc = None
     if style.get("bars") and mode != "rap":
-        # hard techno: an MC's heavy bars drive the builds
+        # Hard techno keeps its MC energy but carries the chosen theme into the build.
         mc = _couplets(style["bars"], r, 2, rotate=rotate)
-        build = mc[0]
+        story = _couplets(list(theme.rap), r, 1, rotate=rotate) if theme and theme.rap else [sung[1]]
+        build = f"{story[0]}\n{mc[0]}"
     words = {
         "whisper": lambda i: quiet_lines[i] if i < len(quiet_lines) else quiet_lines[-1],
         "whisper2": lambda i: build,
-        "chant": lambda i: f"{chant}! {chant}!\n{shout.capitalize()}! {shout.capitalize()}! {shout.capitalize()}!",
+        "chant": lambda i: (
+            f"{shout.capitalize()}!\n{chant}! {chant}!" if shape == "early" else
+            f"{chant}!\n{shout.capitalize()}!\n{chant}!" if shape == "peak" else
+            f"{chant}!\n{shout.capitalize()}! {shout.capitalize()}!" if shape == "twice" else
+            f"{chant}! {chant}!\n{shout.capitalize()}! {shout.capitalize()}!"),
         "shout": lambda i: mc[-1] if mc else f"{shout.capitalize()}! {shout.capitalize()}!",
     }
     voices = VOICE
@@ -343,7 +350,7 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
     out, quiet, verse = [], 0, 0
     for (tag, direction), name in zip(arrangement(duration_s, textures, shape), names):
         delivery, kind = voices.get(name, ("sung voice", "whisper"))
-        line = quiet_lines[0] if name == "outro" and kind == "whisper" else words[kind](verse if kind == "rap" else quiet)
+        line = quiet_lines[-1] if name == "outro" and kind == "whisper" else words[kind](verse if kind == "rap" else quiet)
         if kind == "whisper":
             quiet += 1
         if kind == "rap":
@@ -351,7 +358,7 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
         # a bare section tag: a direction or delivery note written into the sheet gets SUNG
         # (2026-10-25). The title also closes the breakdown, the shouted build and every verse:
         # the drop chant is often left unsung (2026-11-01, Feathers And Drums).
-        if kind in ("rap", "shout") or (kind == "whisper" and name not in ("intro", "outro")):
+        if name == "build2" or (kind == "whisper" and name == "breakdown"):
             line = f"{line}\n{title}"
         out.append(f"[{section_tag(tag, kind)}]\n{line}")
     return "\n\n".join(out)
