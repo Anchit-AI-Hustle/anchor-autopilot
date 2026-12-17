@@ -164,9 +164,9 @@ def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
         }
         orders = {
             "classic": ("intro", "verse", "build1", "drop1", "breakdown", "build2", "drop2", "outro"),
-            "early": ("intro", "build1", "drop1", "verse", "breakdown", "build2", "drop2", "outro"),
-            "peak": ("intro", "verse", "breakdown", "build1", "drop1", "build2", "drop2", "outro"),
-            "twice": ("intro", "verse", "drop1", "breakdown", "build1", "drop2", "build2", "outro"),
+            "early": ("intro", "verse", "drop1", "breakdown", "build2", "drop2", "outro"),
+            "peak": ("intro", "verse", "build1", "drop1", "drop2", "breakdown", "build2", "drop2", "outro"),
+            "twice": ("intro", "verse", "build1", "drop1", "breakdown", "drop2", "build2", "drop2", "outro"),
         }
         parts = [blocks[k] for k in orders.get(shape, orders["classic"])]
         return bare_tags("\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]"
@@ -237,11 +237,11 @@ def rap_cut(song: Song, shape: str = "classic") -> str:
         known = {id(x) for x in intro + verses + hooks + drops + bridges + outro}
         other = [x for x in out if id(x) not in known]
         if shape == "early":
-            out = intro + hooks[:1] + verses[:1] + drops[:1] + verses[1:] + bridges + hooks[1:] + drops[1:] + other + outro
+            out = intro + verses[:1] + drops[:1] + bridges + verses[1:] + hooks + drops[1:] + other + outro
         elif shape == "peak":
-            out = intro + verses[:1] + bridges[:1] + hooks[:1] + drops[:1] + verses[1:] + bridges[1:] + hooks[1:] + drops[1:] + other + outro
+            out = intro + verses[:1] + hooks[:1] + drops[:1] + drops[1:2] + bridges + hooks[1:] + drops[-1:] + other + outro
         elif shape == "twice":
-            out = intro + verses[:1] + drops[:1] + hooks[:1] + verses[1:] + bridges + drops[1:] + hooks[1:] + other + outro
+            out = intro + verses[:1] + hooks[:1] + drops[:1] + verses[1:] + bridges + drops[1:2] + hooks[1:] + drops[-1:] + other + outro
     text = "\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]" for tag, lines in out)
     return bare_tags(text)
 
