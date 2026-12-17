@@ -275,7 +275,7 @@
       return;
     }
     window.open(url, "_blank", "noopener");
-    status(`Opened the GitHub queue issue for ${r.n} song(s). Press "Create" to submit it; the queue workflow then runs release QC and requests the Mac release run if selected.`);
+    status(`Opened the GitHub queue issue for ${r.n} song(s). Press "Create" to submit it; the next scheduled Mac run will pick up the queue and apply release QC before publishing.`);
   }
 
   // ------------------------------------------------------------------ wire up
