@@ -571,7 +571,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             "allgenresrap": "change textures between verses",
         }.get(lane.id, "pull the lead back under words")
         timing += f", {space}"
-        voice_short = songbook.short(voice_short.split(",")[0], 24) + ", whispers, clear rap and chanted hook"
+        voice_short = songbook.short(voice_short.split(",")[0], 38) + ", whispers, clear rap and chanted hook"
     if sound:
         # The previous compact caption preserved only lead and bass, and could discard even
         # those. Budget every layer so drum feel, melody and harmony reach the renderer.

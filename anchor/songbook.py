@@ -217,6 +217,9 @@ def vocals_line(song: Song) -> str:
     return f"Vocals: {short(song.voice, 110)}, natural English"
 
 
+_DANGLING = frozenset({"a", "an", "the", "with", "of", "in", "on", "to", "for", "and", "or", "by", "from", "at", "into", "that"})
+
+
 def short(text: str, n: int) -> str:
     """The caption's copy of a long line: whole clauses up to ``n`` characters (the prompt has a
     budget; the full line stays in the book)."""
@@ -225,7 +228,13 @@ def short(text: str, n: int) -> str:
     cut = text[:n]
     for sep in (", ", "; ", " "):
         if sep in cut:
-            return cut[:cut.rindex(sep)].rstrip(",; ")
+            res = cut[:cut.rindex(sep)].rstrip(",; ")
+            if sep == " ":
+                words_list = res.split()
+                while len(words_list) > 1 and words_list[-1].lower().strip(",;:") in _DANGLING:
+                    words_list.pop()
+                res = " ".join(words_list).rstrip(",; ")
+            return res
     return cut
 
 

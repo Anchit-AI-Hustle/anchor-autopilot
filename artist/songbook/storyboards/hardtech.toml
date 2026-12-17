@@ -2080,3 +2080,318 @@ prompt = "Overhead shot of a moving crowd cutting across the space once divided 
 part = "Outro"
 hook = false
 prompt = "Static close-up of the loose cable coiled beside a closed loading door while the room fades, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards]]
+id = "crack-the-rivets"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Tight static close-up of weathered steel rivets lined along a heavy industrial warehouse gate as a beam of white light skims the seam, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Handheld side angle of an open palm pressing firmly against painted iron plating as shoulders lean in together across the dim steel hall, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Slow push along a row of fifty dancers bracing their weight against the bolted door while tiny flakes of rust drop onto concrete, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Dynamic low tracking shot as the central steel seam cracks open and bright white strobe light spills across the faces of the pushing crowd, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Tight macro view of a stubborn iron bolt turning half a thread under steady tension while warm sparks lift into the warehouse haze, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast whip pan through the widening doorway as the crowd surges forward onto the vast concrete floor under pulsing white overhead rigs, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Locked high overhead angle of the cavernous industrial room pausing in silence beneath a single pale work lamp while steam drifts slowly upward, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Intimate close-up of a dancer catching a single steady breath beside the cool steel door frame as dust floats through narrow light shafts, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Wide dolly pull back as both heavy steel doors swing fully open and silhouettes pour across the sunlit concrete floor in tight unison, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Low sweeping camera gliding past boots and vibrating metal floor plates as golden reflections ripple down the full length of the hall, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Overhead crane view of the entire dance floor moving as one tight wave across the threshold where the locked barrier once stood, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Quiet static frame of the heavy riveted steel gate resting wide open against a concrete pillar as morning air settles across the empty floor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards]]
+id = "shake-the-rafters"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Locked upward close-up of dark timber roof beams vibrating gently as fine motes of golden dust drift down through a slanted spotlight, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low floor-level tracking shot of heavy boots landing on polished concrete in crisp lockstep across a packed timber-framed warehouse floor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Medium handheld shot tilting from stomping dancers up toward high iron tie rods shivering faintly against the rafters in warm amber haze, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Wide upward-angled dolly shot of hundreds of raised hands reaching toward the high ceiling beams as rhythmic white strobes sweep the timber hall, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Tight rhythmic cut on a dancer looking straight up into falling dust trails while grinning through the warm glow of overhead floodlights, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast kinetic camera gliding down the center aisle as the whole crowd jumps together and shockwaves ripple through hanging steel light cages, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Still mid-air perspective among the upper rafters as warm haze curls slowly around wooden trusses and distant silhouettes sway softly below, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Close-up of two open palms held steady in a bright beam of light while tiny illuminated dust particles spin gently between the fingers, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Sweeping crane rise from the crowded floor straight up toward the bright clerestory windows where early morning light pours across the rafters, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Side tracking shot moving past rows of smiling dancers stepping in unison beneath a shimmering curtain of falling golden ceiling dust, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High wide angle looking down on the packed wooden hall pulsing in tight concentric waves as bright beams crisscross the open floor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Quiet static shot of a single timber beam high above the emptying hall with one hanging pendant lamp swaying gently to a stop, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards]]
+id = "brace-the-storm"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Locked street-level shot of sudden wind gusts chasing silver rain streaks across wet asphalt and rattling a corrugated awning down an avenue, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Close-up of heavy rain drumming against tall industrial factory glass while a lone silhouette fastens a jacket and steps toward the open door, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low handheld follow shot of steady boots planting firmly into shallow rainwater puddles as wind whips coats forward down the lit street, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Dramatic forward tracking shot pushing into the wind beside a determined runner leaning squarely into shining rain under bright sodium streetlamps, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Wide low angle of a small group of dancers bracing shoulder to shoulder in an open courtyard as silver rain mist catches spotlights, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast kinetic orbit around dancers spinning through spraying rain droplets illuminated by crisp white beams across a wet concrete plaza, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Still wide shot looking upward at parting storm clouds drifting smoothly over wet brick rooftops while distant raindrops slow to a soft mist, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Tight calm close-up of two steady feet planted squarely on glistening stone as rippling rings spread outward across a clear shallow puddle, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Exuberant wide dolly shot moving through the rain-washed plaza as the crowd dances freely into the clearing wind under bright sweeping lights, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Low reflection shot skimming across mirror-like wet concrete showing silhouettes striding briskly forward while storm clouds break into pale blue sky, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High aerial view of concentric splashes bursting around moving silhouettes across the gleaming open yard as crisp white lights flash in time, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Quiet locked wide frame of a freshly washed city street gleaming under clear crisp air as steam rises faintly from warm pavement, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards]]
+id = "push-the-wall"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Macro static close-up of bare knuckles resting firmly against rough red brick masonry along a narrow concrete corridor lit by one overhead lamp, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Tight claustrophobic symmetry down a long brick passageway where two people walk briskly forward measuring every step between close walls, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Side handheld shot of shoulders and palms leaning evenly against weathered mortar while fine chalk dust trickles down a widening hairline seam, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Dynamic wide tracking shot as a narrow brick archway parts smoothly outward revealing bright golden daylight pouring across the concrete corridor, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Energetic medium close-up of two dancers bracing hands side by side and laughing as warm bright wind rushes past them down the widening hall, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fast forward dolly bursting out of the narrow passage into a vast open stone courtyard filled with dancers under crisp white beams, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Quiet static shot of bright sunlight spilling diagonally through the newly opened masonry gap onto smooth warm cobblestones with drifting dust motes, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Slow close-up of open hands resting on warm sunlit stone as a light breeze lifts loose fabric across the bright courtyard threshold, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Sweeping circular orbit around the full crowd stepping joyfully out of the old brick passage into wide open sunlit courtyard space, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Low gliding shot skimming across sunlit flagstones past fast rhythmic footsteps moving freely without any confining walls left around them, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Overhead crane view of the wide open courtyard pulsing with rhythmic silhouettes fanning outward from the brick gateway in crisp geometric waves, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Locked wide shot looking out from the empty corridor into a quiet bright open courtyard with long golden afternoon shadows across the stone, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards]]
+id = "vault-the-iron-gate"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Static close-up of a polished stainless steel station turnstile arm gleaming under bright subway fluorescent lights as an arrival bell echoes overhead, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Medium side shot of a traveler pausing at the iron barrier while the departure display ticks down and train headlights brighten down the tunnel, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Tight low close-up of one palm slapping down squarely on the steel rail as sneakers coiled tightly prepare to launch off tiled concrete, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Crisp slow-motion side tracking shot of an athletic clean vault straight over the steel turnstile bar with coat tails flying behind in bright light, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Fast handheld chase camera sprinting down the tiled subway stairs beside flashing platform columns toward the open silver doors of a waiting express train, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Kinetic interior tracking shot inside the speeding train car as bright tunnel lights strobe rhythmically across smiling passengers swaying with the momentum, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Steady window-level view watching tiled station platforms blur smoothly past into bright golden sunlight as the train climbs onto an elevated viaduct, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Close-up of steel wheels locking cleanly onto gleaming sunlit rails as sparks glint faintly along the smooth elevated curve above the city, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Exhilarating wide crane shot flying alongside the bright silver express train racing down an open sunlit track above rooftops with green lights ahead, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Energetic medium shot inside the sunlit carriage as friends grin and tap the steady rhythm along the stainless steel grab rail together, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Forward driver-view perspective rushing straight down parallel steel rails toward an endless row of clear green track lights under bright open sky, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Quiet locked wide frame from the rear carriage window watching empty bright green track lamps recede cleanly along the sunlit elevated line, subject centred for vertical and widescreen crops, cinematic 35mm film, realistic lighting, sharp physical detail"

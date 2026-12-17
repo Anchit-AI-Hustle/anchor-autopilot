@@ -2206,3 +2206,167 @@ I can see the riverbed
 Mud up to my ankles
 A print the water fills
 """
+
+[[songs]]
+id = "sail-the-thermals"
+title = "Sail The Thermals"
+form = "vibe"
+model = "A"
+family = "escape"
+groups = ["psy"]
+voice = "airy soprano lead with floating held notes and sunlit breathy lifts in the refrain"
+about = "catching warm rising currents over a valley until effort turns into effortless glide"
+lyrics = """
+[Intro]
+Warm wind off the ridge.
+
+[Verse 1]
+Drop the weight you carried up the gravel switchback in the heat.
+Spread your arms across the breeze and lift your shadow off your feet.
+
+[Chorus]
+Sail the thermals.
+Rise without a sound.
+Sail the thermals.
+Far above the ground.
+
+[Drop]
+
+[Breakdown]
+Circles in the blue.
+Nothing pulling down.
+
+[Final Chorus]
+Sail the thermals.
+Rise without a sound.
+Sail the thermals.
+Where the sky is found.
+
+[Drop]
+
+[Outro]
+Sunlight on the wings.
+"""
+
+[[songs]]
+id = "drift-past-midnight"
+title = "Drift Past Midnight"
+form = "vibe"
+model = "A"
+family = "ritual"
+groups = ["psy"]
+voice = "velvet alto vocal with unhurried phrasing and resonant layered harmonies on the hook"
+about = "crossing the quiet hour when clocks stop mattering and the dance floor moves as one"
+lyrics = """
+[Intro]
+Twelve chimes fade away.
+
+[Verse 1]
+Watch the pocket watch unwind and leave the schedule on the shelf.
+Let the lantern light the sand while every step restores itself.
+
+[Chorus]
+Drift past midnight.
+Let the hour bend.
+Drift past midnight.
+Where the circles blend.
+
+[Drop]
+
+[Breakdown]
+Stars tilt overhead.
+Breaths fall into sync.
+
+[Final Chorus]
+Drift past midnight.
+Let the hour bend.
+Drift past midnight.
+Till the colors mend.
+
+[Drop]
+
+[Outro]
+First silver on the rim.
+"""
+
+[[songs]]
+id = "step-into-dawn"
+title = "Step Into Dawn"
+form = "vibe"
+model = "A"
+family = "awakening"
+groups = ["psy"]
+voice = "clear lyrical tenor with gentle conversational verses and a soaring radiant chorus"
+about = "walking out of a long night onto cool grass just as the first gold light touches the trees"
+lyrics = """
+[Intro]
+Dew across the lawn.
+
+[Verse 1]
+Every lantern on the path goes pale against the amber east.
+Lift your shoulders to the warmth and feel the quiet glow increased.
+
+[Chorus]
+Step into dawn.
+Meet the golden air.
+Step into dawn.
+Leave the shadows there.
+
+[Drop]
+
+[Breakdown]
+Birds begin to call.
+Grass cools underfoot.
+
+[Final Chorus]
+Step into dawn.
+Meet the golden air.
+Step into dawn.
+Morning everywhere.
+
+[Drop]
+
+[Outro]
+Gold across your face.
+"""
+
+[[songs]]
+id = "ride-the-horizon"
+title = "Ride The Horizon"
+form = "vibe"
+model = "A"
+family = "drive"
+groups = ["psy"]
+voice = "resonant mezzo lead with crisp flowing cadence and expansive open-vowel hook phrasing"
+about = "chasing an endless salt-flat skyline where earth and bright clouds meet in motion"
+lyrics = """
+[Intro]
+White salt meets the sky.
+
+[Verse 1]
+Tire tracks unspool behind us through a mirror made of light.
+Every mile ahead keeps opening in colors crisp and bright.
+
+[Chorus]
+Ride the horizon.
+Never touch the edge.
+Ride the horizon.
+Past the final ridge.
+
+[Drop]
+
+[Breakdown]
+Mirage shimmer ahead.
+Pulse stays clean and wide.
+
+[Final Chorus]
+Ride the horizon.
+Never touch the edge.
+Ride the horizon.
+Keep the open pledge.
+
+[Drop]
+
+[Outro]
+Endless sky ahead.
+"""

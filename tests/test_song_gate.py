@@ -211,7 +211,7 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
     mac, cpu, plain = renderer_settings(music, "mac"), renderer_settings(music, "cpu"), renderer_settings(music, "")
     # 2026-11-29: the Mac renders the full XL SFT with guidance, the model that follows the genre prompt
     assert mac["dit_model"] == "acestep-v15-xl-sft-Q8_0" and mac["lm_model"] == "acestep-5Hz-lm-4B-Q8_0"
-    assert mac["steps"] == 50 and mac["guidance"] == 5.0 and mac["takes"] == 6 and mac["best_of"] == 1
+    assert mac["steps"] == 50 and mac["guidance"] == 5.0 and mac["takes"] == 6 and mac["best_of"] == 3
     # 2026-12-01: CPU uses 2B SFT at 32 steps with real CFG (guidance 5.0), never turbo guidance 1.0
     assert cpu["dit_model"] == "acestep-v15-sft-Q8_0" and cpu["steps"] == 32 and cpu["guidance"] == 5.0
     assert cpu["lm_model"] == "acestep-5Hz-lm-0.6B-Q8_0" and cpu["takes"] == 3 and cpu["best_of"] == 1
@@ -219,7 +219,7 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
     with pytest.raises(ValueError):
         renderer_settings(music, "gpu-cluster")
     monkeypatch.setenv("ANCHOR_RENDERER", "mac")
-    assert pipeline.take_plan(fast_profile, retries=1) == (6, 1)
+    assert pipeline.take_plan(fast_profile, retries=1) == (6, 3)
     from anchor.music import one_engine
     eng = one_engine(music, "acestep_cpp")
     assert eng.dit_model == "acestep-v15-xl-sft-Q8_0.gguf" and eng.steps == 50 and eng.guidance == 5.0 and eng.shift == 3.0
@@ -229,7 +229,7 @@ def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml").read_text()
     assert "runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}" in text
     assert '"self-hosted","macOS","ARM64","anchor-mac"' in text and "ANCHOR_MAC_SEEN" in text
-    assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" in text
+    assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" not in text
     assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") >= 3
     assert "ANCHOR_SEED_SALT: ${{ github.run_id }}" in text and "requirements-gate.txt" in text
     assert "acestep-v15-xl-sft-Q8_0.gguf:5305828704" in text, "the Mac's 4B XL SFT DiT, with its byte size"
