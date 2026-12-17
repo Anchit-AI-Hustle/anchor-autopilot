@@ -103,6 +103,7 @@ jobs:
           PY
           export ANCHOR_MAKE_DEADLINE=$(( $(date +%s) + 420 * 60 ))
           RC=0
+          bash tools/mac-preflight.sh || true
           caffeinate -i taskpolicy -b nice -n 19 python -m anchor studio --request "build/studio-$ID/request.json" --out "build/studio-$ID" | tee studio-out.json || RC=${PIPESTATUS[0]}
           echo "rc=$RC" >> "$GITHUB_OUTPUT"
           [ "$RC" = 0 ] || [ "$RC" = 3 ] || exit "$RC"

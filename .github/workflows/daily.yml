@@ -539,6 +539,7 @@ jobs:
             # the Mac stays awake while it renders (a closed lid still sleeps it)
             # background priority, never paused (tools/mac-yield.sh):
             # a song keeps rendering and never slows the laptop (2026-11-21)
+            bash tools/mac-preflight.sh || true
             caffeinate -i taskpolicy -b nice -n 19 python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
           else
             python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
