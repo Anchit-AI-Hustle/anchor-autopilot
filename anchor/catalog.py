@@ -15,7 +15,7 @@ DROP_FIELDS = ("id", "date", "title", "lane", "lane_name", "bpm", "key", "family
                "short_via", "short_buffer_failed", "theme", "sound", "instagram_status",
                "instagram_error", "theme_name", "theme_idea", "form", "shape", "groove_variant",
                "arrangement", "instrumental", "best_of_required", "short_error", "short_retry_count",
-               "short_checked_at", "delivery_backfill_at", "full_backfill_via")
+               "short_checked_at", "delivery_backfill_at", "full_backfill_via", "full_status", "full_error", "full_checked_at")
 
 
 def load(path: Path = CATALOG_PATH, profile: Profile | None = None) -> dict:
