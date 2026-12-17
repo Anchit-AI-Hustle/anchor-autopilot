@@ -475,7 +475,9 @@ def pick_palette(profile: Profile, r, history: list[dict], gap: int = PALETTE_GA
     elif not pal:
         return None
     elif isinstance(pal.get(group), dict):
-        pal = pal[group]
+        # Pure rap uses the hip-hop instrument bank; techno-rap hybrids keep their own rap bank.
+        palette_group = "hiphop" if lane is not None and lane.id == "rap" else group
+        pal = pal[palette_group] if isinstance(pal.get(palette_group), dict) else pal[group]
     banks = {"lead": pal["leads"], "bass": pal["basses"], "drums": pal["drums"], "melody": pal["melodies"],
              "chords": pal["chords"]}
     gaps = {"lead": gap, "melody": gap, "bass": 4, "drums": 4, "chords": 3}
