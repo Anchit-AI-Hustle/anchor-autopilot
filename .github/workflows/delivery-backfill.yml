@@ -1,0 +1,80 @@
+name: YouTube delivery repair
+
+on:
+  schedule:
+    # Run after the YouTube quota reset, then poll Buffer again later in the day.
+    - cron: "7 8 * * *"
+    - cron: "7 20 * * *"
+  workflow_dispatch:
+    inputs:
+      max_shorts:
+        description: "Maximum missing Shorts to queue or repair"
+        required: false
+        default: "4"
+      max_full:
+        description: "Maximum missing full videos to upload"
+        required: false
+        default: "1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-drop
+  cancel-in-progress: false
+
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install release and delivery dependencies
+        run: pip install -r requirements.txt
+
+      - name: Sync existing Buffer delivery statuses
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: \${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: \${{ secrets.BUFFER_CHANNEL_ID }}
+          YT_CLIENT_ID: \${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: \${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: \${{ secrets.YT_REFRESH_TOKEN }}
+        run: python -m anchor sync --limit 45
+
+      - name: Backfill missing YouTube Shorts and full videos
+        continue-on-error: true
+        env:
+          BUFFER_API_KEY: \${{ secrets.BUFFER_API_KEY }}
+          BUFFER_CHANNEL_ID: \${{ secrets.BUFFER_CHANNEL_ID }}
+          YT_CLIENT_ID: \${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: \${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: \${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python scripts/backfill_deliveries.py \
+            --max-shorts "\${{ inputs.max_shorts || '4' }}" \
+            --max-full "\${{ inputs.max_full || '1' }}"
+
+      - name: Commit delivery and status updates
+        if: always()
+        env:
+          GH_TOKEN: \${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/catalog.json site/data/status.json site/data/ledger.json
+          if git diff --cached --quiet; then
+            echo "No delivery metadata changed."
+          else
+            git commit -m "delivery: sync and repair YouTube uploads"
+            git push origin main
+          fi
