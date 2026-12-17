@@ -420,6 +420,7 @@ def annotate_queue(songs: list[dict], queue_dir=None) -> dict | None:
     that posts once a day: which single track is next.
     """
     from . import queue as q
+    from pathlib import Path
 
     line = q.line_up(queue_dir)
     by_id = {e["suno_id"]: e for e in line if e.get("suno_id")}
