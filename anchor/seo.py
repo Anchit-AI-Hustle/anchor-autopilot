@@ -101,7 +101,7 @@ def genre_free_title(title: str) -> str:
     head = parts[0]
     # Older search titles used a spaced dash before the genre.
     dash = re.split(r"\s+[-–—]\s+", head)
-    if len(dash) > 1 and (_GENRE_SUFFIX.search(dash[-1]) or _TEMPO_SUFFIX.search(dash[-1]))
+    if len(dash) > 1 and (_GENRE_SUFFIX.search(dash[-1]) or _TEMPO_SUFFIX.search(dash[-1])):
         head = " - ".join(dash[:-1])
     # Preserve a leading artist credit, stripping only explicitly separated metadata.
     rest = []

@@ -171,7 +171,10 @@ def test_brief_description_and_bounds():
     assert "BPM" not in b["youtube_title"]
     # at least 3 minutes, and longer when the lyrics need the time (songbook.length_s, cap 300 s)
     assert 185 <= b["duration_s"] <= 300, "every new song is at least 3 minutes"
-    assert "#hardtechno" in b["description"] and "AI use disclosed" in b["description"]
+    lane = p.lane(b["lane"])
+    expected_tags = (p.youtube.get("hashtags_by_group") or {}).get(lane.group or "hardtech", [])
+    assert expected_tags and any(tag in b["description"] for tag in expected_tags), (lane.id, b["description"])
+    assert "AI use disclosed" in b["description"]
     assert len(b["youtube_title"]) <= 100
 
 
