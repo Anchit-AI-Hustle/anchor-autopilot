@@ -64,6 +64,8 @@ jobs:
           for RAW in "${LIST[@]}"; do
             DATE="$(echo "$RAW" | tr -d '[:space:]')"
             [ -z "$DATE" ] && continue
+            LEFT="$(python -c 'from anchor import queue; print(len(queue.line_up(queue.QUEUE)))')"
+            [ "$LEFT" -gt 0 ] || { echo "::notice::the QC-passing queue is empty"; break; }
 
             if python - "$DATE" <<'PY'
           import json, pathlib, sys
@@ -75,8 +77,13 @@ jobs:
               continue
             fi
 
-            if ! python -m anchor make --date "$DATE" --out "build/$DATE"; then
-              echo "::notice::nothing left in the queue at $DATE - stopping here"
+            python -m anchor make --date "$DATE" --out "build/$DATE" --queue-only
+            RC=$?
+            if [ "$RC" -eq 3 ]; then
+              echo "::warning::the queued track for $DATE failed QC and was quarantined; trying the next queue item"
+              continue
+            elif [ "$RC" -ne 0 ]; then
+              echo "::error::queue release failed at $DATE (exit $RC)"
               break
             fi
 

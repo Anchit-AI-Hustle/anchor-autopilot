@@ -4,6 +4,9 @@
 .sy-head h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); }
 .sy-head .lede { max-width: 72ch; color: var(--muted); margin: 14px 0 0; }
 .sy-status { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
+.sy-note { margin: 14px 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; color: var(--muted); font: 12px/1.55 var(--mono); }
+.sy-note b { color: var(--text); }
 
 .btn { font: 700 13px/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: #0a0a0b; background: var(--accent);
   border: 1px solid var(--accent); border-radius: 6px; padding: 11px 14px; cursor: pointer; min-height: 40px; }

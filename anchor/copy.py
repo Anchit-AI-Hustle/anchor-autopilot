@@ -22,10 +22,11 @@ from .util import log, rng
 MODEL = "gemini-2.5-flash"
 ENDPOINT = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
 
-VOICE = """You write the YouTube description for one techno track, as the person who made it,
-hyping it up to a friend. Give the vibe and the theme of the record, nothing else: what it
-feels like, what it's about, where it takes you. Build it like an intro: short sentences that
-get bigger. Plain speech, first person is fine, British spelling.
+VOICE = """You write the YouTube description for one ANCHOR track, as the person who made it.
+Use the supplied genre and sound faithfully; never relabel rap or hip-hop as techno.
+Give the vibe and the theme of the record: what it feels like, what it is about and where it
+takes the listener. Build it like an intro: short sentences that get bigger. Plain speech,
+first person is fine, British spelling.
 
 Never: timestamps or clock times, tempo or BPM, section names (intro, drop, breakdown, build),
 "immerse", "journey", "experience", emojis, exclamation marks, em dashes, lists, hashtags in
@@ -94,6 +95,8 @@ OPENERS = {
     "acidtechno": "A screaming 303 riding straight over a distorted kick.",
     "acidpsy": "Acid lines twisting through a fast psychedelic haze.",
     "psy": "Rolling bass and swirling sequences pulling the whole room forward.",
+    "rap": "A clear story told in a tight half-time pocket, with every line earning the hook.",
+    "hiphop": "A lived-in story over a bouncy boom-bap pocket, warm keys and a hook that stays with you.",
     "raptechno": "Clipped bars riding straight on top of a hard techno kick.",
     "hyper": "Full-speed hard acid pushed past the redline.",
     "industrialacid": "Factory steel and a screaming 303 locked at mashup speed.",
@@ -122,7 +125,18 @@ def fallback(profile: Profile, brief: dict, r: random.Random | None = None) -> d
     parts = [OPENERS.get(lane.id, "Hard, dry, and in no hurry."), *[q for q in quotes if q and not BANNED.search(q)], r.choice(CLOSERS)]
     body = " ".join(parts)
     genre = lane.genre_line.split(",")[0].strip().lower().replace(" ", "")
-    return {"body": " ".join(body.split()), "hashtags": " ".join(dict.fromkeys([f"#{genre}", "#hardtechno", "#techno"])), "source": "template"}
+    group = lane.group or "hardtech"
+    configured = list((profile.youtube.get("hashtags_by_group") or {}).get(group) or profile.youtube.get("hashtags", []))
+    if lane.id in {"raptechno", "hardtechrap", "acidrap", "psyrap"}:
+        configured.extend(["#hardtechno", "#techno"])
+        if lane.id == "acidrap":
+            configured.append("#acidtechno")
+        elif lane.id == "psyrap":
+            configured.append("#psychedelictechno")
+        elif lane.id == "hardtechrap":
+            configured.append("#industrialtechno")
+    hashtags = list(dict.fromkeys([f"#{genre}", *configured]))[:6]
+    return {"body": " ".join(body.split()), "hashtags": " ".join(hashtags), "source": "template"}
 
 
 def write(profile: Profile, brief: dict, arc: dict | None = None) -> dict:

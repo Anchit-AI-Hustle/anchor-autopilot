@@ -14,7 +14,13 @@
     "drops": 155
   },
   "schedule": {
-    "post_time_utc": "17:30"
+    "post_time_utc": "17:30",
+    "extra_post_times_utc": [
+      "19:30",
+      "21:30",
+      "23:00",
+      "23:45"
+    ]
   },
   "updated_at": "2026-12-17T19:40:36Z",
   "engine": {
@@ -22,7 +28,7 @@
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
-    "guidance": 5.0,
+    "guidance": 5,
     "lm_ms": 127147,
     "dit_ms": 6350768,
     "vae_ms": 384836,

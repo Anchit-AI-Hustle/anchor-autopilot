@@ -171,34 +171,38 @@ def test_brief_description_and_bounds():
     assert "BPM" not in b["youtube_title"]
     # at least 3 minutes, and longer when the lyrics need the time (songbook.length_s, cap 300 s)
     assert 185 <= b["duration_s"] <= 300, "every new song is at least 3 minutes"
-    assert "#hardtechno" in b["description"] and "AI use disclosed" in b["description"]
+    lane = p.lane(b["lane"])
+    expected_tags = (p.youtube.get("hashtags_by_group") or {}).get(lane.group or "hardtech", [])
+    assert expected_tags and any(tag in b["description"] for tag in expected_tags), (lane.id, b["description"])
+    assert "AI use disclosed" in b["description"]
     assert len(b["youtube_title"]) <= 100
 
 
-def test_every_song_is_hard_acid_or_psychedelic_at_its_own_tempo():
-    """Anchit, 2026-10-04: hard techno and acid psychedelic vibes with bounce; 2026-11-29: each genre
-    at its own tempo, never under 160 (\"above 160 bpm till 280 bpm\")."""
+def test_every_song_is_briefed_in_its_own_genre_and_tempo():
     p = load_profile()
     for lane in p.active_lanes:
-        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
-        style = (lane.caption + " " + lane.genre_line).lower()
-        # the decided genres (2026-11-20): industrial and warehouse techno are hard techno's own
-        assert any(w in style for w in ("hard techno", "acid", "psychedelic", "industrial techno", "warehouse techno")), lane.id
+        if lane.id in {"rap", "hiphop"}:
+            assert 80 <= lane.bpm[0] <= lane.bpm[1] <= 115, (lane.id, lane.bpm)
+            assert any(w in (lane.caption + " " + lane.genre_line).lower() for w in ("rap", "hip hop", "boom-bap"))
+        else:
+            assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
+            style = (lane.caption + " " + lane.genre_line).lower()
+            assert any(w in style for w in ("hard techno", "acid", "psychedelic", "industrial techno", "warehouse techno")), lane.id
     lanes = " ".join(l.genre_line.lower() for l in p.active_lanes)
     assert "acid techno" in lanes and "psychedelic techno" in lanes and "hard techno" in lanes
-    start = date(2026, 10, 1)
-    seen = set()
+    start, seen = date(2026, 10, 1), set()
     for i in range(120):
         for slot in range(1, 6):
             day = (start + timedelta(days=i)).isoformat()
             b = make_brief(p, day if slot == 1 else f"{day}-{slot}", [])
-            assert 160 <= b["bpm"] <= 280
+            if b["lane"] in {"rap", "hiphop"}:
+                assert 80 <= b["bpm"] <= 115, (b["lane"], b["bpm"])
+            else:
+                assert 160 <= b["bpm"] <= 280, (b["lane"], b["bpm"])
             seen.add(b["lane"])
     assert seen == {l.id for l in p.active_lanes}
 
-
-def test_songs_whisper_in_the_quiet_parts_and_chant_the_title_in_the_drops(no_songbook):
-    """Anchit, 2026-10-04: whispers or lyrics as chants."""
+def test_songs_whisper_in_quiet_parts_and_keep_the_title_hook(no_songbook):
     from anchor.music import AceStepCpp
     p = load_profile()
     assert "vocals" not in p.music["negative"].split(", ") and "lyrics" not in p.music["negative"]
@@ -206,28 +210,31 @@ def test_songs_whisper_in_the_quiet_parts_and_chant_the_title_in_the_drops(no_so
         b = make_brief(p, f"2026-10-{i:02d}", [])
         sections = b["lyrics"].split("\n\n")
         chant = b["title"].upper()
+        lane = p.lane(b["lane"])
         for sec in sections:
             tag, *words = sec.split("\n")
             assert tag.startswith("[") and tag.endswith("]") and words and all(w.strip() for w in words), sec
             assert " - " not in tag and "," not in tag, f"a direction in a tag gets sung: {tag}"
             if tag == "[Drop]":
-                assert words[0] == f"{chant}! {chant}!"
-            rap = p.lane(b["lane"]).voice == "rap"
-            theme = next(t for t in themes.load() if t.id == b["theme"])
-            if tag in ("[Intro]", "[Outro]") or (tag == "[Breakdown]" and not rap):
-                mantras = (p.music["lyric_styles"].get(p.lane(b["lane"]).group or "") or {}).get("mantras", [])
-                assert words[0] in (*theme.whispers, *mantras), "the quiet lines are the song's own theme's (or its genre's shlokas)"
-            if tag == "[Verse]":
-                # four bars of the theme's rap, then the title sung once (2026-11-01: the drop chant is
-                # often not sung, so the title closes every verse too)
-                bank = (*theme.rap, *(p.music["lyric_styles"].get(p.lane(b["lane"]).group or "") or {}).get("bars", []))
-                assert rap and len(words) == 5 and all(w in bank for w in words[:4]) and words[4] == b["title"]
-        assert sum(1 for s_ in sections if s_.startswith("[Drop]")) >= 1
+                if b["arrangement"] == "club":
+                    assert 1 <= len(words[0].split()) <= 6, sec
+                else:
+                    assert chant in "\n".join(words), sec
+            if b["arrangement"] != "club" and (tag in ("[Intro]", "[Outro]") or (tag == "[Breakdown]" and lane.voice != "rap")):
+                theme = next(t for t in themes.load() if t.id == b["theme"])
+                mantras = (p.music["lyric_styles"].get(lane.group or "") or {}).get("mantras", [])
+                assert words[0] in (*theme.whispers, *mantras), "quiet lines belong to the song's theme"
+            if tag == "[Verse]" and lane.voice == "rap":
+                theme = next(t for t in themes.load() if t.id == b["theme"])
+                style = p.music["lyric_styles"].get(lane.group or "") or {}
+                bank = (*theme.rap, *style.get("bars", []))
+                assert len(words) == 4 and all(w in bank for w in words), (lane.id, words)
+        assert sum(1 for s in sections if s.startswith("[Drop]")) >= 1
+        assert chant in b["lyrics"].upper(), "the title belongs in the hook or build"
         assert b["vocal_style"] and "chant" in b["vocal_style"]
         req = AceStepCpp("bin", "models", "dit", None).request(b)
         assert req["vocal_language"] == "en" and req["lyrics"] == b["lyrics"]
         assert len(b["lyrics"]) < 2500
-
 
 def test_records_already_out_keep_their_own_genre():
     """The old lanes are retired, not rewritten: a drop on record as "industrial" still reads

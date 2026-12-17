@@ -547,14 +547,19 @@
 
   // ------------------------------------------------------------ countdown
   function nextSlot() {
-    const s = state.status;
-    const t = s.next_post_at ? new Date(s.next_post_at) : null;
-    if (t && t.getTime() > Date.now()) return t;
-    const [hh, mm] = ((s.schedule && s.schedule.post_time_utc) || "17:30").split(":").map(Number);
+    const s = state.status || {};
+    const schedule = s.schedule || {};
+    const times = [schedule.post_time_utc || "17:30", ...(schedule.extra_post_times_utc || [])];
     const now = new Date();
-    const slot = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hh, mm));
-    if (slot.getTime() <= now.getTime()) slot.setUTCDate(slot.getUTCDate() + 1);
-    return slot;
+    const candidates = times.map((value) => {
+      const [hh, mm] = value.split(":").map(Number);
+      return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), hh, mm));
+    }).filter((t) => t.getTime() > now.getTime());
+    const announced = s.next_post_at ? new Date(s.next_post_at) : null;
+    if (announced && announced.getTime() > now.getTime()) candidates.push(announced);
+    if (candidates.length) return candidates.sort((a, b) => a - b)[0];
+    const [hh, mm] = times[0].split(":").map(Number);
+    return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1, hh, mm));
   }
 
   function tick() {
@@ -568,27 +573,38 @@
 
   // --------------------------------------------------------- machine room
   function renderStatus() {
-    const s = state.status || {}, last = s.last_run || {};
+    const s = state.status || {}, last = s.last_run || {}, eng = s.engine || {};
+    const model = String(eng.model || "").toLowerCase();
+    const macXL = model.includes("xl") && Number(eng.threads || 0) >= 8;
+    const fresh = last.finished_at && Date.now() - new Date(last.finished_at).getTime() < 30 * 3600 * 1000;
     const health = $("health");
     let cls = "", text = "Waiting for the first run";
-    if (last.result === "ok" || last.result === "dry-run") {
-      const fresh = last.finished_at && Date.now() - new Date(last.finished_at).getTime() < 30 * 3600 * 1000;
-      cls = fresh ? "ok" : "bad";
-      text = fresh ? "All systems running" : "Overdue: no run in the last 30 h";
+    if (last.result === "dry-run") {
+      cls = "warn";
+      text = "Dry run only; no public release was verified";
+    } else if (last.result === "ok" && fresh && macXL) {
+      cls = "ok";
+      text = "Mac XL renderer verified";
+    } else if (last.result === "ok" && fresh && !macXL) {
+      cls = "bad";
+      text = "Production paused: last recorded release used the CPU model; Mac XL is required";
+    } else if (last.result === "ok") {
+      cls = "bad";
+      text = "Overdue: no verified Mac XL release in the last 30 h";
     } else if (last.result === "failed") {
       cls = "bad";
       text = `Last run failed at ${last.stage || "unknown stage"}`;
     } else if (last.result === "cancelled") {
+      cls = "warn";
       text = `Last run cancelled at ${last.stage || "unknown stage"}`;
     }
     health.className = "health " + cls;
     $("health-text").textContent = text;
-    const label = last.result === "failed" ? "Failed" : last.result === "cancelled" ? "Cancelled" : "OK";
+    const label = last.result === "failed" ? "Failed" : last.result === "cancelled" ? "Cancelled" : last.result === "dry-run" ? "Dry run" : macXL ? "Mac XL" : "CPU";
     $("s-last").textContent = last.finished_at ? `${label} · ${ago(last.finished_at)}` : "-";
     $("s-streak").textContent = s.streak ? `${s.streak} day${s.streak > 1 ? "s" : ""}` : "-";
     $("s-total").textContent = s.totals ? String(s.totals.drops) : String((state.catalog.drops || []).length);
-    const eng = s.engine || {};
-    $("s-render").textContent = eng.total_s ? `${Math.round(eng.total_s / 60)} min · ${(eng.threads || 0) >= 8 ? "Mac GPU" : "free CPU"}` : "-";
+    $("s-render").textContent = eng.total_s ? `${Math.round(eng.total_s / 60)} min · ${macXL ? "Mac GPU · XL" : "CPU · not approved for production"}` : "-";
   }
 
   async function init() {

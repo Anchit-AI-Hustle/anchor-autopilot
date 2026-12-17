@@ -2073,3 +2073,218 @@ Hear my step.
 [Outro]
 No wire hums.
 """
+
+[[songs]]
+id = "crack-the-rivets"
+title = "Crack The Rivets"
+form = "vibe"
+model = "A"
+family = "defiance"
+groups = ["hardtech"]
+voice = "gritty baritone lead with crisp shouted refrains and tight breathy pickups before each drop"
+about = "prying open a bolted steel gate together until the whole floor opens wide"
+lyrics = """
+[Intro]
+Bolts along the seam.
+
+[Verse 1]
+Put your palm against the plate and lean your weight across the line.
+Every bolt gives half a turn when fifty shoulders push in time.
+
+[Chorus]
+Crack the rivets.
+Open up the seam.
+Crack the rivets.
+Let the rhythm stream.
+
+[Drop]
+Open up the seam.
+
+[Breakdown]
+Steel rings once.
+We hold our breath.
+
+[Final Chorus]
+Crack the rivets.
+Open up the seam.
+Crack the rivets.
+Hear the rafters ring.
+
+[Drop]
+Hear the rafters ring.
+
+[Outro]
+Gate swings wide.
+"""
+
+[[songs]]
+id = "shake-the-rafters"
+title = "Shake The Rafters"
+form = "vibe"
+model = "A"
+family = "ritual"
+groups = ["hardtech"]
+voice = "bright alto vocal with rhythmic chant phrasing and warm room echo on the hook"
+about = "a packed room stomping in unison until dust drifts down from the high beams"
+lyrics = """
+[Intro]
+Dust falls from the roof.
+
+[Verse 1]
+Every heel finds concrete in the same split second on the floor.
+Timber groans above our heads and answers back for something more.
+
+[Chorus]
+Shake the rafters.
+Lift the ceiling high.
+Shake the rafters.
+Keep the pulse alive.
+
+[Drop]
+Lift the ceiling high.
+
+[Breakdown]
+Hands up in the haze.
+Beams hold every beat.
+
+[Final Chorus]
+Shake the rafters.
+Lift the ceiling high.
+Shake the rafters.
+Touch the morning sky.
+
+[Drop]
+Touch the morning sky.
+
+[Outro]
+The roof still hums.
+"""
+
+[[songs]]
+id = "brace-the-storm"
+title = "Brace The Storm"
+form = "vibe"
+model = "A"
+family = "drive"
+groups = ["hardtech"]
+voice = "steady chesty tenor with clipped verse cadence and a wide anthemic call in the chorus"
+about = "planting both feet against a rising gale and turning the wind into forward momentum"
+lyrics = """
+[Intro]
+Wind climbs up the street.
+
+[Verse 1]
+Rain hits hard against the glass and rattles every iron frame.
+Step into the open air and move before it calls your name.
+
+[Chorus]
+Brace the storm.
+Keep your stride ahead.
+Brace the storm.
+Never bow your head.
+
+[Drop]
+Keep your stride ahead.
+
+[Breakdown]
+Thunder rolls away.
+Feet stay on the ground.
+
+[Final Chorus]
+Brace the storm.
+Keep your stride ahead.
+Brace the storm.
+Dance the gale instead.
+
+[Drop]
+Dance the gale instead.
+
+[Outro]
+Clear air after rain.
+"""
+
+[[songs]]
+id = "push-the-wall"
+title = "Push The Wall"
+form = "vibe"
+model = "A"
+family = "escape"
+groups = ["hardtech"]
+voice = "raspy contralto with taut spoken verses and urgent doubled vocals on the refrain"
+about = "leaning into a narrow corridor until it gives way to an open courtyard"
+lyrics = """
+[Intro]
+Brick beneath my knuckles.
+
+[Verse 1]
+Four tight corners tried to keep our footsteps measured to the inch.
+Lean together on the mortar till the heavy arches flinch.
+
+[Chorus]
+Push the wall.
+Make the hallway wide.
+Push the wall.
+Step out on the other side.
+
+[Drop]
+Make the hallway wide.
+
+[Breakdown]
+Air rushes through the gap.
+Sunlight hits the stone.
+
+[Final Chorus]
+Push the wall.
+Make the hallway wide.
+Push the wall.
+Nothing left to hide.
+
+[Drop]
+Nothing left to hide.
+
+[Outro]
+Open courtyard ahead.
+"""
+
+[[songs]]
+id = "vault-the-iron-gate"
+title = "Vault The Iron Gate"
+form = "vibe"
+model = "A"
+family = "awakening"
+groups = ["hardtech"]
+voice = "punchy mid-range male voice with crisp percussive syllables and playful shouted chorus lines"
+about = "vaulting past hesitation at the station gate and catching the fast train out"
+lyrics = """
+[Intro]
+Last bell on the track.
+
+[Verse 1]
+Standing at the iron bar while every second slips away.
+Plant one hand and clear the rail before the doors can pull away.
+
+[Chorus]
+Vault the iron gate.
+Catch the rising speed.
+Vault the iron gate.
+Take the leap you need.
+
+[Drop]
+Catch the rising speed.
+
+[Breakdown]
+Platform flashes past.
+Wheels lock on the rail.
+
+[Final Chorus]
+Vault the iron gate.
+Catch the rising speed.
+Vault the iron gate.
+Now the road is freed.
+
+[Drop]
+Now the road is freed.
+
+[Outro]
+Green lights all the way.
+"""

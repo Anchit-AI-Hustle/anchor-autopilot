@@ -49,13 +49,17 @@ def test_only_the_decided_genres_and_their_mashups_over_180():
     assert set(active) == set(genres.DECIDED) | set(genres.MASHUPS)
     assert {active[i].name for i in genres.DECIDED} == {
         "Hard Techno", "Industrial Techno", "Warehouse Techno", "Acid Techno", "Psychedelic Acid",
-        "Psychedelic Techno", "Hard Rap"}
+        "Psychedelic Techno", "Hard Rap", "Rap", "Hip-Hop"}
     for i in genres.MASHUPS:
         assert 180 < active[i].bpm[0] <= active[i].bpm[1] <= 280, (i, active[i].bpm)
         assert len(genres.for_lane(p, i)) >= 2, i
     for i in genres.DECIDED:
-        assert 160 <= active[i].bpm[0] <= active[i].bpm[1] <= 180, (i, active[i].bpm)
-    allowed = {"hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "psychedelic_techno", "techno_rap"}
+        if i in {"rap", "hiphop"}:
+            assert 80 <= active[i].bpm[0] <= active[i].bpm[1] <= 115, (i, active[i].bpm)
+        else:
+            assert 160 <= active[i].bpm[0] <= active[i].bpm[1] <= 180, (i, active[i].bpm)
+    allowed = {"hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "psychedelic_techno",
+               "techno_rap", "rap", "trap", "hip_hop", "boom_bap", "soul"}
     for i in active:
         assert set(genres.for_lane(p, i)) <= allowed, (i, genres.for_lane(p, i))
 
@@ -101,7 +105,8 @@ def test_his_own_songs_are_filed_by_what_they_are():
         "hard techno, rawstyle hybrid, industrial, 156-158 bpm": "industrialtechno",           # Project Mayhem Part 2
         "Hard techno, relentlessly fast bounce at 200 BPM and above, acid arpeggiator": "hyper",
         "Hard techno, industrial techno, peak-time hypnotic techno, 154 BPM, powerful distorted kick": "industrialtechno",
-        "Rap, brooding half-time trap bounce, snare-clap backbeat": "raptechno",
+        "Rap, brooding half-time trap bounce, snare-clap backbeat": "rap",
+        "Hip-hop, boom bap, soulful storytelling rap": "hiphop",
         "drift phonk cowbell over hard techno": "raptechno",
         "raw warehouse techno, big room": "warehouse",
         "warehouse acid, 303, 186 bpm": "warehouseacid",

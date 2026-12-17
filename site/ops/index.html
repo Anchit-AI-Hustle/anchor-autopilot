@@ -31,7 +31,8 @@
     <section class="ops-head">
       <p class="eyebrow">Ops · refreshed by every run</p>
       <h1>The ledger</h1>
-      <p class="lede">Every song the robot made or you queued, every variant it tried, every file it rendered, every place it was uploaded, and why each published field is what it is. Written by <code>anchor record</code> on each drop and <code>anchor sync</code> when Buffer reports back; this page reads the same files the website does.</p>
+      <p class="lede">Every song the robot made or you queued, every variant it tried, every file it rendered, every place it was uploaded, and why each published field is what it is. This dashboard reads the same catalogue and upload records as the website.</p>
+      <p class="security-note">Unlisted, not access-controlled: anyone with this URL can view the release ledger. Do not put credentials or private account data in it. Use Cloudflare Access if this dashboard must be private.</p>
       <p id="run" class="run" aria-live="polite">Loading…</p>
     </section>
 
@@ -79,7 +80,7 @@
   </main>
 
   <footer class="foot">
-    <p>Private page: not indexed, not linked from the site. Data: <a href="/data/ledger.json">ledger.json</a> · <a href="/data/catalog.json">catalog.json</a> · <a href="/data/status.json">status.json</a></p>
+    <p>Unlisted, not access-controlled (noindex is not privacy). Data: <a href="/data/ledger.json">ledger.json</a> · <a href="/data/catalog.json">catalog.json</a> · <a href="/data/status.json">status.json</a></p>
   </footer>
 
   <template id="row-detail">

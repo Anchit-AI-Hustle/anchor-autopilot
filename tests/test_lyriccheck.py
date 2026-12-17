@@ -188,4 +188,8 @@ def test_a_take_whose_words_cannot_be_made_out_is_made_again():
     from anchor import pipeline
     src = Path(pipeline.__file__).read_text()
     assert "cover < lyriccheck.COVERAGE_MIN" in src and "the words cannot be made out" in src
-    assert "shipped anyway on the last take: {why}" in src     # a day is never left without a song
+    assert "the words cannot be made out" in src
+    assert "the words cannot be made out" in pipeline.NEVER_SHIP
+    held = {"fails": ["the words cannot be made out: coverage 0.1"], "gate_fails": None,
+            "mastered": None, "score": 0.0, "attempt": 1}
+    assert pipeline.pick_best_held([held]) is None, "lyric failures are never rescued as near misses"

@@ -1,12 +1,12 @@
 #!/bin/bash
 # Lightweight pre-render health check for Mac GPU renders (anchor-autopilot).
-# Never kills user apps or stalls forever: logs clear warnings when competing GPU
-# models (e.g. llama-server), System Settings Storage scans, or high CPU load are
-# active, and optionally waits up to ANCHOR_PREFLIGHT_MAX_WAIT seconds (default 0
-# = warn only; set e.g. 600 to let short spikes clear before starting ace-synth).
+# Never kills user apps or competes with interactive work. It checks CPU load, competing
+# GPU models, Storage scans, memory, AC power and thermal throttling. It waits up to
+# ANCHOR_PREFLIGHT_MAX_WAIT seconds (default 300); if the Mac is still busy it exits 75
+# so the scheduled run skips this batch and the next hourly check can retry.
 set -u
 
-MAX_WAIT="${ANCHOR_PREFLIGHT_MAX_WAIT:-0}"
+MAX_WAIT="${ANCHOR_PREFLIGHT_MAX_WAIT:-300}"
 STEP="${ANCHOR_PREFLIGHT_STEP:-30}"
 LOAD_FACTOR="${ANCHOR_PREFLIGHT_LOAD_FACTOR:-1.5}"
 
@@ -55,6 +55,21 @@ check_once() {
     fi
   fi
 
+  local power_state
+  power_state="$(pmset -g batt 2>/dev/null | sed -n '1p' || true)"
+  if echo "$power_state" | grep -q "Battery Power"; then
+    echo "::warning::Mac is on battery power; skip heavy rendering until it is connected to AC."
+    issues=$((issues + 1))
+  fi
+
+  local thermal cpu_limit
+  thermal="$(pmset -g therm 2>/dev/null || true)"
+  cpu_limit="$(printf '%s\n' "$thermal" | awk -F'= ' '/CPU_Speed_Limit/ {print $2; exit}')"
+  if [ -n "${cpu_limit:-}" ] && [ "$cpu_limit" -lt 100 ]; then
+    echo "::warning::Mac thermal pressure is throttling the CPU (speed limit ${cpu_limit}%)."
+    issues=$((issues + 1))
+  fi
+
   return "$issues"
 }
 
@@ -64,8 +79,8 @@ while true; do
     exit 0
   fi
   if [ "$waited" -ge "$MAX_WAIT" ]; then
-    [ "$MAX_WAIT" -gt 0 ] && echo "::notice::mac-preflight: proceeding after waiting ${waited}s (background QoS active)."
-    exit 0
+    echo "::error::Mac remains busy after ${waited}s; skipping this render to protect interactive use. The next hourly run will retry."
+    exit 75
   fi
   sleep_s="$STEP"
   [ $((waited + sleep_s)) -gt "$MAX_WAIT" ] && sleep_s=$((MAX_WAIT - waited))

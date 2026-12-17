@@ -91,6 +91,7 @@
   // already on YouTube, another take of something on YouTube, or the same song twice on Suno
   function dup(s) {
     const k = key(s.title);
+    if (s.held_at) return { kind: "dup", text: `Held for QC review: ${s.held_reason || "audio did not pass the release checks"}` };
     const yt = state.youtube.get(k) || (s.released_at ? { title: s.title, url: "", date: s.released_at.slice(0, 10) } : null);
     if (yt) return { kind: "out", text: `On YouTube already: ${yt.title}${yt.date ? ` (${yt.date})` : ""}`, url: yt.url };
     if (s.queue_pos) return { kind: "dup", text: `In the release queue at #${s.queue_pos}` };
@@ -138,14 +139,15 @@
     el.classList.add(`k-${d.kind}`);
     $(".sy-title", el).textContent = s.title;
     if (s.image) $(".sy-cover", el).src = s.image; else $(".sy-cover", el).remove();
-    const meta = [mmss(s.duration_s || 0), s.model, s.created_at && s.created_at.slice(0, 10),
-      `${s.plays || 0} plays`, def.lane_name, def.bpm && `${def.bpm} BPM`, s.added && "added by link"].filter(Boolean);
+    const meta = [mmss(s.duration_s || 0), s.instrumental ? "instrumental" : "vocal", s.model,
+      s.created_at && s.created_at.slice(0, 10), `${s.plays || 0} plays`, def.lane_name,
+      def.bpm && `${def.bpm} BPM`, s.added && "added by link"].filter(Boolean);
     $(".sy-meta", el).append(...meta.map((m) => Object.assign(document.createElement("li"), { textContent: m })));
     const dp = $(".sy-dup", el);
     dp.textContent = d.text;
     dp.className = `sy-dup ${d.kind}`;
     if (d.url) { const a = document.createElement("a"); a.href = d.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = " Watch ↗"; dp.append(a); }
-    $(".sy-rating", el).textContent = s.rating != null ? `${s.rating}/10` : "new";
+    $(".sy-rating", el).textContent = s.rating != null ? `${s.rating}/10 · metadata` : "new";
     $(".sy-rating", el).classList.toggle("bad", s.postable === false);
     // Suno's m4a is Opus, which Safari may not play: the song's mp4 is the fallback source
     const au = $(".sy-audio", el);
@@ -184,12 +186,14 @@
     for (const l of state.lanes) lane.append(new Option(l.name, l.id));
     lane.value = (pick && pick.lane) || def.lane || "";
     f(".f-force").checked = !!(pick && pick.force);
-    $(".sy-force", el).hidden = d.kind === "new";
+    $(".sy-force", el).hidden = d.kind === "new" || !!s.held_at || !!s.queue_pos || s.postable === false || d.kind === "out";
     const counters = () => { f(".f-yt-n").textContent = `${f(".f-yt").value.length}/100`; f(".f-desc-n").textContent = `${f(".f-desc").value.length}/4900`; };
     counters();
     const tick = f(".f-tick");
-    tick.checked = !!pick;
-    tick.setAttribute("aria-label", `Post ${s.title}`);
+    tick.disabled = !!s.held_at || !!s.queue_pos || s.postable === false || d.kind === "out";
+    tick.checked = !!pick && !tick.disabled;
+    if (pick && tick.disabled) state.picks.delete(s.id);
+    tick.setAttribute("aria-label", `Queue ${s.title}`);
     const save = () => {
       counters();
       if (!tick.checked) { state.picks.delete(s.id); el.classList.remove("is-on"); bar(); return; }
@@ -235,7 +239,7 @@
     const names = songs.map((x) => x._t);
     const text = `Post to YouTube from the Sync with Suno page:\n\n${names.map((n) => `- ${n}`).join("\n")}\n\n` +
       "```json\n" + JSON.stringify(body, null, 1) + "\n```\n";
-    const title = `Post to YouTube: ${names.length === 1 ? names[0] : `${names.length} songs`}`;
+    const title = `Queue for YouTube: ${names.length === 1 ? names[0] : `${names.length} songs`}`;
     return { title, text, n: names.length };
   }
 
@@ -243,7 +247,8 @@
     const n = state.picks.size;
     $("#sy-count").textContent = n;
     $("#sy-post").disabled = $("#sy-copy").disabled = !n;
-    const dups = [...state.picks.keys()].map((id) => state.songs.find((s) => s.id === id)).filter((s) => s && dup(s).kind !== "new" && !state.picks.get(s.id).force);
+    const dups = [...state.picks.keys()].map((id) => state.songs.find((s) => s.id === id))
+      .filter((s) => s && !s.held_at && !s.queue_pos && dup(s).kind !== "new" && !state.picks.get(s.id).force);
     const r = n ? request() : null;
     const url = r ? issueUrl(r) : "";
     $("#sy-warn").textContent = dups.length ? `· ${dups.length} look like duplicates and will be skipped unless you allow them`
@@ -270,7 +275,7 @@
       return;
     }
     window.open(url, "_blank", "noopener");
-    status(`Opened the request for ${r.n} song(s): press "Create" on GitHub and the robot takes it from there.`);
+    status(`Opened the GitHub queue issue for ${r.n} song(s). Press "Create" to submit it; the next scheduled Mac run will pick up the queue and apply release QC before publishing.`);
   }
 
   // ------------------------------------------------------------------ wire up

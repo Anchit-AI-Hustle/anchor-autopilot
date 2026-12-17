@@ -1,6 +1,5 @@
-"""A Mac that falls asleep never costs a song (Anchit, 2026-11-21: "ensure Mac being asleep is not
-a problem"): the heartbeat stamps a file a running workflow can read, and the daily run stops a
-run whose Mac fell asleep mid-song so the next scheduled run renders on GitHub's CPU."""
+"""A sleeping Mac never triggers a lower-quality CPU replacement: the heartbeat stops a
+stalled render and the hourly schedule retries the unfinished drops when the Mac is back."""
 import os
 import subprocess
 import textwrap
@@ -23,7 +22,7 @@ def watchdog_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-def run_watchdog(tmp_path, *, alive_age_s, left="1", lost=""):
+def run_watchdog(tmp_path, *, alive_age_s, left="1", lost="", expect_rc=0):
     """The watchdog against a fake gh: songs still rendering, the Mac's stamp alive_age_s old."""
     bindir = tmp_path / "bin"
     bindir.mkdir(exist_ok=True)
@@ -45,16 +44,16 @@ esac
     env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GH_REPO": "o/r", "RUN_ID": "42", "GH_TOKEN": "x",
            "GITHUB_REF_NAME": "main", "DATE": "", "FORCE": "false", "DRY": "true", "IGNQ": "true"}
     r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
-    assert r.returncode == 0, r.stderr
+    assert r.returncode == expect_rc, (r.returncode, r.stderr, r.stdout)
     return log.read_text() if log.exists() else "", r.stdout
 
 
 def test_a_mac_asleep_mid_song_stops_the_run(tmp_path):
-    calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60)
+    calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, expect_rc=1)
     assert "run cancel 42" in calls and "fell asleep" in out
-    # and the songs start again on GitHub's CPU at once (2026-11-29: two stopped runs, nothing rendered for hours)
-    assert "workflow run daily.yml" in calls and "renderer=cpu" in calls
-    assert calls.index("workflow run daily.yml") < calls.index("run cancel 42")
+    # 2026-12-17: automatic CPU fallback is disabled to prevent lower-quality releases
+    assert "CPU fallback is disabled" in out
+    assert "workflow run daily.yml" not in calls and "renderer=cpu" not in calls
 
 
 def test_an_awake_mac_is_left_to_finish(tmp_path):
@@ -67,13 +66,13 @@ def test_a_finished_run_ends_the_watch(tmp_path):
     assert "run cancel" not in calls and "Every song is rendered" in out
 
 
-def test_a_song_lost_when_the_mac_went_away_starts_again_on_the_cpu(tmp_path):
-    """2026-11-29: the Mac ran flat mid-song, its job ended as failed, the watch said "rendered" and nothing
-    was made until morning."""
+def test_a_song_lost_when_the_mac_went_away_never_triggers_cpu_fallback(tmp_path):
+    """2026-12-17: if the Mac drops mid-song, log the lost dates as an error without
+    dispatching a lower-quality GitHub CPU replacement."""
     calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, left="0", lost="2026-11-30")
-    assert "workflow run daily.yml" in calls and "renderer=cpu" in calls and "date=2026-11-30" in calls
+    assert "went away mid-song" in out and "2026-11-30" in out and "No CPU replacement" in out
     assert "Every song is rendered" not in out and "run cancel" not in calls
-    assert "dry_run=true" in calls and "ignore_queue=true" in calls     # a render-only batch stays render-only
+    assert "workflow run daily.yml" not in calls and "renderer=cpu" not in calls
 
 
 def test_a_song_that_failed_its_checks_on_an_awake_mac_is_not_rendered_twice(tmp_path):

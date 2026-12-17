@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sync with Suno - ANCHOR</title>
-  <meta name="description" content="Every ANCHOR song on Suno as a checklist: listen, check for duplicates, pick the video style, edit the post and send it to YouTube.">
+  <meta name="description" content="Review ANCHOR's Suno catalogue, inspect lyrics and metadata, and create a GitHub queue request for the automated release workflow.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0a0a0b">
@@ -31,7 +31,7 @@
     <section class="sy-head">
       <p class="eyebrow">Sync with Suno</p>
       <h1>Pick, preview, post</h1>
-      <p class="lede">Every song on <a href="https://suno.com/@anchor_at" rel="noopener" target="_blank">suno.com/@anchor_at</a>, live. Listen, watch, read the lyrics, see if it is already on YouTube, choose the video, edit the title, description and hashtags, then tick it and post. Fields start with exactly what the robot would post, so anything you leave alone stays as it is.</p>
+      <p class="lede">Every song on <a href="https://suno.com/@anchor_at" rel="noopener" target="_blank">suno.com/@anchor_at</a>, live. Listen, watch, read the lyrics, see if it is already on YouTube, choose the video, edit the title, description and hashtags, then tick it and create a queue request. Fields start with exactly what the robot would post, so anything you leave alone stays as it is.</p>
       <p id="sy-status" class="sy-status" aria-live="polite">Loading songs…</p>
     </section>
 
@@ -47,10 +47,11 @@
           <button type="button" class="chip-btn" data-f="out">On YouTube <b id="n-out">0</b></button>
         </div>
       </div>
+      <p class="sy-note">Unlisted, not access-controlled: anyone with this URL can view the catalogue. The queue button opens a GitHub issue; press <b>Create</b> to submit it. The workflow then runs QC and publishing.</p>
       <div class="sy-row">
         <form id="sy-add" class="sy-add">
           <label for="sy-link" class="vh">Add a song by its Suno link</label>
-          <input id="sy-link" type="url" inputmode="url" placeholder="Paste a private or unlisted song link: https://suno.com/song/…">
+          <input id="sy-link" type="url" inputmode="url" placeholder="Paste a Suno song link: https://suno.com/song/…">
           <button type="submit" class="btn">Add</button>
         </form>
         <div class="sy-bulk">
@@ -70,8 +71,7 @@
         </label>
         <label><span>When</span>
           <select id="sy-when">
-            <option value="now">Post now (starts a run straight away)</option>
-            <option value="next">Next daily slot</option>
+            <option value="next">Next scheduled Mac release slot</option>
           </select>
         </label>
       </fieldset>
@@ -84,7 +84,7 @@
     <p><b id="sy-count">0</b> ticked <span id="sy-warn" class="sy-warn"></span></p>
     <div class="sy-bar-btns">
       <button type="button" class="btn ghost" id="sy-copy" disabled>Copy request</button>
-      <button type="button" class="btn" id="sy-post" disabled>Post to YouTube</button>
+      <button type="button" class="btn" id="sy-post" disabled>Create queue request</button>
     </div>
   </div>
 
@@ -98,7 +98,7 @@
           <ul class="sy-meta"></ul>
           <p class="sy-dup"></p>
         </div>
-        <p class="sy-rating" title="Rating against the channel's format"></p>
+        <p class="sy-rating" title="Metadata fit only; the finished audio is not analysed on this page"></p>
       </div>
       <div class="sy-media">
         <audio class="sy-audio" controls preload="none"></audio>

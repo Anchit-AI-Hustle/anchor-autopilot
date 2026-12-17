@@ -6,7 +6,7 @@ from datetime import date, timedelta
 from anchor.brief import make_brief, slot_group, slot_lanes
 from anchor.config import load_profile
 
-GROUPS = {"hardtech", "psy", "rap"}   # 2026-11-20: hip hop is no longer asked for; rap is hard rap
+GROUPS = {"hardtech", "psy", "rap", "hiphop"}   # pure rap and hip-hop are distinct active groups again
 
 
 def test_each_active_lane_belongs_to_one_asked_genre():
