@@ -189,7 +189,7 @@ jobs:
           # Mac first, but a sleeping Mac never costs a song (Anchit, 2026-11-21: "ensure Mac being
           # asleep is not a problem"): a Mac that dozed off in the last hour may be back for the
           # next run, so that run waits; one asleep for longer hands the song to GitHub's CPU now
-          if [ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ] && [ "$AGE" -le 3600 ] && [ "$EVENT" = "schedule" ] && [ "$HOUR" -lt 19 ]; then
+          if [ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ]; then
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
             echo "::notice::The Mac dozed off (heartbeat ${AGE}s ago): the next run renders on its GPU if it is back, on GitHub's CPU if not"
@@ -263,10 +263,9 @@ jobs:
             [ "${STARTED:-0}" -gt 0 ] && { echo "The Mac started rendering."; exit 0; }
             sleep 30
           done
-          echo "::warning::The Mac did not pick up the songs in 20 min; starting them again on GitHub's CPU."
-          gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$DATE" -f force="$FORCE" \
-            -f dry_run="$DRY" -f publish_now="$NOW_" -f ignore_queue="$IGNQ"
+          echo "::error::The Mac did not pick up the songs in 20 min. CPU fallback is disabled to prevent lower-quality releases."
           gh run cancel "$RUN_ID"
+          exit 1
 
   # A Mac that falls asleep in the middle of a song (lid closed, battery) would keep its job
   # running for hours and hold every later run behind it (concurrency group daily-drop). The
@@ -306,8 +305,7 @@ jobs:
               LOST="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
                 -q '[.jobs[] | select(.name | startswith("make")) | select(.conclusion != "success" and .conclusion != "skipped") | .name | capture("\\((?<d>[^)]+)\\)").d] | join(",")' || true)"
               if [ -n "$LOST" ] && [ "${AGE:-0}" -gt 600 ]; then
-                echo "::warning::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST); starting those songs again on GitHub's CPU"
-                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$LOST" -f force="$FORCE" -f dry_run="$DRY" -f ignore_queue="$IGNQ" || true
+                echo "::error::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST). No CPU replacement will be published."
               else
                 echo "Every song is rendered."
               fi
@@ -319,9 +317,9 @@ jobs:
               if [ "$stale" -ge 2 ]; then
                 # the songs start again on GitHub's CPU at once, not at the next scheduled run: on 2026-11-29
                 # two runs were stopped this way and nothing rendered until the Mac woke hours later
-                echo "::warning::The Mac fell asleep mid-song (heartbeat ${AGE}s ago); starting the songs again on GitHub's CPU"
-                gh workflow run daily.yml --ref "$GITHUB_REF_NAME" -f renderer=cpu -f date="$DATE" -f force="$FORCE" -f dry_run="$DRY" -f ignore_queue="$IGNQ" || true
+                echo "::error::The Mac fell asleep mid-song (heartbeat ${AGE}s ago). CPU fallback is disabled; rerun when the Mac is online."
                 gh run cancel "$RUN_ID"
+                exit 1
                 exit 0
               fi
             fi
