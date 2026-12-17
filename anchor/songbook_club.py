@@ -186,6 +186,85 @@ def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
 
 
 
+def club_vocals_line(song: Song, room: int = 44) -> str:
+    """The caption's vocal layer for a club cut. Only who shouts (a man or a woman): the songbook's
+    singer ("big female soul belter with a festival ...") was written for a sung song and was cut
+    mid-phrase to fit, which sent broken words and the wrong kind of voice to the model."""
+    who = "female" if re.search(r"\b(female|woman|women|girl|soprano|alto|contralto)\b", song.voice.lower()) else "male"
+    if room < 36:
+        return f"Vocals: {who} voice, natural English, every word clear, a chanted hook, drops instrumental"
+    return (f"Vocals: {who} voice, natural English, every word clear, one line that sets the scene, a chanted hook, "
+            "one line in the breakdown, long instrumental passages, intro and drops instrumental")
+
+
+def sung_words(sheet: str) -> int:
+    return sum(len(ln.split()) for ln in sheet.splitlines() if ln.strip() and not ln.strip().startswith("["))
+
+
+RAP_LINE_SYLLABLES = 8       # one short line a bar: 4 to 5 syllables a second at 150 BPM
+RAP_VERSE_LINES = 8          # an 8-bar verse
+
+
+def _even_bars(ws: list[str], most: int) -> list[str]:
+    """A long clause as bars of about equal length, each break before a joining word where one
+    falls near and never after a dangling word. The old cut filled each bar to the brim and broke
+    where it ran out: "with the sky / on my head than be found / in a house all alone"."""
+    from .songbook import syllables
+    total = syllables(" ".join(ws))
+    cuts = [k for k in range(1, len(ws)) if ws[k - 1].strip(",").lower() not in DANGLING]
+    good = [k for k in cuts if ws[k].lower() in BREAK_BEFORE]
+    for n in range(max(2, -(-total // most)), len(ws) + 1):
+        best, best_cost = None, None
+        for pool, penalty in ((good, 0), (cuts, 3), (list(range(1, len(ws))), 6)):
+            chosen, start = [], 0
+            for part in range(1, n):
+                want = total * part / n
+                cand = [k for k in pool if k > start]
+                if not cand:
+                    chosen = None
+                    break
+                k = min(cand, key=lambda k: abs(syllables(" ".join(ws[:k])) - want))
+                chosen.append(k)
+                start = k
+            if not chosen:
+                continue
+            edges = [0, *chosen, len(ws)]
+            bars = [" ".join(ws[a:b]) for a, b in zip(edges, edges[1:])]
+            lens = [syllables(x) for x in bars]
+            longest, shortest = max(lens), min(lens)
+            # avoid tiny 1-2 syllable trailing stubs ("turns poison / with age") when a balanced cut exists
+            stub_penalty = 5 if total >= 6 and shortest < 3 else 0
+            balance_cost = (longest - shortest) * 0.5
+            cost = longest + penalty + stub_penalty + balance_cost
+            if longest <= most + 2 and (best_cost is None or cost < best_cost):
+                best, best_cost = bars, cost
+        if best:
+            return best
+    return [" ".join(ws)]
+
+
+def short_lines(line: str, most: int = RAP_LINE_SYLLABLES) -> list[str]:
+    """One long lyric line as lines of at most ``most`` syllables: broken at its commas first, then
+    before a joining word (and, where, with ...), never leaving a line that ends on one.
+    Move Before Thunder's lines ran 15 to 20 words and the rap came out at 7.5 syllables a second."""
+    from .songbook import syllables
+    out: list[str] = []
+    pieces: list[str] = []
+    for x in [x.strip() for x in re.split(r"(?<=[,;:.!?])\s+", line.strip()) if x.strip()]:
+        # short clauses share a bar ("Patience, they said,")
+        if pieces and syllables(pieces[-1] + " " + x) <= most:
+            pieces[-1] += " " + x
+        else:
+            pieces.append(x)
+    for piece in pieces:
+        if syllables(piece) <= most + 2:       # a clause just over a bar stays whole
+            out.append(piece)
+        else:
+            out += _even_bars(piece.split(), most)
+    return [x.rstrip(",;:") for x in out]
+
+
+
 def rap_cut(song: Song, shape: str = "classic") -> str:
     """Short, story-preserving rap edit; the hook and drops move with the chosen arrangement."""
     secs = sections(song.lyrics)
