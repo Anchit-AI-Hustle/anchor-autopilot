@@ -23,7 +23,16 @@ log() { echo "$(date -u +%FT%TZ) $*" >> "$LOG"; }
 [ -f "$BASE/autostart.off" ] && exit 0
 pgrep -f "Runner.Listener" >/dev/null || exit 0
 HM=$((10#${ANCHOR_NOW_HM:-$(date -u +%H%M)}))
-{ [ "$HM" -ge 810 ] && [ "$HM" -lt 2100 ]; } || exit 0
+# Songs a run had to leave behind (daily.yml sets ANCHOR_WAITING_DROPS when the Mac was away) are
+# started the moment the Mac is back, whatever the hour: on 2026-12-17 the Mac returned after
+# 21:00 UTC and the day stayed empty because this only looked between 08:10 and 21:00.
+WAITING="$(gh variable get ANCHOR_WAITING_DROPS -R "$REPO" 2>/dev/null || true)"
+if [ -n "$WAITING" ] && [ "$WAITING" != "none" ]; then
+  # the overnight render-only batch (prerender.yml) owns the Mac until 08:00 UTC
+  [ "$HM" -ge 800 ] || exit 0
+else
+  { [ "$HM" -ge 810 ] && [ "$HM" -lt 2100 ]; } || exit 0
+fi
 
 RUNS="$(gh run list -R "$REPO" -w daily.yml -L 20 --json status,createdAt 2>/dev/null)" || exit 0
 BUSY="$(echo "$RUNS" | "$PY" -c 'import json,sys;print(sum(r["status"]!="completed" for r in json.load(sys.stdin)))')" || exit 0
@@ -52,6 +61,9 @@ DROPS="$(cd "$DIR" && "$PY" -m anchor plan-drops 2>"$BASE/autostart-plan.txt")" 
 FIRST="$(echo "$DROPS" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)[0])')" || exit 0
 if gh workflow run daily.yml -R "$REPO" --ref main -f renderer=mac -f date="$FIRST" >/dev/null 2>&1; then
   echo $((N + 1)) > "$COUNT"
+  # the run that starts clears it too; clearing here stops a waiting list from re-dispatching
+  # while that run is queued
+  [ -n "$WAITING" ] && [ "$WAITING" != "none" ] && gh variable set ANCHOR_WAITING_DROPS -R "$REPO" --body none >/dev/null 2>&1
   log "started a posting run for $FIRST of $DROPS ($(tail -n 1 "$BASE/autostart-plan.txt"))"
 else
   log "dispatch failed"

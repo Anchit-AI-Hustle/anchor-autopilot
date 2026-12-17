@@ -77,9 +77,16 @@ if ! pgrep -f "Runner.Listener" >/dev/null; then
   pgrep -f "Runner.Listener" >/dev/null || exit 0
 fi
 gh variable set ANCHOR_MAC_SEEN -R "$REPO" --body "\$(date +%s)" >/dev/null 2>&1
+# Why the Mac goes away, in the alert's own words (2026-12-18: ten "heartbeat 6 h old" issues and
+# nothing saying whether it was asleep, on battery or shut). pmset and ioreg answer both.
+POWER="\$(pmset -g batt 2>/dev/null | head -n 1 | sed 's/.*\(AC Power\|Battery Power\).*/\1/;s/Now drawing from //')"
+LID="\$(ioreg -r -k AppleClamshellState -d 4 2>/dev/null | sed -n 's/.*"AppleClamshellState" = \([A-Za-z]*\).*/\1/p' | head -n 1)"
+[ -n "\$POWER" ] || POWER=unknown
+[ -n "\$LID" ] || LID=unknown
+gh variable set ANCHOR_MAC_STATE -R "$REPO" --body "power=\$POWER lid=\$LID at \$(date -u +%FT%TZ)" >/dev/null 2>&1
 # the same stamp where a running workflow can read it (.github/workflows/daily.yml mac-alive):
 # a run stops and hands its songs to the CPU when the Mac sleeps mid-song
-date -u +%FT%TZ > "\$HOME/anchor-gpu/alive.txt"
+echo "\$(date -u +%FT%TZ) power=\$POWER lid=\$LID" > "\$HOME/anchor-gpu/alive.txt"
 gh release upload mac-alive "\$HOME/anchor-gpu/alive.txt" --clobber -R "$REPO" >/dev/null 2>&1 \\
   || gh release create mac-alive "\$HOME/anchor-gpu/alive.txt" --prerelease --title "Mac heartbeat" \\
        --notes "Stamped every 5 min by the Mac's heartbeat; read by the daily run." -R "$REPO" >/dev/null 2>&1
@@ -88,6 +95,9 @@ if ! pgrep -f "anchor-gpu/yield.sh --loop" >/dev/null; then
   cp "\$HOME/anchor-gpu/autostart-repo/tools/mac-yield.sh" "\$HOME/anchor-gpu/yield.sh" 2>/dev/null \\
     && nohup bash "\$HOME/anchor-gpu/yield.sh" --loop >/dev/null 2>&1 &
 fi
+# hold the Mac awake across the scheduled drop windows (tools/mac-keepawake.sh, 2026-12-18)
+cp "\$HOME/anchor-gpu/autostart-repo/tools/mac-keepawake.sh" "\$HOME/anchor-gpu/keepawake.sh" 2>/dev/null \
+  && bash "\$HOME/anchor-gpu/keepawake.sh"
 # start the next posting run when songs are due (tools/mac-autostart.sh; run from a copy, since it
 # updates the clone it lives in)
 cp "\$HOME/anchor-gpu/autostart-repo/tools/mac-autostart.sh" "\$HOME/anchor-gpu/autostart.sh" 2>/dev/null \\
