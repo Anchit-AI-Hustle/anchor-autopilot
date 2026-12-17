@@ -86,10 +86,9 @@ def pick(themes: tuple[Theme, ...], r, history: list[dict], recent: int = RECENT
         themes = tuple(t for t in themes if not bad & set().union(*(words(c) for c in (*t.titles, *t.nouns)))) or themes
     if used_titles is not None:
         recent_titles = [d.get("title", "") for d in history[:MOVE_GAP]]
-        used = own_words(used_titles)
-        live = tuple(t for t in themes
-                     if any(not words(c) & (used | HARD_WORDS) for c in (*t.titles, *t.nouns))
-                     and title(t, Random(0), used_titles, recent_titles=recent_titles))
+        # Avoid exact repeats forever, but do not ban every useful word from the artist's
+        # vocabulary forever. Only recent titles constrain the next name.
+        live = tuple(t for t in themes if title(t, Random(0), used_titles, recent_titles=recent_titles))
         themes = live or themes
     fresh = [t for t in themes if t.id not in last]
     if fresh:
@@ -115,9 +114,10 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     sharing no word with any title ANCHOR used (the moves excepted), no move used in the
     last ``MOVE_GAP`` songs (``recent_titles``, newest first) and, with ``taken``
     (anchor.originality), no song anywhere. None when the theme has nothing left."""
-    used = own_words(used_titles)
     exact = {" ".join(t.lower().split()) for t in used_titles}
-    recent_moves = set().union(*(words(t) for t in (recent_titles or [])[:MOVE_GAP])) & COMMON if recent_titles else set()
+    recent_titles = (recent_titles or [])[:MOVE_GAP]
+    recent_words = own_words(recent_titles)
+    recent_moves = set().union(*(words(t) for t in recent_titles)) & COMMON if recent_titles else set()
     rejected, checks = [], 0
     from .songbook import QUESTION_START, SMALL_LIFE, TITLE_MAX_WORDS
     def _off_brand(cand: str) -> bool:
@@ -129,7 +129,7 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     ordered = [c for c in fixed_part if not _off_brand(c)] + [c for c in fixed_part if _off_brand(c)] + made_part
     for cand in ordered:
         w = words(cand)
-        if " ".join(cand.lower().split()) in exact or w & used or w & recent_moves or w & HARD_WORDS:
+        if " ".join(cand.lower().split()) in exact or w & recent_words or w & recent_moves or w & HARD_WORDS:
             continue
         if taken is not None:
             if checks >= max_checks:
