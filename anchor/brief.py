@@ -287,17 +287,14 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
                 mode: str = "chant", theme=None, group: str = "", rotate: int = 0) -> str:
     """The lyrics field: every section's tag, then its words.
 
-    The words are a person's (Anchit, 2026-11-02: "lyrics and voices too robotic ... proper
-    humanized song lyrics based on the genre ... emotion generating or wacky gangster verses or
-    hardcore heavy bars or chants and whispers of shlokas"). The theme gives three rhymed
-    couplets about a moment in people's lives (artist/themes.toml); the genre group adds its
-    own voice from ``[music.lyric_styles.<group>]``:
-      psy       Sanskrit shlokas and mantras whispered and chanted in the intro, breakdown, outro
-      hardtech  hardcore heavy MC bars in the builds and heavy shouts in the drops
-      rap       wacky gangster verses, two couplets a verse
-      hiphop    heavy bars: one story couplet of the theme, one heavy couplet, every verse
-    The drops chant the title; the title also closes the breakdown, the shouted build and every
-    verse, because a drop chant is often left unsung. Every choice comes from ``r``.
+    The theme gives rhymed couplets about a concrete human moment; the genre group adds its
+    own delivery from ``[music.lyric_styles.<group>]``:
+      psy       occasional whispered mantra only when it appears in the written sheet
+      hardtech  theme-led MC lines in the builds and concise crowd responses in the drops
+      rap       grounded resilience bars followed by the theme's own story couplets
+      hiphop    reflective story couplet followed by a denser supporting couplet
+    The drops carry the title; the title is reinforced in the breakdown and second build, not
+    pasted onto every verse. Every choice comes from ``r``.
     """
     voice = profile.music["voice"]
     style = (profile.music.get("lyric_styles") or {}).get(group) or {}
