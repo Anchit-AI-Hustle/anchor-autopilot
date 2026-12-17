@@ -391,8 +391,8 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
 
 def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None = None,
          art_mode: str | None = None, retries: int = 1, catalog_path: Path = CATALOG_PATH,
-         queue_dir: Path | None = None, use_queue: bool = True, deadline: float | None = None,
-         brief_fn=None, audio_only: bool = False) -> dict:
+         queue_dir: Path | None = None, use_queue: bool = True, queue_only: bool = False,
+         deadline: float | None = None, brief_fn=None, audio_only: bool = False) -> dict:
     """One drop: your next queued Suno song, or the best take the engine makes.
 
     Every take goes through QC, the lyric check and then the song gate (Anchit: a hard gate,
@@ -420,6 +420,8 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             queue_mod.mark_held(queued["file"], str(exc))
             log(f"queue: rejected {queued.get('title')!r}; continuing with the next queued track or a fresh generation")
             queued = next_track(queue_dir)
+    if queue_only:
+        raise SongGateHeld("queue-only run found no queued track that passed release QC; no replacement will be generated", [])
     engine = get_engine(profile.music, engine_name)
     takes, best_of = take_plan(profile, retries)
     # a slot held by an earlier run gets new seeds in the next one, never the same takes again
