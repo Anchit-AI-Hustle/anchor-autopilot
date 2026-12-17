@@ -26,7 +26,8 @@
   };
   const needsAttention = (e) => e.uploads.some((u) => {
     const t = tone(u);
-    return t === "bad" || (t === "warn" && u.target !== "instagram_reel") || (t === "none" && u.target === "youtube_full" && !/^no full song/.test(u.status || ""));
+    return t === "bad" || (t === "warn" && u.target !== "instagram_reel") ||
+      (t === "none" && (u.target === "youtube_full" || u.target === "youtube_short"));
   }) || Boolean(e.note);
 
   // the catalog is refreshed by `anchor sync` more often than the ledger, so its
@@ -38,15 +39,26 @@
       if (!d || e.source === "manual") continue;
       // v1 posted the Short through Buffer, v2 posts the full 16:9 for both pipeline and queue drops
       const ytRow = (e.source === "pipeline" || d.youtube_via === "youtube_api" || d.youtube_full_url) ? "youtube_full" : "youtube_short";
+      if (!e.uploads.some((u) => u.target === "youtube_short") && d.video_url) {
+        e.uploads.push({target: "youtube_short", file: d.video_url.split("/").pop(), status: d.short_status || "not uploaded",
+                        url: d.youtube_short_url || null, error: d.short_error || null});
+      }
+      if (!e.uploads.some((u) => u.target === "youtube_full") && d.full_video_url) {
+        e.uploads.push({target: "youtube_full", file: d.full_video_url.split("/").pop(), status: d.full_status || "not uploaded",
+                        url: d.youtube_full_url || d.youtube_url || null, error: d.full_error || null});
+      }
       for (const u of e.uploads) {
         if (u.target === ytRow && (d.youtube_full_url || d.youtube_url) && u.status !== "removed by YouTube (Community Guidelines)") {
           u.url = d.youtube_full_url || d.youtube_url;
           if (d.status) u.status = (d.status === "sent" || d.status === "public") ? "live" : d.status;
           if (d.error) u.error = d.error;
         }
-        if (u.target === "youtube_short" && (d.youtube_short_url || d.short_status)) {
-          if (d.youtube_short_url) u.url = d.youtube_short_url;
-          if (d.short_status) u.status = (d.short_status === "sent" || d.short_status === "public") ? "live" : d.short_status;
+        if (u.target === "youtube_short") {
+          if (d.youtube_short_url) { u.url = d.youtube_short_url; u.status = "live"; u.error = null; }
+          else { u.url = null; u.status = d.short_status || "not uploaded"; u.error = d.short_error || u.error || null; }
+        }
+        if (u.target === "youtube_full" && !d.youtube_full_url && !d.youtube_url && d.full_video_url) {
+          u.url = null; u.status = d.full_status || "not uploaded"; u.error = d.full_error || u.error || null;
         }
         if (u.target === "instagram_reel" && d.instagram_url) { u.url = d.instagram_url; u.status = "live"; }
       }
@@ -72,8 +84,8 @@
     const variants = entries.reduce((n, e) => n + e.variants.length, 0);
     const tiles = [
       ["Songs", entries.length, `${entries.filter((e) => e.source !== "manual").length} by the robot`],
-      ["Full videos live", count("youtube_full", true), `${count("youtube_full", false)} pending`],
-      ["Shorts live", count("youtube_short", true), "on the channel"],
+      ["Full videos live", count("youtube_full", true), `${entries.length - count("youtube_full", true)} missing or pending`],
+      ["Shorts live", count("youtube_short", true), `${entries.length - count("youtube_short", true)} missing or pending`],
       ["Reels live", count("instagram_reel", true), "Instagram"],
       ["Variants tried", variants, "attempts, siblings, redraws"],
       ["Needs attention", attention, attention ? "open the flagged rows" : "all clear", attention ? "warn" : ""],
