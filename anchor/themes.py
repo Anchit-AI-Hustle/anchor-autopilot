@@ -117,7 +117,7 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     originality lookup still rejects known existing songs.
     """
     exact = {" ".join(t.lower().split()) for t in used_titles}
-    recent_titles = (recent_titles or [])[:MOVE_GAP]
+    recent_titles = (used_titles[-MOVE_GAP:] if recent_titles is None else recent_titles[:MOVE_GAP])
     recent_words = own_words(recent_titles)
     recent_moves = set().union(*(words(t) for t in recent_titles)) & COMMON if recent_titles else set()
     rejected, checks = [], 0

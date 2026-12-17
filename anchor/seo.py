@@ -99,7 +99,7 @@ def genre_free_title(title: str) -> str:
     if not parts:
         return ""
     head = parts[0]
-    # Older search titles used a spaced dash before the genre or tempo.
+    # Older search titles used a spaced dash before the genre.
     dash = re.split(r"\s+[-–—]\s+", head)
     if len(dash) > 1 and (_GENRE_SUFFIX.search(dash[-1]) or _TEMPO_SUFFIX.search(dash[-1])):
         head = " - ".join(dash[:-1])
@@ -125,12 +125,11 @@ def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
     """Search tags follow the actual lane; never append techno tags to rap or hip-hop."""
     yt = profile.youtube
     group = lane.group or "hardtech"
-    year = datetime.now(timezone.utc).year
     specific = (yt.get("tags_by_group") or {}).get(group, [])
+    year = datetime.now(timezone.utc).year
+    genre = genre_phrase(lane).lower()
     return list(dict.fromkeys([*lane.tags, *specific, *yt.get("base_tags", []),
-                               genre_phrase(lane).lower(), f"{int(bpm)} bpm",
-                               f"{group if group != 'hardtech' else 'techno'} {year}",
-                               "AI-generated music", "ANCHOR music"]))
+                               genre, f"{int(bpm)} bpm", f"{genre} {year}", "AI-generated music", "ANCHOR music"]))
 
 
 def vibe_copy(brief: dict) -> str:
@@ -192,8 +191,9 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     group_hashtags = (yt.get("hashtags_by_group") or {}).get(group, yt.get("hashtags", []))
     if platform == "instagram":
         insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
-        tags = " ".join(dict.fromkeys([*group_hashtags, *insta]))
-        return "\n".join([line, "", body, "", free, cadence, rights, "", tags])
+        tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.lower())
+        caption = "\n".join([line, "", body, "", free, cadence, rights, "", tags])
+        return re.sub(r"\bplaylist\b", "catalogue", caption, flags=re.IGNORECASE)
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")

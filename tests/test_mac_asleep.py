@@ -1,6 +1,5 @@
-"""A Mac that falls asleep never costs a song (Anchit, 2026-11-21: "ensure Mac being asleep is not
-a problem"): the heartbeat stamps a file a running workflow can read, and the daily run stops a
-run whose Mac fell asleep mid-song so the next scheduled run renders on GitHub's CPU."""
+"""A sleeping Mac never triggers a lower-quality CPU replacement: the heartbeat stops a
+stalled render and the hourly schedule retries the unfinished drops when the Mac is back."""
 import os
 import subprocess
 import textwrap

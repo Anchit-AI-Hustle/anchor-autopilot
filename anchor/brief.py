@@ -338,8 +338,8 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
             heavy = _couplets(style["bars"], r, rotate=rotate)   # hip hop: story then a heavy couplet
             verses = [f"{story[i % len(story)]}\n{heavy[i % len(heavy)]}" for i in range(6)]
         elif style.get("bars"):
-            gang = _couplets(style["bars"], r, rotate=rotate)   # rap: a wacky gangster couplet
-            verses = [f"{gang[i % len(gang)]}\n{story[i % len(story)]}" for i in range(6)]   # then the story
+            support = _couplets(style["bars"], r, rotate=rotate)   # rap: a grounded supporting couplet
+            verses = [f"{support[i % len(support)]}\n{story[i % len(story)]}" for i in range(6)]   # then the theme story
         else:
             verses = [f"{story[(2 * i) % len(story)]}\n{story[(2 * i + 1) % len(story)]}" for i in range(6)]
         words["rap"] = lambda i: verses[i % len(verses)]
@@ -353,9 +353,8 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
             quiet += 1
         if kind == "rap":
             verse += 1
-        # a bare section tag: a direction or delivery note written into the sheet gets SUNG
-        # (2026-10-25). The title also closes the breakdown, the shouted build and every verse:
-        # the drop chant is often left unsung (2026-11-01, Feathers And Drums).
+        # A bare section tag must never contain a direction that could be sung.
+        # The title is reinforced in the hook/build; story verses stay about the theme.
         if name == "build2" or (kind == "whisper" and name == "breakdown"):
             line = f"{line}\n{title}"
         out.append(f"[{section_tag(tag, kind)}]\n{line}")

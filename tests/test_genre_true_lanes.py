@@ -10,7 +10,7 @@ from anchor.config import load_profile
 # words of other genres that put Sky Belongs To Nobody in the wrong world
 FOREIGN = {
     "all": ("rawstyle", "hardstyle", "hypertechno", "arcade", "chiptune", "brass", "power chords", "clav",
-            "major chords", "bouncy, fun", "wacky", "double time", "double-time", "riding the hats"),
+            "major chords", "bouncy, fun", "wacky", "riding the hats"),
     "industrialtechno": ("303", "acid", "psychedelic"),
     "hardtechrap": ("303", "acid", "psychedelic"),
     "warehouse": ("303", "psychedelic"),
@@ -44,6 +44,8 @@ def test_no_lane_borrows_another_genres_sound():
     p = load_profile()
     for lane in p.active_lanes:
         banned = FOREIGN["all"] + FOREIGN.get(lane.id, ())
+        if lane.id not in ("rap", "hiphop"):
+            banned += ("double time", "double-time")
         for b in briefs(lane.id):
             # "with no swing" names what the lane is not
             text = instruments_and_genre(b["caption"]).lower().replace("no swing", "")

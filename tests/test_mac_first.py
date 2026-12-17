@@ -1,6 +1,5 @@
-"""Mac first (Anchit, 2026-11-11: better songs from now on): a scheduled run that finds the Mac
-asleep waits for a later run instead of handing the day to the small CPU model; the last run of
-the day still renders on the CPU, and a run he starts by hand is never held."""
+"""Mac-first scheduling: hourly checks retry unfinished drops on the Mac, while CPU rendering
+is available only as an explicit manual override."""
 import os
 import subprocess
 from pathlib import Path
@@ -8,7 +7,8 @@ from pathlib import Path
 import re
 import textwrap
 
-WF = Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml"
+ROOT = Path(__file__).resolve().parent.parent
+WF = ROOT / ".github" / "workflows" / "daily.yml"
 
 
 def where_script() -> str:
@@ -60,10 +60,22 @@ def test_the_last_run_of_the_day_also_waits_for_the_mac(tmp_path):
 def test_only_an_explicit_cpu_override_runs_on_cpu(tmp_path):
     assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9) == "wait"
     assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
-    assert pick(tmp_path, age=3 * 3600, event="schedule", hour=9, want="cpu") == "cpu"
+    assert pick(tmp_path, age=3 * 3600, event="schedule", hour=9, want="cpu") == "wait"
 
 
 def test_a_waiting_run_plans_no_songs():
     text = WF.read_text()
     assert re.search(r"count: \$\{\{ \(steps\.where\.outputs\.renderer == 'wait' && steps\.plan\.outputs\.from_run == ''\) && '0'", text)
-    assert '- cron: "37 19 * * *"' in text
+    assert '- cron: "17 * * * *"' in text
+    assert '- cron: "37 19 * * *"' not in text
+
+
+def test_mac_preflight_fails_closed_when_the_laptop_is_busy():
+    preflight = (ROOT / "tools" / "mac-preflight.sh").read_text()
+    workflow = WF.read_text()
+    assert 'MAX_WAIT="${ANCHOR_PREFLIGHT_MAX_WAIT:-300}"' in preflight
+    assert "exit 75" in preflight
+    assert "Mac is on battery power" in preflight
+    assert "Mac thermal pressure" in preflight
+    assert "ANCHOR_PREFLIGHT_MAX_WAIT=300 ANCHOR_PREFLIGHT_STEP=30 bash tools/mac-preflight.sh" in workflow
+    assert "bash tools/mac-preflight.sh || true" not in workflow

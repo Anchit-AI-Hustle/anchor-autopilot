@@ -42,6 +42,8 @@ class SongGateHeld(QualityError):
 # every take was held (a production note sung, 2026-10-26; a title sung wrong, 2026-10-30)
 NEVER_SHIP = ("audio contains NaN", "too quiet / near silent", "sounds like released drop",
               "sings its production notes", "title sung wrong",
+              # Lyric recognition failures are never near misses, even with best-held opt-in.
+              "the words cannot be made out", "lyric recogniser", "lyric recognition",
               # broken audio is never a "near miss" (2026-11-28 audit: three hard tech songs went
               # out with a kick/bass share of 0.001 to 0.035, i.e. no kick and no bass at all, and
               # one with a 2.5 s hole in the middle, because only the gate's structure was weighed)

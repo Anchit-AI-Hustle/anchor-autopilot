@@ -113,16 +113,15 @@ outro_fade_s = 3.0
 loudness_lufs = -14.0     # integrated loudness of the master = YouTube's playback level
 true_peak_db = -1.5
 
-# Where a run renders decides how big a model it can afford (Anchit, 2026-10-29: "use the Mac
-# GPU"; songs were low quality). The daily run picks "mac" when the Mac runner is online, and
-# GitHub's CPU runs [music.renderers.cpu] (the XL DiT, 0.6B planner). The lines above are the base. Takes are
-# rendered until best_of of them pass the song gate, and the best passing take ships.
+# Scheduled runs require the Mac GPU. GitHub CPU rendering is an explicit manual override only;
+# if the Mac is offline, the scheduled run waits and retries rather than lowering model quality.
+# Takes are rendered until best_of of them pass the song gate, and the best passing take ships.
 # Anchit's nine Suno songs (2026-09-04 to 09-14): the timbre reference for the Mac's takes
 # (ace-synth --ref-audio). They set the song gate's limits; the gate passes all nine. A take
 # leans on one of them for its tone only; melody, words and arrangement stay its own, and the
 # audio check still sends back anything that sounds like a released record.
 reference_songs = [
-  # Anchit's major references matching active ref_groups (kindness-needs-truth removed: 90 BPM ballad,
+  # Anchit's major references matching active ref_groups (Kindness Needs Truth removed: 90 BPM ballad,
   # excluded from ref_groups on 2026-12-02; Pull Under has no full audio on record)
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-07/ANCHOR-2026-11-07-outrun-your-shadow.mp3",
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-10-4/ANCHOR-2026-11-10-move-before-thunder.mp3",
@@ -130,11 +129,12 @@ reference_songs = [
 ]
 
 [music.renderers.mac]
-# 4B XL SFT DiT with real CFG + 4B planner (switched off turbo on 2026-11-29 because turbo clamped
-# guidance to 1.0 and blurred acid/warehouse/industrial into generic techno).
+# 4B XL SFT DiT with real classifier-free guidance + the 4B planner. Turbo was retired because
+# it clamped guidance to 1.0 and blurred acid, warehouse and industrial into generic techno.
+# Keep the full SFT weights so lane-specific prompts and the negative list can steer the result.
 dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
-# ACE-Step 1.5 non-turbo inference: 32-64 steps, shift 3; best_of=3 compares passing takes.
+# ACE-Step 1.5 inference docs, non-turbo models: 32 to 64 steps, guidance 7 to 9 for best quality, shift 3
 steps = 50
 guidance = 7.0
 shift = 3.0
@@ -142,8 +142,7 @@ takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, s
 best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
 
 [music.renderers.cpu]
-# 2026-12-01: switched back off turbo (guidance 1.0 produced generic/glitchy audio); 2B SFT at 32 steps
-# honours real CFG (guidance 5.0) so CPU fallback still obeys the genre prompt and negative list.
+# Manual-only CPU renderer; scheduled generation never falls back to this smaller model.
 dit_model = "acestep-v15-sft-Q8_0"
 steps = 32
 guidance = 5.0
@@ -707,7 +706,7 @@ production = "Loud and saturated, rap vocal dry and centred, 303 squelching arou
 mood_arcs = ["restless and focused, turning pressure into momentum, ending on a decisive hook", "doubt in the verse, conviction in the hook, the acid line rising into the final drop", "measured confidence at first, denser bars each section, hard stop after the final vow"]
 special_moments = ["the 303 rises under the last rap line, then everything slams back", "the rapper doubles the flow for one bar", "the crowd chant answers the rapper in the final drop"]
 voice = "rap"
-vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, one short theme-specific chant in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Retired lanes (2026-10-04): the sound before the move to 160-200 BPM bounce. They are
@@ -875,7 +874,7 @@ groove = "relentless four-on-the-floor under verses and drops alike, a distorted
 production = "Loud and saturated, distorted kick dominant, rap vocal dry and centred above it, metal percussion wide"
 mood_arcs = ["grounded and defiant, building from a quiet verse to a forceful hook", "measured first verse, sharper second verse, crowd response on the final hook", "pressure and fatigue turning into earned confidence, ending on one clear line"]
 special_moments = ["the rapper doubles up the flow over the full beat for one bar", "a scratched record cut that leads straight into the last hook", "the crowd chant answers the rapper in call and response"]
-vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, one short theme-specific chant in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -920,7 +919,7 @@ groove = "fast four-on-the-floor, a rolling acid bassline bouncing on every off-
 production = "Wide and colourful, acid lines swirling around a dry centred rap vocal, kick tight and up front"
 mood_arcs = ["curious and inward at first, finding clarity as the acid layers open", "from restless doubt to a bright, controlled release", "dreamlike verses sharpen into focused resolve, ending with space"]
 special_moments = ["a riser under the last rap line, then everything slams back", "the acid line rises a full octave under the final hook", "the rap voice is swallowed by a phaser for one bar, then snaps back dry"]
-vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, one short theme-specific chant in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Every genre Anchit asked for, every day (2026-10-24 and 2026-10-29: hard tech, psy, rap, hip hop
@@ -933,17 +932,17 @@ name = "Rap"
 bpm = ["90", "108"]
 weight = 2
 voice = "rap"
-caption = "modern story-led rap over a half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook; no four-on-the-floor techno"
+caption = "modern story-led rap over a bouncy half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook; no four-on-the-floor techno"
 textures = ["deep 808 bass", "crisp swung hi-hats", "dry punchy snare", "short vocal chops", "warm keys", "subtle record scratches"]
 genre_line = "Rap, Trap, Alternative Hip-Hop"
 style_line = "Modern Rap, Half-Time 808, Boom-Bap Breaks, Melodic Hook"
 tags = ["rap", "trap", "alternative rap", "storytelling rap", "hip hop"]
 era = "Modern rap with a strong half-time pocket, clear narrative verses and a hook that earns its repeat"
-groove = "half-time kick and snare pocket with rolling 808 bass, swung hats, syncopated stop-start fills and a double-time final verse"
+groove = "bouncy half-time kick and snare pocket with rolling 808 bass, swung hats, syncopated stop-start fills and a double-time final verse"
 production = "controlled 808 bass, punchy kick and snare, crisp hats, dry vocal centred, subtle keys and scratches; leave air around the bars"
 mood_arcs = ["pressure and uncertainty turn into earned confidence, ending with a restrained hook", "a close-mic reflective verse grows into a forceful second verse and a clear refrain", "from a setback to a practical next move, with the final hook opening into resolve"]
 special_moments = ["strip to bass and voice for two bars before the drums return", "a short scratched phrase answers the last line of the verse", "the beat switches from half-time to double-time for the final four bars"]
-vocals = "Vocals: {rapper}, clear rhythmic delivery, natural English, conversational story verses with internal rhymes and controlled breath; concise memorable hook, no generic crowd chants"
+vocals = "Vocals: {rapper}, clear rhythmic delivery, natural English, conversational story verses with internal rhymes and controlled breath; concise memorable hook with one short theme-specific chant; no generic chants"
 negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
 [[music.lanes]]
@@ -965,7 +964,7 @@ groove = "relentless fast four-on-the-floor under verses and drops alike, distor
 production = "Loud and saturated, distorted kick up front, mono sub, rap dry and centred"
 mood_arcs = ["from pressure to control, building to a decisive crowd hook", "quiet determination under the verse, full force on the final drop", "a hard-won win, not swagger: clipped bars and a clear finish"]
 special_moments = ["the groove drops to just kick and rap for two bars before the hook slams back", "a chopped vocal stab answers every line of the last verse", "the bassline climbs an octave under the final hook"]
-vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, one short theme-specific chant in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -1017,17 +1016,17 @@ name = "Hip-Hop"
 bpm = ["86", "100"]
 weight = 3
 voice = "rap"
-caption = "story-led hip hop with a swung boom-bap pocket, warm Rhodes chords, deep rounded bass, punchy kick and snare, sampled vocal textures and a memorable melodic hook"
+caption = "story-led hip hop with a bouncy swung boom-bap pocket, warm Rhodes chords, deep rounded bass, punchy kick and snare, sampled vocal textures and a memorable melodic hook"
 textures = ["warm Rhodes keys", "dusty sampled texture", "swung drum break", "deep rounded bass", "subtle vinyl crackle", "short scratch fills", "tape echo ad-libs"]
 genre_line = "Hip-Hop, Boom Bap, Soulful Rap"
 style_line = "Modern Hip-Hop, Boom Bap, Soulful Rap, Warm Sample-Based Production"
 tags = ["hip hop", "boom bap", "soulful hip hop", "storytelling rap", "modern rap"]
 era = "Modern hip-hop grounded in a swung boom-bap pocket, warm keys and clear story verses"
-groove = "laid-back boom-bap swing, punchy kick and snare pocket, syncopated bass pickups, swung hats, a half-time bridge and a double-time final verse"
+groove = "bouncy laid-back boom-bap swing, punchy kick and snare pocket, syncopated bass pickups, swung hats, a half-time bridge and a double-time final verse"
 production = "warm Rhodes and sampled texture, punchy kick and snare, deep controlled bass, vocal front and centre, subtle scratches and tape delay"
 mood_arcs = ["reflective at first, tension building into a confident hook, ending quietly resolved", "from doubt and fatigue to earned conviction, with space between the bars", "story-led verses grow denser, the last hook opens into a hopeful release"]
 special_moments = ["strip to Rhodes and voice for two bars before the full drum break returns", "a scratched vocal phrase answers the last line", "the bass drops out under the final bar, then the hook returns with full drums"]
-vocals = "Vocals: {rapper}, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; avoid generic hype and jokes; title belongs in the hook"
+vocals = "Vocals: {rapper}, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; concise melodic hook with one short theme-specific chant; avoid generic hype and jokes; title belongs in the hook"
 negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
 [[music.lanes]]

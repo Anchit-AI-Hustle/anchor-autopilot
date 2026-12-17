@@ -597,3 +597,56 @@ prompt = ["psychedelic techno", "phased acid sequences", "trippy delays", "swirl
 negative = ["clean house kick", "acoustic drums", "ballad"]
 visual = "kaleidoscope colour, liquid light, fractals over a crowd"
 sources = ["https://en.wikipedia.org/wiki/Psychedelic_trance", "https://www.melodigging.com/genre/hypnotic-techno"]
+
+ 
+# ---------------------------------------------------------------- pure rap and hip-hop
+[[genre]]
+id = "rap"
+name = "Rap"
+family = "hiphop"
+bpm = [80, 115]
+feel = "half-time, syncopated, verse-led"
+kick = "punchy kick with space for the vocal"
+bass = "rounded 808 or deep syncopated bass"
+percussion = "snare backbeat, swung hats and restrained fills"
+synths = "sparse keys, vocal chops and short melodic accents"
+vocals = "clear rhythmic storytelling, internal rhyme and controlled breath"
+structure = "story-led verses, a concise memorable hook and deliberate space between bars"
+prompt = ["rap", "story-led rap", "internal rhymes", "half-time 808 pocket"]
+negative = ["four-on-the-floor techno", "distorted rawstyle kick", "mumbled vocals"]
+visual = "grounded night-city scenes, intimate close-ups and real-world details"
+sources = ["https://www.britannica.com/art/rap"]
+
+[[genre]]
+id = "hip_hop"
+name = "Hip-Hop"
+family = "hiphop"
+bpm = [70, 110]
+feel = "head-nod, swung or half-time"
+kick = "punchy sampled or live kick"
+bass = "deep rounded bass with syncopated pickups"
+percussion = "sampled break, swung hats and a clear backbeat"
+synths = "warm Rhodes chords and soulful sampled textures"
+vocals = "conversational storytelling rap with a melodic hook"
+structure = "verse-led narrative, a memorable hook and a clear final resolution"
+prompt = ["hip hop", "boom-bap pocket", "warm Rhodes chords", "sampled vocal textures"]
+negative = ["four-on-the-floor techno", "distorted rawstyle kick"]
+visual = "street-level storytelling, warm practical light and lived-in locations"
+sources = ["https://www.britannica.com/art/hip-hop"]
+
+[[genre]]
+id = "soul"
+name = "Soulful Rap"
+family = "hiphop"
+bpm = [60, 110]
+feel = "warm, expressive and groove-led"
+kick = "soft-edged punchy kick"
+bass = "rounded melodic bass"
+percussion = "human-feeling drums, snare backbeat and restrained hats"
+synths = "warm Rhodes chords and soulful samples"
+vocals = "expressive story-led rap and a melodic refrain"
+structure = "narrative verses, a melodic hook and a restrained bridge"
+prompt = ["soulful", "warm Rhodes chords", "melodic hook"]
+negative = ["four-on-the-floor techno", "distorted rawstyle kick"]
+visual = "warm amber light, intimate performance and human detail"
+sources = ["https://www.britannica.com/art/soul-music"]
