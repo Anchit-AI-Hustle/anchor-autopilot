@@ -1,29 +1,31 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "publish",
-    "error": "The publish stage failed. Open the run log for details.",
-    "finished_at": "2026-12-16T23:55:10Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/49880031377"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-17",
+    "title": "Bus Lane Disco",
+    "finished_at": "2026-12-17T19:40:36Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50086835688",
+    "error": null
   },
-  "next_post_at": "2026-12-17T17:30:00Z",
+  "next_post_at": "2026-12-18T17:30:00Z",
   "streak": 2,
   "totals": {
-    "drops": 154
+    "drops": 155
   },
   "schedule": {
     "post_time_utc": "17:30"
   },
-  "updated_at": "2026-12-16T23:55:10Z",
+  "updated_at": "2026-12-17T19:40:36Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 143848,
-    "dit_ms": 6875123,
-    "vae_ms": 629086,
-    "total_s": 7669.5
+    "lm_ms": 127147,
+    "dit_ms": 6350768,
+    "vae_ms": 384836,
+    "total_s": 6886.1
   }
 }
