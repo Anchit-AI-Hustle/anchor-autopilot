@@ -360,10 +360,14 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
     sheet = brief.get("lyrics") or ""
     bars = [x for x in sheet.splitlines() if x.strip() and not x.strip().startswith("[")]
     if brief.get("arrangement") == "club":
-        # a few whole lines that tell the song's story and long passages of music (2026-11-30); the
-        # favourites carry 27 and 57 heard words, the songbook's full songs 300 and more
-        if songbook_club.sung_words(sheet) > 95:
-            out.append(f"a techno song is a few lines and a hook ({songbook_club.sung_words(sheet)} sung words, at most 95)")
+        # A club vocal is concise, but it still needs a real scene and a hook (not a title chant alone).
+        club_words = songbook_club.sung_words(sheet)
+        if club_words < 18:
+            out.append(f"a club lyric has only {club_words} sung words (at least 18)")
+        if club_words > 95:
+            out.append(f"a techno song is a few lines and a hook ({club_words} sung words, at most 95)")
+    elif brief.get("arrangement") == "song" and songbook_club.sung_words(sheet) < 80:
+        out.append(f"a full song has only {songbook_club.sung_words(sheet)} sung words (at least 80)")
     elif brief.get("arrangement") == "song" and lane.voice == "rap" and bars:
         longest = max(songbook.syllables(x) for x in bars)
         if longest > 10:
