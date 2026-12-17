@@ -967,6 +967,54 @@ NEEDS_YT_NOTE = ("Buffer publishes YouTube Shorts only; full-length videos go up
                  "YT_CLIENT_SECRET and YT_REFRESH_TOKEN are set")
 
 
+
+def release_blockers(meta: dict) -> list[str]:
+    """Hard publication checks; a rendered artifact is not automatically a releasable record."""
+    blockers = []
+    brief = meta.get("brief") or {}
+    engine = meta.get("engine") or {}
+    engine_name = engine.get("engine") if isinstance(engine, dict) else str(engine)
+    model = str(engine.get("model") or "").lower() if isinstance(engine, dict) else ""
+    if engine_name == "acestep_cpp":
+        if "xl" not in model:
+            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires the Mac XL DiT")
+    elif engine_name != "queue":
+        blockers.append(f"unapproved production engine {engine_name or 'unknown'}")
+    if float(brief.get("duration_s") or 0) < 120:
+        blockers.append("full release is shorter than 120 seconds")
+
+    qc = meta.get("qc") or {}
+    attempts = qc.get("attempts") or []
+    chosen = next((a for a in attempts if a.get("chosen")), attempts[-1] if attempts else {})
+    if not chosen:
+        blockers.append("no recorded QC attempt")
+        return blockers
+    if not chosen.get("ok"):
+        blockers.append("selected take did not pass QC")
+    gate = chosen.get("song_gate") or {}
+    if gate.get("verdict") != "PASS":
+        blockers.append("song gate did not record PASS")
+    nearest = chosen.get("nearest_audio") or {}
+    if max(float(nearest.get("envelope") or 0), float(nearest.get("sequence") or 0)) >= 0.60:
+        blockers.append("selected take is too similar to an existing release")
+
+    if brief.get("arrangement") != "instrumental":
+        lyric = chosen.get("lyric_check") or {}
+        if not lyric.get("checked"):
+            blockers.append("vocal take has no completed lyric-recognition check")
+        coverage = lyric.get("coverage")
+        if coverage is None or float(coverage) < lyriccheck.COVERAGE_MIN:
+            blockers.append("vocal lyric coverage is below the release threshold")
+        if lyric.get("notes") or lyric.get("misheard"):
+            blockers.append("vocal take contains production notes or a misheard title")
+
+    if engine_name == "acestep_cpp":
+        required = int(qc.get("required_passing_takes") or brief.get("best_of_required") or 1)
+        passing = int(qc.get("passing_takes") or sum(1 for a in attempts if a.get("ok")))
+        if required < 3 or passing < 3:
+            blockers.append(f"only {passing} passing take(s); at least three are required for an AI-generated release")
+    return blockers
+
 def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool = False,
             now: bool = False, site_only: bool = False, reel_url: str | None = None,
             short_url: str | None = None, require_youtube: bool = False) -> dict:
@@ -980,6 +1028,10 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
     """
     meta = read_json(drop_dir / "meta.json")
     brief = meta["brief"]
+    if require_youtube:
+        blockers = release_blockers(meta)
+        if blockers:
+            raise BufferError("release blocked by mandatory audio/lyric QC: " + "; ".join(blockers))
     yt = profile.youtube
     post_at = datetime.fromisoformat(brief["post_at"].replace("Z", "+00:00"))
     # go_live = "when_ready" (Anchit, 2026-10-26): every song goes public the moment it is uploaded,
