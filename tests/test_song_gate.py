@@ -243,9 +243,10 @@ def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     assert "acestep-v15-xl-sft-Q8_0.gguf:5305828704" in text, "the Mac's 4B XL SFT DiT, with its byte size"
     assert "acestep-v15-sft-Q8_0.gguf:2549527936" in text, "the CPU's 2B SFT DiT (real CFG), with its byte size"
     make = text.split("\n  make:\n", 1)[1].split("\n  pages:\n", 1)[0]
-    # setup-python, the CPU engine build and the CPU models run for a CPU render only: the Mac
-    # brings its own Python, and a kaggle render happens on Kaggle (2026-12-18)
-    assert "if: env.ANCHOR_RENDERER == 'cpu'\n        with:\n          python-version" in make, "setup-python only for the CPU"
+    # the Mac brings its own Python; the CPU engine build and the CPU models are CPU-only, so a
+    # kaggle render never builds them (2026-12-18)
+    assert "if: env.ANCHOR_RENDERER != 'mac'\n        with:\n          python-version" in make, "setup-python off the Mac"
+    assert "env.ANCHOR_RENDERER == 'cpu'" in make
     assert "/opt/homebrew/bin/python3.12" in make and 'echo "$VENV/bin" >> "$GITHUB_PATH"' in make
 
 

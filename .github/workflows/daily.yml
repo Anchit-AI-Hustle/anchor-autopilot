@@ -398,7 +398,9 @@ jobs:
           ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
-        if: env.ANCHOR_RENDERER == 'cpu'
+        # the Mac brings its own Python; a kaggle render still needs python and pip here to push
+        # the kernel and pull the song back
+        if: env.ANCHOR_RENDERER != 'mac'
         with:
           python-version: "3.12"
           cache: pip

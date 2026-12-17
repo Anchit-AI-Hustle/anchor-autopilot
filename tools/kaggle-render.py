@@ -73,9 +73,13 @@ def die(message: str, code: int = 1) -> "None":
 
 
 def kaggle_cmd() -> list[str]:
-    """The kaggle CLI, however this runner has it installed."""
+    """The kaggle CLI. The pip package has no ``__main__``, so ``python -m kaggle`` does not run:
+    without the console script this stops instead of pretending to have pushed anything."""
     exe = shutil.which("kaggle")
-    return [exe] if exe else [sys.executable, "-m", "kaggle"]
+    if not exe:
+        die("the kaggle CLI is not installed on this runner (pip install kaggle); nothing was "
+            "pushed and nothing was rendered")
+    return [exe]
 
 
 def kaggle(args: list[str], *, check: bool = True, timeout: int | None = None) -> subprocess.CompletedProcess:
@@ -195,15 +199,22 @@ def write_kernel(workdir: Path, user: str, date: str, sha: str, repo: str, noque
     return f"{user}/{kernel_slug(date)}"
 
 
+def parse_status(text: str) -> str:
+    """The CLI prints '<owner>/<kernel> has status "KernelWorkerStatus.COMPLETE"'; a different
+    build may print the bare word, so match on the name itself."""
+    for name in ("COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED", "CANCEL_REQUESTED", "RUNNING", "QUEUED"):
+        if re.search(rf"\b{name}\b", text):
+            return name
+    return "UNKNOWN"
+
+
 def kernel_status(slug: str) -> str:
     out = kaggle(["kernels", "status", slug], check=False)
     text = (out.stdout or "") + (out.stderr or "")
-    m = re.search(r"KernelWorkerStatus\.([A-Z_]+)", text)
-    if m:
-        return m.group(1)
-    if out.returncode != 0:
+    status = parse_status(text)
+    if status == "UNKNOWN" and out.returncode != 0:
         die(f"could not read the kernel status of {slug}: {text.strip()[:300]}")
-    return "UNKNOWN"
+    return status
 
 
 def wait_for_kernel(slug: str, timeout_min: int) -> str:
@@ -272,7 +283,9 @@ def render(date: str, out: Path, timeout_min: int, repo_dir: Path, noqueue: str 
         workdir = Path(tmp)
         slug = write_kernel(workdir, user, date, sha, repo, noqueue)
         log(f"pushing {slug} (commit {sha[:8]}, {dataset_slug()})")
-        res = kaggle(["kernels", "push", "-p", str(workdir)], check=False)
+        # -t caps the kernel's own run time: a runaway render stops instead of holding a worker
+        res = kaggle(["kernels", "push", "-p", str(workdir), "-t",
+                      str(min(timeout_min * 60, 43200))], check=False)
         if res.returncode != 0:
             die(f"kaggle kernels push failed: {(res.stderr or res.stdout).strip()[:400]}")
         save_uses([*uses(), today])

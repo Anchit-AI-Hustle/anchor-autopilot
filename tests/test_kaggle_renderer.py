@@ -49,8 +49,10 @@ def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
 
 def test_a_kaggle_run_never_builds_the_cpu_engine_or_its_models():
     text = WF.read_text()
-    assert "env.ANCHOR_RENDERER != 'mac'" not in text, "a kaggle run would build the CPU engine and fetch its models"
-    assert text.count("env.ANCHOR_RENDERER == 'cpu'") == 8
+    # the engine build, the CPU models and the CPU fingerprint are CPU-only; setup-python is not,
+    # because the make job needs python and pip to push the kernel
+    assert text.count("env.ANCHOR_RENDERER == 'cpu'") == 7, "a kaggle run would build the CPU engine and fetch its models"
+    assert "if: env.ANCHOR_RENDERER != 'mac'\n        with:\n          python-version" in text
     step = make_step()
     assert 'if [ "$ANCHOR_RENDERER" = "cpu" ]; then' in step, "ACESTEP_* point at the CPU build only there"
 
@@ -162,6 +164,15 @@ def test_a_half_pulled_drop_is_never_reported_as_rendered(tmp_path):
     assert stop.value.code == 1
     (out / "a.flac").write_text("x")
     tool.verify_drop(out)
+
+
+def test_the_cli_status_line_is_read_the_way_the_cli_prints_it():
+    tool = load_tool()
+    assert tool.parse_status('anchit/anchor-render-2026-12-18 has status "KernelWorkerStatus.COMPLETE"') == "COMPLETE"
+    assert tool.parse_status('has status "KernelWorkerStatus.ERROR"') == "ERROR"
+    assert tool.parse_status("KernelWorkerStatus.CANCEL_ACKNOWLEDGED") == "CANCEL_ACKNOWLEDGED"
+    assert tool.parse_status("anchit/x has status \"KernelWorkerStatus.RUNNING\"") == "RUNNING"
+    assert tool.parse_status("Traceback: something else") == "UNKNOWN"
 
 
 def test_the_kernel_tells_the_make_job_what_happened():

@@ -72,5 +72,8 @@ own log shows the push, the poll and the pull.
   first real run is the proof. Expect the first run to take longer (it builds `acestep.cpp`
   with CUDA for the T4, about 10 min) and to report what it needed.
 - The T4 build in the dataset is optional; without it every run builds the engine again.
+- The kaggle CLI we tested (1.7.4.5) does not read `machine_shape`: `enable_gpu: true` gives the
+  account's default accelerator, which the Kaggle UI shows as T4 x2. Open the kernel page once
+  and check the accelerator the notebook ran on.
 - Kaggle's terms allow personal, non-commercial data-science use and forbid server farming.
   One or two songs a day is far below that, but it is Anchit's account and his call.
