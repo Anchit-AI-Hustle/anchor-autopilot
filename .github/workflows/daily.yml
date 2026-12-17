@@ -185,8 +185,7 @@ jobs:
           else
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::error::Unsupported renderer selection; refusing automatic CPU fallback"
-            exit 1
+            echo "::warning::Unsupported renderer selection; leaving batch queued instead of using CPU"
           fi
           echo "mac_age=$AGE" >> "$GITHUB_OUTPUT"
           echo "mac_seen=$SEEN" >> "$GITHUB_OUTPUT"
