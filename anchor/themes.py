@@ -109,11 +109,13 @@ def candidates(theme: Theme, r) -> list[str]:
 
 
 def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool | None] | None = None,
-          report: dict | None = None, recent_titles: list[str] | None = None, max_checks: int = 12) -> str | None:
-    """A name for a song of ``theme``: one of its titles, or one of its nouns with a move,
-    sharing no word with any title ANCHOR used (the moves excepted), no move used in the
-    last ``MOVE_GAP`` songs (``recent_titles``, newest first) and, with ``taken``
-    (anchor.originality), no song anywhere. None when the theme has nothing left."""
+          report: dict | None = None, recent_titles: list[str] | None = None, max_checks: int = 24) -> str | None:
+    """Choose a theme-grounded title without exact repeats or recent title-word collisions.
+
+    Reusing a useful word after a gap is intentional; globally banning every historical word
+    exhausted the theme bank and pushed tracks toward unrelated generic names. The optional
+    originality lookup still rejects known existing songs.
+    """
     exact = {" ".join(t.lower().split()) for t in used_titles}
     recent_titles = (recent_titles or [])[:MOVE_GAP]
     recent_words = own_words(recent_titles)
