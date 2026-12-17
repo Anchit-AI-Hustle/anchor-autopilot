@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
           fetch-depth: 0
 
       - uses: actions/setup-python@v5
@@ -76,5 +76,5 @@ jobs:
             echo "No delivery metadata changed."
           else
             git commit -m "delivery: sync and repair YouTube uploads"
-            git push origin main
+            git push origin "$GITHUB_REF_NAME"
           fi
