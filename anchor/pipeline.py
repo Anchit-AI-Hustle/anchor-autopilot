@@ -1409,6 +1409,14 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
                                  "caption", "seed")},
         "visual_world": brief.get("visual_world"),
         "theme": brief.get("theme"),
+        "theme_name": brief.get("theme_name"),
+        "theme_idea": brief.get("theme_idea"),
+        "form": brief.get("form"),
+        "shape": brief.get("shape"),
+        "groove_variant": brief.get("groove_variant"),
+        "arrangement": brief.get("arrangement"),
+        "instrumental": bool(brief.get("instrumental")),
+        "best_of_required": int(brief.get("best_of_required") or 1),
         "sound": brief.get("sound"),
         "engine": {"name": meta["engine"].get("engine"), "steps": meta["engine"].get("steps"),
                    "render_s": meta["engine"].get("total_s"), "threads": meta["engine"].get("threads"),
@@ -1442,7 +1450,13 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         # a song that went public on upload (go_live = "when_ready") shows when it actually went out
         "post_at": pub.get("due_at") or (pub.get("created_at") if pub.get("status") == "public" else None) or brief["post_at"],
         "qc": {"bpm_est": meta["qc"]["audio"].get("bpm_est"), "lufs": meta["loudness"]["after"]["input_i"],
-               "warnings": meta["qc"]["warnings"]},
+               "warnings": meta["qc"]["warnings"],
+               "passing_takes": meta["qc"].get("passing_takes", 0),
+               "required_passing_takes": meta["qc"].get("required_passing_takes", 1),
+               "lyric_coverage": next((a.get("lyric_check", {}).get("coverage") for a in meta["qc"].get("attempts", [])
+                                       if a.get("chosen")), None),
+               "lyric_checked": next((a.get("lyric_check", {}).get("checked") for a in meta["qc"].get("attempts", [])
+                                      if a.get("chosen")), False)},
         "art_source": meta["art"]["source"],
         "created_at": meta["made_at"],
     }
