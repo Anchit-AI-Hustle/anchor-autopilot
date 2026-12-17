@@ -576,8 +576,12 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             raise SongGateHeld(f"no take passed the song gate in {len(take_s)} take{'' if len(take_s) == 1 else 's'}",
                                attempts_log)
         raise QualityError(f"track failed QC after {len(take_s)} attempts: {attempts_log}")
+    if len(passing) < best_of and not all(p["stats"].get("engine") == "fixture" for p in passing):
+        raise SongGateHeld(f"only {len(passing)} of {best_of} required takes passed; not releasing a first-pass compromise",
+                           attempts_log)
     best = max(passing, key=lambda c: (c["score"], -c["attempt"]))
     brief, raw, stats, stats_audio = best["brief"], best["raw"], best["stats"], best["stats_audio"]
+    brief["best_of_required"] = best_of
     for a in attempts_log:
         a["chosen"] = a["attempt"] == best["attempt"]
     if len(passing) > 1:
@@ -778,7 +782,9 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
 
     meta = {
         "brief": brief,
-        "qc": {"audio": stats_audio, "attempts": attempts_log, "warnings": attempts_log[-1]["warn"]},
+        "qc": {"audio": stats_audio, "attempts": attempts_log, "warnings": attempts_log[-1]["warn"],
+               "passing_takes": sum(1 for a in attempts_log if a.get("ok")),
+               "required_passing_takes": int(brief.get("best_of_required") or 1)},
         "craft": {"finish": {k: v for k, v in finish_info.items() if k not in ("before", "after")},
                   "before": {k: v for k, v in finish_info["before"].items() if k != "breakdowns"} | {"breakdowns": finish_info["before"]["breakdowns"]},
                   "after": {k: v for k, v in finish_info["after"].items() if k != "breakdowns"} | {"breakdowns": finish_info["after"]["breakdowns"]}},
