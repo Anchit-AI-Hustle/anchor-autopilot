@@ -114,3 +114,35 @@ def test_a_waiting_run_writes_the_songs_down_and_a_taking_run_clears_them():
     assert 'gh variable set ANCHOR_WAITING_DROPS --body "$(echo "$DROPS"' in step
     assert "gh variable set ANCHOR_WAITING_DROPS --body none" in step
     assert "if: always()" in step and "continue-on-error: true" in step
+
+
+def run_waiting_step(tmp_path, *, renderer, drops, count):
+    """Run the workflow's own "Write down the songs a waiting run leaves behind" shell with a fake
+    gh, and return what it asked gh to set."""
+    import os
+    import textwrap
+
+    wf = WF.read_text()
+    block = wf.split("      - name: Write down the songs a waiting run leaves behind", 1)[1].split("\n      # 2026-11-28 audit", 1)[0]
+    script = textwrap.dedent(block.split("run: |\n", 1)[1])
+    bins = tmp_path / "bin"
+    bins.mkdir(exist_ok=True)
+    calls = tmp_path / "calls"
+    (bins / "gh").write_text("#!/bin/sh\necho \"$@\" >> \"$CALLS\"\n")
+    (bins / "gh").chmod(0o755)
+    env = {**os.environ, "PATH": f"{bins}:/usr/bin:/bin", "CALLS": str(calls),
+           "RENDERER": renderer, "DROPS": drops, "WANTED": count, "GH_TOKEN": "x"}
+    r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    return calls.read_text() if calls.exists() else ""
+
+
+def test_a_waiting_run_writes_its_songs_and_a_taking_run_clears_them(tmp_path):
+    waiting = run_waiting_step(tmp_path, renderer="wait", drops='["2026-12-18", "2026-12-18-2"]', count="2")
+    assert "variable set ANCHOR_WAITING_DROPS --body 2026-12-18,2026-12-18-2" in waiting
+    taking = run_waiting_step(tmp_path, renderer="mac", drops='["2026-12-18"]', count="1")
+    assert "variable set ANCHOR_WAITING_DROPS --body none" in taking
+
+
+def test_a_run_with_nothing_to_make_touches_nothing(tmp_path):
+    assert run_waiting_step(tmp_path, renderer="wait", drops="[]", count="0") == ""

@@ -183,3 +183,40 @@ def test_the_kernel_tells_the_make_job_what_happened():
     assert "result(1," in text, "an exception must leave a result the make job can read"
     assert "ANCHOR_MAKE_DEADLINE" in text and "GGML_CUDA=ON" in text
     assert "/kaggle/input" in text or "DATASET" in text
+
+
+# ------------------------------------------------------------------ the plan step, executed
+
+def run_where(tmp_path, *, renderer, seen_age_s, event="workflow_dispatch"):
+    """Run the workflow's own "Pick where the songs render" shell, with the heartbeat stamped
+    seen_age_s ago, and return the outputs it writes."""
+    import textwrap
+    import time
+
+    wf = WF.read_text()
+    block = wf.split("      - name: Pick where the songs render", 1)[1].split("\n      # A run that has songs", 1)[0]
+    script = textwrap.dedent(block.split("run: |\n", 1)[1])
+    out = tmp_path / "output"
+    env = {**os.environ, "GITHUB_OUTPUT": str(out), "PATH": "/usr/bin:/bin:/usr/local/bin",
+           "SEEN": str(int(time.time()) - seen_age_s), "WANT": renderer, "EVENT": event}
+    r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, (r.stdout, r.stderr)
+    written = dict(line.split("=", 1) for line in out.read_text().splitlines() if "=" in line)
+    return written
+
+
+def test_a_run_that_asks_for_kaggle_gets_kaggle(tmp_path):
+    written = run_where(tmp_path, renderer="kaggle", seen_age_s=40 * 60)   # even with the Mac away
+    assert written["renderer"] == "kaggle" and written["runs_on"] == '"ubuntu-24.04"'
+
+
+def test_auto_never_lands_on_kaggle(tmp_path):
+    fresh = run_where(tmp_path, renderer="auto", seen_age_s=60)
+    stale = run_where(tmp_path, renderer="auto", seen_age_s=40 * 60)
+    assert fresh["renderer"] == "mac" and "anchor-mac" in fresh["runs_on"]
+    assert stale["renderer"] == "wait", "an offline Mac waits; it does not drop to the CPU or Kaggle"
+
+
+def test_asking_for_the_cpu_or_the_mac_still_works(tmp_path):
+    assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "cpu"
+    assert run_where(tmp_path, renderer="mac", seen_age_s=40 * 60)["renderer"] == "mac"
