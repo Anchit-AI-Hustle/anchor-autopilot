@@ -109,6 +109,7 @@ def _publish(monkeypatch, tmp_path, buf):
     from anchor import pipeline, youtube
     from anchor.brief import make_brief
     g = FakeGoogle()
+    monkeypatch.setattr(pipeline, "CATALOG_PATH", tmp_path / "catalog.json")
     monkeypatch.setattr(youtube, "_http", g)
     for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"):
         monkeypatch.setenv(k, "x")

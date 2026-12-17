@@ -360,10 +360,14 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
     sheet = brief.get("lyrics") or ""
     bars = [x for x in sheet.splitlines() if x.strip() and not x.strip().startswith("[")]
     if brief.get("arrangement") == "club":
-        # a few whole lines that tell the song's story and long passages of music (2026-11-30); the
-        # favourites carry 27 and 57 heard words, the songbook's full songs 300 and more
-        if songbook_club.sung_words(sheet) > 95:
-            out.append(f"a techno song is a few lines and a hook ({songbook_club.sung_words(sheet)} sung words, at most 95)")
+        # A club vocal is concise, but it still needs a real scene and a hook (not a title chant alone).
+        club_words = songbook_club.sung_words(sheet)
+        if club_words < 18:
+            out.append(f"a club lyric has only {club_words} sung words (at least 18)")
+        if club_words > 95:
+            out.append(f"a techno song is a few lines and a hook ({club_words} sung words, at most 95)")
+    elif brief.get("arrangement") == "song" and songbook_club.sung_words(sheet) < 80:
+        out.append(f"a full song has only {songbook_club.sung_words(sheet)} sung words (at least 80)")
     elif brief.get("arrangement") == "song" and lane.voice == "rap" and bars:
         longest = max(songbook.syllables(x) for x in bars)
         if longest > 10:
@@ -387,8 +391,8 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
 
 def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None = None,
          art_mode: str | None = None, retries: int = 1, catalog_path: Path = CATALOG_PATH,
-         queue_dir: Path | None = None, use_queue: bool = True, deadline: float | None = None,
-         brief_fn=None, audio_only: bool = False) -> dict:
+         queue_dir: Path | None = None, use_queue: bool = True, queue_only: bool = False,
+         deadline: float | None = None, brief_fn=None, audio_only: bool = False) -> dict:
     """One drop: your next queued Suno song, or the best take the engine makes.
 
     Every take goes through QC, the lyric check and then the song gate (Anchit: a hard gate,
@@ -407,8 +411,17 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     # the Music Studio (anchor/studio.py) brings its own brief and never takes a queued song
     use_queue = use_queue and brief_fn is None
     queued = next_track(queue_dir) if use_queue and engine_name not in ("fixture",) else None
-    if queued:
-        return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist, catalog_path=catalog_path)
+    while queued:
+        try:
+            return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist,
+                                   catalog_path=catalog_path)
+        except SongGateHeld as exc:
+            from . import queue as queue_mod
+            queue_mod.mark_held(queued["file"], str(exc))
+            log(f"queue: rejected {queued.get('title')!r}; continuing with the next queued track or a fresh generation")
+            queued = next_track(queue_dir)
+    if queue_only:
+        raise SongGateHeld("queue-only run found no queued track that passed release QC; no replacement will be generated", [])
     engine = get_engine(profile.music, engine_name)
     takes, best_of = take_plan(profile, retries)
     # a slot held by an earlier run gets new seeds in the next one, never the same takes again
@@ -490,36 +503,34 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             warns = [*warns, *(f"shipped anyway on the last take: {f}" for f in shape_fails)]
         # the song may sing only its written words, never its production notes (Anchit, 2026-10-26):
         # every take is listened to, and one that sings a direction is made again, never shipped
-        heard = {"checked": False, "notes": []}
-        if stats.get("engine") != "fixture" and lyriccheck.enabled():
-            heard = lyriccheck.check(raw, brief.get("lyrics"), brief.get("title"))
-            if heard["notes"]:
+        heard = {"checked": False, "notes": [], "misheard": [], "variant": [], "coverage": None, "heard": None}
+        if stats.get("engine") != "fixture" and brief.get("arrangement") != "instrumental":
+            if not lyriccheck.enabled():
                 ok = False
-                fails = [*fails, f"sings its production notes: {'; '.join(heard['notes'][:4])}"]
-            if heard.get("misheard"):
-                # standard English pronunciation, always (Anchit, 2026-10-30): a title word the
-                # recogniser never hears as itself was sung wrong, so the take is made again, and
-                # under another of the theme's names: "Bolts And Boogie" came out "boats", "balls",
-                # "bold" on all four takes of 2026-10-31 while every other word was clear
-                ok = False
-                fails = [*fails, f"title sung wrong, not standard English: {', '.join(heard['misheard'])}"]
-                misheard_titles.append(brief["title"])
-            cover = heard.get("coverage")
-            if cover is not None and cover < lyriccheck.COVERAGE_MIN:
-                # the words must be heard (Anchit, 2026-11-30: "ensure each output is listened to and
-                # tested itself"): a take that mumbles its story is made again; the last take ships
-                # with the note, since a day is never left without a song
-                why = f"the words cannot be made out: {round(cover * 100)} percent of the written words are heard"
-                if attempt < takes - 1:
-                    ok, fails = False, [*fails, why]
-                else:
-                    warns = [*warns, f"shipped anyway on the last take: {why}"]
-            if heard.get("variant"):
-                warns = [*warns, f"title word also heard as a variant: {', '.join(heard['variant'])}"]
-            if not heard["checked"]:
-                warns = [*warns, "lyrics not checked: the recogniser was unavailable"]
+                fails = [*fails, "lyric recogniser disabled; vocal take cannot be verified"]
+            else:
+                heard = lyriccheck.check(raw, brief.get("lyrics"), brief.get("title"))
+                if not heard.get("checked"):
+                    ok = False
+                    fails = [*fails, "lyric recogniser unavailable; vocal take cannot be verified"]
+                if heard.get("notes"):
+                    ok = False
+                    fails = [*fails, f"sings production notes: {'; '.join(heard['notes'][:4])}"]
+                if heard.get("misheard"):
+                    ok = False
+                    fails = [*fails, f"title sung wrong, not standard English: {', '.join(heard['misheard'])}"]
+                    misheard_titles.append(brief["title"])
+                cover = heard.get("coverage")
+                if cover is None or cover < lyriccheck.COVERAGE_MIN:
+                    ok = False
+                    fails = [*fails, f"the words cannot be made out: {round((cover or 0) * 100)} percent "
+                                     f"of the written words are heard; {round(lyriccheck.COVERAGE_MIN * 100)} percent required"]
+                if heard.get("variant"):
+                    warns = [*warns, f"title word also heard as a variant: {', '.join(heard['variant'])}"]
         entry = {"attempt": attempt, "seed": brief["seed"], "ok": ok, "fail": fails, "warn": warns,
                  "heard": (heard.get("heard") or "")[:600] or None, "words_heard": heard.get("coverage"),
+                 "lyric_check": {"checked": bool(heard.get("checked")), "coverage": heard.get("coverage"),
+                                 "notes": heard.get("notes") or [], "misheard": heard.get("misheard") or []},
                  "craft": {k: v for k, v in shape.items() if k != "breakdowns"} | {"breakdowns": len(shape["breakdowns"])},
                  "nearest_audio": {"id": twin, "similarity": round(sim, 3),
                                    "envelope": round(score["envelope"], 3), "sequence": round(score["sequence"], 3)},
@@ -567,8 +578,12 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             raise SongGateHeld(f"no take passed the song gate in {len(take_s)} take{'' if len(take_s) == 1 else 's'}",
                                attempts_log)
         raise QualityError(f"track failed QC after {len(take_s)} attempts: {attempts_log}")
+    if len(passing) < best_of and not all(p["stats"].get("engine") == "fixture" for p in passing):
+        raise SongGateHeld(f"only {len(passing)} of {best_of} required takes passed; not releasing a first-pass compromise",
+                           attempts_log)
     best = max(passing, key=lambda c: (c["score"], -c["attempt"]))
     brief, raw, stats, stats_audio = best["brief"], best["raw"], best["stats"], best["stats_audio"]
+    brief["best_of_required"] = best_of
     for a in attempts_log:
         a["chosen"] = a["attempt"] == best["attempt"]
     if len(passing) > 1:
@@ -769,7 +784,9 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
 
     meta = {
         "brief": brief,
-        "qc": {"audio": stats_audio, "attempts": attempts_log, "warnings": attempts_log[-1]["warn"]},
+        "qc": {"audio": stats_audio, "attempts": attempts_log, "warnings": attempts_log[-1]["warn"],
+               "passing_takes": sum(1 for a in attempts_log if a.get("ok")),
+               "required_passing_takes": int(brief.get("best_of_required") or 1)},
         "craft": {"finish": {k: v for k, v in finish_info.items() if k not in ("before", "after")},
                   "before": {k: v for k, v in finish_info["before"].items() if k != "breakdowns"} | {"breakdowns": finish_info["before"]["breakdowns"]},
                   "after": {k: v for k, v in finish_info["after"].items() if k != "breakdowns"} | {"breakdowns": finish_info["after"]["breakdowns"]}},
@@ -795,7 +812,7 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
 def make_from_queue(profile: Profile, day: str, out_dir: Path, queued: dict, *,
                     art_mode: str | None = None, hist: list | None = None,
                     catalog_path: Path = CATALOG_PATH) -> dict:
-    """Release a track you made yourself: master, cover, Short, notes - no generation."""
+    """Release a queued track only after the same hard QC used for generated masters."""
     src = Path(queued["file"])
     if lyric_dupes.review_held(profile, queued.get("title"), _title_from(src.name)):
         raise SongGateHeld("awaiting alternate-take review", [{"fail": ["awaiting alternate-take review"]}])
@@ -804,31 +821,21 @@ def make_from_queue(profile: Profile, day: str, out_dir: Path, queued: dict, *,
     audio = decode(raw)
     stats_audio = analyze(audio)
     brief = make_brief(profile, day, hist or [], 0)
-    # a queued song is its own song: the day's songbook song is not spent on it, and its sheet
-    # is the queue's own (or none), never the songbook's (2026-11-07)
     if not queued.get("theme"):
         brief.update(theme="queue", theme_name=queued["title"], theme_idea="", form="own")
-        brief["lyrics"] = ""
         brief.pop("vocal_style", None)
-    # your own Suno title, unless a song by that name already exists somewhere: then it goes
-    # out under the day's verified original title instead (Anchit, 2026-10-24). The queue's
-    # name guard (released_at, done/) still stops the file coming back under its old name.
-    # A song from your Suno profile always keeps its own title (2026-11-10: Red Dust Warning went
-    # out as "Move Before Thunder", a songbook title written for other lyrics, which it never sings)
+
     check = originality.checker()
     if queued.get("source") == "suno" or queued.get("suno_id"):
         queued = {**queued, "keep_title": True}
-    # keep_title: Anchit's own name for his own song stays, even if another song shares it
     if not queued.get("keep_title") and check is not None and check(queued["title"]):
         log(f"queue: {queued['title']!r} is already a song elsewhere; releasing it as {brief['title']!r}")
         brief["suno_title"] = queued["title"]
     else:
         brief["title"] = queued["title"]
+
     brief["duration_s"] = stats_audio["duration_s"]
     brief["source"], brief["source_file"] = "queue", src.name
-    # a queued take of the robot's own (Anchit, 2026-11-01: "if this is not on youtube add it")
-    # keeps the genre, theme and lyrics it was made with, not the day's slot
-    # its genre is the one its own style prompt describes, never the day's slot (2026-11-10)
     if not queued.get("lane") and queued.get("tags"):
         from . import sunopost
         queued = {**queued, "lane": sunopost.guess_lane(profile, queued["tags"])}
@@ -846,59 +853,96 @@ def make_from_queue(profile: Profile, day: str, out_dir: Path, queued: dict, *,
         if song is not None:
             brief.update(theme=song.id, theme_name=song.title, theme_idea=song.about, form=song.form,
                          vocal_style=song.voice)
-    if queued.get("lyrics"):
-        brief["lyrics"] = queued["lyrics"]
-        # the words on screen in its videos are the ones it sings (2026-11-07)
-        brief["lyrics_sung"] = queued["lyrics"]
+
+    instrumental = bool(queued.get("instrumental"))
+    lyrics = str(queued.get("lyrics") or "").strip()
+    brief["instrumental"] = instrumental
+    brief["arrangement"] = "instrumental" if instrumental else (
+        "club" if profile.lane(brief["lane"]).voice == "chant" else "song")
+    brief["lyrics"] = lyrics
+    brief["lyrics_sung"] = lyrics or None
+    brief["best_of_required"] = 1
     if queued.get("caption"):
         brief["caption"] = queued["caption"]
-    # chosen on the Sync with Suno page (Anchit, 2026-11-09): the video's look and the post's own
-    # YouTube title, description and hashtags (describe() applies them every time it runs)
     if queued.get("style"):
         brief["video_style"] = queued["style"]
     if queued.get("suno_id"):
         brief["cinematic_id"] = queued["suno_id"]
     if queued.get("overrides"):
         brief["overrides"] = {k: v for k, v in queued["overrides"].items() if v}
+
     est = stats_audio.get("bpm_est")
     if est:
         brief["bpm"] = int(round(est))
-    heard = estimate_key(audio.mean(axis=1))
-    if heard and heard[1] >= 0.25:
-        brief["key"], brief["key_confidence"] = heard[0], heard[1]
+    heard_key = estimate_key(audio.mean(axis=1))
+    if heard_key and heard_key[1] >= 0.25:
+        brief["key"], brief["key_confidence"] = heard_key[0], heard_key[1]
     brief.update(describe(profile, brief))
-    log(f"queue drop: {brief['title']!r} | {brief['lane_name']} | {brief['bpm']} BPM | "
-        f"{brief['key']} | {brief['duration_s']:.0f}s from {src.name}")
-    ok, fails, warns = quality_gate(stats_audio, brief)
-    warn = list(warns) + ([f"kept despite: {'; '.join(fails)}"] if fails else [])
-    heard = {"heard": None}
-    if lyriccheck.enabled():
-        heard = lyriccheck.check(raw, None, queued.get("title"))
-        if heard["notes"]:
-            warn.append(f"your Suno song sings what look like production notes: {'; '.join(heard['notes'][:4])}")
-    attempts_log = [{"attempt": 0, "seed": brief["seed"], "ok": True, "fail": [], "warn": warn,
-                     "source": src.name, "heard": (heard.get("heard") or "")[:600] or None}]
-    match = lyric_dupes.matching_lyrics(queued.get("lyrics") or heard.get("heard"), hist or [],
-                                       exclude_id=day)
-    _, twin, score = check_audio(raw, catalog_path, out_dir / "unique-audio")
-    rejection = f"lyrics match {match.get('title') or match.get('id')}" if match else None
-    if twin and is_same_record(score):
-        rejection = f"same recording as released drop {twin}"
-    if rejection:
-        attempts_log[0].update(ok=False, fail=[rejection])
-        raise SongGateHeld(rejection, attempts_log)
-    # your own Suno songs set the gate's limits (all nine pass), so for them the gate is a note
+
+    failures, warnings = [], []
+    if stats_audio.get("duration_s", 0) < 120:
+        failures.append(f"track is {stats_audio.get('duration_s', 0):.1f}s; a full release needs at least 120s")
+    ok, quality_fails, quality_warns = quality_gate(stats_audio, brief)
+    warnings.extend(quality_warns)
+    if not ok:
+        failures.extend(quality_fails)
+
+    heard = {"heard": None, "notes": [], "misheard": [], "variant": [], "checked": False, "coverage": None}
+    if not instrumental:
+        if not lyrics:
+            failures.append("queued vocal track has no lyric sheet; cannot verify the words")
+        elif not lyriccheck.enabled():
+            failures.append("lyric recogniser is disabled; vocal release cannot be verified")
+        else:
+            heard = lyriccheck.check(raw, lyrics, queued.get("title"))
+            if not heard.get("checked"):
+                failures.append("lyric recogniser unavailable; vocal release cannot be verified")
+            if heard.get("notes"):
+                failures.append("sings production notes: " + "; ".join(heard["notes"][:4]))
+            if heard.get("misheard"):
+                failures.append("title sung incorrectly: " + ", ".join(heard["misheard"]))
+            coverage = heard.get("coverage")
+            if coverage is None or coverage < lyriccheck.COVERAGE_MIN:
+                failures.append(f"only {round((coverage or 0) * 100)}% of the written lyrics were heard; "
+                                f"{round(lyriccheck.COVERAGE_MIN * 100)}% is required")
+            if heard.get("variant"):
+                warnings.append("title pronunciation variants: " + ", ".join(heard["variant"]))
+
+    match = lyric_dupes.matching_lyrics(lyrics or heard.get("heard"), hist or [], exclude_id=day)
+    if match:
+        failures.append(f"lyrics match {match.get('title') or match.get('id')}")
+    similarity, twin, score = check_audio(raw, catalog_path, out_dir / "unique-audio")
+    if twin and (is_same_record(score) or sounds_alike(score)):
+        failures.append(f"sounds too much like released drop {twin} "
+                        f"(envelope {score['envelope']:.2f}, sequence {score['sequence']:.2f})")
+
+    attempt = {
+        "attempt": 0, "seed": brief["seed"], "ok": not failures, "fail": failures, "warn": warnings,
+        "source": src.name, "heard": (heard.get("heard") or "")[:600] or None,
+        "words_heard": heard.get("coverage"),
+        "lyric_check": {"checked": bool(heard.get("checked")), "coverage": heard.get("coverage"),
+                        "notes": heard.get("notes") or [], "misheard": heard.get("misheard") or []},
+        "nearest_audio": {"id": twin, "similarity": round(similarity, 3),
+                          "envelope": round(score["envelope"], 3), "sequence": round(score["sequence"], 3)},
+    }
+    attempts_log = [attempt]
+    if failures:
+        raise SongGateHeld("; ".join(failures[:5]), attempts_log)
+
     mastered = master_take(profile, raw, out_dir / "take-queue")
-    gate = gate_take(mastered, "queue")
+    hard = brief.get("genre_group") == "hardtech"
+    gate = gate_take(mastered, "queue", hard=hard)
     if gate is not None:
-        attempts_log[0]["song_gate"] = gate_note(gate)
+        attempt["song_gate"] = gate_note(gate, hard=hard)
         if gate["verdict"] != "PASS":
-            warn.append("song gate: " + "; ".join(songgate.reasons(gate)))
+            attempt["ok"] = False
+            attempt["fail"] = [*attempt["fail"], *(f"song gate: {r}" for r in songgate.reasons(gate))]
+            raise SongGateHeld("; ".join(attempt["fail"][:5]), attempts_log)
+    attempt["chosen"] = True
     meta = finish(profile, brief, raw, stats_audio,
                   {"engine": "queue", "source_file": src.name}, attempts_log, out_dir, art_mode, mastered=mastered)
     mark_done(src, src.parent / "done")
     return meta
-
 
 def release_notes(profile: Profile, meta: dict) -> str:
     b, q = meta["brief"], meta["qc"]["audio"]
@@ -925,6 +969,54 @@ NEEDS_YT_NOTE = ("Buffer publishes YouTube Shorts only; full-length videos go up
                  "YT_CLIENT_SECRET and YT_REFRESH_TOKEN are set")
 
 
+
+def release_blockers(meta: dict) -> list[str]:
+    """Hard publication checks; a rendered artifact is not automatically a releasable record."""
+    blockers = []
+    brief = meta.get("brief") or {}
+    engine = meta.get("engine") or {}
+    engine_name = engine.get("engine") if isinstance(engine, dict) else str(engine)
+    model = str(engine.get("model") or "").lower() if isinstance(engine, dict) else ""
+    if engine_name == "acestep_cpp":
+        if "xl" not in model:
+            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires the Mac XL DiT")
+    elif engine_name != "queue":
+        blockers.append(f"unapproved production engine {engine_name or 'unknown'}")
+    if float(brief.get("duration_s") or 0) < 120:
+        blockers.append("full release is shorter than 120 seconds")
+
+    qc = meta.get("qc") or {}
+    attempts = qc.get("attempts") or []
+    chosen = next((a for a in attempts if a.get("chosen")), attempts[-1] if attempts else {})
+    if not chosen:
+        blockers.append("no recorded QC attempt")
+        return blockers
+    if not chosen.get("ok"):
+        blockers.append("selected take did not pass QC")
+    gate = chosen.get("song_gate") or {}
+    if gate.get("verdict") != "PASS":
+        blockers.append("song gate did not record PASS")
+    nearest = chosen.get("nearest_audio") or {}
+    if max(float(nearest.get("envelope") or 0), float(nearest.get("sequence") or 0)) >= 0.60:
+        blockers.append("selected take is too similar to an existing release")
+
+    if brief.get("arrangement") != "instrumental":
+        lyric = chosen.get("lyric_check") or {}
+        if not lyric.get("checked"):
+            blockers.append("vocal take has no completed lyric-recognition check")
+        coverage = lyric.get("coverage")
+        if coverage is None or float(coverage) < lyriccheck.COVERAGE_MIN:
+            blockers.append("vocal lyric coverage is below the release threshold")
+        if lyric.get("notes") or lyric.get("misheard"):
+            blockers.append("vocal take contains production notes or a misheard title")
+
+    if engine_name == "acestep_cpp":
+        required = int(qc.get("required_passing_takes") or brief.get("best_of_required") or 1)
+        passing = int(qc.get("passing_takes") or sum(1 for a in attempts if a.get("ok")))
+        if required < 3 or passing < 3:
+            blockers.append(f"only {passing} passing take(s); at least three are required for an AI-generated release")
+    return blockers
+
 def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool = False,
             now: bool = False, site_only: bool = False, reel_url: str | None = None,
             short_url: str | None = None, require_youtube: bool = False) -> dict:
@@ -938,6 +1030,10 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
     """
     meta = read_json(drop_dir / "meta.json")
     brief = meta["brief"]
+    if require_youtube:
+        blockers = release_blockers(meta)
+        if blockers:
+            raise BufferError("release blocked by mandatory audio/lyric QC: " + "; ".join(blockers))
     yt = profile.youtube
     post_at = datetime.fromisoformat(brief["post_at"].replace("Z", "+00:00"))
     # go_live = "when_ready" (Anchit, 2026-10-26): every song goes public the moment it is uploaded,
@@ -1009,9 +1105,13 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
                 media = verify_media_url(short_url, expect_min_bytes=int(meta["video"]["size_bytes"] * 0.9))
                 chan = buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
                 post = buf.create_short(chan["id"], **{**short_common, "description": description, "video_url": media["url"]})
+                status = str(post.get("status") or "").lower()
+                if not post.get("id") or status in ("error", "failed", "rejected", "removed") or post.get("error"):
+                    reason = post.get("error") or post.get("message") or status or "no post id returned"
+                    raise BufferError(f"Buffer rejected the YouTube Short: {reason}")
                 log(f"publish: YouTube Short {post['id']} via Buffer, {post.get('status')} due {post.get('dueAt')}")
                 return {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
-                        "external_link": post.get("externalLink"),
+                        "external_link": post.get("externalLink"), "error": post.get("error"),
                         "channel": {"id": chan["id"], "name": chan.get("name")}, "media": media, "via": "buffer"}
         publish_youtube_api(profile, drop_dir, meta, brief, publish_at, result, errors, short_sender=short_sender)
     elif buf:
@@ -1031,8 +1131,12 @@ def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool =
                     short_common["video_url"] = media["url"]
                     ch = ch or buf.youtube_channel(profile.artist["youtube_channel_id"], env("BUFFER_CHANNEL_ID"))
                     post = buf.create_short(ch["id"], **short_common)
+                    status = str(post.get("status") or "").lower()
+                    if not post.get("id") or status in ("error", "failed", "rejected", "removed") or post.get("error"):
+                        reason = post.get("error") or post.get("message") or status or "no post id returned"
+                        raise BufferError(f"Buffer rejected the YouTube Short: {reason}")
                     result["youtube_short"] = {"post_id": post["id"], "status": post.get("status"), "due_at": post.get("dueAt"),
-                                               "external_link": post.get("externalLink"),
+                                               "external_link": post.get("externalLink"), "error": post.get("error"),
                                                "channel": {"id": ch["id"], "name": ch.get("name")}, "media": media, "via": "buffer"}
                     log(f"publish: YouTube Short {post['id']} {post.get('status')} due {post.get('dueAt')}")
                 except BufferError as exc:
@@ -1312,6 +1416,14 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
                                  "caption", "seed")},
         "visual_world": brief.get("visual_world"),
         "theme": brief.get("theme"),
+        "theme_name": brief.get("theme_name"),
+        "theme_idea": brief.get("theme_idea"),
+        "form": brief.get("form"),
+        "shape": brief.get("shape"),
+        "groove_variant": brief.get("groove_variant"),
+        "arrangement": brief.get("arrangement"),
+        "instrumental": bool(brief.get("instrumental")),
+        "best_of_required": int(brief.get("best_of_required") or 1),
         "sound": brief.get("sound"),
         "engine": {"name": meta["engine"].get("engine"), "steps": meta["engine"].get("steps"),
                    "render_s": meta["engine"].get("total_s"), "threads": meta["engine"].get("threads"),
@@ -1345,7 +1457,13 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         # a song that went public on upload (go_live = "when_ready") shows when it actually went out
         "post_at": pub.get("due_at") or (pub.get("created_at") if pub.get("status") == "public" else None) or brief["post_at"],
         "qc": {"bpm_est": meta["qc"]["audio"].get("bpm_est"), "lufs": meta["loudness"]["after"]["input_i"],
-               "warnings": meta["qc"]["warnings"]},
+               "warnings": meta["qc"]["warnings"],
+               "passing_takes": meta["qc"].get("passing_takes", 0),
+               "required_passing_takes": meta["qc"].get("required_passing_takes", 1),
+               "lyric_coverage": next((a.get("lyric_check", {}).get("coverage") for a in meta["qc"].get("attempts", [])
+                                       if a.get("chosen")), None),
+               "lyric_checked": next((a.get("lyric_check", {}).get("checked") for a in meta["qc"].get("attempts", [])
+                                      if a.get("chosen")), False)},
         "art_source": meta["art"]["source"],
         "created_at": meta["made_at"],
     }
@@ -1368,6 +1486,10 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         og_card(drop_dir / "cover.jpg", brief["title"], f"{brief['lane_name']}",
                 profile.family(brief["family"]).accent, site_dir / "og.jpg", profile.artist["name"])
     next_day = (Date.fromisoformat(brief["date"]) + timedelta(days=1)).isoformat()
+    from .util import split_drop_id
+    _, slot = split_drop_id(brief["id"])
+    slot_times = [profile.schedule["post_time_utc"], *profile.schedule.get("extra_post_times_utc", [])]
+    next_slot_at = post_time(profile, f"{brief['date']}-{slot + 1}", slot + 1) if slot < len(slot_times) else post_time(profile, next_day)
     delivery_failed = pub.get("require_youtube") and not quota.drop_complete(drop)
     catalog.update_status(
         status_path,
@@ -1375,11 +1497,12 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
                   "stage": "publish" if delivery_failed else "done", "drop_id": brief["id"],
                   "title": brief["title"], "finished_at": iso(utcnow()), "run_url": run_url,
                   "error": pub.get("error") if delivery_failed else None},
-        next_post_at=iso(post_time(profile, next_day)),
+        next_post_at=iso(next_slot_at),
         streak=catalog.streak(cat),
         totals={"drops": len(cat["drops"])},
         engine=meta.get("engine"),
-        schedule={"post_time_utc": profile.schedule["post_time_utc"]},
+        schedule={"post_time_utc": profile.schedule["post_time_utc"],
+                  "extra_post_times_utc": list(profile.schedule.get("extra_post_times_utc", []))},
     )
     log(f"record: catalog now has {len(cat['drops'])} drop(s)")
     return drop

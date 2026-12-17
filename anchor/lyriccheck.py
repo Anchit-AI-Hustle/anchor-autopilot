@@ -198,18 +198,32 @@ def misheard_title(heard: str, title: str | None, min_ratio: float = 0.8, min_ex
     return bad
 
 
-COVERAGE_MIN, COVERAGE_WORDS = 0.3, 12
+COVERAGE_MIN, COVERAGE_WORDS = 0.55, 12
 
 
 def coverage(heard: str, sheet: str | None) -> float | None:
-    """The share of the written words that are heard (None when the sheet sings fewer than twelve).
-    Talk Is Smoke went out on 2026-11-30 with no recognisable word; with its story lines the same
-    recogniser hears 41 of 57. A song whose words cannot be made out has not sung its story."""
+    """Ordered lyric coverage: how much of the written vocal is heard in sequence.
+
+    A set-intersection score over-counted a chorus repeated once as if the whole song had
+    been sung. Longest-common-subsequence coverage rewards the right words in the right
+    order and penalises skipped verses, missing hooks and mumbling.
+    """
     written = [w for w in _words(" ".join(sung_lines(sheet))) if len(w) > 2]
     if len(written) < COVERAGE_WORDS:
         return None
-    said = set(_words(heard))
-    return round(sum(1 for w in written if w in said or w.rstrip("s") in said) / len(written), 2)
+    said = [w for w in _words(heard) if len(w) > 2]
+    if not said:
+        return 0.0
+    previous = [0] * (len(said) + 1)
+    for expected in written:
+        current = [0] * (len(said) + 1)
+        for j, heard_word in enumerate(said, 1):
+            if expected == heard_word or expected.rstrip("s") == heard_word.rstrip("s"):
+                current[j] = previous[j - 1] + 1
+            else:
+                current[j] = max(previous[j], current[j - 1])
+        previous = current
+    return round(previous[-1] / len(written), 2)
 
 
 def check(audio: Path, sheet: str | None, title: str | None = None) -> dict:

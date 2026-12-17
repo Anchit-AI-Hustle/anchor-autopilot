@@ -122,10 +122,15 @@ def youtube_title(title: str, lane: Lane | None = None, bpm: int | None = None, 
 
 
 def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
+    """Search tags follow the actual lane; never append techno tags to rap or hip-hop."""
     yt = profile.youtube
+    group = lane.group or "hardtech"
     year = datetime.now(timezone.utc).year
-    return list(dict.fromkeys([*lane.tags, *yt["base_tags"], genre_phrase(lane).lower(),
-                               f"{int(bpm)} bpm techno", f"techno {year}", "ai techno", "techno full track"]))
+    specific = (yt.get("tags_by_group") or {}).get(group, [])
+    return list(dict.fromkeys([*lane.tags, *specific, *yt.get("base_tags", []),
+                               genre_phrase(lane).lower(), f"{int(bpm)} bpm",
+                               f"{group if group != 'hardtech' else 'techno'} {year}",
+                               "AI-generated music", "ANCHOR music"]))
 
 
 def vibe_copy(brief: dict) -> str:
@@ -183,14 +188,17 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
         body = f"The story: {idea_clean.rstrip('.')}.\n\n{body}"
     handle = profile.artist.get("instagram_handle")
     free = f"Free download: {site}" + (f" · IG @{handle.lstrip('@')}" if handle else "")
+    group = lane.group or "hardtech"
+    group_hashtags = (yt.get("hashtags_by_group") or {}).get(group, yt.get("hashtags", []))
     if platform == "instagram":
-        tags = " ".join(dict.fromkeys([*yt["hashtags"], *yt.get("instagram_hashtags", [])]))
+        insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
+        tags = " ".join(dict.fromkeys([*group_hashtags, *insta]))
         return "\n".join([line, "", body, "", free, cadence, rights, "", tags])
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")
         links = [f"Full track: {full}", *links]
-        tags = " ".join(dict.fromkeys([*yt["hashtags"][:2], "#shorts"]))
+        tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#shorts"]))
         return "\n".join([line, "", preview_copy(body), "", *links, cadence, rights, "", tags])
-    tags = copy.get("hashtags") or " ".join(yt["hashtags"])
+    tags = copy.get("hashtags") or " ".join(group_hashtags)
     return "\n".join([line, "", body, "", *links, cadence, rights, "", tags])

@@ -46,19 +46,20 @@ def test_a_scheduled_run_waits_for_a_mac_that_just_dozed_off(tmp_path):
     assert pick(tmp_path, age=30 * 60, event="schedule", hour=16) == "wait"
 
 
-def test_a_mac_asleep_for_over_an_hour_never_costs_a_song(tmp_path):
-    """Anchit, 2026-11-21: "ensure Mac being asleep is not a problem"."""
+def test_a_mac_asleep_for_over_an_hour_waits_instead_of_cpu_fallback(tmp_path):
+    """2026-12-17: automatic CPU fallback is disabled so sleeping Mac runs wait for the GPU."""
     for hour in (8, 13, 16):
-        assert pick(tmp_path, age=3 * 3600, event="schedule", hour=hour) == "cpu"
-    assert pick(tmp_path, age=61 * 60, event="schedule", hour=10) == "cpu"
+        assert pick(tmp_path, age=3 * 3600, event="schedule", hour=hour) == "wait"
+    assert pick(tmp_path, age=61 * 60, event="schedule", hour=10) == "wait"
 
 
-def test_the_last_run_of_the_day_falls_back_to_the_cpu(tmp_path):
-    assert pick(tmp_path, age=3 * 3600, event="schedule", hour=19) == "cpu"
+def test_the_last_run_of_the_day_also_waits_for_the_mac(tmp_path):
+    assert pick(tmp_path, age=3 * 3600, event="schedule", hour=19) == "wait"
 
 
-def test_a_run_started_by_hand_is_never_held(tmp_path):
-    assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9) == "cpu"
+def test_only_an_explicit_cpu_override_runs_on_cpu(tmp_path):
+    assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9) == "wait"
+    assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
     assert pick(tmp_path, age=3 * 3600, event="schedule", hour=9, want="cpu") == "cpu"
 
 

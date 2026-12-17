@@ -339,3 +339,12 @@ def test_audio_dsp_refs_cot_biquad_and_best_window():
     stereo = np.stack([track, track], axis=1).astype(np.float32)
     start, _ = audio.best_window(stereo, bpm=160, seconds=6.0, sr=sr)
     assert start >= 24.0, f"expected clean musical section (>=24s), got {start}s"
+
+
+def test_songbook_short_never_leaves_dangling_prepositions_or_articles():
+    assert songbook.short("warm male rapper with a raspy edge", 24) == "warm male rapper"
+    p = config.load_profile()
+    s = songbook.find("hold-the-line")
+    b = brief.make_brief(p, "2026-12-18-2", [], lane_id="acidrap", song=s)
+    assert "with a," not in b["engine_caption"]
+    assert "warm male rapper with a raspy edge" in b["engine_caption"]

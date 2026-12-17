@@ -1,6 +1,8 @@
 /* /ops/ - the ledger. Builds on style.css (tokens, .top, .stats, .eyebrow, h1/h2). */
 .ops-head { padding-block: clamp(28px, 5vw, 56px) 20px; max-width: 860px; }
 .lede { color: var(--muted); margin: 14px 0 0; max-width: 70ch; }
+.security-note { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--accent);
+  border-radius: 6px; color: var(--muted); font: 12px/1.5 var(--mono); }
 .lede code { color: var(--text); font-size: 13px; }
 .run { margin: 18px 0 0; font-size: 13px; letter-spacing: .04em; }
 .run .ok { color: var(--ok); } .run .bad { color: var(--bad); } .run .warn { color: var(--warn); }

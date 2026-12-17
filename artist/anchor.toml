@@ -50,7 +50,7 @@ anchor_date = "2026-09-20"
 # draws from every active lane, the combinations included.
 # 2026-11-10 (Anchit: "if you are making hard tech, ensure hard tech songs are made"): the
 # first slot of every day is always a raw hard tech song; the others turn one step a day.
-slot_groups = ["hardtech", "rap", "psy", "any"]
+slot_groups = ["hardtech", "rap", "psy", "hiphop", "any"]
 first_slot_group = "hardtech"
 
 [music]
@@ -136,7 +136,7 @@ dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
 # ACE-Step 1.5 non-turbo inference: 32-64 steps, shift 3; best_of=3 compares passing takes.
 steps = 50
-guidance = 5.0
+guidance = 7.0
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
 best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
@@ -260,12 +260,10 @@ melodies = ["a laid-back looping riff", "a two-note call and response hook", "a 
 chords = ["warm soulful seventh chords", "sunny soul chords", "dreamy suspended chords", "playful major chords with a twist"]
 
 
-# Each genre's own voice (Anchit, 2026-11-02: "proper emotion generating or wacky gangster verses
-# or hardcore heavy bars or chats and whispers of shlokas etc - based on genre"). The theme's
-# rhymed couplets carry the emotion in every genre; these add the genre's character
-# (anchor.brief.vocal_sheet). Lines are couplets: 0-1, 2-3 and so on rhyme or belong together.
+# Each genre's own voice: theme-led writing, distinct delivery, and section-specific vocal roles.
+# The theme's rhymed couplets carry the emotion; the genre adds cadence and performance.
 [music.lyric_styles.psy]
-vocals = "Vocals: {singer}, singing warm emotional lines, a deep calm voice whispering and chanting Sanskrit shlokas and mantras, natural breaths"
+vocals = "Vocals: {singer}, warm emotional theme-led lines, intimate breathy whispers and restrained chant textures; use a Sanskrit mantra only when it is explicitly present in the written lyrics; no generic repeated mantras"
 mantras = ["om namah shivaya", "om namah shivaya, shivaya",
   "om mani padme hum", "om mani padme hum, om",
   "asato ma sad gamaya", "tamaso ma jyotir gamaya",
@@ -279,67 +277,161 @@ mantras = ["om namah shivaya", "om namah shivaya, shivaya",
 shouts = ["har har mahadev", "bam bam bhole", "om shanti", "jai jai", "om"]
 
 [music.lyric_styles.hardtech]
-vocals = "Vocals: {singer}, natural English, short emotional lines in the quiet parts, a hardcore MC shouting heavy hype bars in the builds, the crowd chanting the title"
-bars = ["Front row, back row, every single soul", "One kick hits and we lose control",
-  "Make some noise if you came to go hard", "Leave your worries at the door with your guard",
-  "Heavy kick rolling like a train on the rails", "Hands to the ceiling and nobody fails",
-  "Bass so deep you can feel it in your teeth", "Ground is shaking from the floor beneath",
-  "No sleep, no stop, we ride till the light", "Hardest crew in the building tonight",
-  "Sweat in my eyes and I'm still on the beat", "Hard to the core from my head to my feet",
-  "When the kick comes back let me see you jump", "Every heart in the room going thump thump thump",
-  "This one's for the ravers who never sit down", "Hardcore crew from all over town",
-  "Turn it up louder, we can take some more", "Make the whole building shake to the core",
-  "Here comes the pressure, here comes the heat", "Nobody standing still on their feet",
-  "Raw and loud and we like it that way", "Hard beats only till the break of day",
-  "Shout it to the back, let the whole room hear", "Hardest night of the year is right here",
-  "Lights go low and the whole room roars", "Feet hit the ground like a thousand doors",
-  "Built for the weekend and made for the noise", "Same old ravers with the same old joys",
-  "Hit me with the kick and I'll give you the bounce", "Every single second is the one that counts",
-  "From the back of the queue to the front of the stage", "Every single raver is the same age",
-  "Grab your mates and lock your arms tight", "We're not going home till the morning light",
-  "One more time, give me one more drop", "Hardcore crowd and we never stop"]
+vocals = "Vocals: {singer}, natural English, short emotional lines in the quiet parts, a forceful MC delivering theme-specific rhythmic bars in the builds, the crowd answering the title in the drops"
+bars = [
+  "Back to the floor with the sparks in my shoes",
+  "I kept my word when I had more to lose",
+  "No open door, so I carved out a way",
+  "Made the pressure fall back in its place",
+  "Cold in the room but the pulse stayed bright",
+  "I built through the dark till it answered with light",
+  "Every red mark put a turn in the line",
+  "I read the next move and I took back the time",
+  "One more round when the legs say stop",
+  "One more breath till the whole room drops",
+  "They saw the fall, never counted the miles",
+  "I came back steady, no borrowed smiles",
+  "Hands on the wheel when the road went blind",
+  "Kept one clear signal alive in my mind",
+  "No crown fell down, no rescue came",
+  "I made my proof and I signed my name",
+  "When the bass cuts out, let the whole room hear",
+  "I don't move for the noise, I move through the fear",
+  "Built from the hours nobody saw",
+  "Made my own rhythm, made my own law",
+  "Through every low, kept the engine alive",
+  "Not every win has a crowd when you rise",
+  "No easy road and no borrowed flame",
+  "I carried the spark through the wind and rain",
+  "I took the hit, didn't hand back blame",
+  "I learned the shape of a stronger name",
+  "The night ran long but the vow stayed true",
+  "I kept the beat when the room withdrew",
+  "One clean step when the plan fell through",
+  "A thousand more till the grey turns blue",
+  "Pressure in my chest, but my hands stayed calm",
+  "Turned a fault line into a psalm",
+  "I don't need a sign to know where to go",
+  "I read the scars like a map I know",
+  "If the lights go out, let the kick still speak",
+  "I built this strength when the strong felt weak"
+]
 shouts = ["harder", "go hard", "hardcore", "louder", "jump", "make some noise", "hands up"]
 
 [music.lyric_styles.rap]
-bars = ["Pulled up on a scooter with the bell going ding", "Chain made of bottle caps, I'm the neighbourhood king",
-  "Pockets full of biscuits and a mango in my hand", "Walked in like a boss with a whole brass band",
-  "Bodyguard's my cousin and he's four foot two", "Still nobody messing with the snack crew",
-  "Rolling with my squad in a shopping trolley", "Wheels all squeaking but we rolling so jolly",
-  "Mob boss of the dance floor, we run the whole block", "Business card says boss and it's written in chalk",
-  "Counting all my money and it's all in small change", "Bought a gold tooth sticker, call me rich and strange",
-  "Big boss energy in my slippers and my robe", "Most wanted on the dance floor all across the globe",
-  "Getaway ride is a bicycle with a basket", "Stole the whole show and I didn't even ask it",
-  "Crew so fresh that the lemons get jealous", "Smoother than the butter on the toast of the fellas",
-  "Tab at the corner shop longer than a list", "Moves on the floor that you just can't resist",
-  "Kingpin of the kitchen when the toast pops up", "Running this party from the bottom to the top",
-  "Sunglasses on and it's midnight in the hall", "Can't see a thing but I'm dancing through it all",
-  "Rolled in late with a cape made of curtains", "Big boss moves and I'm feeling so certain",
-  "Ice on my wrist, it's a lolly from the freezer", "Melting on the dance floor, I'm a real crowd pleaser",
-  "Hired a limo but it turned up as a tractor", "Still the main star, call me the lead actor",
-  "Bling on my teeth from a Christmas cracker", "Smoothest in the game, I'm a dance floor hacker",
-  "My crew's so big that we came in two buses", "Bouncer took one look and he joined us, no fusses",
-  "Godfather of grooves with a cheese sandwich", "Making offers on the floor that you can't resist"]
+bars = [
+  "I kept the receipts from the nights I went without",
+  "Now every quiet hour is the reason I don't doubt",
+  "They saw the numbers, never saw the shift",
+  "I put the hours in and tightened the grip",
+  "No shortcut map, just a worn-out route",
+  "I walked it till the noise all drowned out",
+  "I put my fear in a box with the plans",
+  "Then built the next step with my own two hands",
+  "Some days I broke, some days I bent",
+  "Still every minute was a brick I spent",
+  "I took the loss and I studied the cost",
+  "Turned the lesson to fuel; nothing was lost",
+  "No silver spoon, no borrowed key",
+  "Just a hard-earned right to be me",
+  "The clock kept moving, I kept my pace",
+  "No need to win every room, just hold my place",
+  "I wrote my name where the doubt used to sit",
+  "Not for the praise, just to prove I could finish it",
+  "When the lights went low, I didn't disappear",
+  "I made a small plan and I made it clear",
+  "I kept one promise when the rest fell through",
+  "I did the hard thing I said I'd do",
+  "The floor was cold and the rent was due",
+  "I found one more move when the options were few",
+  "Every closed gate gave the route a bend",
+  "I stopped calling a setback the end",
+  "I don't chase the wave, I learn the tide",
+  "I keep my own time when the charts divide",
+  "No victory speech, just a notebook page",
+  "A better first bar, then a stronger stage",
+  "I put the doubt in the backseat, mute",
+  "Kept the engine in time with the truth",
+  "I learned to lose without losing the plot",
+  "Kept my hands on the work when the room forgot",
+  "I don't call it luck when the timing is earned",
+  "I call it the craft from the lessons I learned"
+]
 
 [music.lyric_styles.hiphop]
 mix_story = true
-bars = ["Came up from the corner with a dream in my chest", "Every single day I was putting it to the test",
-  "Heavy on the bass and I'm heavy on the truth", "Every word I say is the proof of my youth",
-  "They said I couldn't, now they're saying my name", "Same kid from the block but I'm changing the game",
-  "Pen hits the paper like a hammer on stone", "Building something big that I can call my own",
-  "Every single knock only made me stand tall", "Back against the wall and I'm breaking the wall",
-  "No shortcuts, no handouts, just the grind and the sweat", "Haven't even started and you ain't seen nothing yet",
-  "Worked every shift so the dream could stay alive", "Now I'm on the stage and I'm here to thrive",
-  "Heart full of fire and my feet on the ground", "Whole city listening when I'm making this sound",
-  "Words hit heavy like the bass in a jeep", "Every line I write is a promise I keep",
-  "Real recognise real and I see it in you", "Stand up with me and we'll make it through",
-  "Started with a beat and a borrowed mic", "Now the whole crowd singing every line I write",
-  "Pressure makes diamonds and I've had a lot", "Giving this crowd every line that I got",
-  "Wrote my first rhyme on the back of a bus ticket", "Now I'm in the arena and I'm here to kick it",
-  "Ran through the rain with a dream on my back", "Never looked down, never once looked back",
-  "Ten years of no and a hundred closed doors", "Now every single room I walk in is ours",
-  "Kept my head down when they laughed at the plan", "Now they're in the front row clapping their hands",
-  "Every scar I got is a page of my book", "Read it if you want but you better take a look",
-  "Shoulders heavy but my heart stays light", "Carrying the whole crew into the night"]
+bars = [
+  "Streetlight flicker on the last train home",
+  "I mapped out a future on a cracked phone",
+  "The kettle went cold while the screen stayed blue",
+  "I kept one more promise I made to you",
+  "The rent note folded in the pocket seam",
+  "I kept a little room for the bigger dream",
+  "I counted the hours, not the applause",
+  "Found my own rhythm, rewrote the laws",
+  "A red light blinked on the dashboard glass",
+  "I held my nerve and let the moment pass",
+  "The stairwell smelled like rain and rust",
+  "I kept my word when there was no one to trust",
+  "The first draft failed, so I kept the page",
+  "A quiet line turned into a whole new stage",
+  "The city kept talking, I listened for space",
+  "Found a new pocket, a slower pace",
+  "I carried the weight, but I shared the load",
+  "Two sets of footsteps can widen a road",
+  "A borrowed room and a secondhand mic",
+  "Made a small truth sound bigger than life",
+  "The numbers went red, but the pulse stayed green",
+  "I fixed what I could, then I changed the machine",
+  "I left one light on for the ones behind",
+  "A little light can change the state of mind",
+  "No perfect ending, no movie scene",
+  "Just a better next move and a cleaner routine",
+  "The old plan cracked, but the floor held fast",
+  "I built the next one from the parts that last",
+  "I heard my own voice through the subway roar",
+  "It sounded less afraid than it did before",
+  "A small win stacked with another one",
+  "That's how the long road gets begun",
+  "I don't need the room to agree with me",
+  "I need the work to set the record free",
+  "When the day runs thin and the doubts come back",
+  "I find one clear beat and I follow that track"
+]
+
+
+[music.grooves]
+# Distinct rhythmic architectures, not merely different synth adjectives. The groove is
+# included near the start of the compact ACE-Step prompt so it survives the model's prompt cap.
+hardtech = [
+  "four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop",
+  "straight 4/4 kick, offbeat ride, syncopated mid-bass stabs, eight-bar call-and-response",
+  "broken-beat hard groove, double-kick bursts, clipped metallic percussion, half-time breakdown",
+  "industrial shuffle with triplet tom fills, distorted kick, gated noise sweeps and long tension arcs",
+  "rawstyle kick with a long reverse tail, halftime snare interlude, hard re-entry and stop-start fills",
+  "stomping kick with swung percussion, offbeat bass answers, rapid snare build and a sudden silent bar",
+]
+psy = [
+  "rolling 3-3-2 psy bass under four-on-floor kick, sixteenth-note shaker and evolving filter sequences",
+  "triplet-gallop bass, tribal toms, syncopated acid call-and-response and long risers",
+  "offbeat psytech bass, swung percussion, polyrhythmic hand drums and a phased breakdown",
+  "half-time psychedelic bridge into a full 4/4 drop, stereo arpeggio and granular sweeps",
+  "rolling bass with alternating two-bar and four-bar phrases, hand percussion and a delayed acid answer",
+]
+rap = [
+  "syncopated half-time 808 pocket, kick on one and three, snare on three and swung hats",
+  "boom-bap breakbeat, swung sixteenth hats, punch-in snare fills and deliberate space between bars",
+  "four-on-floor techno under rap with a half-time bar flip and stop-start bass",
+  "dembow syncopation, offbeat percussion, clipped 808s and a conversational rap cadence",
+  "double-time hi-hat bursts over a sparse half-time kick-snare pocket, bass drops between bars",
+]
+hiphop = [
+  "laid-back boom-bap swing, dusty rimshots, syncopated bass pickups and space between bars",
+  "West Coast bounce with clap on three, sixteenth-note triplet hats and sliding bass",
+  "half-time trap groove, rolling triplet hats, sparse kick and long 808 tails",
+  "broken-beat jazz-hop, brushed snare, syncopated bass and Rhodes stabs",
+  "two-step head-nod groove with swung percussion, bass call-and-response and a loose backbeat",
+]
 
 [music.voice]
 # Words for the whispers and chants. The chant in every drop is the song's own title, so the
@@ -352,44 +444,24 @@ singers = ["warm female vocal, breathy and close", "soulful male vocal, warm and
   "bright female vocal, joyful and clear", "smooth male vocal, relaxed and friendly",
   "powerful female vocal, big and free", "soft female vocal, intimate and sweet",
   "husky male vocal, easy and smiling", "airy female vocal, light and dreamy"]
-rappers = ["confident male rapper, playful conversational flow", "female rapper, sharp and playful flow",
-  "laid-back male rapper, warm voice, easy flow", "energetic male rapper, crisp clear words",
-  "smooth female rapper, relaxed confident flow", "upbeat male rapper, friendly storytelling flow"]
+rappers = ["gritty male rapper, controlled and articulate cadence", "confident female rapper, sharp rhythmic delivery",
+  "low male rapper, close-mic and measured flow", "female rapper, precise syncopated phrasing",
+  "raspy male rapper, intense but clearly enunciated bars", "female rapper, grounded conversational flow"]
 # Rap bars for the rap and hip hop lanes (voice = "rap"), written for ANCHOR (2026-10-24):
 # twelve are drawn for a song and rapped four to a verse, the title still chanted in the drops.
 rap = [
-  "Feet off the floor and the room is in orbit",
-  "Bass in my chest like a second heartbeat",
-  "Lights going green and the crowd asks for more",
-  "Every kick lands where the ceiling used to be",
-  "We came for the drop and we stayed for the sunrise",
-  "Hands to the strobes like we can catch the colours",
-  "Speaker stack humming like a spaceship landing",
-  "Acid line wiggling up the side of the wall",
-  "Strangers turned to crew by the second hook",
-  "Sweat on my glasses and a grin on my face",
-  "Tempo so high that the clocks give up",
-  "Got the whole floor bouncing on a rubber band",
-  "Second wind kicking in at four in the morning",
-  "Mind going paisley when the filter opens",
-  "Ride the low end like a wave on a skateboard",
-  "Count it in, eight bars, then the roof flies",
-  "Feel the floor flex every time the kick hits",
-  "Lasers drawing maps on the back of my eyelids",
-  "Never stood still since the DJ pressed play",
-  "Turn the knob right and the whole room rises",
-  "Ears ringing gold and the night still young",
-  "Jump on the one, land on the two, then again",
-  "Kaleidoscope dreams in a warehouse full of friends",
-  "Bassline elastic, we stretch it to the morning",
-  "Spinning so fast that the colours start singing",
-  "Crowd moves together like a flock of starlings",
-  "Every hi-hat flicks like a spark off a wire",
-  "Heads up high where the haze meets the lights",
-  "Hold the moment, then let the whole thing go",
-  "Nobody tired till the final record ends",
-  "Front row pressure and the subwoofer smiling",
-  "Pockets full of rhythm and a ticket to the sky",
+  "I kept the receipts from the nights I went without",
+  "Now every quiet hour is the reason I don't doubt",
+  "Some days I broke, some days I bent",
+  "Still every minute was a brick I spent",
+  "No silver spoon, no borrowed key",
+  "Just a hard-earned right to be me",
+  "I kept one promise when the rest fell through",
+  "I did the hard thing I said I'd do",
+  "Every closed gate gave the route a bend",
+  "I stopped calling a setback the end",
+  "No victory speech, just a notebook page",
+  "A better first bar, then a stronger stage"
 ]
 
 # genres: what each lane is, from artist/genres.toml; tempo_like: genres whose speed it borrows.
@@ -632,10 +704,10 @@ tags = ["acid techno", "rap techno", "hard rap", "techno rap", "techno 2026"]
 era = "Hard rap riding acid techno at mashup speed, over 180 BPM, the kick never leaves"
 groove = "very fast four-on-the-floor under verses and drops alike, the 303 bouncing between the kicks, the rap in double time"
 production = "Loud and saturated, rap vocal dry and centred, 303 squelching around it, kick dominant"
-mood_arcs = ["fast and hungry, every verse harder, ending on one shout", "grinning swagger over a screaming 303, exploding into the hook", "relentless bars, a hook the crowd screams back, then a hard stop"]
+mood_arcs = ["restless and focused, turning pressure into momentum, ending on a decisive hook", "doubt in the verse, conviction in the hook, the acid line rising into the final drop", "measured confidence at first, denser bars each section, hard stop after the final vow"]
 special_moments = ["the 303 rises under the last rap line, then everything slams back", "the rapper doubles the flow for one bar", "the crowd chant answers the rapper in the final drop"]
 voice = "rap"
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Retired lanes (2026-10-04): the sound before the move to 160-200 BPM bounce. They are
@@ -801,9 +873,9 @@ tags = ["rap techno", "techno rap", "hard techno rap", "hard techno", "industria
 era = "Mid-2020s hard techno rap: fast chopper rap riding industrial hard techno, the kick never leaves"
 groove = "relentless four-on-the-floor under verses and drops alike, a distorted rumble bass bouncing on every off-beat, the rap riding the hats"
 production = "Loud and saturated, distorted kick dominant, rap vocal dry and centred above it, metal percussion wide"
-mood_arcs = ["confident and grinning, building to a crowd-wide jump, ending triumphant", "playful bars over a rolling groove, exploding into a hands-up hook, landing on one shout", "laid-back swagger at first, getting louder every hook, ending on one big hook"]
+mood_arcs = ["grounded and defiant, building from a quiet verse to a forceful hook", "measured first verse, sharper second verse, crowd response on the final hook", "pressure and fatigue turning into earned confidence, ending on one clear line"]
 special_moments = ["the rapper doubles up the flow over the full beat for one bar", "a scratched record cut that leads straight into the last hook", "the crowd chant answers the rapper in call and response"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -846,13 +918,34 @@ tags = ["psychedelic techno", "psy techno", "rap techno", "acid techno", "hard t
 era = "Mid-2020s psychedelic hard techno with English rave rap on top, colourful and fast"
 groove = "fast four-on-the-floor, a rolling acid bassline bouncing on every off-beat, the rap riding the groove in sixteenths"
 production = "Wide and colourful, acid lines swirling around a dry centred rap vocal, kick tight and up front"
-mood_arcs = ["curious and colourful, spiralling up into a full-room jump, ending wide-eyed", "playful bars over a bubbling acid line, exploding into a psychedelic hook", "dreamy and swaying, sharpening into a hands-up rave, ending on one bright stab"]
+mood_arcs = ["curious and inward at first, finding clarity as the acid layers open", "from restless doubt to a bright, controlled release", "dreamlike verses sharpen into focused resolve, ending with space"]
 special_moments = ["a riser under the last rap line, then everything slams back", "the acid line rises a full octave under the final hook", "the rap voice is swallowed by a phaser for one bar, then snaps back dry"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Every genre Anchit asked for, every day (2026-10-24 and 2026-10-29: hard tech, psy, rap, hip hop
 # and their combinations): [schedule] slot_groups gives each of the day's songs a group.
+[[music.lanes]]
+id = "rap"
+group = "rap"
+genres = ["rap", "trap"]
+name = "Rap"
+bpm = ["90", "108"]
+weight = 2
+voice = "rap"
+caption = "modern story-led rap over a half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook; no four-on-the-floor techno"
+textures = ["deep 808 bass", "crisp swung hi-hats", "dry punchy snare", "short vocal chops", "warm keys", "subtle record scratches"]
+genre_line = "Rap, Trap, Alternative Hip-Hop"
+style_line = "Modern Rap, Half-Time 808, Boom-Bap Breaks, Melodic Hook"
+tags = ["rap", "trap", "alternative rap", "storytelling rap", "hip hop"]
+era = "Modern rap with a strong half-time pocket, clear narrative verses and a hook that earns its repeat"
+groove = "half-time kick and snare pocket with rolling 808 bass, swung hats, syncopated stop-start fills and a double-time final verse"
+production = "controlled 808 bass, punchy kick and snare, crisp hats, dry vocal centred, subtle keys and scratches; leave air around the bars"
+mood_arcs = ["pressure and uncertainty turn into earned confidence, ending with a restrained hook", "a close-mic reflective verse grows into a forceful second verse and a clear refrain", "from a setback to a practical next move, with the final hook opening into resolve"]
+special_moments = ["strip to bass and voice for two bars before the drums return", "a short scratched phrase answers the last line of the verse", "the beat switches from half-time to double-time for the final four bars"]
+vocals = "Vocals: {rapper}, clear rhythmic delivery, natural English, conversational story verses with internal rhymes and controlled breath; concise memorable hook, no generic crowd chants"
+negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
+
 [[music.lanes]]
 id = "hardtechrap"
 tempo_like = ["hardtek", "gabber"]
@@ -870,9 +963,9 @@ tags = ["hard tech rap", "hard tech", "rap techno", "industrial hard techno", "h
 era = "Mid-2020s hard tech rap: chopper rap fused with raw industrial hard tech"
 groove = "relentless fast four-on-the-floor under verses and drops alike, distorted rumble bass bouncing on every off-beat, the rap riding the hats"
 production = "Loud and saturated, distorted kick up front, mono sub, rap dry and centred"
-mood_arcs = ["cheeky swagger, building to a crowd-wide jump, ending on a grin", "laid-back bars over a swinging groove, exploding into a hands-up hook", "confident from bar one, louder at every hook, landing on one shout"]
+mood_arcs = ["from pressure to control, building to a decisive crowd hook", "quiet determination under the verse, full force on the final drop", "a hard-won win, not swagger: clipped bars and a clear finish"]
 special_moments = ["the groove drops to just kick and rap for two bars before the hook slams back", "a chopped vocal stab answers every line of the last verse", "the bassline climbs an octave under the final hook"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -915,6 +1008,27 @@ mood_arcs = ["defiant and hungry, every verse harder, ending on one shouted hook
 special_moments = ["the beat drops to just kick and rap for two bars before the hook slams back", "the 303 answers every line of the last verse", "the rapper's last line lands alone on the downbeat, then everything slams back"]
 vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, a lead line over the rap, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky swing, trap beat, boom bap, soft kick, thin weak bass, boomy muddy low end, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out"
+
+[[music.lanes]]
+id = "hiphop"
+group = "hiphop"
+genres = ["hip_hop", "boom_bap", "soul"]
+name = "Hip-Hop"
+bpm = ["86", "100"]
+weight = 3
+voice = "rap"
+caption = "story-led hip hop with a swung boom-bap pocket, warm Rhodes chords, deep rounded bass, punchy kick and snare, sampled vocal textures and a memorable melodic hook"
+textures = ["warm Rhodes keys", "dusty sampled texture", "swung drum break", "deep rounded bass", "subtle vinyl crackle", "short scratch fills", "tape echo ad-libs"]
+genre_line = "Hip-Hop, Boom Bap, Soulful Rap"
+style_line = "Modern Hip-Hop, Boom Bap, Soulful Rap, Warm Sample-Based Production"
+tags = ["hip hop", "boom bap", "soulful hip hop", "storytelling rap", "modern rap"]
+era = "Modern hip-hop grounded in a swung boom-bap pocket, warm keys and clear story verses"
+groove = "laid-back boom-bap swing, punchy kick and snare pocket, syncopated bass pickups, swung hats, a half-time bridge and a double-time final verse"
+production = "warm Rhodes and sampled texture, punchy kick and snare, deep controlled bass, vocal front and centre, subtle scratches and tape delay"
+mood_arcs = ["reflective at first, tension building into a confident hook, ending quietly resolved", "from doubt and fatigue to earned conviction, with space between the bars", "story-led verses grow denser, the last hook opens into a hopeful release"]
+special_moments = ["strip to Rhodes and voice for two bars before the full drum break returns", "a scratched vocal phrase answers the last line", "the bass drops out under the final bar, then the hook returns with full drums"]
+vocals = "Vocals: {rapper}, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; avoid generic hype and jokes; title belongs in the hook"
+negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
 [[music.lanes]]
 id = "psyhiphop"
@@ -1059,8 +1173,26 @@ instagram_hashtags = ['#hardtechno', '#acidtechno', '#technomusic', '#psytechno'
   '#hardbounce', '#peaktimetechno', '#rawtechno', '#undergroundtechno', '#technoreel',
   '#electronicmusic', '#aimusic', '#newmusic', '#technolovers', '#rave', '#clubmusic',
   '#technodaily', '#psychedelictechno', '#anchortechno']
-hashtags = ["#hardtechno", "#acidtechno", "#techno"]
-base_tags = ["techno", "hard techno", "techno visualizer", "anchor techno", "techno official visualizer"]
+hashtags = ["#aimusic", "#newmusic", "#originalmusic"]
+base_tags = ["ANCHOR", "AI music", "original music", "music video", "independent music"]
+
+[youtube.hashtags_by_group]
+hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno"]
+rap = ["#rap", "#rapmusic", "#hiphop"]
+hiphop = ["#hiphop", "#rap", "#trap"]
+
+[youtube.tags_by_group]
+hardtech = ["hard techno", "industrial techno", "acid techno", "hardgroove", "rave music"]
+psy = ["psychedelic techno", "psy techno", "acid techno", "hypnotic techno", "psychedelic electronic"]
+rap = ["rap", "hip hop", "trap", "alternative rap", "storytelling rap"]
+hiphop = ["hip hop", "hip-hop", "rap", "trap", "boom bap"]
+
+[youtube.instagram_hashtags_by_group]
+hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#aimusic", "#newmusic", "#rave", "#clubmusic"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#hypnotictechno", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
+rap = ["#rap", "#rapmusic", "#hiphop", "#trap", "#storytellingrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
+hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 
 [visual]
 # One family per drop, rotated so no family repeats within 3 days.

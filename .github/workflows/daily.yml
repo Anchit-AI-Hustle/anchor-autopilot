@@ -185,13 +185,13 @@ jobs:
           case "$SEEN" in ''|*[!0-9]*) SEEN=0 ;; esac
           AGE=$(( $(date +%s) - SEEN ))
           HOUR=$((10#$(date -u +%H)))
-          # Mac first, but a sleeping Mac never costs a song (Anchit, 2026-11-21: "ensure Mac being
-          # asleep is not a problem"): a Mac that dozed off in the last hour may be back for the
-          # next run, so that run waits; one asleep for longer hands the song to GitHub's CPU now
+          # Mac-only policy (2026-12-17): automatic CPU fallback is disabled so scheduled runs wait
+          # when the Mac is offline instead of publishing lower-quality CPU renders. Explicit
+          # workflow_dispatch runs with renderer=cpu still run on GitHub's CPU when requested.
           if [ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ]; then
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::notice::The Mac dozed off (heartbeat ${AGE}s ago): the next run renders on its GPU if it is back, on GitHub's CPU if not"
+            echo "::notice::The Mac is offline (heartbeat ${AGE}s ago): waiting for the Mac GPU (automatic CPU fallback is disabled)"
           elif [ "$WANT" = "mac" ] || { [ "$WANT" = "auto" ] && [ "$AGE" -le 1200 ]; }; then
             echo "renderer=mac" >> "$GITHUB_OUTPUT"
             echo 'runs_on=["self-hosted","macOS","ARM64","anchor-mac"]' >> "$GITHUB_OUTPUT"
@@ -204,11 +204,9 @@ jobs:
           echo "mac_age=$AGE" >> "$GITHUB_OUTPUT"
           echo "mac_seen=$SEEN" >> "$GITHUB_OUTPUT"
 
-      # 2026-11-28 audit: the Mac was away for 4.5 days (heartbeat 394,232 s old) and nobody knew;
-      # every song of those days rendered on GitHub's CPU with the small model, where 13 of 81
-      # takes passed the song gate against 14 of 57 on the Mac. One open issue says so (GitHub
-      # emails the owner once), it gets a comment at most once a day, and it closes itself when
-      # the Mac is back. It never stops the drop.
+      # 2026-11-28 audit: the Mac was away for 4.5 days (heartbeat 394,232 s old) and nobody knew.
+      # One open issue says so (GitHub emails the owner once), gets a comment at most once a day,
+      # and closes itself when the Mac is back. It never stops the drop.
       - name: Tell Anchit when the Mac has been away for more than 6 hours
         if: always()
         continue-on-error: true
@@ -218,8 +216,9 @@ jobs:
           AGE: ${{ steps.where.outputs.mac_age }}
           SEEN: ${{ steps.where.outputs.mac_seen }}
         run: |
-          TITLE="Mac renderer offline: songs are rendering on GitHub's CPU"
-          OPEN="$(gh issue list --state open --limit 100 --json number,title,updatedAt --jq "[.[] | select(.title == \"$TITLE\")][0] // empty | \"\\(.number) \\(.updatedAt)\"" 2>/dev/null || true)"
+          TITLE="Mac renderer offline: scheduled drops are waiting for the Mac"
+          LEGACY_TITLE="Mac renderer offline: songs are rendering on GitHub's CPU"
+          OPEN="$(gh issue list --state open --limit 100 --json number,title,updatedAt --jq "[.[] | select(.title == \"$TITLE\" or .title == \"$LEGACY_TITLE\")][0] // empty | \"\\(.number) \\(.updatedAt)\"" 2>/dev/null || true)"
           NUM="${OPEN%% *}"
           if [ "${SEEN:-0}" != 0 ] && [ "${AGE:-0}" -le 1200 ]; then
             [ -n "$NUM" ] && gh issue close "$NUM" --comment "The Mac is back (heartbeat ${AGE}s ago): songs render on its GPU again." || true
@@ -228,7 +227,7 @@ jobs:
           [ "${AGE:-0}" -gt 21600 ] || exit 0
           HOURS=$(( ${AGE:-0} / 3600 ))
           [ "${SEEN:-0}" = 0 ] && HOURS=unknown
-          BODY="The Mac's heartbeat is ${HOURS} h old, so today's songs render on GitHub's CPU (slower takes, fewer of them, a lower pass rate). To fix: wake the Mac, keep it on the charger with the lid open, and check that the runner in ~/actions-runner-anchor is running (bash scripts/mac-runner-setup.sh starts it again). This issue closes by itself when the Mac is back."
+          BODY="The Mac's heartbeat is ${HOURS} h old, so scheduled drops are waiting for the Mac GPU (automatic CPU fallback is disabled). To fix: wake the Mac, keep it on the charger with the lid open, and check that the runner in ~/actions-runner-anchor is running (bash scripts/mac-runner-setup.sh starts it again). This issue closes by itself when the Mac is back."
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
           else

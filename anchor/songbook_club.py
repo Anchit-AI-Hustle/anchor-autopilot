@@ -132,23 +132,17 @@ def _bars(lines: list[str]) -> list[str]:
     return [bar for ln in lines for bar in short_lines(ln)]
 
 
-def club_cut(song: Song, group: str = "") -> str:
-    """The song's story in a few whole lines (Anchit, 2026-11-30: "no logic in the song themes and
-    song lyrics"). The chants-only cut of 11-29 sang the title five times and one loose phrase
-    ("Saddle the beast", "Don't cage it") under a description that promised a story. Now every line
-    is one the writer wrote, in the order the story runs: the intro is music, one line sets the
-    scene, the build-up is the hook, each drop is the song's own shout, the breakdown is the turn
-    (the bridge, or the last verse's closing line), the last build-up is the final hook, where the
-    words have changed, and the outro is its last word. About 40 to 70 words: Anchit's favourites
-    carry 27 and 57."""
+def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
+    """A concise, story-led club edit with a shape-specific hook/drop sequence."""
     secs = sections(song.lyrics)
     verses = [lines for tag, lines in secs if _kind(tag).startswith("verse") and lines]
     hooks = [lines for tag, lines in secs if _kind(tag).startswith(("chorus", "hook", "final")) and lines]
     scene = (_first(secs, "intro") or (verses[0] if verses else []))[:1]
     hook = _hook_of(song, hooks[0] if hooks else [])
     last_hook = _hook_of(song, hooks[-1] if hooks else [])
-    drop = next((ln for tag, lines in secs if _kind(tag).startswith("drop") for ln in lines), "")
-    shout = chant(drop, 6) or f"{song.title}!"
+    drops = [lines for tag, lines in secs if _kind(tag).startswith("drop") and lines]
+    drop1 = chant(next((ln for lines in drops for ln in lines), ""), 6) or f"{song.title}!"
+    drop2 = chant(next((ln for lines in reversed(drops) for ln in reversed(lines)), ""), 6) or drop1
     bridge = _first(secs, "bridge")
     turn = _budget(bridge, 24) if bridge else (verses[-1][-1:] if verses else [])
     outro_lines = _first(secs, "outro")
@@ -156,10 +150,27 @@ def club_cut(song: Song, group: str = "") -> str:
     if not outro and outro_lines:
         closing = chant(outro_lines[-1], 6)
         outro = [closing or song.title]
+
     def _render(h1: list[str], t_lines: list[str], h2: list[str]) -> str:
-        parts = [("Intro", []), ("Verse", _bars(scene)), ("Build-Up", h1), ("Drop", [shout]),
-                 ("Breakdown", _bars(t_lines)), ("Build-Up", h2), ("Drop", [shout]), ("Outro", outro)]
-        return bare_tags("\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]" for tag, lines in parts))
+        blocks = {
+            "intro": ("Intro", []),
+            "verse": ("Verse", _bars(scene)),
+            "build1": ("Build-Up", h1),
+            "drop1": ("Drop", [drop1]),
+            "breakdown": ("Breakdown", _bars(t_lines)),
+            "build2": ("Build-Up", h2),
+            "drop2": ("Drop", [drop2]),
+            "outro": ("Outro", outro),
+        }
+        orders = {
+            "classic": ("intro", "verse", "build1", "drop1", "breakdown", "build2", "drop2", "outro"),
+            "early": ("intro", "verse", "drop1", "breakdown", "build2", "drop2", "outro"),
+            "peak": ("intro", "verse", "build1", "drop1", "drop2", "breakdown", "build2", "drop2", "outro"),
+            "twice": ("intro", "verse", "build1", "drop1", "breakdown", "drop2", "build2", "drop2", "outro"),
+        }
+        parts = [blocks[k] for k in orders.get(shape, orders["classic"])]
+        return bare_tags("\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]"
+                                     for tag, lines in parts))
 
     text = _render(hook, turn, last_hook)
     if sung_words(text) > CLUB_MAX_WORDS and len(last_hook) > 1:
@@ -172,6 +183,7 @@ def club_cut(song: Song, group: str = "") -> str:
         turn = _budget(bridge, 14)
         text = _render(hook, turn, last_hook)
     return text
+
 
 
 def club_vocals_line(song: Song, room: int = 44) -> str:
@@ -252,11 +264,9 @@ def short_lines(line: str, most: int = RAP_LINE_SYLLABLES) -> list[str]:
     return [x.rstrip(",;:") for x in out]
 
 
-def rap_cut(song: Song) -> str:
-    """A rap song as short bars (Anchit, 2026-11-29: yes to "short lines of 6 to 8 syllables per
-    bar"): every verse is its first eight short lines (an 8-bar verse), the hook four, and two drops
-    that are music with one chant of at most six words, the second right before the outro (Anchit,
-    2026-11-20: "songs like outrun your shadow with better drops")."""
+
+def rap_cut(song: Song, shape: str = "classic") -> str:
+    """Short, story-preserving rap edit; the hook and drops move with the chosen arrangement."""
     secs = sections(song.lyrics)
     drops = [lines for tag, lines in secs if _kind(tag).startswith("drop")]
     line = next((ln for d in drops for ln in d), "") or f"{song.title}!"
@@ -264,7 +274,7 @@ def rap_cut(song: Song) -> str:
 
     last_verse = next((tag for tag, lines in reversed(secs) if _kind(tag).startswith("verse") and lines), "")
     if sum(1 for tag, _ in secs if _kind(tag).startswith("verse")) < 2:
-        last_verse = ""                        # a one-verse song opens, it does not close
+        last_verse = ""
 
     def cut(tag: str, lines: list[str]) -> list[str]:
         k = _kind(tag)
@@ -272,13 +282,11 @@ def rap_cut(song: Song) -> str:
             return [shout]
         most = 4 if k.startswith(("hook", "chorus", "final")) else 2 if k.startswith(("intro", "outro")) else RAP_VERSE_LINES
         if k.startswith("verse"):
-            # two whole lines a verse, chosen for sense: both voices of an argument, the last verse's ending
             return _bars(story_lines(lines, 2, closing=tag == last_verse))
         if k.startswith(("hook", "chorus", "final")):
-            # keep the lines that actually carry the song's title/hook (Model B choruses put the title late)
             lines = _hook_of(song, lines, 2)
         short: list[str] = []
-        for ln in lines:                       # whole lines of the song only: a sentence is never cut off
+        for ln in lines:
             nxt = short_lines(ln)
             if short and len(short) + len(nxt) > most:
                 break
@@ -287,17 +295,35 @@ def rap_cut(song: Song) -> str:
 
     out = [(tag.split(":")[0].strip().title(), cut(tag, lines)) for tag, lines in secs]
     kinds = [_kind(t) for t, _ in out]
-    if kinds.count("drop") < 2:
+    if sum(1 for k in kinds if k.startswith("drop")) < 2:
         outro = next((i for i, k in enumerate(kinds) if k.startswith("outro")), len(out))
-        if outro and kinds[outro - 1] != "drop":
+        if outro and not kinds[outro - 1].startswith("drop"):
             out.insert(outro, ("Drop", [shout]))
         else:
-            # the one drop already closes the song: the first hook gets its drop too
             hook = next((i for i, k in enumerate(kinds) if k.startswith(("hook", "chorus"))), None)
-            if hook is not None and (hook + 1 >= len(kinds) or kinds[hook + 1] != "drop"):
+            if hook is not None and (hook + 1 >= len(kinds) or not kinds[hook + 1].startswith("drop")):
                 out.insert(hook + 1, ("Drop", [shout]))
+
+    if shape != "classic":
+        def group(prefixes):
+            return [item for item in out if _kind(item[0]).startswith(prefixes)]
+        intro = group(("intro",))
+        verses = group(("verse",))
+        hooks = group(("hook", "chorus", "final"))
+        drops = group(("drop",))
+        bridges = group(("bridge", "breakdown", "pre", "build"))
+        outro = group(("outro",))
+        known = {id(x) for x in intro + verses + hooks + drops + bridges + outro}
+        other = [x for x in out if id(x) not in known]
+        if shape == "early":
+            out = intro + verses[:1] + drops[:1] + bridges + verses[1:] + hooks + drops[1:] + other + outro
+        elif shape == "peak":
+            out = intro + verses[:1] + hooks[:1] + drops[:1] + drops[1:2] + bridges + hooks[1:] + drops[-1:] + other + outro
+        elif shape == "twice":
+            out = intro + verses[:1] + hooks[:1] + drops[:1] + verses[1:] + bridges + drops[1:2] + hooks[1:] + drops[-1:] + other + outro
     text = "\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]" for tag, lines in out)
     return bare_tags(text)
+
 
 
 def rap_vocals_line(vocals_line: str) -> str:
