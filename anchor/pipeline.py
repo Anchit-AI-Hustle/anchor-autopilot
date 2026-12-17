@@ -1479,6 +1479,10 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         og_card(drop_dir / "cover.jpg", brief["title"], f"{brief['lane_name']}",
                 profile.family(brief["family"]).accent, site_dir / "og.jpg", profile.artist["name"])
     next_day = (Date.fromisoformat(brief["date"]) + timedelta(days=1)).isoformat()
+    from .util import split_drop_id
+    _, slot = split_drop_id(brief["id"])
+    slot_times = [profile.schedule["post_time_utc"], *profile.schedule.get("extra_post_times_utc", [])]
+    next_slot_at = post_time(profile, f"{brief['date']}-{slot + 1}", slot + 1) if slot < len(slot_times) else post_time(profile, next_day)
     delivery_failed = pub.get("require_youtube") and not quota.drop_complete(drop)
     catalog.update_status(
         status_path,
@@ -1486,11 +1490,12 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
                   "stage": "publish" if delivery_failed else "done", "drop_id": brief["id"],
                   "title": brief["title"], "finished_at": iso(utcnow()), "run_url": run_url,
                   "error": pub.get("error") if delivery_failed else None},
-        next_post_at=iso(post_time(profile, next_day)),
+        next_post_at=iso(next_slot_at),
         streak=catalog.streak(cat),
         totals={"drops": len(cat["drops"])},
         engine=meta.get("engine"),
-        schedule={"post_time_utc": profile.schedule["post_time_utc"]},
+        schedule={"post_time_utc": profile.schedule["post_time_utc"],
+                  "extra_post_times_utc": list(profile.schedule.get("extra_post_times_utc", []))},
     )
     log(f"record: catalog now has {len(cat['drops'])} drop(s)")
     return drop
