@@ -195,7 +195,7 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")
         links = [f"Full track: {full}", *links]
-        tags = " ".join(dict.fromkeys([*yt["hashtags"][:2], "#shorts"]))
+        tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#shorts"]))
         return "\n".join([line, "", preview_copy(body), "", *links, cadence, rights, "", tags])
     tags = copy.get("hashtags") or " ".join(group_hashtags)
     return "\n".join([line, "", body, "", *links, cadence, rights, "", tags])
