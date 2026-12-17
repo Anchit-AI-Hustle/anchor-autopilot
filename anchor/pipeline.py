@@ -407,8 +407,15 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     # the Music Studio (anchor/studio.py) brings its own brief and never takes a queued song
     use_queue = use_queue and brief_fn is None
     queued = next_track(queue_dir) if use_queue and engine_name not in ("fixture",) else None
-    if queued:
-        return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist, catalog_path=catalog_path)
+    while queued:
+        try:
+            return make_from_queue(profile, day, out_dir, queued, art_mode=art_mode, hist=hist,
+                                   catalog_path=catalog_path)
+        except SongGateHeld as exc:
+            from . import queue as queue_mod
+            queue_mod.mark_held(queued["file"], str(exc))
+            log(f"queue: rejected {queued.get('title')!r}; continuing with the next queued track or a fresh generation")
+            queued = next_track(queue_dir)
     engine = get_engine(profile.music, engine_name)
     takes, best_of = take_plan(profile, retries)
     # a slot held by an earlier run gets new seeds in the next one, never the same takes again
