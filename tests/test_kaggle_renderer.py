@@ -1,0 +1,174 @@
+"""Kaggle as the third rendering path (Anchit, 2026-12-18: "Do it then"): an explicit opt-in
+beside the Mac and the CPU that renders on Kaggle's free T4 GPU, and that fails loudly instead
+of quietly producing nothing or dropping to the CPU."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+import pytest
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+WF = ROOT / ".github" / "workflows" / "daily.yml"
+TOOL = ROOT / "tools" / "kaggle-render.py"
+KERNEL = ROOT / "tools" / "kaggle" / "kernel.py"
+
+
+def load_tool():
+    spec = importlib.util.spec_from_file_location("kaggle_render", TOOL)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def workflow() -> dict:
+    return yaml.safe_load(WF.read_text())
+
+
+def make_step() -> str:
+    text = WF.read_text()
+    return text.split("      - name: Make the drop", 1)[1].split("\n      - name: Keep song gate", 1)[0]
+
+
+# ------------------------------------------------------------------ the workflow's shape
+
+def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
+    inputs = workflow()[True]["workflow_dispatch"]["inputs"]["renderer"]
+    assert "kaggle" in inputs["options"] and inputs["default"] == "auto"
+    plan = WF.read_text().split("      - name: Pick where the songs render", 1)[1].split("      # 2026-11-28 audit", 1)[0]
+    kaggle = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("fi\n", 1)[0]
+    assert 'echo "renderer=kaggle"' in kaggle and 'runs_on="ubuntu-24.04"' in kaggle
+    # auto is untouched: online Mac renders, offline Mac waits
+    assert '[ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ]' in plan
+    auto = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("          fi\n", 1)[1]
+    assert 'renderer=wait' in auto and "kaggle" not in auto.split("elif")[0]
+
+
+def test_a_kaggle_run_never_builds_the_cpu_engine_or_its_models():
+    text = WF.read_text()
+    assert "env.ANCHOR_RENDERER != 'mac'" not in text, "a kaggle run would build the CPU engine and fetch its models"
+    assert text.count("env.ANCHOR_RENDERER == 'cpu'") == 8
+    step = make_step()
+    assert 'if [ "$ANCHOR_RENDERER" = "cpu" ]; then' in step, "ACESTEP_* point at the CPU build only there"
+
+
+def test_the_make_job_renders_on_kaggle_and_fails_the_step_when_it_breaks():
+    step = make_step()
+    kaggle = step.split('if [ "$ANCHOR_RENDERER" = "kaggle" ]; then', 1)[1].split('elif [ "$ANCHOR_RENDERER" = "mac" ]', 1)[0]
+    assert "tools/kaggle-render.py --mode render" in kaggle and "|| RC=$?" in kaggle
+    assert "--date \"$DATE\"" in kaggle and "build/$DATE" in kaggle
+    # the exit code goes on to the existing held/skip handling, so a broken kernel is not a held song
+    assert '[ "$RC" = 3 ]' in step and '[ "$RC" = 0 ] || exit "$RC"' in step
+    env = step.split("        env:\n", 1)[1].split("        run:", 1)[0]
+    for name in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_DATASET", "NOQ"):
+        assert name in env, name
+
+
+def test_the_mac_alert_stays_out_of_a_kaggle_run_and_fires_as_soon_as_a_drop_waits():
+    text = WF.read_text()
+    step = text.split("      - name: Tell Anchit when the Mac is away", 1)[1].split("  # A Mac run whose Mac never picks up", 1)[0]
+    assert "steps.where.outputs.renderer != 'kaggle'" in step
+    assert '[ "${WAITING:-no}" = yes ]' in step and "steps.where.outputs.renderer == 'wait'" in step
+
+
+def test_the_profile_has_a_kaggle_renderer_with_the_macs_model_family():
+    profile = load_tool()  # noqa: F841 - the module path is the repo's own
+    import tomllib
+
+    music = tomllib.loads((ROOT / "artist" / "anchor.toml").read_text())["music"]
+    kaggle, mac = music["renderers"]["kaggle"], music["renderers"]["mac"]
+    assert kaggle["dit_model"] == mac["dit_model"] and kaggle["lm_model"] == mac["lm_model"]
+    assert 32 <= kaggle["steps"] <= 64 and kaggle["takes"] >= kaggle["best_of"] >= 1
+    assert kaggle["takes"] <= mac["takes"], "a kaggle render stays inside the weekly GPU budget"
+
+
+# ------------------------------------------------------------------ the tool itself
+
+@pytest.fixture
+def no_kaggle_env(monkeypatch):
+    for name in ("KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_DATASET", "KAGGLE_MODELS_DATASET"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def test_without_credentials_it_stops_and_says_what_is_missing(no_kaggle_env, capsys):
+    tool = load_tool()
+    with pytest.raises(SystemExit) as stop:
+        tool.main(["--mode", "render", "--date", "2026-12-18"])
+    assert stop.value.code == 1
+    err = capsys.readouterr()
+    assert "KAGGLE_USERNAME" in (err.err + err.out) and "KAGGLE_KEY" in (err.err + err.out)
+
+
+def test_without_the_models_dataset_it_stops_before_pushing(no_kaggle_env, monkeypatch, capsys):
+    monkeypatch.setenv("KAGGLE_USERNAME", "anchit")
+    monkeypatch.setenv("KAGGLE_KEY", "x")
+    tool = load_tool()
+    called = []
+    monkeypatch.setattr(tool, "kaggle", lambda *a, **k: called.append(a))
+    with pytest.raises(SystemExit) as stop:
+        tool.main(["--mode", "render", "--date", "2026-12-18"])
+    assert stop.value.code == 1
+    assert "KAGGLE_DATASET" in capsys.readouterr().out + capsys.readouterr().err
+    assert not called, "nothing may be pushed without the models dataset"
+
+
+def test_the_kernel_asks_for_one_t4_and_the_private_models_dataset(no_kaggle_env, monkeypatch):
+    monkeypatch.setenv("KAGGLE_USERNAME", "anchit")
+    monkeypatch.setenv("KAGGLE_KEY", "x")
+    monkeypatch.setenv("KAGGLE_DATASET", "anchit/anchor-models")
+    meta = load_tool().metadata("anchit", "2026-12-18")
+    assert meta["enable_gpu"] is True and meta["machine_shape"] == "NvidiaTeslaT4"
+    assert meta["dataset_sources"] == ["anchit/anchor-models"] and meta["enable_internet"] is True
+    assert meta["is_private"] is True and meta["id"] == "anchit/anchor-render-2026-12-18"
+    assert meta["code_file"] == "kernel.py"
+
+
+def test_the_pushed_kernel_has_no_placeholder_left(no_kaggle_env, monkeypatch):
+    monkeypatch.setenv("KAGGLE_USERNAME", "anchit")
+    monkeypatch.setenv("KAGGLE_KEY", "x")
+    monkeypatch.setenv("KAGGLE_DATASET", "anchit/anchor-models")
+    text = load_tool().kernel_text("2026-12-18", "a" * 40, "Anchit-AI-Hustle/anchor-autopilot", "--no-queue")
+    assert "@@" not in text
+    assert '"2026-12-18"' in text and "a" * 40 in text and "/kaggle/input/anchor-models" in text
+    assert '"--no-queue"' in text
+    assert "acestep-v15-xl-sft-Q8_0.gguf:5305828704" in text
+
+
+def test_two_renders_a_day_and_ten_a_week_keep_the_gpu_budget():
+    tool = load_tool()
+    today = "2026-12-18"
+    assert tool.budget_refusal([], today) == ""
+    assert tool.budget_refusal([today], today) == ""
+    assert "2 renders already today" in tool.budget_refusal([today, today], today)
+    week = ["2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",
+            "2026-12-17", "2026-12-16", "2026-12-15", "2026-12-14"]
+    assert "10 renders in the last 7 days" in tool.budget_refusal(week, today)
+    assert tool.budget_refusal(["2026-12-01"] * 12, today) == "", "old renders fall out of the week"
+
+
+def test_a_half_pulled_drop_is_never_reported_as_rendered(tmp_path):
+    tool = load_tool()
+    out = tmp_path / "build" / "2026-12-18"
+    out.mkdir(parents=True)
+    # "base" is the drop's file stem, not a file: a drop that has it and its real files is whole
+    (out / "meta.json").write_text(json.dumps({"files": {"base": "ANCHOR-2026-12-18-x",
+                                                         "mp3": "a.mp3", "flac": "a.flac"}}))
+    (out / "a.mp3").write_text("x")
+    with pytest.raises(SystemExit) as stop:
+        tool.verify_drop(out)
+    assert stop.value.code == 1
+    (out / "a.flac").write_text("x")
+    tool.verify_drop(out)
+
+
+def test_the_kernel_tells_the_make_job_what_happened():
+    text = KERNEL.read_text()
+    assert "kernel-result.json" in text and '"rc": rc' in text
+    # a held song (3) ends the kernel cleanly; a broken render does not
+    assert "if rc in (0, 3):" in text
+    assert "result(1," in text, "an exception must leave a result the make job can read"
+    assert "ANCHOR_MAKE_DEADLINE" in text and "GGML_CUDA=ON" in text
+    assert "/kaggle/input" in text or "DATASET" in text

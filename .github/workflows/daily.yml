@@ -28,9 +28,9 @@ on:
         type: boolean
         default: false
       renderer:
-        description: "Where songs render: auto uses free cloud GPU only (never requires Mac or silently downgrades quality); mac/cpu are manual overrides"
+        description: "Where songs render: auto uses free cloud GPU only (never requires Mac or silently downgrades quality); mac/cpu are manual overrides; kaggle renders on Kaggle's free T4 GPU (opt-in, needs the KAGGLE_* secrets, docs/KAGGLE-RENDERER.md)"
         type: choice
-        options: [auto, cloud_gpu, mac, cpu]
+        options: [auto, cloud_gpu, mac, cpu, kaggle]
         default: auto
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
@@ -187,6 +187,17 @@ jobs:
           case "$SEEN" in ''|*[!0-9]*) SEEN=0 ;; esac
           AGE=$(( $(date +%s) - SEEN ))
           HOUR=$((10#$(date -u +%H)))
+          # Kaggle is an explicit opt-in and auto never picks it (Anchit, 2026-12-18): it spends
+          # his free weekly GPU hours, so a run has to ask for it. The render happens inside the
+          # make job (tools/kaggle-render.py), so the job itself runs on GitHub's runner.
+          if [ "$WANT" = "kaggle" ]; then
+            echo "renderer=kaggle" >> "$GITHUB_OUTPUT"
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+            echo "mac_age=$AGE" >> "$GITHUB_OUTPUT"
+            echo "mac_seen=$SEEN" >> "$GITHUB_OUTPUT"
+            echo "::notice::Rendering on Kaggle's free T4 GPU (opt-in); the make job pushes the kernel and pulls the song back"
+            exit 0
+          fi
           CLOUD_OK=0
           if [ -n "${CLOUD_URL:-}" ]; then
             AUTH_HDR=()
@@ -226,14 +237,18 @@ jobs:
       # 2026-11-28 audit: the Mac was away for 4.5 days (heartbeat 394,232 s old) and nobody knew.
       # One open issue says so (GitHub emails the owner once), gets a comment at most once a day,
       # and closes itself when the Mac is back. It never stops the drop.
-      - name: Tell Anchit when the Mac has been away for more than 6 hours
-        if: always()
+      - name: Tell Anchit when the Mac is away and songs are waiting
+        if: always() && steps.where.outputs.renderer != 'kaggle'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           AGE: ${{ steps.where.outputs.mac_age }}
           SEEN: ${{ steps.where.outputs.mac_seen }}
+          # 2026-12-18: a scheduled run that had songs to make and had to wait says so at once,
+          # instead of after six hours of silence (ten such days since 2026-11-30)
+          WAITING: ${{ steps.plan.outputs.count != '0' && steps.where.outputs.renderer == 'wait' && 'yes' || 'no' }}
+          STATE: ${{ vars.ANCHOR_MAC_STATE }}
         run: |
           TITLE="Mac renderer offline: scheduled drops are waiting for the Mac"
           LEGACY_TITLE="Mac renderer offline: songs are rendering on GitHub's CPU"
@@ -243,10 +258,13 @@ jobs:
             [ -n "$NUM" ] && gh issue close "$NUM" --comment "The Mac is back (heartbeat ${AGE}s ago): songs render on its GPU again." || true
             exit 0
           fi
-          [ "${AGE:-0}" -gt 21600 ] || exit 0
+          # songs are waiting right now, or the Mac has been away for six hours
+          [ "${AGE:-0}" -gt 21600 ] || [ "${WAITING:-no}" = yes ] || exit 0
           HOURS=$(( ${AGE:-0} / 3600 ))
           [ "${SEEN:-0}" = 0 ] && HOURS=unknown
           BODY="The Mac's heartbeat is ${HOURS} h old, so scheduled drops are waiting for the Mac GPU (automatic CPU fallback is disabled). To fix: wake the Mac, keep it on the charger with the lid open, and check that the runner in ~/actions-runner-anchor is running (bash scripts/mac-runner-setup.sh starts it again). This issue closes by itself when the Mac is back."
+          [ "${WAITING:-no}" = yes ] && BODY="A scheduled drop had songs to make and is waiting for the Mac, whose heartbeat is ${HOURS} h old (automatic CPU fallback is disabled). The songs stay queued: the Mac's own heartbeat starts a run for them as soon as the Mac is back. To fix now: wake the Mac, keep it on the charger with the lid open, and check the runner in ~/actions-runner-anchor. $([ -n "${STATE:-}" ] && echo "Last state the Mac reported: ${STATE}.") This issue closes by itself when the Mac is back."
+          [ -n "${STATE:-}" ] && BODY="$BODY Last state the Mac reported: ${STATE}."
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
           else
@@ -360,7 +378,7 @@ jobs:
           ref: ${{ github.ref }}
 
       - uses: actions/setup-python@v5
-        if: env.ANCHOR_RENDERER != 'mac'
+        if: env.ANCHOR_RENDERER == 'cpu'
         with:
           python-version: "3.12"
           cache: pip
@@ -549,6 +567,11 @@ jobs:
         id: make
         env:
           DATE: ${{ steps.day.outputs.date }}
+          NOQ: ${{ steps.day.outputs.noq }}
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_DATASET: ${{ vars.KAGGLE_DATASET }}
+          GITHUB_SHA: ${{ github.sha }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANCHOR_VAE_CHUNK: "1024"
           # a slot the song gate held in an earlier run gets new seeds in this one
@@ -558,7 +581,7 @@ jobs:
           # story videos from stills when no filmed shots exist (anchor/storystills.py); optional
           POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
         run: |
-          if [ "$ANCHOR_RENDERER" != "mac" ]; then
+          if [ "$ANCHOR_RENDERER" = "cpu" ]; then
             export ACESTEP_BIN="$GITHUB_WORKSPACE/vendor/acestep.cpp/build" ACESTEP_MODELS="$GITHUB_WORKSPACE/vendor/models"
             export ACE_THREADS="$(nproc)"
           fi
@@ -567,7 +590,14 @@ jobs:
           LIMIT_MIN=$([ "$ANCHOR_RENDERER" = "mac" ] && echo 420 || echo 340)
           export ANCHOR_MAKE_DEADLINE=$(( $(date +%s) + LIMIT_MIN * 60 ))
           RC=0
-          if [ "$ANCHOR_RENDERER" = "mac" ]; then
+          if [ "$ANCHOR_RENDERER" = "kaggle" ]; then
+            # the render runs on Kaggle's free GPU: this job pushes the kernel, waits, and pulls
+            # the song back. A kernel that errors, times out or comes back without a song fails
+            # this step (and the run), so nothing is ever silently skipped and nothing falls back
+            # to the CPU (tools/kaggle-render.py, docs/KAGGLE-RENDERER.md)
+            pip install -q kaggle
+            python tools/kaggle-render.py --mode render --date "$DATE" --out "build/$DATE" ${NOQ:+--no-queue} || RC=$?
+          elif [ "$ANCHOR_RENDERER" = "mac" ]; then
             # the Mac stays awake while it renders (a closed lid still sleeps it)
             # background priority, never paused (tools/mac-yield.sh):
             # a song keeps rendering and never slows the laptop (2026-11-21)
