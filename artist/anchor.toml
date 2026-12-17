@@ -143,7 +143,7 @@ dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
 # ACE-Step 1.5 inference docs, non-turbo models: 32 to 64 steps, guidance 7 to 9 for best quality, shift 3
 steps = 50
-guidance = 5.0
+guidance = 7.0
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
 best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
@@ -336,6 +336,40 @@ bars = ["Came up from the corner with a dream in my chest", "Every single day I 
   "Kept my head down when they laughed at the plan", "Now they're in the front row clapping their hands",
   "Every scar I got is a page of my book", "Read it if you want but you better take a look",
   "Shoulders heavy but my heart stays light", "Carrying the whole crew into the night"]
+
+
+[music.grooves]
+# Distinct rhythmic architectures, not merely different synth adjectives. The groove is
+# included near the start of the compact ACE-Step prompt so it survives the model's prompt cap.
+hardtech = [
+  "four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop",
+  "straight 4/4 kick, offbeat ride, syncopated mid-bass stabs, eight-bar call-and-response",
+  "broken-beat hard groove, double-kick bursts, clipped metallic percussion, half-time breakdown",
+  "industrial shuffle with triplet tom fills, distorted kick, gated noise sweeps and long tension arcs",
+  "rawstyle kick with a long reverse tail, halftime snare interlude, hard re-entry and stop-start fills",
+  "stomping kick with swung percussion, offbeat bass answers, rapid snare build and a sudden silent bar",
+]
+psy = [
+  "rolling 3-3-2 psy bass under four-on-floor kick, sixteenth-note shaker and evolving filter sequences",
+  "triplet-gallop bass, tribal toms, syncopated acid call-and-response and long risers",
+  "offbeat psytech bass, swung percussion, polyrhythmic hand drums and a phased breakdown",
+  "half-time psychedelic bridge into a full 4/4 drop, stereo arpeggio and granular sweeps",
+  "rolling bass with alternating two-bar and four-bar phrases, hand percussion and a delayed acid answer",
+]
+rap = [
+  "syncopated half-time 808 pocket, kick on one and three, snare on three and swung hats",
+  "boom-bap breakbeat, swung sixteenth hats, punch-in snare fills and deliberate space between bars",
+  "four-on-floor techno under rap with a half-time bar flip and stop-start bass",
+  "dembow syncopation, offbeat percussion, clipped 808s and a conversational rap cadence",
+  "double-time hi-hat bursts over a sparse half-time kick-snare pocket, bass drops between bars",
+]
+hiphop = [
+  "laid-back boom-bap swing, dusty rimshots, syncopated bass pickups and space between bars",
+  "West Coast bounce with clap on three, sixteenth-note triplet hats and sliding bass",
+  "half-time trap groove, rolling triplet hats, sparse kick and long 808 tails",
+  "broken-beat jazz-hop, brushed snare, syncopated bass and Rhodes stabs",
+  "two-step head-nod groove with swung percussion, bass call-and-response and a loose backbeat",
+]
 
 [music.voice]
 # Words for the whispers and chants. The chant in every drop is the song's own title, so the
