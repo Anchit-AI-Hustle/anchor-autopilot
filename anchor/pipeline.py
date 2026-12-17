@@ -501,36 +501,34 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             warns = [*warns, *(f"shipped anyway on the last take: {f}" for f in shape_fails)]
         # the song may sing only its written words, never its production notes (Anchit, 2026-10-26):
         # every take is listened to, and one that sings a direction is made again, never shipped
-        heard = {"checked": False, "notes": []}
-        if stats.get("engine") != "fixture" and lyriccheck.enabled():
-            heard = lyriccheck.check(raw, brief.get("lyrics"), brief.get("title"))
-            if heard["notes"]:
+        heard = {"checked": False, "notes": [], "misheard": [], "variant": [], "coverage": None, "heard": None}
+        if stats.get("engine") != "fixture" and brief.get("arrangement") != "instrumental":
+            if not lyriccheck.enabled():
                 ok = False
-                fails = [*fails, f"sings its production notes: {'; '.join(heard['notes'][:4])}"]
-            if heard.get("misheard"):
-                # standard English pronunciation, always (Anchit, 2026-10-30): a title word the
-                # recogniser never hears as itself was sung wrong, so the take is made again, and
-                # under another of the theme's names: "Bolts And Boogie" came out "boats", "balls",
-                # "bold" on all four takes of 2026-10-31 while every other word was clear
-                ok = False
-                fails = [*fails, f"title sung wrong, not standard English: {', '.join(heard['misheard'])}"]
-                misheard_titles.append(brief["title"])
-            cover = heard.get("coverage")
-            if cover is not None and cover < lyriccheck.COVERAGE_MIN:
-                # the words must be heard (Anchit, 2026-11-30: "ensure each output is listened to and
-                # tested itself"): a take that mumbles its story is made again; the last take ships
-                # with the note, since a day is never left without a song
-                why = f"the words cannot be made out: {round(cover * 100)} percent of the written words are heard"
-                if attempt < takes - 1:
-                    ok, fails = False, [*fails, why]
-                else:
-                    warns = [*warns, f"shipped anyway on the last take: {why}"]
-            if heard.get("variant"):
-                warns = [*warns, f"title word also heard as a variant: {', '.join(heard['variant'])}"]
-            if not heard["checked"]:
-                warns = [*warns, "lyrics not checked: the recogniser was unavailable"]
+                fails = [*fails, "lyric recogniser disabled; vocal take cannot be verified"]
+            else:
+                heard = lyriccheck.check(raw, brief.get("lyrics"), brief.get("title"))
+                if not heard.get("checked"):
+                    ok = False
+                    fails = [*fails, "lyric recogniser unavailable; vocal take cannot be verified"]
+                if heard.get("notes"):
+                    ok = False
+                    fails = [*fails, f"sings production notes: {'; '.join(heard['notes'][:4])}"]
+                if heard.get("misheard"):
+                    ok = False
+                    fails = [*fails, f"title sung wrong, not standard English: {', '.join(heard['misheard'])}"]
+                    misheard_titles.append(brief["title"])
+                cover = heard.get("coverage")
+                if cover is None or cover < lyriccheck.COVERAGE_MIN:
+                    ok = False
+                    fails = [*fails, f"the words cannot be made out: {round((cover or 0) * 100)} percent "
+                                     f"of the written words are heard; {round(lyriccheck.COVERAGE_MIN * 100)} percent required"]
+                if heard.get("variant"):
+                    warns = [*warns, f"title word also heard as a variant: {', '.join(heard['variant'])}"]
         entry = {"attempt": attempt, "seed": brief["seed"], "ok": ok, "fail": fails, "warn": warns,
                  "heard": (heard.get("heard") or "")[:600] or None, "words_heard": heard.get("coverage"),
+                 "lyric_check": {"checked": bool(heard.get("checked")), "coverage": heard.get("coverage"),
+                                 "notes": heard.get("notes") or [], "misheard": heard.get("misheard") or []},
                  "craft": {k: v for k, v in shape.items() if k != "breakdowns"} | {"breakdowns": len(shape["breakdowns"])},
                  "nearest_audio": {"id": twin, "similarity": round(sim, 3),
                                    "envelope": round(score["envelope"], 3), "sequence": round(score["sequence"], 3)},
