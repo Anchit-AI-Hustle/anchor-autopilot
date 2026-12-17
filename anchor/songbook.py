@@ -112,8 +112,11 @@ def title_problems(s: "Song") -> list[str]:
         if tag.startswith(("chorus", "hook", "final", "drop"))
         for line in lines
     )
-    if hook_text.lower().count(t.lower().rstrip("!")) < 2:
-        out.append("the title is not repeated in a hook or drop (at least twice)")
+    exact_title = t.lower().rstrip("!")
+    if s.lyrics.lower().count(exact_title) < 2:
+        out.append("the title is not sung at least twice")
+    if exact_title not in hook_text.lower():
+        out.append("the title is not sung in a hook, chorus or drop")
     if s.family not in FAMILIES:
         out.append(f"family must be one of {FAMILIES}")
     return out
