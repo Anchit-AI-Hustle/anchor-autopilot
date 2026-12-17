@@ -50,7 +50,7 @@ anchor_date = "2026-09-20"
 # draws from every active lane, the combinations included.
 # 2026-11-10 (Anchit: "if you are making hard tech, ensure hard tech songs are made"): the
 # first slot of every day is always a raw hard tech song; the others turn one step a day.
-slot_groups = ["hardtech", "rap", "psy", "any"]
+slot_groups = ["hardtech", "rap", "psy", "hiphop", "any"]
 first_slot_group = "hardtech"
 
 [music]
@@ -256,10 +256,8 @@ melodies = ["a laid-back looping riff", "a two-note call and response hook", "a 
 chords = ["warm soulful seventh chords", "sunny soul chords", "dreamy suspended chords", "playful major chords with a twist"]
 
 
-# Each genre's own voice (Anchit, 2026-11-02: "proper emotion generating or wacky gangster verses
-# or hardcore heavy bars or chats and whispers of shlokas etc - based on genre"). The theme's
-# rhymed couplets carry the emotion in every genre; these add the genre's character
-# (anchor.brief.vocal_sheet). Lines are couplets: 0-1, 2-3 and so on rhyme or belong together.
+# Each genre's own voice: theme-led writing, distinct delivery, and section-specific vocal roles.
+# The theme's rhymed couplets carry the emotion; the genre adds cadence and performance.
 [music.lyric_styles.psy]
 vocals = "Vocals: {singer}, warm emotional theme-led lines, intimate breathy whispers and restrained chant textures; use a Sanskrit mantra only when it is explicitly present in the written lyrics; no generic repeated mantras"
 mantras = ["om namah shivaya", "om namah shivaya, shivaya",
@@ -702,10 +700,10 @@ tags = ["acid techno", "rap techno", "hard rap", "techno rap", "techno 2026"]
 era = "Hard rap riding acid techno at mashup speed, over 180 BPM, the kick never leaves"
 groove = "very fast four-on-the-floor under verses and drops alike, the 303 bouncing between the kicks, the rap in double time"
 production = "Loud and saturated, rap vocal dry and centred, 303 squelching around it, kick dominant"
-mood_arcs = ["fast and hungry, every verse harder, ending on one shout", "grinning swagger over a screaming 303, exploding into the hook", "relentless bars, a hook the crowd screams back, then a hard stop"]
+mood_arcs = ["restless and focused, turning pressure into momentum, ending on a decisive hook", "doubt in the verse, conviction in the hook, the acid line rising into the final drop", "measured confidence at first, denser bars each section, hard stop after the final vow"]
 special_moments = ["the 303 rises under the last rap line, then everything slams back", "the rapper doubles the flow for one bar", "the crowd chant answers the rapper in the final drop"]
 voice = "rap"
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Retired lanes (2026-10-04): the sound before the move to 160-200 BPM bounce. They are
@@ -871,9 +869,9 @@ tags = ["rap techno", "techno rap", "hard techno rap", "hard techno", "industria
 era = "Mid-2020s hard techno rap: fast chopper rap riding industrial hard techno, the kick never leaves"
 groove = "relentless four-on-the-floor under verses and drops alike, a distorted rumble bass bouncing on every off-beat, the rap riding the hats"
 production = "Loud and saturated, distorted kick dominant, rap vocal dry and centred above it, metal percussion wide"
-mood_arcs = ["confident and grinning, building to a crowd-wide jump, ending triumphant", "playful bars over a rolling groove, exploding into a hands-up hook, landing on one shout", "laid-back swagger at first, getting louder every hook, ending on one big hook"]
+mood_arcs = ["grounded and defiant, building from a quiet verse to a forceful hook", "measured first verse, sharper second verse, crowd response on the final hook", "pressure and fatigue turning into earned confidence, ending on one clear line"]
 special_moments = ["the rapper doubles up the flow over the full beat for one bar", "a scratched record cut that leads straight into the last hook", "the crowd chant answers the rapper in call and response"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -916,9 +914,9 @@ tags = ["psychedelic techno", "psy techno", "rap techno", "acid techno", "hard t
 era = "Mid-2020s psychedelic hard techno with English rave rap on top, colourful and fast"
 groove = "fast four-on-the-floor, a rolling acid bassline bouncing on every off-beat, the rap riding the groove in sixteenths"
 production = "Wide and colourful, acid lines swirling around a dry centred rap vocal, kick tight and up front"
-mood_arcs = ["curious and colourful, spiralling up into a full-room jump, ending wide-eyed", "playful bars over a bubbling acid line, exploding into a psychedelic hook", "dreamy and swaying, sharpening into a hands-up rave, ending on one bright stab"]
+mood_arcs = ["curious and inward at first, finding clarity as the acid layers open", "from restless doubt to a bright, controlled release", "dreamlike verses sharpen into focused resolve, ending with space"]
 special_moments = ["a riser under the last rap line, then everything slams back", "the acid line rises a full octave under the final hook", "the rap voice is swallowed by a phaser for one bar, then snaps back dry"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 # Every genre Anchit asked for, every day (2026-10-24 and 2026-10-29: hard tech, psy, rap, hip hop
@@ -940,9 +938,9 @@ tags = ["hard tech rap", "hard tech", "rap techno", "industrial hard techno", "h
 era = "Mid-2020s hard tech rap: chopper rap fused with raw industrial hard tech"
 groove = "relentless fast four-on-the-floor under verses and drops alike, distorted rumble bass bouncing on every off-beat, the rap riding the hats"
 production = "Loud and saturated, distorted kick up front, mono sub, rap dry and centred"
-mood_arcs = ["cheeky swagger, building to a crowd-wide jump, ending on a grin", "laid-back bars over a swinging groove, exploding into a hands-up hook", "confident from bar one, louder at every hook, landing on one shout"]
+mood_arcs = ["from pressure to control, building to a decisive crowd hook", "quiet determination under the verse, full force on the final drop", "a hard-won win, not swagger: clipped bars and a clear finish"]
 special_moments = ["the groove drops to just kick and rap for two bars before the hook slams back", "a chopped vocal stab answers every line of the last verse", "the bassline climbs an octave under the final hook"]
-vocals = "Vocals: {rapper}, wacky playful gangster verses full of jokes and swagger, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+vocals = "Vocals: {rapper}, grounded confident English rap with vivid detail, internal rhyme, clear consonants and breath-aware phrasing; theme-led verses, no joke bars or generic title repetition, crowd response only in the hook"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, clean pop drums, thin weak bass, plucky house bass, tropical, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, trailer-music cliches, constant full-volume loop, silent gaps, sudden stops, tape stops, stutter edits, dropouts, beat cutting out"
 
 [[music.lanes]]
@@ -985,6 +983,27 @@ mood_arcs = ["defiant and hungry, every verse harder, ending on one shouted hook
 special_moments = ["the beat drops to just kick and rap for two bars before the hook slams back", "the 303 answers every line of the last verse", "the rapper's last line lands alone on the downbeat, then everything slams back"]
 vocals = "Vocals: {rapper}, barked choppy staccato bars, clipped confident delivery, every word clear and on the beat, natural English, the title chanted as the hook"
 negative = "rap over an empty beat, kick dropping out under the verses, mumbled vocals, slurred or accented words, rushed rap, rap off the beat, a lead line over the rap, autotune crooning, ballad singing, robotic vocals, vocoder voice, monotone text-to-speech voice, brass, power chords, bright pop chords, funky swing, trap beat, boom bap, soft kick, thin weak bass, boomy muddy low end, lo-fi, jazz, silent gaps, tape stops, dropouts, beat cutting out"
+
+[[music.lanes]]
+id = "hiphop"
+group = "hiphop"
+genres = ["hip_hop", "boom_bap", "soul"]
+name = "Hip-Hop"
+bpm = ["86", "100"]
+weight = 3
+voice = "rap"
+caption = "story-led hip hop with a swung boom-bap pocket, warm Rhodes chords, deep rounded bass, punchy kick and snare, sampled vocal textures and a memorable melodic hook"
+textures = ["warm Rhodes keys", "dusty sampled texture", "swung drum break", "deep rounded bass", "subtle vinyl crackle", "short scratch fills", "tape echo ad-libs"]
+genre_line = "Hip-Hop, Boom Bap, Soulful Rap"
+style_line = "Modern Hip-Hop, Boom Bap, Soulful Rap, Warm Sample-Based Production"
+tags = ["hip hop", "boom bap", "soulful hip hop", "storytelling rap", "modern rap"]
+era = "Modern hip-hop grounded in a swung boom-bap pocket, warm keys and clear story verses"
+groove = "laid-back boom-bap swing, punchy kick and snare pocket, syncopated bass pickups, swung hats, a half-time bridge and a double-time final verse"
+production = "warm Rhodes and sampled texture, punchy kick and snare, deep controlled bass, vocal front and centre, subtle scratches and tape delay"
+mood_arcs = ["reflective at first, tension building into a confident hook, ending quietly resolved", "from doubt and fatigue to earned conviction, with space between the bars", "story-led verses grow denser, the last hook opens into a hopeful release"]
+special_moments = ["strip to Rhodes and voice for two bars before the full drum break returns", "a scratched vocal phrase answers the last line", "the bass drops out under the final bar, then the hook returns with full drums"]
+vocals = "Vocals: {rapper}, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; avoid generic hype and jokes; title belongs in the hook"
+negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
 [[music.lanes]]
 id = "psyhiphop"
@@ -1093,19 +1112,19 @@ base_tags = ["ANCHOR", "AI music", "original music", "music video", "independent
 
 [youtube.hashtags_by_group]
 hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno"]
-psy = ["#psytrance", "#psychedelictrance", "#psytech"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno"]
 rap = ["#rap", "#technorap", "#hiphop"]
 hiphop = ["#hiphop", "#rap", "#trap"]
 
 [youtube.tags_by_group]
 hardtech = ["hard techno", "industrial techno", "acid techno", "hardgroove", "rave music"]
-psy = ["psytrance", "psychedelic trance", "psytech", "acid trance", "goa trance"]
+psy = ["psychedelic techno", "psy techno", "acid techno", "hypnotic techno", "psychedelic electronic"]
 rap = ["rap", "hip hop", "techno rap", "electronic rap", "hardcore rap"]
 hiphop = ["hip hop", "hip-hop", "rap", "trap", "boom bap"]
 
 [youtube.instagram_hashtags_by_group]
 hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#aimusic", "#newmusic", "#rave", "#clubmusic"]
-psy = ["#psytrance", "#psychedelictrance", "#psytech", "#goatrance", "#acidtrance", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#hypnotictechno", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
 rap = ["#rap", "#hiphop", "#technorap", "#trap", "#rapmusic", "#electronicrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 
