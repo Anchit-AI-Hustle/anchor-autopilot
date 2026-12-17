@@ -456,7 +456,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "has-drop":
         day = args.date or pipeline.today_utc()
         drops = catalog.load(CATALOG_PATH).get("drops", [])
-        done = any(d.get("id") == day and quota.drop_complete(d) for d in drops)
+        done = any(d.get("id") == day and (quota.drop_complete(d) or (d.get("audio_url") and d.get("video_url")))
+                     for d in drops)
         if not done and lyriccheck.unchecked(Path("build") / day):
             # a take rendered before every take was listened to (Anchit, 2026-10-26): it is not
             # posted unless it was heard by hand and listed in site/data/lyrics_verified.json
