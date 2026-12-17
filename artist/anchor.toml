@@ -1134,19 +1134,19 @@ base_tags = ["ANCHOR", "AI music", "original music", "music video", "independent
 [youtube.hashtags_by_group]
 hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno"]
 psy = ["#psychedelictechno", "#psytechno", "#acidtechno"]
-rap = ["#rap", "#technorap", "#hiphop"]
+rap = ["#rap", "#rapmusic", "#hiphop"]
 hiphop = ["#hiphop", "#rap", "#trap"]
 
 [youtube.tags_by_group]
 hardtech = ["hard techno", "industrial techno", "acid techno", "hardgroove", "rave music"]
 psy = ["psychedelic techno", "psy techno", "acid techno", "hypnotic techno", "psychedelic electronic"]
-rap = ["rap", "hip hop", "techno rap", "electronic rap", "hardcore rap"]
+rap = ["rap", "hip hop", "trap", "alternative rap", "storytelling rap"]
 hiphop = ["hip hop", "hip-hop", "rap", "trap", "boom bap"]
 
 [youtube.instagram_hashtags_by_group]
 hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#aimusic", "#newmusic", "#rave", "#clubmusic"]
 psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#hypnotictechno", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
-rap = ["#rap", "#hiphop", "#technorap", "#trap", "#rapmusic", "#electronicrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
+rap = ["#rap", "#rapmusic", "#hiphop", "#trap", "#storytellingrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 
 [visual]
