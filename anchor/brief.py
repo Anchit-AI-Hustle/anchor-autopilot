@@ -600,7 +600,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     else:
         genre = songbook.short(lane.caption, 144)
         timbre = [songbook.short(f"{t0}, {t1}", 72)]
-    groove_short = songbook.short(groove, 88)
+    groove_short = songbook.short(groove_variant or groove, 88)
     parts = [songbook.short(genre, 80), f"{bpm} BPM", groove_short, timing,
              songbook.short(voice_short, 78), *timbre, shape_short]
     engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
