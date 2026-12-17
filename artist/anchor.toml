@@ -1048,8 +1048,26 @@ instagram_hashtags = ['#hardtechno', '#acidtechno', '#technomusic', '#psytechno'
   '#hardbounce', '#peaktimetechno', '#rawtechno', '#undergroundtechno', '#technoreel',
   '#electronicmusic', '#aimusic', '#newmusic', '#technolovers', '#rave', '#clubmusic',
   '#technodaily', '#psychedelictechno', '#anchortechno']
-hashtags = ["#hardtechno", "#acidtechno", "#techno"]
-base_tags = ["techno", "hard techno", "techno visualizer", "anchor techno", "techno official visualizer"]
+hashtags = ["#aimusic", "#newmusic", "#originalmusic"]
+base_tags = ["ANCHOR", "AI music", "original music", "music video", "independent music"]
+
+[youtube.hashtags_by_group]
+hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno"]
+psy = ["#psytrance", "#psychedelictrance", "#psytech"]
+rap = ["#rap", "#technorap", "#hiphop"]
+hiphop = ["#hiphop", "#rap", "#trap"]
+
+[youtube.tags_by_group]
+hardtech = ["hard techno", "industrial techno", "acid techno", "hardgroove", "rave music"]
+psy = ["psytrance", "psychedelic trance", "psytech", "acid trance", "goa trance"]
+rap = ["rap", "hip hop", "techno rap", "electronic rap", "hardcore rap"]
+hiphop = ["hip hop", "hip-hop", "rap", "trap", "boom bap"]
+
+[youtube.instagram_hashtags_by_group]
+hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#aimusic", "#newmusic", "#rave", "#clubmusic"]
+psy = ["#psytrance", "#psychedelictrance", "#psytech", "#goatrance", "#acidtrance", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
+rap = ["#rap", "#hiphop", "#technorap", "#trap", "#rapmusic", "#electronicrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
+hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
 
 [visual]
 # One family per drop, rotated so no family repeats within 3 days.
