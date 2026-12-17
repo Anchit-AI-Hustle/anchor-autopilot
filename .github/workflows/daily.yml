@@ -80,11 +80,10 @@ env:
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
   MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-v1
-  # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL DiT (sftturbo50) and the 4B
+  # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-
     acestep-v15-xl-sft-Q8_0.gguf:5305828704
-    acestep-v15-xl-sftturbo50-Q8_0.gguf:5305828768
     acestep-5Hz-lm-4B-Q8_0.gguf:4457323648
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
@@ -320,7 +319,6 @@ jobs:
                 echo "::error::The Mac fell asleep mid-song (heartbeat ${AGE}s ago). CPU fallback is disabled; rerun when the Mac is online."
                 gh run cancel "$RUN_ID"
                 exit 1
-                exit 0
               fi
             fi
             sleep 120
@@ -952,4 +950,5 @@ jobs:
           git config user.email "$ROBOT_EMAIL"
           git add site/data/status.json
           git commit -m "status: record an interrupted run" || exit 0
-          for i in 1 2 3; do git pull --rebase -q origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3; do git pull --rebase -q origin "$BRANCH" && git push origin "HEAD:$BRANCH" && exit 0; sleep 5; done

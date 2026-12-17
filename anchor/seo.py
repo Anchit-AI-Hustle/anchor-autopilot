@@ -99,9 +99,9 @@ def genre_free_title(title: str) -> str:
     if not parts:
         return ""
     head = parts[0]
-    # Older search titles used a spaced dash before the genre.
+    # Older search titles used a spaced dash before the genre or tempo.
     dash = re.split(r"\s+[-–—]\s+", head)
-    if len(dash) > 1 and _GENRE_SUFFIX.search(dash[-1]):
+    if len(dash) > 1 and (_GENRE_SUFFIX.search(dash[-1]) or _TEMPO_SUFFIX.search(dash[-1])):
         head = " - ".join(dash[:-1])
     # Preserve a leading artist credit, stripping only explicitly separated metadata.
     rest = []
@@ -123,8 +123,9 @@ def youtube_title(title: str, lane: Lane | None = None, bpm: int | None = None, 
 
 def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
     yt = profile.youtube
+    year = datetime.now(timezone.utc).year
     return list(dict.fromkeys([*lane.tags, *yt["base_tags"], genre_phrase(lane).lower(),
-                               f"{int(bpm)} bpm techno", "techno 2026", "ai techno", "techno full track"]))
+                               f"{int(bpm)} bpm techno", f"techno {year}", "ai techno", "techno full track"]))
 
 
 def vibe_copy(brief: dict) -> str:

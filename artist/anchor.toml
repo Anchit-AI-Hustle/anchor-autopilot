@@ -122,26 +122,19 @@ true_peak_db = -1.5
 # leans on one of them for its tone only; melody, words and arrangement stay its own, and the
 # audio check still sends back anything that sounds like a released record.
 reference_songs = [
-  # Anchit's major references from his own uploads (2026-11-20): Outrun Your Shadow, Kindness
-  # Needs Truth, Red Dust Warning, Project Mayhem (Pull Under has no full audio on record)
+  # Anchit's major references matching active ref_groups (kindness-needs-truth removed: 90 BPM ballad,
+  # excluded from ref_groups on 2026-12-02; Pull Under has no full audio on record)
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-07/ANCHOR-2026-11-07-outrun-your-shadow.mp3",
-  "https://raw.githubusercontent.com/Anchit-AI-Hustle/anchor-autopilot/main/site/legacy/ANCHOR-legacy-kindness-needs-truth.mp3",
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-10-4/ANCHOR-2026-11-10-move-before-thunder.mp3",
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-09-13/ANCHOR-2026-09-13-project-mayhem.mp3",
 ]
 
 [music.renderers.mac]
-# the 4B XL DiT with SFT weights merged into turbo (8 steps), and the 4B planner, the strongest at
-# composition and melody. Measured on the M5, 2026-10-30: about 6 min a take where the XL SFT at
-# 50 steps took 22 min for a take that measured no better, so four takes fit where one did.
-# 2026-11-29: the turbo model ignores guidance (it clamps it to 1.0), so the genre words and the
-# "never" list barely steered the sound: acid, warehouse and industrial came out as one generic
-# techno. Same song, seed and prompt both ways on the M5: the full XL SFT at 40 steps with guidance 6
-# came out 0.62 low end (turbo 0.72; Anchit's favourites 0.59) and 0.46 percussion in the highs
-# (turbo 0.61; favourites 0.35 to 0.41). About 12 min a take against 3.
+# 4B XL SFT DiT with real CFG + 4B planner (switched off turbo on 2026-11-29 because turbo clamped
+# guidance to 1.0 and blurred acid/warehouse/industrial into generic techno).
 dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
-# ACE-Step 1.5 inference docs, non-turbo models: 32 to 64 steps, guidance 7 to 9 for best quality, shift 3
+# ACE-Step 1.5 non-turbo inference: 32-64 steps, shift 3; best_of=3 compares passing takes.
 steps = 50
 guidance = 5.0
 shift = 3.0

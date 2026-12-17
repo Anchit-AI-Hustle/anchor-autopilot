@@ -1143,9 +1143,14 @@ def publish_youtube_api(profile: Profile, drop_dir: Path, meta: dict, brief: dic
         catalog = read_json(dupes.CATALOG_PATH, {}) or {}
         known_dupes = dupes.load()
         titles = [brief["youtube_title"]]
+        for alt in (brief.get("title"), brief.get("suno_title"), brief.get("title_generated")):
+            if alt and alt not in titles:
+                titles.append(alt)
         if brief.get("source_file"):
             from .queue import _title_from
-            titles.append(_title_from(brief["source_file"]))
+            src_title = _title_from(brief["source_file"])
+            if src_title and src_title not in titles:
+                titles.append(src_title)
         for role, existing, short in (("youtube", saved_full, False), ("youtube_short", saved_short, True)):
             if existing:
                 continue

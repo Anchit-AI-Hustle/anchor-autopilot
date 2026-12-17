@@ -97,11 +97,16 @@ def merges(channel: dict, dupes: dict, catalog: dict | None = None) -> dict[str,
     # only unique songs on the channel (Anchit, 2026-11-11: "ensure all correct unique songs only
     # exist - remove all duplicates"): the same record AND songs that sound alike are one song
     for p in dupes.get("audio_pairs", []):
-        m.setdefault(song_key(p["duplicate_title"]), song_key(p["of_title"]))
-    for a, b in ((channel or {}).get("sound_alikes") or {}).items():
-        m.setdefault(song_key(a), song_key(b))
+        a, b = song_key(p["duplicate_title"]), song_key(p["of_title"])
+        if a and b and a != b:
+            m.setdefault(a, b)
+    for k, v in ((channel or {}).get("sound_alikes") or {}).items():
+        a, b = song_key(k), song_key(v)
+        if a and b and a != b:
+            m.setdefault(a, b)
     for a, b in renamed(catalog or {}).items():
-        m.setdefault(a, b)
+        if a and b and a != b:
+            m.setdefault(a, b)
     return m
 
 
@@ -175,11 +180,13 @@ def audit(videos: list[dict], catalog: dict, uploads: dict, channel: dict, dupes
 
 def is_reupload(title: str, videos: list[dict], channel: dict | None = None, dupes: dict | None = None,
                 replaces: list[str] | tuple[str, ...] = (), catalog: dict | None = None, *, short: bool = False) -> str | None:
-    """Find a public upload of the requested format for the same song, excluding replacements."""
+    """Find a public or unlisted upload of the requested format for the same song, excluding replacements."""
     merge = merges(channel or {}, dupes or {}, catalog)
     song = song_of(title, merge)
+    if not song:
+        return None
     for v in videos:
-        if (v.get("privacy") == "public" and is_short(v) == short and v["id"] not in set(replaces)
+        if (v.get("privacy") in ("public", "unlisted") and is_short(v) == short and v["id"] not in set(replaces)
                 and song_of(v["title"], merge) == song):
             return v["id"]
     return None
