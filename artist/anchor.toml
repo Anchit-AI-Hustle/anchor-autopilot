@@ -146,7 +146,7 @@ steps = 50
 guidance = 5.0
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
-best_of = 1         # Stop at the first fully passing take; reserve the remaining job time for video and delivery.
+best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
 
 [music.renderers.cpu]
 # 2026-12-01: switched back off turbo (guidance 1.0 produced generic/glitchy audio); 2B SFT at 32 steps
