@@ -62,7 +62,7 @@ def _when(drop: dict) -> datetime | None:
     """When the drop spent quota: when it went up (post_at), not when it was rendered. 2026-11-10:
     three songs rendered before the Pacific midnight and uploaded after it counted on the day
     before, the check said 0 units used and the playlist sync then hit quotaExceeded."""
-    return _parse(drop.get("post_at")) or _parse(drop.get("created_at"))
+    return _parse(drop.get("delivery_backfill_at")) or _parse(drop.get("post_at")) or _parse(drop.get("created_at"))
 
 
 def from_uploads(uploads: dict | None) -> list[dict]:
@@ -96,21 +96,31 @@ def next_cost(drops: list[dict], shorts_via_buffer: bool = True) -> int:
 
 
 def drop_complete(drop: dict) -> bool:
-    """For daily releases, both YouTube formats must have a successful post."""
-    delivery = drop.get("youtube_delivery")
-    if delivery is None:
+    """A new-format release is complete only when both full video and Short are delivered or queued."""
+    # Older catalogue entries predate separate full/Short fields; retain their historical state.
+    if not drop.get("video_url") and not drop.get("youtube_delivery"):
         return drop.get("status") not in ("dry-run", "error", "planned")
-    for role, status_field in (("youtube", "status"), ("youtube_short", "short_status")):
-        post = delivery.get(role) or {}
-        if not post.get("post_id") or post.get("error") or (drop.get(status_field) or post.get("status")) in ("error", "failed", "removed"):
-            return False
-    return True
+    delivery = drop.get("youtube_delivery") or {}
+    full = delivery.get("youtube") or {}
+    short = delivery.get("youtube_short") or {}
+    full_status = str(drop.get("status") or full.get("status") or "").lower()
+    short_status = str(drop.get("short_status") or short.get("status") or "").lower()
+    full_ok = bool(drop.get("youtube_full_url") or drop.get("youtube_url") or full.get("external_link") or
+                   (full.get("post_id") and full_status in ("scheduled", "pending", "processing", "sent", "public")))
+    short_ok = bool(drop.get("youtube_short_url") or short.get("external_link") or
+                    ((drop.get("buffer_short_post_id") or short.get("post_id")) and
+                     short_status in ("scheduled", "pending", "processing", "sent", "public")))
+    failed = any(str(drop.get(k) or "").lower() in ("error", "failed", "removed")
+                 for k in ("status", "short_status"))
+    failed = failed or bool(full.get("error")) or bool(short.get("error"))
+    return full_ok and short_ok and not failed
 
 
 def next_drop(drops: list[dict], day: str, slots: int, budget: int, now: datetime,
               shorts_via_buffer: bool = True) -> tuple[str | None, str]:
     """The drop id the next run should make for ``day``, or None and why not."""
-    done = {d.get("id") for d in drops if drop_complete(d)}
+    # Existing rendered artifacts are repaired in place; never regenerate a second song for the slot.
+    done = {d.get("id") for d in drops if drop_complete(d) or (d.get("audio_url") and d.get("video_url"))}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = next((i for i in ids if i not in done), None)
     if todo is None:
@@ -127,7 +137,8 @@ def plan(drops: list[dict], day: str, slots: int, budget: int, now: datetime,
     """Every drop id one run should make for ``day`` at once, in order: the day's missing
     slots, as many as the quota budget still has room for (renders run side by side, so a
     late start never costs the day its songs)."""
-    done = {d.get("id") for d in drops if drop_complete(d)}
+    # Existing rendered artifacts are repaired in place; never regenerate a second song for the slot.
+    done = {d.get("id") for d in drops if drop_complete(d) or (d.get("audio_url") and d.get("video_url"))}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = [i for i in ids if i not in done]
     if not todo:
