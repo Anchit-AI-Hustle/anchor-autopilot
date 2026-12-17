@@ -104,6 +104,13 @@ jobs:
           done
           exit 1
 
+      - name: Start the daily Mac release run now when requested
+        if: github.event_name == 'issues' && steps.q.outputs.now == 'true' && steps.q.outputs.file != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run daily.yml --ref main -f renderer=auto -f publish_now=true
+
       - name: Say so on the issue
         if: github.event_name == 'issues'
         env:
@@ -115,8 +122,8 @@ jobs:
           SKIPPED: ${{ steps.q.outputs.skipped }}
           NOW: ${{ steps.q.outputs.now }}
         run: |
-          WHEN="The next daily run releases it"
-          [ "$NOW" = "true" ] && WHEN="The next scheduled run (08:37, 10:37, 13:37, 16:37 or 19:37 UTC) releases it"
+          WHEN="The next scheduled Mac run releases it"
+          [ "$NOW" = "true" ] && WHEN="An immediate Mac release run has been requested; if the Mac is offline it will wait for the next available run"
           NOTE=""
           [ -n "$SKIPPED" ] && NOTE=" Skipped: $SKIPPED."
           gh issue comment "${{ github.event.issue.number }}" --body \
