@@ -97,6 +97,11 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     fam_pool = [f for f in profile.families if f.id not in recent_fams] or list(profile.families)
     family = r.choice(fam_pool)
 
+    groove_bank = (profile.music.get("grooves") or {}).get(lane.group or "", [])
+    recent_grooves = {d.get("groove_variant") for d in past[:8] if d.get("groove_variant")}
+    groove_pool = [g for g in groove_bank if g not in recent_grooves] or list(groove_bank)
+    groove_variant = r.choice(groove_pool) if groove_pool else None
+
     # key: none of the last 3
     recent_keys = {d.get("key") for d in recent}
     keys = [k for k in profile.music["keys"] if k not in recent_keys] or profile.music["keys"]
@@ -109,7 +114,9 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     # same shape share a timeline, and that is most of what "sounds the same" means
     lo, hi = profile.music.get("duration_range_s") or (profile.music["duration_s"], profile.music["duration_s"])
     duration_s = r.randint(int(lo), int(hi))
-    shape = r.choice(list(SHAPES))
+    recent_shapes = {d.get("shape") for d in past[:2] if d.get("shape")}
+    shape_pool = [s for s in SHAPES if s not in recent_shapes] or list(SHAPES)
+    shape = r.choice(shape_pool)
     # the song itself: a whole song from the songbook, written by a songwriter and used once
     # (Anchit, 2026-11-07: "proper theme selection and lyrics ... written as humans ... choose
     # the song name based on theme and lyrics"); the line-pool themes only when the book is dry
@@ -143,6 +150,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     r_state = r.getstate()
     style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s, shape=shape,
                           story=theme_line(song.about) if song else theme.idea, sound=sound,
+                          groove_variant=groove_variant,
                           vocals=("Vocals: none, instrumental" if instrumental else
                                   (songbook_club.club_vocals_line(song) if club else
                                    songbook_club.rap_vocals_line(rap_vocals(lane, song)) if lane.voice == "rap"
@@ -153,6 +161,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         r.setstate(r_state)
         style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s,
                               shape=shape, story=theme_line(song.about), sound=sound,
+                              groove_variant=groove_variant,
                               vocals=songbook_club.club_vocals_line(song, room=max(8, 44 - (len(style["caption"]) - 1555))))
     used_titles = [d.get("title", "") for d in history] + list(profile.artist["existing_titles"])
     # a name the singer could not say clearly on an earlier take is not tried again for this song
@@ -174,10 +183,10 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     if instrumental:
         lyrics = ""
     elif club:
-        lyrics = songbook_club.club_cut(song, lane.group or "")
+        lyrics = songbook_club.club_cut(song, lane.group or "", shape)
     elif song is not None and lane.voice == "rap":
         # Outrun Your Shadow's shape: full verses, two drops that are music with one chant
-        lyrics = songbook_club.rap_cut(song)
+        lyrics = songbook_club.rap_cut(song, shape)
     elif song is not None:
         lyrics = song.lyrics
     else:
@@ -221,6 +230,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         "negative": lane_negative(profile, lane),
         "duration_s": duration_s,
         "shape": shape,
+        "groove_variant": groove_variant,
         "short_s": int(profile.music["short_s"]),
         "genre_line": lane.genre_line,
         "style_line": lane.style_line,
@@ -478,7 +488,8 @@ def pick_palette(profile: Profile, r, history: list[dict], gap: int = PALETTE_GA
 
 
 def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int, shape: str = "classic",
-                  story: str = "", sound: dict | None = None, vocals: str | None = None) -> dict:
+                  story: str = "", sound: dict | None = None, vocals: str | None = None,
+                  groove_variant: str | None = None) -> dict:
     """The producer's brief, written the way a strong Suno/ACE-Step prompt is written.
 
     Nine layers, in this order, then compressed into prose: genre -> era/aesthetic -> mood
@@ -506,6 +517,8 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     from . import fusion, genres as genremod
     ids = genremod.for_lane(profile, lane.id) if lane.feel else []
     groove = fusion.groove(ids, bpm) if len(ids) >= 2 and fusion.knows(ids) else lane.groove
+    if groove_variant:
+        groove = f"{groove}; {groove_variant}"
     layers = [
         lane.caption,                                                   # 1 genre + core sound
         lane.era,                                                       # 2 era / sonic world
@@ -580,15 +593,16 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     else:
         genre = songbook.short(lane.caption, 144)
         timbre = [songbook.short(f"{t0}, {t1}", 72)]
-    parts = [songbook.short(genre, 80), f"{bpm} BPM", timing, songbook.short(voice_short, 78),
-             *timbre, shape_short]
+    groove_short = songbook.short(groove, 88)
+    parts = [songbook.short(genre, 80), f"{bpm} BPM", groove_short, timing,
+             songbook.short(voice_short, 78), *timbre, shape_short]
     engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
     if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:
         engine_caption += f" {mix_short}"
     # Custom lanes still have a hard byte-independent character limit.
     engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
-            "textures": list(textures), "mood": mood, "special": special}
+            "textures": list(textures), "mood": mood, "special": special, "groove_variant": groove_variant}
 
 
 def describe(profile: Profile, brief: dict, platform: str = "youtube") -> dict:
