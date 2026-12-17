@@ -97,7 +97,7 @@ def reserved(queue_dir: Path = QUEUE) -> list[tuple[str, dict]]:
     """
     meta = read_json(queue_dir / "queue.json", {}) or {}
     return sorted(((n, e) for n, e in meta.items()
-                   if not e.get("released_at") and not (queue_dir / n).exists()
+                   if not e.get("released_at") and not e.get("held_at") and not (queue_dir / n).exists()
                    and not _already_posted(n, e.get("title"), queue_dir) and not waiting_for_shots(e)),
                   key=lambda ne: ne[0])
 
@@ -165,6 +165,32 @@ def mark_done(path: Path, done_dir: Path = DONE) -> Path:
     shutil.move(str(path), target)
     return target
 
+
+
+def mark_held(path: Path, reason: str) -> Path:
+    """Quarantine a queued track that fails release QC; never retry it automatically."""
+    from datetime import datetime, timezone
+
+    src = Path(path)
+    queue_dir = src.parent
+    meta_path = queue_dir / "queue.json"
+    meta = read_json(meta_path, {}) or {}
+    entry = meta.get(src.name)
+    if entry is not None:
+        entry["held_at"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+        entry["hold_reason"] = str(reason)[:600]
+        write_meta(queue_dir, meta)
+    held_dir = queue_dir / "held"
+    held_dir.mkdir(parents=True, exist_ok=True)
+    target = held_dir / src.name
+    n = 2
+    while target.exists():
+        target = held_dir / f"{src.stem}-{n}{src.suffix}"
+        n += 1
+    if src.exists():
+        shutil.move(str(src), target)
+    log(f"queue: held {src.name}: {str(reason)[:180]}")
+    return target
 
 def write_meta(queue_dir: Path, data: dict) -> None:
     (queue_dir / "queue.json").write_text(json.dumps(data, indent=2), encoding="utf-8")
