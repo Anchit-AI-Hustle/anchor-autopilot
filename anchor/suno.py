@@ -96,7 +96,9 @@ def _clip(obj: dict) -> dict | None:
         "title": _plain(obj.get("title")) or "Untitled",
         "duration_s": round(float(meta.get("duration") or obj.get("duration") or 0), 1),
         "tags": _plain(meta.get("tags")),
-        "lyrics": (meta.get("prompt") or "").replace("\r\n", "\n").strip(),
+        "lyrics": (meta.get("prompt") or meta.get("lyrics") or "").replace("\r\n", "\n").strip(),
+        "instrumental": bool(meta.get("is_instrumental") or meta.get("instrumental") or obj.get("is_instrumental")),
+        "style": _plain(meta.get("style") or obj.get("style") or meta.get("tags")),
         "model": obj.get("major_model_version") or obj.get("model_name") or "",
         "plays": int(obj.get("play_count") or 0),
         "upvotes": int(obj.get("upvote_count") or 0),
@@ -217,21 +219,22 @@ def rate(song: dict) -> dict:
     score = round(min(10.0, genre + length + fidelity + traction), 1)
 
     factors = [
-        {"name": "Genre fit", "score": round(genre, 1), "max": 4.0, "note": gnote},
+        {"name": "Prompt-tag fit", "score": round(genre, 1), "max": 4.0,
+         "note": gnote + " (metadata only; audio is checked at release)"},
         {"name": "Length", "score": round(length, 1), "max": 2.5, "note": lnote},
         {"name": "Model", "score": round(fidelity, 1), "max": 1.5, "note": fnote},
         {"name": "Traction", "score": round(traction, 1), "max": 1.5, "note": tnote},
     ]
 
     checks = [
-        {"ok": bool(hits), "label": "On the channel's format",
+        {"ok": bool(hits), "label": "Prompt tags fit the channel format",
          "detail": (f"the prompt names {', '.join(hits[:4])}" if hits
                     else "nothing in the prompt says hard techno, industrial, rawstyle or warehouse")},
         {"ok": not personal, "label": "Not a personal track",
          "detail": (f"the title says {personal[0]!r} - that one is yours, not the channel's"
                     if personal else "nothing personal in the title")},
-        {"ok": dur >= 60, "label": "Long enough to release",
-         "detail": f"{_mmss(dur)} against a 1:00 floor - {slot}"},
+        {"ok": dur >= 120, "label": "Long enough for a full release",
+         "detail": f"{_mmss(dur)} against a 2:00 floor - {slot}"},
         {"ok": genre >= 2.0, "label": "Genre score clears the bar",
          "detail": f"{genre:.1f} against a 2.0 floor"
                    + (f", pulled down by {', '.join(misses[:2])}" if misses else "")},
@@ -246,7 +249,8 @@ def rate(song: dict) -> dict:
     else:
         why = f"on format ({', '.join(hits[:3])}), {_mmss(dur)}"
 
-    summary = (f"Rated {score}/10. " + ("Postable: " if postable else "Not yet: ")
+    summary = (f"Metadata fit {score}/10. Audio quality and genre remain unverified until release QC. "
+               + ("Queue-eligible: " if postable else "Not yet: ")
                + ("; ".join(c["detail"] for c in failed) if failed
                   else f"{gnote}. {lnote}. {fnote}."))
 
@@ -419,12 +423,22 @@ def annotate_queue(songs: list[dict], queue_dir=None) -> dict | None:
 
     line = q.line_up(queue_dir)
     by_id = {e["suno_id"]: e for e in line if e.get("suno_id")}
+    qdir = Path(queue_dir) if queue_dir else q.QUEUE
+    from .util import read_json
+    manifest = read_json(qdir / "queue.json", {}) or {}
+    held = {e["suno_id"]: e for e in manifest.values() if e.get("held_at") and e.get("suno_id")}
     gone = q.released(queue_dir)
     for s in songs:
         entry = by_id.get(s["id"])
         if entry:
             s["queue_pos"] = entry["position"]
             s["queued_at"] = entry["queued_at"]
+        rejected = held.get(s["id"])
+        if rejected:
+            s["held_at"] = rejected["held_at"]
+            s["held_reason"] = rejected.get("hold_reason", "failed release QC")
+            s["postable"] = False
+            s["verdict"] = "held for audio QC review"
         if s["id"] in gone:
             s["released_at"] = gone[s["id"]]
     # A take whose idea is already on the website must not be offered either: posting
@@ -508,6 +522,10 @@ def queue_entry(song: dict, queue_dir, force: bool = False) -> dict:
         "suno_id": song["id"],
         "suno_url": song["url"],
         "video_url": song.get("video_url", ""),
+        "lyrics": song.get("lyrics", ""),
+        "instrumental": bool(song.get("instrumental")),
+        "caption": song.get("style") or song.get("tags") or "",
+        "model": song.get("model") or "",
         "rating": song["rating"],
         "duration_s": song["duration_s"],
         "queued_at": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
