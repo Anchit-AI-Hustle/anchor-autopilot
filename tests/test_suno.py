@@ -116,7 +116,7 @@ def test_the_scorecard_shows_its_working():
     assert all(0 <= f["score"] <= f["max"] and f["note"] for f in s["factors"])
     assert abs(sum(f["score"] for f in s["factors"]) - s["rating"]) < 0.25, \
         "the rating is the sum of the factors shown"
-    assert s["summary"].startswith(f"Rated {s['rating']}")
+    assert s["summary"].startswith(f"Metadata fit {s['rating']}/10") and "audio quality" in s["summary"].lower()
 
 
 def test_a_no_names_the_check_that_failed():
@@ -140,7 +140,7 @@ def test_a_personal_track_is_refused_by_name():
 def test_a_short_track_is_refused_on_length():
     s = song(title="Signal", tags=TECHNO, duration_s=42.0)
     assert not s["postable"] and s["slot"] == "too short"
-    length = next(c for c in s["checks"] if c["label"] == "Long enough to release")
+    length = next(c for c in s["checks"] if c["label"] == "Long enough for a full release")
     assert not length["ok"] and "0:42" in length["detail"]
 
 
@@ -516,7 +516,8 @@ def test_the_catchup_workflow_releases_and_publishes_the_whole_queue():
     assert "group: daily-drop" in wf, "must never race the daily run"
 
     assert "already has a drop - skipping" in wf, "a taken date is skipped, not overwritten"
-    assert "nothing left in the queue" in wf, "an empty queue ends the batch cleanly"
+    assert "the QC-passing queue is empty" in wf, "an empty queue ends the batch cleanly"
+    assert "--queue-only" in wf, "a rejected queue must never trigger a lower-quality fallback render"
     assert "cp queue/queue.json carry/queue.json" in wf, "release stamps must leave the make runner"
     assert "cp art/carry/queue.json queue/queue.json" in wf, \
         "and be restored before the commit, or a released track comes back"

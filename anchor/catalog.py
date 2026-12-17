@@ -13,7 +13,9 @@ DROP_FIELDS = ("id", "date", "title", "lane", "lane_name", "bpm", "key", "family
                "engine", "instagram_url", "full_video_url", "reel_url", "hook", "lyrics", "youtube_full_url",
                "version", "youtube_via", "youtube_short_url", "buffer_short_post_id", "short_status",
                "short_via", "short_buffer_failed", "theme", "sound", "instagram_status",
-               "instagram_error")
+               "instagram_error", "theme_name", "theme_idea", "form", "shape", "groove_variant",
+               "arrangement", "instrumental", "best_of_required", "short_error", "short_retry_count",
+               "short_checked_at", "delivery_backfill_at", "full_backfill_via", "full_status", "full_error", "full_checked_at")
 
 
 def load(path: Path = CATALOG_PATH, profile: Profile | None = None) -> dict:

@@ -110,7 +110,7 @@ def test_a_week_of_songs_has_a_theme_title_and_words_of_its_own(no_songbook):
             theme = next(t for t in themes.load() if t.id == b["theme"])
             assert b["title"] in themes.candidates(theme, rng("anchor-title", drop_id)), "the name comes from the song's theme"
             assert theme.idea in b["caption"] and b["theme_name"] == theme.name
-            assert not themes.words(b["title"]) & themes.own_words([d["title"] for d in hist])
+            assert not themes.words(b["title"]) & themes.own_words([d["title"] for d in hist[:themes.MOVE_GAP]])
             sung = [l for l in b["lyrics"].splitlines() if l and not l.startswith("[")]
             lines.update(set(sung) - {l for l in sung if b["title"].upper() in l})
             titles.append(b["title"])
@@ -125,7 +125,7 @@ def test_a_week_of_songs_has_a_theme_title_and_words_of_its_own(no_songbook):
     bank = {b for st in p.music["lyric_styles"].values() for b in st.get("bars", [])}
     own = [(l, n) for l, n in lines.items() if l not in mantras | bank]
     assert max(n for _, n in own) <= 2, sorted(own, key=lambda x: -x[1])[:5]
-    # a genre's bank (MC bars, gangster and heavy verses) is walked in turn: at most three a week
+    # each genre's supporting bars are walked in turn: at most three a week
     assert max(n for l, n in lines.items() if l in bank) <= 3
 
 

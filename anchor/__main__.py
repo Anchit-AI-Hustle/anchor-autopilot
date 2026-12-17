@@ -33,6 +33,8 @@ def main(argv: list[str] | None = None) -> int:
     m.add_argument("--retries", type=int, default=1)
     m.add_argument("--no-queue", action="store_true",
                    help="generate even if tracks are queued (test the model without spending one)")
+    m.add_argument("--queue-only", action="store_true",
+                   help="release queued tracks only; never fall back to generating a replacement")
 
     pb = sub.add_parser("publish", help="send the full track and the Short to YouTube and the Reel to Instagram via Buffer")
     pb.add_argument("--drop", required=True)
@@ -186,7 +188,7 @@ def main(argv: list[str] | None = None) -> int:
         deadline = float(os.environ["ANCHOR_MAKE_DEADLINE"]) if os.environ.get("ANCHOR_MAKE_DEADLINE") else None
         try:
             meta = pipeline.make(profile, day, out, engine_name=args.engine, art_mode=args.art,
-                                 retries=args.retries, use_queue=not args.no_queue, deadline=deadline)
+                                 retries=args.retries, use_queue=not args.no_queue, queue_only=args.queue_only, deadline=deadline)
         except pipeline.SongGateHeld as held:
             # the hard gate (Anchit, 2026-10-24 and 2026-10-29): no take was good enough, so this
             # slot posts nothing. Exit 3 tells the workflow "held", not "broken"; the next run
@@ -454,7 +456,8 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "has-drop":
         day = args.date or pipeline.today_utc()
         drops = catalog.load(CATALOG_PATH).get("drops", [])
-        done = any(d.get("id") == day and quota.drop_complete(d) for d in drops)
+        done = any(d.get("id") == day and (quota.drop_complete(d) or (d.get("audio_url") and d.get("video_url")))
+                     for d in drops)
         if not done and lyriccheck.unchecked(Path("build") / day):
             # a take rendered before every take was listened to (Anchit, 2026-10-26): it is not
             # posted unless it was heard by hand and listed in site/data/lyrics_verified.json

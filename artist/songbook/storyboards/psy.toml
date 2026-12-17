@@ -2206,3 +2206,444 @@ prompt = "Underwater wide of the bright clear riverbed opening below the swimmer
 part = "Outro"
 hook = false
 prompt = "Locked close of a muddy footprint softening and filling with clear water at the bank, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "beneath-the-tide"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Water-level close-up of sunlit sea spray glittering on bare shoulders as an open palm releases a small smooth pebble into clear rolling surf, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Low tracking shot wading waist-deep from pale wet sand into clear turquoise swells while the quiet morning shoreline recedes smoothly behind the swimmer, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Gentle surface-level view looking past rolling translucent waves toward a wide sunlit horizon where pale pink clouds brighten above the open ocean, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Graceful underwater tracking shot gliding below an incoming turquoise wave as beams of crisp morning sunlight shimmer across a weightless smiling swimmer, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Submerged upward angle watching silver air bubbles spiral brightly toward the rippling golden surface above outstretched drifting arms beneath the tide, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide aerial view sweeping smoothly across sunlit aquamarine swells sparkling with bright gold reflections as a lone swimmer strokes cleanly toward open water, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Calm floating close-up on the swimmer's face resting peacefully at the water surface taking one slow deep breath under clear pale morning sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Slow underwater drift watching ribbons of bright sunlight dance gently across rippling pale sand far below quiet floating silhouettes in clear blue water, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Radiant split-level shot half above and half beneath a glowing ocean swell as the swimmer rises effortlessly through sparkling turquoise foam into sunlight, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Dynamic low glide flying just above bright curling ocean crests scattering fine silver mist into warm sunrise rays stretching to the open horizon, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide circular orbit high above clear cobalt sea watching gentle concentric ripples widen around a tiny floating figure far from any shoreline, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Serene locked wide frame of an open luminous horizon with no shore left in sight while gentle morning swells carry soft gold light smoothly past, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "borrowed-breath"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Intimate close-up of two warm hands gently clasping beside a rain-streaked windowpane as soft amber interior lamplight settles calmly over a quiet room, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Medium static frame of two people standing close under a sheltered timber veranda while gentle silver evening rain falls softly between warm glowing streetlamps, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Slow gentle push-in on one person resting a cheek peacefully against a partner's shoulder while passing city headlights drift out of focus beyond the glass, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Warm glowing orbital shot circling two calm silhouettes embracing softly in a quiet golden doorway while bright rain ripples down the lane outside, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Close-up of sunlit steam rising between two quiet smiles as golden reflections shimmer softly across rain droplets hanging along an iron balcony rail, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fluid wide glide drifting across shimmering wet cobblestones reflecting warm lantern gold and lavender twilight as gentle rain slows to a luminous mist, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Still quiet shot of sheer linen curtains breathing softly inward beside an open balcony door as the first pale pearl glow touches the horizon, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Tight tranquil close-up of interlaced fingers resting loosely on a warm wooden sill while last scattered raindrops glint softly on green garden leaves outside, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Luminous medium wide shot as two silhouettes step slowly out onto the quiet damp balcony together watching pink dawn clouds brighten over still rooftops, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide sweeping view floating smoothly above glistening city gardens and rain-washed terraces catching the first warm amber rays of clear early morning sun, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Gentle low tracking shot following gleaming rainwater streams clearing along pale stone steps as birds cross the bright pastel sky above the courtyard, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Peaceful locked close-up of two warm hands still holding loosely by the open window as dry golden morning light fills the quiet room, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "unfold-the-sky"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Soft close-up of morning sunlight falling across half-closed eyes as pale gold rays slip through swaying eucalyptus leaves in a clear early breeze, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Steady forward tracking shot stepping out onto dew-wet highland grass past an old open wooden gate into a wide sunlit valley washed clean by rain, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Medium side follow shot of open hands lifted out into fresh morning wind as long bright meadow grass bends smoothly across an open hillside, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Expansive upward dolly shot rotating beneath a vast brightening blue sky as layered morning clouds part cleanly to reveal radiant golden sunbeams pouring downward, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Joyful wide tracking shot gliding beside a dancer spinning smoothly with outstretched arms across a sunlit ridge high above drifting valley mist, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Soaring aerial glide sweeping swiftly over sunlit green hills and shimmering wet meadows as bright shafts of morning light race across open ground, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Delicate macro close-up of a single clear raindrop trembling on a sunlit blade of grass reflecting the entire bright blue sky inside its curve, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Calm slow pan across glistening wet leaves shaking off fine silver droplets into warm rising sunlight as clear air steadies across the ridge, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Radiant low-angle wide shot framing a smiling figure standing effortlessly on the hilltop against an immense unfolding sky streaked with bright morning gold, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Sweeping panoramic view following a bright flock of swallows arcing gracefully through sunlit mountain air high above gleaming rivers and green valleys, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fluid low tracking shot moving quickly across blooming wildflowers beaded with fresh rain as bright morning sun turns every petal translucent gold, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Serene locked wide frame looking straight across a glowing sunlit horizon as a calm figure opens wide eyes to the clear bright morning ahead, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "sail-the-thermals"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Static ridge-top close-up of dry golden mountain grass bending smoothly upward in a steady warm valley breeze under a clear cerulean morning sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Medium tracking shot along a bright gravel mountain switchback as a hiker sets down a heavy canvas pack beside a warm sunlit boulder, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low side angle of outstretched arms catching rising wind on a high limestone ledge as loose cotton sleeves billow effortlessly in golden light, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Soaring aerial shot rising cleanly in wide spirals beside a bright glider catching warm invisible currents above terraced green valleys and winding silver streams, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Radiant wide sky view looking upward as sunlit hawks wheel effortlessly in slow interlocking circles without a single wingbeat through crisp blue air, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Fluid sweeping crane flight skimming just above billowing sunlit cumulus tops as bright shadows race cleanly across colorful canyon walls far below, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Quiet weightless close-up of fine dandelion seeds lifting slowly upward in luminous sunbeams against a vast motionless backdrop of pale azure sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Calm high-altitude horizon pan watching thin silk ribbons of bright white cloud unspool peacefully across endless sunlit mountain ridges in total stillness, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Expansive orbital view high above the valley floor following shimmering golden air currents lifting bright silhouettes smoothly into wide radiant sky space, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Graceful gliding shot drifting through sunlit mountain passes where warm updrafts ripple across bright wildflower slopes below clear open clouds, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Wide panoramic aerial sweep soaring smoothly toward distant snow-dusted peaks glowing warm amber beneath an infinite luminous midday sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Peaceful static view of sunlit wings gliding cleanly out across bright clear air until only shimmering warmth and blue horizon remain in frame, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "drift-past-midnight"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Tight warm close-up of a brass pocket watch resting open on pale desert sand as its slender hands glide quietly past twelve under amber lantern light, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Slow tracking shot of a hand setting the unwound watch peacefully onto a timber shelf before stepping out into a lantern-lit desert clearing, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low sweeping shot across warm glowing sand where bare feet trace soft curved patterns around strings of amber paper lanterns swaying in a mild breeze, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Fluid circular orbit around a joyful ring of dancers moving smoothly together in golden lantern glow beneath a vast canopy of bright desert stars, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Warm glowing medium close-up of smiling dancers turning effortlessly past woven tapestries and soft floating incense smoke illuminated by warm amber floodlights, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High overhead spiral shot looking down at concentric circles of dancers flowing harmoniously across luminous sand lit by warm golden and turquoise beams, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Still upward sky view watching crisp constellations wheel slowly overhead above gently swaying palm fronds silhouetted in soft indigo twilight air, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Calm intimate close-up of two dancers pausing in quiet unison with closed eyes as warm golden lantern light flickers peacefully across their faces, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Sweeping wide dolly shot gliding across the open desert floor as warm colors bloom along the eastern rim behind joyful dancing silhouettes, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Low rhythmic tracking shot following bare footprints blending seamlessly across golden sand while glowing paper lanterns soften against brightening violet sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Expansive aerial glide sweeping above the luminous gathering as bright magenta and gold dawn ribbons unfold smoothly across the wide open desert sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Quiet locked wide frame of a glowing silver horizon line rising cleanly behind pale dunes as the last warm lanterns dim softly in clear air, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "step-into-dawn"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Ground-level close-up of crisp morning dew glistening across emerald meadow blades as the first pale amber ray touches the edge of a quiet lawn, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Slow forward tracking shot walking along a garden footpath lined with fading glass lanterns that grow pale against a brightening rose and gold horizon, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Medium side angle of a relaxed walker lifting bare shoulders toward warm eastern light while soft ground mist drifts slowly across flowering trees, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Radiant wide dolly shot moving beside smiling friends stepping out of a shadowed grove directly into brilliant golden sunrise pouring across an open meadow, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Luminous low-angle close-up of warm sunlight washing across laughing faces and windblown hair as bright sun flares bloom softly through tall green canopy, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Soaring wide glide flowing smoothly over sun-drenched orchards and sparkling wet hills as golden shafts of light sweep swiftly across the waking landscape, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Peaceful upward shot through swaying birch branches watching small songbirds lift off into crisp sunlit morning air leaving fine dew drops sparkling behind, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Close-up of bare heels pressing gently into cool dewy clover as tiny beads of clear water roll brightly off sunlit green leaves underfoot, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Exuberant circular tracking shot around dancers turning joyfully across the bright golden field with long morning shadows stretching playfully behind them, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Wide sunlit view along a shimmering lakeside path where bright gold reflections dance across calm water beside strolling silhouettes in warm morning air, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High aerial panorama rising smoothly above glowing golden valleys, winding rivers, and sunlit forests waking cleanly under a vast cloudless blue morning sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Serene locked portrait bathed in rich golden morning sun as a calm smiling face looks out over the bright waking landscape ahead, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards]]
+id = "ride-the-horizon"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Locked ultra-wide symmetrical frame of luminous white salt flats meeting a radiant pastel sky along a crisp shimmering horizon with zero obstacles in sight, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Low rear tracking shot watching twin parallel tire tracks unspool cleanly across a shallow mirror of gleaming salt water reflecting drifting white clouds, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Verse 1"
+hook = false
+prompt = "Side rolling shot gliding smoothly alongside a sunlit convertible cruising briskly across bright white mineral crust while wind lifts bright scarves behind, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Exhilarating low aerial pursuit racing smoothly across endless sky-reflecting salt flats where bright clouds appear both overhead and beneath speeding wheels, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Chorus"
+hook = true
+prompt = "Bright joyful close-up of windblown travelers leaning forward with wide smiles as crisp golden sunlight illuminates an infinite open road straight ahead, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Sweeping panoramic drone flight skimming rapidly over dazzling salt crystal polygons as fine white spray trails sparkling rainbows into bright desert air, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Hypnotic telephoto shot gazing straight down the heat-shimmering horizon where distant mountain ridges float like translucent islands above bright white light, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Calm slow glide across ankle-deep mirror water reflecting soft pink and cyan clouds in total stillness as gentle ripples settle beneath bright sun, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = true
+prompt = "Expansive high crane sweep soaring past a distant desert ridge into a second even wider luminous valley opening seamlessly beneath radiant golden clouds, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Final Chorus"
+hook = false
+prompt = "Fluid forward perspective rushing smoothly across gleaming white salt plains toward brilliant apricot sunlight glowing wide across the limitless distant skyline, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "High aerial overhead view watching a graceful sweeping arc of sunlit tracks curve endlessly across a vast bright mirror of salt and sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Serene locked wide frame looking straight into an endless glowing horizon where pale salt plains fade smoothly into bright golden evening sky, central square framing with room for vertical and widescreen crops, cinematic 35mm, natural texture, realistic movement, live action detail and soft film grain"

@@ -189,16 +189,12 @@ def visual(ids: list[str]) -> str:
 
 
 # The genres Anchit decided (2026-11-20) and their mashups (two of them, over 180 BPM), by lane id
-DECIDED = ("hardtech", "industrialtechno", "warehouse", "acidtechno", "acidpsy", "psy", "raptechno")
+DECIDED = ("hardtech", "industrialtechno", "warehouse", "acidtechno", "acidpsy", "psy", "raptechno", "rap", "hiphop")
 MASHUPS = ("hyper", "industrialacid", "warehouseacid", "psytech", "psyrap", "hardtechrap", "acidrap", "allgenres", "allgenresrap")
 
 
 def classify(tags: str, bpm: int | None = None) -> str:
-    """The active lane a song's own style prompt describes (Anchit's Suno songs, 2026-11-10: Red
-    Dust Warning, hard techno with psytrance and rap verses, was filed by the day's slot instead).
-    Only the decided genres and their mashups (Anchit, 2026-11-20): hard techno, industrial,
-    warehouse, acid, psychedelic acid, psychedelic techno, hard rap; a mashup is over 180 BPM.
-    Rap decides the voice; psy, acid, industrial, warehouse and tempo the sound."""
+    """Classify by the actual sound: pure rap and hip-hop remain distinct from techno rap."""
     import re
     t = (tags or "").lower()
     has = lambda *ws: any(re.search(rf"(?<![a-z]){re.escape(w)}", t) for w in ws)
@@ -207,6 +203,7 @@ def classify(tags: str, bpm: int | None = None) -> str:
     acid = has("acid", "303")
     industrial = has("industrial", "factory", "metal")
     warehouse = has("warehouse")
+    techno = has("techno", "303", "four-on-the-floor", "industrial", "warehouse", "hardstyle", "rawstyle")
     fast = (bpm or 0) > 180 or bool(re.search(r"\b(18[1-9]|19\d|2\d\d)\s*bpm", t)) or has("hyper")
     if rap:
         if psy:
@@ -215,7 +212,11 @@ def classify(tags: str, bpm: int | None = None) -> str:
             return "acidrap"
         if industrial:
             return "hardtechrap"
-        return "raptechno"
+        if techno:
+            return "raptechno"
+        if has("hip hop", "hip-hop", "boom bap", "soul"):
+            return "hiphop"
+        return "rap"
     if psy:
         if acid:
             return "acidpsy"

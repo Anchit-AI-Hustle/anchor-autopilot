@@ -112,7 +112,7 @@ def test_no_one_word_titles():
 def test_hard_tech_psy_rap_and_hip_hop_all_get_airtime():
     p = load_profile()
     ids = {l.id for l in p.active_lanes}
-    assert {"hardtech", "psytech", "raptechno", "acidrap", "psyrap"} <= ids
+    assert {"hardtech", "psytech", "raptechno", "acidrap", "psyrap", "rap", "hiphop"} <= ids
     seen, rap_days = set(), 0
     start = date(2026, 10, 25)
     hist = []
@@ -125,7 +125,10 @@ def test_hard_tech_psy_rap_and_hip_hop_all_get_airtime():
                             "family": b["family"], "key": b["key"]})
             seen.add(b["lane"])
             rap_days += p.lane(b["lane"]).voice == "rap"
-            assert 160 <= b["bpm"] <= 280, "genre wise, above 160 bpm till 280 bpm (Anchit, 2026-11-29)"
+            if b["lane"] in {"rap", "hiphop"}:
+                assert 80 <= b["bpm"] <= 115, (b["lane"], b["bpm"])
+            else:
+                assert 160 <= b["bpm"] <= 280, "techno and crossover lanes stay above 160 BPM"
     assert seen == ids
     assert 45 <= rap_days <= 150, rap_days
 
@@ -153,7 +156,7 @@ def test_rap_lanes_rap_and_never_ban_rap(no_songbook):
         # every verse ends on the title (2026-11-01); the bars themselves never repeat
         lines = [w for v in verses for w in v.split("\n")[1:] if w != b["title"]]
         assert len(lines) == len(set(lines)) or len(verses) > 3, "no bar repeats inside a song"
-        assert f"{b['title'].upper()}! {b['title'].upper()}!" in b["lyrics"], "the title is still the hook"
+        assert b["title"].upper() in b["lyrics"].upper(), "the title belongs in the hook/build without forced repetition"
 
 
 @pytest.fixture

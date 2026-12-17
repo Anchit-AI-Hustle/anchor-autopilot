@@ -19,7 +19,10 @@ def test_a_defiant_song_runs_faster_than_a_tender_one_in_the_same_genre():
         fast = make_brief(p, "2026-11-30", [], 0, lane_id=lane.id, song=hard)["bpm"]
         slow = make_brief(p, "2026-11-30", [], 0, lane_id=lane.id, song=soft)["bpm"]
         assert lo <= slow <= hi and lo <= fast <= hi, (lane.id, slow, fast)
-        assert 160 <= slow and fast <= 280
+        if lane.id in {"rap", "hiphop"}:
+            assert 80 <= slow <= 115 and 80 <= fast <= 115, (lane.id, slow, fast)
+        else:
+            assert 160 <= slow and fast <= 280
         if hi - lo >= 6:
             assert fast > slow, (lane.id, slow, fast)
             assert fast >= hi - 3 and slow <= lo + 4, (lane.id, slow, fast)

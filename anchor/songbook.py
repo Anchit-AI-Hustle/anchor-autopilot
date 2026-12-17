@@ -107,8 +107,16 @@ def title_problems(s: "Song") -> list[str]:
         out.append(f"title names a small domestic detail {m.group(0)!r} (keep titles universal)")
     if re.search(r"\d", t):
         out.append("title has a number")
-    if s.lyrics.lower().count(t.lower().rstrip("!")) < 2:
-        out.append("the title is not the hook (sung at least twice)")
+    hook_text = " ".join(
+        line for tag, lines in sections(s.lyrics)
+        if tag.startswith(("chorus", "hook", "final", "drop"))
+        for line in lines
+    )
+    exact_title = t.lower().rstrip("!")
+    if s.lyrics.lower().count(exact_title) < 2:
+        out.append("the title is not sung at least twice")
+    if exact_title not in hook_text.lower():
+        out.append("the title is not sung in a hook, chorus or drop")
     if s.family not in FAMILIES:
         out.append(f"family must be one of {FAMILIES}")
     return out
@@ -161,6 +169,11 @@ def _words(title: str) -> set[str]:
     return {w.rstrip("s") for w in re.findall(r"[a-z']+", title.lower()) if len(w) >= SMALL}
 
 
+def structure_signature(song: Song) -> tuple[str, ...]:
+    """The ordered section arc; adjacent picks should not reuse the same full arrangement."""
+    return tuple(tag.split(":", 1)[0] for tag, _ in sections(song.lyrics))
+
+
 def pick(songs: tuple[Song, ...], group: str, r, history: list[dict], *, used_titles: list[str] = (),
          avoid_titles: tuple[str, ...] = (), taken=None, recent: int = 10, report: dict | None = None,
          prefer: set[str] | frozenset[str] = frozenset()) -> Song | None:
@@ -172,7 +185,9 @@ def pick(songs: tuple[Song, ...], group: str, r, history: list[dict], *, used_ti
     used = {t.lower() for t in used_titles} | {t.lower() for t in avoid_titles}
     recent_words = set().union(*(_words(d.get("title", "")) for d in history[:recent])) if history else set()
     by_id = {s.id: s for s in songs}
-    last_form = next((by_id[d["theme"]].form for d in history if d.get("theme") in by_id), None)
+    last_song = next((by_id[d["theme"]] for d in history if d.get("theme") in by_id), None)
+    last_form = last_song.form if last_song else None
+    last_signature = structure_signature(last_song) if last_song else None
     # hard rap draws on the hip hop songs too (2026-11-20: rap is hard rap, hip hop is no longer a lane)
     wanted = {group, "hiphop"} if group == "rap" else {group}
     fits = [s for s in songs if wanted & set(s.groups) and s.id not in used_ids and s.title.lower() not in used]
@@ -187,7 +202,9 @@ def pick(songs: tuple[Song, ...], group: str, r, history: list[dict], *, used_ti
     # a song whose cinematic shots are all made goes first (``prefer``), then a new form and fresh
     # words, then a new form, then anything
     last_family = next((by_id[d["theme"]].family for d in history if d.get("theme") in by_id), None)
-    order.sort(key=lambda s: (s.id not in prefer, s.form == last_form, bool(last_family) and s.family == last_family,
+    order.sort(key=lambda s: (s.id not in prefer,
+                              bool(last_signature) and structure_signature(s) == last_signature,
+                              s.form == last_form, bool(last_family) and s.family == last_family,
                               bool(_words(s.title) & recent_words)))
     report = {} if report is None else report
     report.setdefault("rejected", [])
@@ -217,6 +234,9 @@ def vocals_line(song: Song) -> str:
     return f"Vocals: {short(song.voice, 110)}, natural English"
 
 
+_DANGLING = frozenset({"a", "an", "the", "with", "of", "in", "on", "to", "for", "and", "or", "by", "from", "at", "into", "that"})
+
+
 def short(text: str, n: int) -> str:
     """The caption's copy of a long line: whole clauses up to ``n`` characters (the prompt has a
     budget; the full line stays in the book)."""
@@ -225,7 +245,13 @@ def short(text: str, n: int) -> str:
     cut = text[:n]
     for sep in (", ", "; ", " "):
         if sep in cut:
-            return cut[:cut.rindex(sep)].rstrip(",; ")
+            res = cut[:cut.rindex(sep)].rstrip(",; ")
+            if sep == " ":
+                words_list = res.split()
+                while len(words_list) > 1 and words_list[-1].lower().strip(",;:") in _DANGLING:
+                    words_list.pop()
+                res = " ".join(words_list).rstrip(",; ")
+            return res
     return cut
 
 
