@@ -61,6 +61,14 @@ WORLDS = {
                           "groove": ["duotone", "grid", "kaleido"], "drop": ["grid", "duotone", "kaleido"],
                           "breakdown": ["duotone"]},
                 "grade": "", "finish": "none"},
+    "acid strobe": {"looks": {"intro": ["glitch"], "outro": ["card", "glitch"], "build": ["mirror", "glitch"],
+                              "groove": ["glitch", "tunnel", "mosaic"], "drop": ["glitch", "tunnel", "mosaic"],
+                              "breakdown": ["spectrum"]},
+                    "grade": "eq=contrast=1.35:saturation=1.45", "finish": "scan"},
+    "euro rave": {"looks": {"intro": ["card", "duotone"], "outro": ["card", "kaleido"], "build": ["mirror", "kaleido"],
+                            "groove": ["duotone", "kaleido", "tunnel"], "drop": ["kaleido", "corridor", "duotone"],
+                            "breakdown": ["spectrum"]},
+                  "grade": "eq=contrast=1.22:saturation=1.5", "finish": "none"},
 }
 WORLD_GAP = 3
 

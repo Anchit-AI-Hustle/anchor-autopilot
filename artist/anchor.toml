@@ -187,28 +187,37 @@ chords = ["bright uplifting chords", "warm feel-good chords", "playful major cho
 [music.palette.hardtech]
 leads = ["screeching rawstyle lead", "hoover synth lead", "detuned supersaw stab lead", "distorted acid 303 lead",
   "pitched rave piano stabs", "wide trance supersaw lead", "laser zap lead", "gritty reese lead",
-  "bright brass stab lead", "chopped vocal chop lead"]
+  "bright brass stab lead", "chopped vocal chop lead", "zaag-kick screech lead",
+  "bouncy donk bass stab lead", "pitched euro-rave vocal chop lead",
+  "euphoric hard-trance supersaw lead", "sharp hardstyle rave stab lead"]
 # 2026-11-12: 14 of 29 takes failed "not hard tech" (kick and bass too light or too clean), so
 # every bass and kit here says distorted, saturated and heavy
 basses = ["distorted rumble bass on every off-beat after the kick", "saturated reverse bass into every kick",
   "overdriven off-beat saw bass", "distorted rolling mid bass", "distorted hoover bass stabs on the off-beat",
-  "overdriven acid 303 bass in sixteenths"]
+  "overdriven acid 303 bass in sixteenths", "bouncy jumpstyle donk bass on every off-beat",
+  "zaag-distorted gated kick bass", "punchy euro-rave reverse bass"]
 drums = ["pounding distorted kick, rumbling tail, off-beat open hats",
   "distorted rawstyle kick, reverse tail, snare rolls",
   "saturated hard groove kick, swung congas, clipped percussion",
   "overdriven bounce kick, short tail, tambourine shuffle",
   "distorted industrial kick, metallic hits, rolling sixteenth hats",
-  "distorted hyper kick, rolling hats, snare builds"]
+  "distorted hyper kick, rolling hats, snare builds",
+  "clipped Dutch beuk kick, gated punch, crisp off-beat open hats",
+  "rawstyle kick-roll barrage, zaag tail, tight snare builds",
+  "bouncy jumpstyle four-on-the-floor kick, snapped claps, rolling hats"]
 melodies = ["a two-note call and response hook", "a rising arpeggio in triplets", "an octave-jumping hook",
-  "a syncopated stabbing riff", "a sing-along five-note hook", "a falling riff that lands on the downbeat"]
+  "a syncopated stabbing riff", "a sing-along five-note hook", "a falling riff that lands on the downbeat",
+  "a cheeky bouncy jumpstyle riff", "a euphoric hands-up hard-trance anthem hook"]
 chords = ["euphoric rave chords", "bold power chords", "glowing open fifths", "bright uplifting chords",
   "big trance chords that lift at the end"]
 
 [music.palette.psy]
 leads = ["squelchy 303 acid lead", "twisting FM psy lead", "phased resonant sweep lead", "acid arpeggio lead",
-  "flanged alien zap lead", "bubbling resonant sequence", "glassy FM bell lead", "wobbling formant lead"]
+  "flanged alien zap lead", "bubbling resonant sequence", "glassy FM bell lead", "wobbling formant lead",
+  "screaming TB-303 acid lead with high resonance", "hypnotic euro-trance acid pluck lead"]
 basses = ["rolling psytrance bass, three sixteenths per kick", "galloping triplet psy bass",
-  "squelchy acid 303 bass with slides", "rolling FM bass locked to the kick", "rolling off-beat psytech bass"]
+  "squelchy acid 303 bass with slides", "rolling FM bass locked to the kick", "rolling off-beat psytech bass",
+  "squelchy acid 303 bass with rapid glide slides"]
 drums = ["tight psy kick, swung off-beat hats, shaker sixteenths",
   "punchy psy kick, crisp sixteenth hats, tribal toms",
   "deep psytech kick, snappy claps, rolling bongos",
@@ -222,14 +231,16 @@ chords = ["dreamy suspended chords", "glowing open fifths", "shimmering modal pa
 
 [music.palette.rap]
 leads = ["catchy whistle synth hook", "brass stab hook", "plucky detuned saw hook", "chopped vocal chop hook",
-  "talkbox synth hook", "pitched rave piano stabs", "funky clav synth hook", "squelchy acid hook"]
+  "talkbox synth hook", "pitched rave piano stabs", "funky clav synth hook", "squelchy acid hook",
+  "distorted acid-trap cowbell and 303 hook", "punchy rave-rap brass stab hook"]
 basses = ["bouncing off-beat rolling bass", "gliding 808 bass under the kick", "rubber sub bass under the rap",
-  "rolling acid bass", "punchy saw stab bass"]
+  "rolling acid bass", "punchy saw stab bass", "clipped acid-trap 808 bass under the kick"]
 drums = ["punchy techno kick, trap hi-hat rolls",
   "four-on-the-floor kick, cracking backbeat snare, swung hats",
   "hard tech kick, chopped breakbeat fills, off-beat open hats",
   "pounding kick, 808 snare, shaker loop, rolling hats",
-  "bouncy kick, rimshots, open hat skips"]
+  "bouncy kick, rimshots, open hat skips",
+  "distorted four-on-the-floor rave kick fused with rapid trap hi-hat rolls"]
 melodies = ["a short catchy hook between the rap lines", "a two-note call and response hook",
   "a syncopated stabbing riff", "a sing-along five-note hook", "a rolling hook that never lets go"]
 chords = ["bright uplifting chords", "warm feel-good chords", "bold power chords", "playful major chords with a twist"]
@@ -971,6 +982,47 @@ production = "Blown-out and loud, kick up front, 808 clipped and centred, cowbel
 mood_arcs = ["cocky and swerving, building to a full-room jump, ending on a cowbell hit", "smooth and sly in the verses, exploding into a phonk drop", "laid-back swagger, harder every hook, landing on one shout"]
 special_moments = ["the cowbell melody doubles an octave up over the last drop", "a Memphis vocal chop answers every line of the last verse", "the 808 slides down two notes into the final hook"]
 vocals = "Vocals: {rapper}, cocky phonk-style rap verses, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
+negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, thin weak bass, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, silent gaps, sudden stops, tape stops, dropouts, beat cutting out"
+
+[[music.lanes]]
+id = "eurobeuk"
+group = "hardtech"
+genres = ["hard_techno", "hard_bounce", "rawstyle"]
+tempo_like = ["hardtek"]
+name = "Dutch Rave & Jumpstyle Beuk"
+bpm = ["160", "170"]
+weight = 2
+caption = "dutch rave beuk, polska jumpstyle, hard bounce, rawstyle kick-rolls, zaag-kick accents, bouncy donk bass on every off-beat, sharp rave stabs, euphoric euro-rave vocal chops, chanted hook"
+textures = ["zaag kick rolls", "bouncy donk bass stabs", "pitched rave sirens", "sharp snare rolls into drops", "euro-rave vocal chops", "clipped claps"]
+genre_line = "Dutch Rave & Jumpstyle Beuk, Hard Bounce, Rawstyle"
+style_line = "Dutch Rave, Jumpstyle, Hard Bounce, Hard Techno, Rawstyle"
+tags = ["dutch rave", "jumpstyle", "hard bounce", "rawstyle", "hard techno"]
+era = "Mid-2020s chaotic Dutch rave, Polska jumpstyle bounce, and festival rawstyle energy"
+groove = "fast four-on-the-floor with a bouncy donk or reverse bass on every off-beat, zaag kick-rolls at transitions, snapped claps"
+production = "Loud, clipped and punchy, gated kick up front, bright rave stabs wide, chants dry and loud"
+mood_arcs = ["cheeky and chaotic, exploding into a full-crowd jump, ending on a grinning final kick", "bouncy from bar one, stacking bigger rave stabs every drop, landing on one massive hit", "playful swagger turning into pure festival mayhem, then a crisp cutoff"]
+special_moments = ["a four-beat zaag kick-roll before the second drop", "the donk bass jumps an octave under the final chant", "everything strips to kick and pitched vocal chop for one bar before slamming back"]
+
+[[music.lanes]]
+id = "acidtrap"
+group = "rap"
+genres = ["techno_rap", "acid_techno", "trap"]
+tempo_like = ["hardtek"]
+name = "Acid Trap Hard Techno"
+bpm = ["160", "172"]
+weight = 2
+voice = "rap"
+caption = "acid trap fused with hard techno, distorted four-on-the-floor kick under every verse, clipped 808 sub bass, rapid triplet trap hi-hat rolls, screaming 303 acid line, sharp rave rap, chanted hook"
+textures = ["screaming 303 slides", "triplet trap hi-hat rolls", "clipped 808 bass glides", "cowbell accents", "vocal ad-lib echoes", "distorted kick rumble"]
+genre_line = "Acid Trap Hard Techno, Techno Rap, Acid Techno"
+style_line = "Acid Trap, Hard Techno Rap, Acid Techno, Rave Rap"
+tags = ["acid trap", "hard techno rap", "acid techno", "techno rap", "trap techno"]
+era = "Mid-2020s acid trap colliding with fast hard techno and raw rave energy"
+groove = "distorted four-on-the-floor rave kick running under every verse, clipped 808 bass gliding underneath, rapid triplet trap hi-hats"
+production = "Loud and saturated, dry centred rap vocal, 303 acid wide and biting, sub mono and punchy"
+mood_arcs = ["cocky and hypnotic, escalating into an acid-soaked hook, ending on one clipped shout", "dark grin over bubbling 303 slides, exploding into a double-time drop, crisp cutoff", "tight swagger building pressure each bar, peaking in a massive crowd chant"]
+special_moments = ["the hi-hats double into rapid triplets right before the hook drops", "a screaming 303 slide answers the rapper's last bar", "kick and clipped 808 alone for one bar before the final drop"]
+vocals = "Vocals: {rapper}, sharp confident acid-trap rap bars, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, thin weak bass, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, silent gaps, sudden stops, tape stops, dropouts, beat cutting out"
 
 [titles]
