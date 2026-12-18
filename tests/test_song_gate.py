@@ -176,20 +176,28 @@ def test_a_held_slot_gets_new_seeds_in_the_next_run(fast_profile, site_dir, tmp_
 
 @pytest.mark.slow
 def test_a_queued_suno_song_gets_the_gate_as_a_note(fast_profile, site_dir, tmp_path, monkeypatch):
-    """Anchit's own Suno songs set the gate's limits, so the gate never holds one back; a miss is
-    written on the drop as a warning."""
+    """PR #147: queued tracks are gated too; a queued track that fails the song gate is held
+    (never shipped unpublishable) rather than pushed out with only a warning."""
     _gate_on(monkeypatch)
     q = tmp_path / "queue"
     q.mkdir()
-    _wav(q / "05_neon-bounce.wav", synth_techno(30.0, 165, 5))
+    _wav(q / "05_neon-bounce.wav", synth_techno(125.0, 165, 5))
+    (q / "queue.json").write_text(json.dumps({
+        "05_neon-bounce.wav": {"title": "Neon Bounce", "tags": "hard techno, 165 bpm",
+                               "lyrics": "[Verse]\nNeon bounce on the floor\n[Chorus]\nNeon bounce\n"}
+    }))
     asked = []
-    monkeypatch.setattr(pipeline, "gate_take", lambda m, engine=None: asked.append(engine) or _fail())
+    monkeypatch.setattr(pipeline, "gate_take", lambda m, engine=None, **k: asked.append(engine) or _fail())
     monkeypatch.setattr(pipeline, "autofill", lambda *a, **k: None)
-    meta = pipeline.make(fast_profile, "2026-10-25", tmp_path / "d", art_mode="procedural",
-                         catalog_path=site_dir / "data" / "catalog.json", queue_dir=q)
-    assert asked == ["queue"]
-    first = meta["qc"]["attempts"][0]
-    assert first["song_gate"]["verdict"] == "FAIL" and any(w.startswith("song gate:") for w in first["warn"])
+    monkeypatch.setattr("anchor.lyriccheck.enabled", lambda: True)
+    monkeypatch.setattr("anchor.lyriccheck.check", lambda *a, **k: {"checked": True, "heard": "neon bounce on the floor", "notes": [], "coverage": 0.9})
+    from anchor.music import FixtureEngine
+    monkeypatch.setattr(pipeline, "get_engine", lambda *a, **k: FixtureEngine())
+    with pytest.raises(pipeline.SongGateHeld) as held:
+        pipeline.make(fast_profile, "2026-10-25", tmp_path / "d", art_mode="procedural",
+                      catalog_path=site_dir / "data" / "catalog.json", queue_dir=q, retries=0)
+    assert asked == ["queue", "fixture"]
+    assert any("song gate:" in f for f in held.value.attempts[0]["fail"])
 
 
 def test_make_on_the_command_line_exits_3_and_writes_why(tmp_path, monkeypatch):

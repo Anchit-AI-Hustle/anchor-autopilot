@@ -65,14 +65,14 @@ def test_a_take_that_sings_its_notes_is_made_again_and_never_shipped(fast_profil
     monkeypatch.setattr(pipeline, "get_engine", lambda *a, **k: Engine())
     monkeypatch.setattr("anchor.gapfill.mend_file", lambda path, bpm, out=None: (path, []))
     monkeypatch.setattr(lyriccheck, "enabled", lambda: True)
-    heard = iter([{"heard": "for eight to sixteen bars", "notes": ["for eight to sixteen bars"], "checked": True},
-                  {"heard": "close your eyes", "notes": [], "checked": True}])
+    heard = iter([{"heard": "for eight to sixteen bars", "notes": ["for eight to sixteen bars"], "checked": True, "coverage": 0.0},
+                  {"heard": "close your eyes", "notes": [], "checked": True, "coverage": 0.9}])
     monkeypatch.setattr(lyriccheck, "check", lambda *a, **k: next(heard))
     cat = site_dir / "data" / "catalog.json"
     meta = pipeline.make(fast_profile, "2026-11-02", tmp_path / "d", art_mode="procedural", catalog_path=cat,
                          queue_dir=tmp_path / "q", use_queue=False, retries=1)
     first = meta["qc"]["attempts"][0]
-    assert not first["ok"] and any("sings its production notes" in f for f in first["fail"])
+    assert not first["ok"] and any("sings production notes" in f for f in first["fail"])
     assert meta["qc"]["attempts"][-1]["ok"]
 
     monkeypatch.setattr(lyriccheck, "check",
