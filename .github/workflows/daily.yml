@@ -234,26 +234,6 @@ jobs:
           echo "mac_age=$AGE" >> "$GITHUB_OUTPUT"
           echo "mac_seen=$SEEN" >> "$GITHUB_OUTPUT"
 
-      # A run that has songs to make and has to wait writes them down, so the Mac's heartbeat
-      # starts them the moment the Mac is back (tools/mac-autostart.sh) - even after 21:00 UTC,
-      # which is where 2026-12-17 lost its day. A run that takes the work clears the list.
-      - name: Write down the songs a waiting run leaves behind
-        if: always()
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RENDERER: ${{ steps.where.outputs.renderer }}
-          DROPS: ${{ steps.plan.outputs.drops }}
-          WANTED: ${{ steps.plan.outputs.count }}
-        run: |
-          [ "${WANTED:-0}" != "0" ] || exit 0
-          if [ "$RENDERER" = "wait" ]; then
-            gh variable set ANCHOR_WAITING_DROPS --body "$(echo "$DROPS" | tr -d '[]" ' )" 
-          else
-            gh variable set ANCHOR_WAITING_DROPS --body none
-          fi
-
       # 2026-11-28 audit: the Mac was away for 4.5 days (heartbeat 394,232 s old) and nobody knew.
       # One open issue says so (GitHub emails the owner once), gets a comment at most once a day,
       # and closes itself when the Mac is back. It never stops the drop.

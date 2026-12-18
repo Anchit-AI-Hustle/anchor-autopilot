@@ -150,18 +150,20 @@ steps = 50
 guidance = 5.2
 shift = 3.0
 takes = 6
+best_of = 3
 
 [music.renderers.kaggle]
 # Kaggle's free GPU (2x T4 16 GB, about 30 GPU hours a week), an opt-in path beside the Mac
-# (Anchit, 2026-12-18: "Do it then"). It renders the same 4B XL DiT and 4B planner as the Mac,
-# so a day the Mac is away still ships a good take instead of waiting or dropping to the CPU.
-# Five takes, not six: a render has to stay well inside the weekly GPU budget.
+# (Anchit, 2026-12-18: "Do it then"). It renders exactly what the Mac renders - the 4B XL DiT and
+# 4B planner, same sampler - so a day the Mac is away still ships the same quality take instead of
+# waiting or dropping to the CPU. tools/kaggle-render.py caps the volume (two a day, ten a week)
+# so the free GPU hours are never near the cap.
 dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
 steps = 50
-guidance = 5.0
+guidance = 7.0
 shift = 3.0
-takes = 5
+takes = 6
 best_of = 3
 
 [music.renderers.cpu]

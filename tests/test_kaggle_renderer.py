@@ -41,8 +41,9 @@ def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
     plan = WF.read_text().split("      - name: Pick where the songs render", 1)[1].split("      # 2026-11-28 audit", 1)[0]
     kaggle = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("fi\n", 1)[0]
     assert 'echo "renderer=kaggle"' in kaggle and 'runs_on="ubuntu-24.04"' in kaggle
-    # auto is untouched: online Mac renders, offline Mac waits
-    assert '[ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ]' in plan
+    # auto is untouched by kaggle: on main it is cloud-only (2026-12-18) and waits when no
+    # cloud worker is healthy
+    assert '[ "$WANT" = "auto" ] || [ "$WANT" = "cloud_gpu" ]' in plan
     auto = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("          fi\n", 1)[1]
     assert 'renderer=wait' in auto and "kaggle" not in auto.split("elif")[0]
 
@@ -194,7 +195,7 @@ def run_where(tmp_path, *, renderer, seen_age_s, event="workflow_dispatch"):
     import time
 
     wf = WF.read_text()
-    block = wf.split("      - name: Pick where the songs render", 1)[1].split("\n      # A run that has songs", 1)[0]
+    block = wf.split("      - name: Pick where the songs render", 1)[1].split("\n      # 2026-11-28 audit", 1)[0]
     script = textwrap.dedent(block.split("run: |\n", 1)[1])
     out = tmp_path / "output"
     env = {**os.environ, "GITHUB_OUTPUT": str(out), "PATH": "/usr/bin:/bin:/usr/local/bin",
@@ -211,10 +212,12 @@ def test_a_run_that_asks_for_kaggle_gets_kaggle(tmp_path):
 
 
 def test_auto_never_lands_on_kaggle(tmp_path):
+    # main made automatic renders cloud-only (43fdcc9): with no healthy cloud worker an auto run
+    # waits, whether the Mac heartbeat is fresh or old, and never picks Kaggle or the CPU
     fresh = run_where(tmp_path, renderer="auto", seen_age_s=60)
     stale = run_where(tmp_path, renderer="auto", seen_age_s=40 * 60)
-    assert fresh["renderer"] == "mac" and "anchor-mac" in fresh["runs_on"]
-    assert stale["renderer"] == "wait", "an offline Mac waits; it does not drop to the CPU or Kaggle"
+    assert fresh["renderer"] == "wait" and stale["renderer"] == "wait"
+    assert "kaggle" not in fresh["renderer"] and "kaggle" not in stale["renderer"]
 
 
 def test_asking_for_the_cpu_or_the_mac_still_works(tmp_path):
