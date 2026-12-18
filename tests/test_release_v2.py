@@ -155,7 +155,8 @@ def test_seo_title_description_and_tags_carry_the_lane_and_tempo():
     ig = description(p, b, "instagram")
     assert "#hardtechno" in ig and "playlist" not in ig and len(ig) <= 2200
     tg = tags(p, lane, b["bpm"])
-    assert f"{b['bpm']} bpm techno" in tg and len(tg) == len(set(tg)) and "techno 2026" in tg
+    genre = lane.genre_line.split(",")[0].strip().lower()
+    assert f"{b['bpm']} bpm" in tg and f"{b['bpm']} bpm {genre}" in tg and len(tg) == len(set(tg)) and f"{genre} 2026" in tg
 
 
 # ----------------------------------------------------------------- uniqueness
@@ -250,6 +251,7 @@ def test_an_unconnected_instagram_account_is_a_note_not_a_failed_run(tmp_path, m
     b = make_brief(p, "2026-09-22", [])
     meta = {"brief": b, "full": {"full_169": {"size_bytes": 10}, "full_916": {"size_bytes": 10}}, "video": {"size_bytes": 10}}
     (tmp_path / "meta.json").write_text(json.dumps(meta))
+    monkeypatch.setattr(pipeline, "CATALOG_PATH", tmp_path / "catalog.json")
     monkeypatch.setenv("BUFFER_API_KEY", "k")
     monkeypatch.setattr(pipeline, "verify_media_url", lambda url, **k: {"url": url, "bytes": 10})
     monkeypatch.setattr(Buffer, "youtube_channel", lambda self, *a: {"id": "yt", "name": "AT_ANCHOR"})
