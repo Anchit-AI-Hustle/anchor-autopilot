@@ -268,3 +268,20 @@ def no_songbook(monkeypatch):
     """The line-pool sheet (anchor.brief.vocal_sheet) is now the fallback for an empty songbook."""
     from anchor import songbook
     monkeypatch.setattr(songbook, "load", lambda *a, **k: ())
+
+
+def test_energy_curves_are_genre_specific_and_rotate(fast_profile):
+    from anchor import music
+    from anchor.brief import make_brief
+    from anchor.util import rng
+
+    assert music.pick_energy("hardtech", rng("energy", 1), ["peak"]) == "rave"
+    assert music.pick_energy("hiphop", rng("energy", 2), ["minimal"]) == "peak"
+
+    hard = make_brief(fast_profile, "2026-12-18", [], lane_id="hardtech")
+    hiphop = make_brief(fast_profile, "2026-12-18", [], lane_id="hiphop")
+    assert hard["energy_type"] in music.DNA_MATRIX["hardtech"]["energy"]
+    assert hiphop["energy_type"] in music.DNA_MATRIX["hiphop"]["energy"]
+    assert "Energy arc:" in hard["engine_caption"] and "Energy arc:" in hiphop["engine_caption"]
+    assert len(hard["engine_caption"]) <= 512 and len(hiphop["engine_caption"]) <= 512
+    assert "energy curve" in music.arc(150, shape="classic", energy_type="minimal")

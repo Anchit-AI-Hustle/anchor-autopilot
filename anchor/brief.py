@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from datetime import date as Date, datetime, timezone
 
-from . import genres
+from . import genres, music as musiclib
 from . import originality, themes
 from . import songbook, songbook_club
 from .config import Lane, Profile
@@ -152,10 +152,11 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
                             used_titles=[d.get("title", "") for d in history] + list(profile.artist["existing_titles"]),
                             avoid_titles=tuple(avoid_titles))
     sound = pick_palette(profile, rng("anchor-sound", *seed_key), past, group=lane.group or "", lane=lane)
+    energy_type = musiclib.pick_energy(lane.group or "", r, [d.get("energy_type") for d in past[:2] if d.get("energy_type")])
     r_state = r.getstate()
     style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s, shape=shape,
                           story=theme_line(song.about) if song else theme.idea, sound=sound,
-                          groove_variant=groove_variant,
+                          groove_variant=groove_variant, energy_type=energy_type,
                           vocals=("Vocals: none, instrumental" if instrumental else
                                   (songbook_club.club_vocals_line(song) if club else
                                    songbook_club.rap_vocals_line(rap_vocals(lane, song)) if lane.voice == "rap"
@@ -166,7 +167,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         r.setstate(r_state)
         style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s,
                               shape=shape, story=theme_line(song.about), sound=sound,
-                              groove_variant=groove_variant,
+                              groove_variant=groove_variant, energy_type=energy_type,
                               vocals=songbook_club.club_vocals_line(song, room=max(8, 44 - (len(style["caption"]) - 1555))))
     used_titles = [d.get("title", "") for d in history] + list(profile.artist["existing_titles"])
     # a name the singer could not say clearly on an earlier take is not tried again for this song
@@ -236,6 +237,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         "duration_s": duration_s,
         "shape": shape,
         "groove_variant": groove_variant,
+        "energy_type": energy_type,
         "short_s": int(profile.music["short_s"]),
         "genre_line": lane.genre_line,
         "style_line": lane.style_line,
@@ -269,6 +271,7 @@ VOICE_RAP = {**VOICE,
 
 def section_tag(tag: str, kind: str = "") -> str:
     """The tag a lyrics sheet uses for a section: a rap section is a Verse, the rest keep their name."""
+    tag = tag.rstrip("2")
     if kind == "rap":
         return "Verse"
     return {"build": "Build-Up"}.get(tag, tag.capitalize())
@@ -499,7 +502,7 @@ def pick_palette(profile: Profile, r, history: list[dict], gap: int = PALETTE_GA
 
 def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int, shape: str = "classic",
                   story: str = "", sound: dict | None = None, vocals: str | None = None,
-                  groove_variant: str | None = None) -> dict:
+                  groove_variant: str | None = None, energy_type: str = "rave") -> dict:
     """The producer's brief, written the way a strong Suno/ACE-Step prompt is written.
 
     Nine layers, in this order, then compressed into prose: genre -> era/aesthetic -> mood
@@ -546,12 +549,13 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         # a rap is mastered for the voice: the words loud and clear over the drums
         f"Production: {lane.production}; "
         + (RAP_MASTERING if lane.voice == "rap" else CLUB_MASTERING if lane.feel else music['mastering']),   # 7 production
-        f"Arrangement: {songbook.short(arc(duration_s, textures, shape), 190)}",  # 8 arrangement arc
+        f"Arrangement: {songbook.short(arc(duration_s, textures, shape, energy_type), 190)}",  # 8 arrangement arc
         f"Special moment: {songbook.short(special, 100)}",              # 9 special moment
     ]
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
-    # the caption's budget (1700): the era line goes first, the sound and the rhythm never
-    for drop in (8, 7, 1):
+    # the caption's budget (1700): preserve the arrangement arc and sound; drop the optional
+    # special moment and mood before sacrificing any core production layer.
+    for drop in (8, 1, 7):
         if len(caption) < CAPTION_BUDGET:
             break
         layers[drop] = ""
@@ -579,6 +583,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         "twice": "second drop, transformed melodic reprise",
     }
     shape_short = shape_cues.get(shape, shape_cues["classic"])
+    energy_short = f"Energy arc: {musiclib.energy_summary(energy_type)}"
     genre = lane.genre_line.split(",")[0]
     timing = ""
     if lane.voice == "rap" and "instrumental" not in voice_short:
@@ -604,7 +609,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         genre = songbook.short(lane.caption, 144)
         timbre = [songbook.short(f"{t0}, {t1}", 72)]
     groove_short = songbook.short(groove_variant or groove, 88)
-    parts = [songbook.short(genre, 80), f"{bpm} BPM", groove_short, timing,
+    parts = [songbook.short(genre, 80), f"{bpm} BPM", groove_short, energy_short, timing,
              songbook.short(voice_short, 78), *timbre, shape_short]
     engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
     if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:

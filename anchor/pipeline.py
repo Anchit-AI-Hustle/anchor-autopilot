@@ -1021,6 +1021,38 @@ def release_blockers(meta: dict) -> list[str]:
             blockers.append(f"only {passing} passing take(s); at least three are required for an AI-generated release")
     return blockers
 
+
+def catalog_release_blockers(drop: dict) -> list[str]:
+    """A compact readiness check for a catalogue row after its full meta.json is gone."""
+    blockers = []
+    engine = drop.get("engine") or {}
+    name = engine.get("name") or engine.get("engine") or ""
+    model = str(engine.get("model") or "").lower()
+    if name == "acestep_cpp":
+        if "xl" not in model:
+            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires the Mac XL DiT")
+    elif name != "queue":
+        blockers.append(f"unapproved production engine {name or 'unknown'}")
+    if float(drop.get("duration_s") or 0) < 120:
+        blockers.append("full release is shorter than 120 seconds")
+    qc = drop.get("qc") or {}
+    required = int(qc.get("required_passing_takes") or drop.get("best_of_required") or 1)
+    passing = int(qc.get("passing_takes") or 0)
+    if int(qc.get("attempt_count") or 0) < 1:
+        blockers.append("no recorded QC attempt")
+    if name == "acestep_cpp":
+        required = max(required, 3)
+    if passing < required:
+        blockers.append(f"only {passing} passing take(s); {required} required")
+    if not drop.get("instrumental") and drop.get("arrangement") != "instrumental":
+        if not qc.get("lyric_checked"):
+            blockers.append("vocal take has no completed lyric-recognition check")
+        coverage = qc.get("lyric_coverage")
+        if coverage is None or float(coverage) < lyriccheck.COVERAGE_MIN:
+            blockers.append("vocal lyric coverage is below the release threshold")
+    return blockers
+
+
 def publish(profile: Profile, drop_dir: Path, media_url: str, *, dry_run: bool = False,
             now: bool = False, site_only: bool = False, reel_url: str | None = None,
             short_url: str | None = None, require_youtube: bool = False) -> dict:
@@ -1414,6 +1446,9 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
     status = "dry-run" if pub.get("dry_run") else (pub.get("status") or "made")
     if status == "buffer":   # Buffer's name for a queued post
         status = "scheduled"
+    blockers = release_blockers(meta)
+    if blockers and status not in ("public", "scheduled", "sent", "released"):
+        status = "held"
     drop = {
         **{k: brief[k] for k in ("id", "date", "title", "lane", "lane_name", "bpm", "key", "family",
                                  "family_name", "duration_s", "short_s", "genre_line", "style_line",
@@ -1425,6 +1460,7 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         "form": brief.get("form"),
         "shape": brief.get("shape"),
         "groove_variant": brief.get("groove_variant"),
+        "energy_type": brief.get("energy_type"),
         "arrangement": brief.get("arrangement"),
         "instrumental": bool(brief.get("instrumental")),
         "best_of_required": int(brief.get("best_of_required") or 1),
@@ -1457,7 +1493,8 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         "short_via": (pub.get("youtube_short") or {}).get("via"),
         "short_buffer_failed": bool(pub.get("short_buffer_error")),
         "status": status,
-        "error": pub.get("error"),
+        "error": pub.get("error") or ("; ".join(blockers) if status == "held" else None),
+        "release_hold_reason": "; ".join(blockers) if status == "held" else None,
         # a song that went public on upload (go_live = "when_ready") shows when it actually went out
         "post_at": pub.get("due_at") or (pub.get("created_at") if pub.get("status") == "public" else None) or brief["post_at"],
         "qc": {"bpm_est": meta["qc"]["audio"].get("bpm_est"), "lufs": meta["loudness"]["after"]["input_i"],
@@ -1467,14 +1504,16 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
                "lyric_coverage": next((a.get("lyric_check", {}).get("coverage") for a in meta["qc"].get("attempts", [])
                                        if a.get("chosen")), None),
                "lyric_checked": next((a.get("lyric_check", {}).get("checked") for a in meta["qc"].get("attempts", [])
-                                      if a.get("chosen")), False)},
+                                      if a.get("chosen")), False),
+               "attempt_count": len(meta["qc"].get("attempts", []))},
         "art_source": meta["art"]["source"],
         "created_at": meta["made_at"],
     }
     if pub.get("require_youtube"):
         drop["youtube_delivery"] = {role: pub.get(role) for role in ("youtube", "youtube_short")}
         full_post = pub.get("youtube") or {}
-        drop["status"] = full_post.get("status") or "error"
+        full_status = full_post.get("status") or "error"
+        drop["status"] = "held" if blockers and full_status not in ("public", "scheduled", "sent") else full_status
         drop["buffer_post_id"] = full_post.get("post_id")
         drop["youtube_url"] = full_post.get("external_link")
         drop["youtube_full_url"] = full_post.get("external_link")

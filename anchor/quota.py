@@ -120,7 +120,8 @@ def next_drop(drops: list[dict], day: str, slots: int, budget: int, now: datetim
               shorts_via_buffer: bool = True) -> tuple[str | None, str]:
     """The drop id the next run should make for ``day``, or None and why not."""
     # Existing rendered artifacts are repaired in place; never regenerate a second song for the slot.
-    done = {d.get("id") for d in drops if drop_complete(d) or (d.get("audio_url") and d.get("video_url"))}
+    done = {d.get("id") for d in drops if drop_complete(d) or d.get("status") in ("held", "rejected")
+            or (d.get("audio_url") and d.get("video_url"))}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = next((i for i in ids if i not in done), None)
     if todo is None:
@@ -138,7 +139,8 @@ def plan(drops: list[dict], day: str, slots: int, budget: int, now: datetime,
     slots, as many as the quota budget still has room for (renders run side by side, so a
     late start never costs the day its songs)."""
     # Existing rendered artifacts are repaired in place; never regenerate a second song for the slot.
-    done = {d.get("id") for d in drops if drop_complete(d) or (d.get("audio_url") and d.get("video_url"))}
+    done = {d.get("id") for d in drops if drop_complete(d) or d.get("status") in ("held", "rejected")
+            or (d.get("audio_url") and d.get("video_url"))}
     ids = [day] + [f"{day}-{n}" for n in range(2, slots + 1)]
     todo = [i for i in ids if i not in done]
     if not todo:

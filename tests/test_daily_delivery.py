@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -19,7 +20,7 @@ def release(tmp_path, monkeypatch):
         "engine": {"engine": "queue"},
         "files": files,
         "video": {"size_bytes": 10},
-        "qc": {"attempts": [{
+        "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempts": [{
             "attempt": 1, "ok": True, "chosen": True,
             "song_gate": {"verdict": "PASS"},
             "nearest_audio": {"envelope": 0.0, "sequence": 0.0},
@@ -154,3 +155,20 @@ def test_whatsapp_bridge_covers_definitive_cloud_rejection(tmp_path):
     assert len(calls) == 2
     assert result["via"] == "webhook"
     assert result["status"] == "sent"
+
+
+
+def test_publish_failure_is_recorded_but_not_marked_published_or_queue_stamped():
+    wf = (Path(__file__).resolve().parents[1] / ".github" / "workflows" / "daily.yml").read_text()
+    publish = wf.split("\n  publish:\n", 1)[1].split("\n  report-failure:\n", 1)[0]
+    loop = publish.split(": > published.txt", 1)[1].split("python -m anchor check", 1)[0]
+    assert ": > recorded.txt" in loop
+    failed = loop.split("if python -m anchor publish", 1)[1].split("python -m anchor record", 1)[0]
+    assert 'echo "$DATE" >> published.txt' in failed
+    assert failed.index("then") < failed.index('echo "$DATE" >> published.txt') < failed.index("else")
+    assert 'echo "$DATE" >> recorded.txt' in loop
+    assert "PUBLISH_FAILED=1" in failed and failed.index("else") < failed.index("PUBLISH_FAILED=1")
+    commit = publish.split("- name: Commit the catalog", 1)[1]
+    assert '[ -s recorded.txt ]' in commit
+    assert 'Path("recorded.txt")' in commit
+    assert 'queue-stamp --drops $(cat published.txt)' in loop or 'queue-stamp --drops $(cat published.txt)' in commit

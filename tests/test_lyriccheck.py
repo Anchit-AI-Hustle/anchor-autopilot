@@ -193,3 +193,38 @@ def test_a_take_whose_words_cannot_be_made_out_is_made_again():
     held = {"fails": ["the words cannot be made out: coverage 0.1"], "gate_fails": None,
             "mastered": None, "score": 0.0, "attempt": 1}
     assert pipeline.pick_best_held([held]) is None, "lyric failures are never rescued as near misses"
+
+
+
+def test_has_drop_skips_qc_held_but_not_valid_unpublished_songs(monkeypatch, tmp_path):
+    import contextlib
+    import io
+    import json
+    from anchor.__main__ import main
+
+    cat = tmp_path / "catalog.json"
+    common = {
+        "audio_url": "https://example.com/audio.mp3",
+        "video_url": "https://example.com/short.mp4",
+        "duration_s": 180,
+        "arrangement": "instrumental",
+        "engine": {"name": "acestep_cpp", "model": "acestep-v15-xl-Q8_0.gguf"},
+    }
+    bad = {
+        **common, "id": "2026-12-17-2", "status": "made",
+        "qc": {"passing_takes": 0, "required_passing_takes": 3, "attempt_count": 0},
+    }
+    good = {
+        **common, "id": "2026-12-17-3", "status": "made",
+        "qc": {"passing_takes": 3, "required_passing_takes": 3, "attempt_count": 3},
+    }
+    cat.write_text(json.dumps({"drops": [bad, good]}))
+    monkeypatch.setattr("anchor.__main__.CATALOG_PATH", cat, raising=False)
+    monkeypatch.setattr(lyriccheck, "VERIFIED", tmp_path / "verified.json")
+    monkeypatch.chdir(tmp_path)
+
+    for drop_id, expected in (("2026-12-17-2", "yes"), ("2026-12-17-3", "no")):
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            main(["has-drop", "--date", drop_id])
+        assert out.getvalue().strip() == expected
