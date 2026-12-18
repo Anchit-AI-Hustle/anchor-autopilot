@@ -108,10 +108,17 @@ def test_one_run_a_day_after_the_quota_reset_and_a_backup_that_fills_gaps():
         assert hour < 7, f"{other} runs before the day's drops, so a pending drop never cancels it"
 
 
-def test_the_songs_render_side_by_side():
+def test_the_songs_render_from_one_shared_reservation_snapshot():
+    plan = WORKFLOW.split("id: plan\n", 1)[1].split("\n  make:", 1)[0]
     make = WORKFLOW.split("\n  make:\n", 1)[1].split("\n  pages:\n", 1)[0]
     assert "fail-fast: false" in make and "drop: ${{ fromJSON(needs.plan.outputs.drops) }}" in make
-    assert "anchor reserve --plan" in make, "each runner holds the earlier songs' briefs"
+    assert "anchor reserve --plan" in plan, "the plan reserves earlier briefs once, in order"
+    assert "anchor-reserved-catalog" in plan and "upload-artifact@v4" in plan
+    assert plan.index("anchor reserve --plan") < plan.index("upload-artifact@v4")
+    assert "anchor-reserved-catalog" in make and "download-artifact@v4" in make
+    assert make.index("download-artifact@v4") < make.index("Apply the shared slot reservations") < make.index("Pick the drop date")
+    assert "anchor reserve --plan" not in make, "matrix jobs must not race to reserve their own history"
+    assert "Apply the shared slot reservations" in make
     pages = WORKFLOW.split("\n  pages:\n", 1)[1].split("\n  publish:\n", 1)[0]
     publish = WORKFLOW.split("\n  publish:\n", 1)[1].split("\n  report-failure:\n", 1)[0]
     for job in (pages, publish):

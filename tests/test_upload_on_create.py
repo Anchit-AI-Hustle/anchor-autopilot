@@ -177,5 +177,6 @@ def test_pages_job_skips_when_mac_rendering_was_skipped_or_no_artifacts_exist():
     wf = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
     pages = wf.split("\n  pages:", 1)[1].split("\n  publish:", 1)[0]
     assert "needs.make.result != 'skipped'" in pages
+    assert "needs.plan.outputs.from_run != ''" in pages, "previously rendered songs still need the posting path"
     assert "No rendered song artifacts were produced" in pages
     assert 'DROP_DIRS=(drops/drop-*)' in pages

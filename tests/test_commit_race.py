@@ -51,8 +51,8 @@ def test_a_moved_main_is_recorded_on_top_not_merged(tmp_path):
     (work / "build" / "2026-10-24-3").mkdir(parents=True)
     (work / "build" / "2026-10-24-3" / "meta.json").write_text(
         '{"brief": {"title": "Compress Vector"}, "files": {"full_916": "x-full-916.mp4"}}')
-    (work / "published.txt").write_text("2026-10-24-3\n")
-    (work / ".git" / "info" / "exclude").write_text("build/\npublished.txt\n")
+    (work / "recorded.txt").write_text("2026-10-24-3\n")
+    (work / ".git" / "info" / "exclude").write_text("build/\nrecorded.txt\npublished.txt\n")
 
     # stand-in for `python -m anchor record`: an upsert of this drop into whatever catalogue is there
     bin_dir = tmp_path / "bin"; bin_dir.mkdir()
@@ -84,7 +84,7 @@ def test_a_moved_main_is_recorded_on_top_not_merged(tmp_path):
     git(other, "pull", "-q")
     assert (other / "site" / "data" / "catalog.json").read_text() == '["2026-10-24-3", "2026-10-24-2", "2026-10-24"]\n'
     log = git(other, "log", "--format=%s")
-    assert log.splitlines()[:2] == ["drop: 2026-10-24-3 · Compress Vector", "drop -2"], "one clean commit on top"
+    assert log.splitlines()[:2] == ["catalog: 2026-10-24-3 · Compress Vector", "drop -2"], "one clean commit on top"
     assert not re.search(r"<<<<<<<|>>>>>>>", (other / "site" / "data" / "catalog.json").read_text())
 
 

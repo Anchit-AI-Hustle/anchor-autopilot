@@ -154,6 +154,24 @@ jobs:
           echo "drops=$DROPS" >> "$GITHUB_OUTPUT"
           echo "count=$(python -c "import json,sys;print(len(json.loads(sys.argv[1])))" "$DROPS")" >> "$GITHUB_OUTPUT"
 
+      - name: Reserve every planned song in order
+        if: ${{ steps.plan.outputs.count != '0' && steps.plan.outputs.count != '1' && steps.plan.outputs.from_run == '' && inputs.dry_run != true }}
+        env:
+          DROPS: ${{ steps.plan.outputs.drops }}
+        run: |
+          ORDERED="$(python -c "import json,os;from anchor.util import split_drop_id;print(json.dumps(sorted(json.loads(os.environ['DROPS']),key=lambda d:(split_drop_id(d)[0],split_drop_id(d)[1]))))")"
+          LAST="$(python -c "import json,sys;print(json.loads(sys.argv[1])[-1])" "$ORDERED")"
+          python -m anchor reserve --plan "$ORDERED" --drop "$LAST"
+
+      - name: Share the reserved catalogue snapshot with the render jobs
+        if: ${{ steps.plan.outputs.count != '0' && steps.plan.outputs.count != '1' && steps.plan.outputs.from_run == '' && inputs.dry_run != true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: anchor-reserved-catalog
+          path: site/data/catalog.json
+          if-no-files-found: error
+          retention-days: 1
+
       # The Mac's GPU renders the 4B XL model and planner. Its heartbeat (every 5 minutes)
       # stamps ANCHOR_MAC_SEEN. If the Mac is older than 20 minutes, automatic runs wait and are
       # cancelled by the watchdog; only an explicit manual renderer=cpu run can use GitHub CPU.
@@ -357,6 +375,17 @@ jobs:
           python -c "import torchaudio, demucs" || echo "::warning::lyrics alignment unavailable: videos will show lyrics on rough timings"
           bash scripts/install-ffmpeg.sh
 
+      - name: Download the reserved catalogue snapshot
+        if: ${{ needs.plan.outputs.count != '0' && needs.plan.outputs.count != '1' && needs.plan.outputs.from_run == '' && inputs.dry_run != true }}
+        uses: actions/download-artifact@v4
+        with:
+          name: anchor-reserved-catalog
+          path: reservation
+
+      - name: Apply the shared slot reservations
+        if: ${{ needs.plan.outputs.count != '0' && needs.plan.outputs.count != '1' && needs.plan.outputs.from_run == '' && inputs.dry_run != true }}
+        run: cp reservation/catalog.json site/data/catalog.json
+
       - name: Cache the speech model (faster-whisper small)
         uses: actions/cache@v4
         with:
@@ -390,9 +419,6 @@ jobs:
             else
               echo "noq=--no-queue" >> "$GITHUB_OUTPUT"
             fi
-            # the songs planned before this one render on other runners at the same time:
-            # hold their briefs here so this song still differs in lane, title, key and look
-            python -m anchor reserve --plan "$PLAN" --drop "$DATE"
           fi
 
       - name: Fingerprint the CPU (native builds are CPU specific)
@@ -636,7 +662,7 @@ jobs:
   pages:
     needs: [plan, make]
     # the songs that made it go out even when another song of the day failed its checks
-    if: ${{ !cancelled() && needs.plan.outputs.count != '0' && inputs.dry_run != true && needs.make.result != 'skipped' }}
+    if: ${{ !cancelled() && needs.plan.outputs.count != '0' && inputs.dry_run != true && (needs.make.result != 'skipped' || needs.plan.outputs.from_run != '') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
@@ -813,6 +839,7 @@ jobs:
           BUFFER_INSTAGRAM_CHANNEL_ID: ${{ secrets.BUFFER_INSTAGRAM_CHANNEL_ID }}
         run: |
           : > published.txt
+          : > recorded.txt
           for DATE in $MADE; do
             if [ "$(python -m anchor has-drop --date "$DATE")" = "yes" ]; then
               echo "::notice::$DATE is already out (a re-run); not posting it again."
@@ -836,14 +863,16 @@ jobs:
             MEDIA_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL169}"
             SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT}"
             REEL_URL="${PAGE_URL:+${PAGE_URL%/}/media/$FULL916}"
-            if ! python -m anchor publish --drop "build/$DATE" --media-url "${MEDIA_URL:-https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE/$FULL169}" \
+            if python -m anchor publish --drop "build/$DATE" --media-url "${MEDIA_URL:-https://github.com/$GITHUB_REPOSITORY/releases/download/drop-$DATE/$FULL169}" \
                  ${SHORT_URL:+--short-url "$SHORT_URL"} ${REEL_URL:+--reel-url "$REEL_URL"} "${FLAGS[@]}"; then
+              echo "$DATE" >> published.txt
+            else
               echo "PUBLISH_FAILED=1" >> "$GITHUB_ENV"
-              echo "::error::$DATE: publishing failed on at least one platform; see the release log and ledger."
+              echo "::error::$DATE: publishing failed; the rendered song is recorded as made and will be retried, not marked published."
             fi
             python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
               ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"
-            echo "$DATE" >> published.txt
+            echo "$DATE" >> recorded.txt
           done
           python -m anchor check
 
@@ -861,7 +890,7 @@ jobs:
       - name: Commit the catalog (triggers the website deploy)
         if: ${{ !cancelled() }}
         run: |
-          [ -s published.txt ] || { echo "nothing was published"; exit 0; }
+          [ -s recorded.txt ] || { echo "nothing was recorded"; exit 0; }
           git config user.name "$ROBOT_NAME"
           git config user.email "$ROBOT_EMAIL"
           BRANCH="${GITHUB_REF_NAME:-main}"
@@ -869,7 +898,7 @@ jobs:
           import json
           from pathlib import Path
 
-          drops = Path("published.txt").read_text().split()
+          drops = Path("recorded.txt").read_text().split()
           print(", ".join(json.loads((Path("build") / drop / "meta.json").read_text())["brief"]["title"]
                           for drop in drops))
           PY
@@ -880,7 +909,7 @@ jobs:
             git add site/data site/covers site/og.jpg queue
             # every published thumbnail is kept so no later one repeats it (anchor/pipeline.py keep_thumb)
             [ ! -d site/thumbs ] || git add site/thumbs
-            git commit -q -m "drop: $(paste -sd ' ' published.txt) · $TITLES" || { echo "nothing to commit"; exit 0; }
+            git commit -q -m "catalog: $(paste -sd ' ' recorded.txt) · $TITLES" || { echo "nothing to commit"; exit 0; }
             git push -q origin "HEAD:$BRANCH" && exit 0
             # the branch moved while the songs rendered (the Uploads or Sync job): never merge
             # two catalogues by hand; take the latest branch and record the songs on top of
@@ -889,13 +918,13 @@ jobs:
             sleep $((i * 5))
             git fetch -q origin "$BRANCH"
             git reset -q --hard "origin/$BRANCH"
-            for DATE in $(cat published.txt); do
+            for DATE in $(cat recorded.txt); do
               SHORT_FILE="$(python -c "import json;f=json.load(open('build/$DATE/meta.json'))['files'];print(f.get('short') or f.get('full_916') or '')")"
               SHORT_URL="${PAGE_URL:+${PAGE_URL%/}/media/$SHORT_FILE}"
               python -m anchor record --drop "build/$DATE" --repo "$GITHUB_REPOSITORY" \
                 ${SHORT_URL:+--short-url "$SHORT_URL"} --run-url "$RUN_URL"
             done
-            python -m anchor queue-stamp --drops $(cat published.txt) || true
+            [ -s published.txt ] && python -m anchor queue-stamp --drops $(cat published.txt) || true
           done
           exit 1
 
