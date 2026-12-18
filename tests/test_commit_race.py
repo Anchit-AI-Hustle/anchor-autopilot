@@ -57,7 +57,7 @@ def test_a_moved_main_is_recorded_on_top_not_merged(tmp_path):
     # stand-in for `python -m anchor record`: an upsert of this drop into whatever catalogue is there
     bin_dir = tmp_path / "bin"; bin_dir.mkdir()
     (bin_dir / "python").write_text(textwrap.dedent(f"""\
-        #!{sys.executable}
+        #!/usr/bin/env python3
         import json, os, sys
         if sys.argv[1:3] != ["-m", "anchor"]:
             os.execv({sys.executable!r}, [{sys.executable!r}, *sys.argv[1:]])

@@ -206,6 +206,8 @@ def classify(tags: str, bpm: int | None = None) -> str:
     techno = has("techno", "303", "four-on-the-floor", "industrial", "warehouse", "hardstyle", "rawstyle")
     fast = (bpm or 0) > 180 or bool(re.search(r"\b(18[1-9]|19\d|2\d\d)\s*bpm", t)) or has("hyper")
     if rap:
+        if has("phonk"):
+            return "raptechno"
         if psy:
             return "psyrap"
         if acid:

@@ -14,7 +14,17 @@ def release(tmp_path, monkeypatch):
     profile = load_profile()
     brief = make_brief(profile, "2026-12-01", [])
     files = {"full_169": "full.mp4", "short": "short.mp4"}
-    meta = {"brief": brief, "files": files, "video": {"size_bytes": 10}}
+    meta = {
+        "brief": {**brief, "arrangement": "instrumental"},
+        "engine": {"engine": "queue"},
+        "files": files,
+        "video": {"size_bytes": 10},
+        "qc": {"attempts": [{
+            "attempt": 1, "ok": True, "chosen": True,
+            "song_gate": {"verdict": "PASS"},
+            "nearest_audio": {"envelope": 0.0, "sequence": 0.0},
+        }]},
+    }
     (tmp_path / "meta.json").write_text(json.dumps(meta))
     monkeypatch.setattr(pipeline.catalog, "load", lambda *args: {"drops": []})
     monkeypatch.delenv("BUFFER_API_KEY", raising=False)
@@ -77,6 +87,9 @@ def test_incomplete_release_is_retried_without_reposting_recorded_short(release,
     assert result["youtube"]["post_id"] == "new-full"
     assert result["youtube_short"] == posted_short
     row.update(status="public", youtube_delivery={role: result[role] for role in ("youtube", "youtube_short")})
+    assert not quota.drop_complete(row), "a Buffer-queued Short is not a completed public upload"
+    row["youtube_delivery"]["youtube_short"]["status"] = "public"
+    row["short_status"] = "public"
     assert quota.drop_complete(row)
     row["short_status"] = "error"
     assert not quota.drop_complete(row)

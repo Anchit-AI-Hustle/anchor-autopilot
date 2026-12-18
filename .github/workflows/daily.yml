@@ -115,7 +115,7 @@ jobs:
             # run the Mac starts itself (tools/mac-autostart.sh, no date) does the same, so a ready
             # song goes up at once (Anchit, 2026-11-14: "uploaded as soon as they are created")
             TODAY="$(date -u +%F)"
-            SINCE="$(date -u -d '20 hours ago' +%FT%TZ)"
+            SINCE="$(python -c "import datetime;print((datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(hours=20)).strftime('%Y-%m-%dT%H:%M:%SZ'))")"
             for RID in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=completed&per_page=30" \
                 -q ".workflow_runs[] | select(.created_at > \"$SINCE\" and (.conclusion == \"success\" or .conclusion == \"failure\" or .conclusion == \"cancelled\")) | .id"); do
               MADE="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/artifacts" -q '.artifacts[] | select(.expired | not) | .name' \
@@ -636,7 +636,7 @@ jobs:
   pages:
     needs: [plan, make]
     # the songs that made it go out even when another song of the day failed its checks
-    if: ${{ !cancelled() && needs.plan.outputs.count != '0' && inputs.dry_run != true }}
+    if: ${{ !cancelled() && needs.plan.outputs.count != '0' && inputs.dry_run != true && needs.make.result != 'skipped' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment:
@@ -659,7 +659,12 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           shopt -s nullglob
-          for d in drops/drop-*; do
+          DROP_DIRS=(drops/drop-*)
+          if [ "${#DROP_DIRS[@]}" -eq 0 ]; then
+            echo "::warning::No rendered song artifacts were produced; skipping release creation."
+            exit 0
+          fi
+          for d in "${DROP_DIRS[@]}"; do
             DATE="${d#drops/drop-}"
             # a song an earlier render-only run made (from_run) has no release yet either
             if [ ! -f "$d/release_pending" ]; then

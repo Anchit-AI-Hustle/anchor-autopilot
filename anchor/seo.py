@@ -191,7 +191,7 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     group_hashtags = (yt.get("hashtags_by_group") or {}).get(group, yt.get("hashtags", []))
     if platform == "instagram":
         insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
-        tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.lower())
+        tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.casefold())
         caption = "\n".join([line, "", body, "", free, cadence, rights, "", tags])
         return re.sub(r"\bplaylist\b", "catalogue", caption, flags=re.IGNORECASE)
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]

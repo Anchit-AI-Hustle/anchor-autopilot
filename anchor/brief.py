@@ -72,7 +72,11 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     seed_key = (drop_id, variant) if variant else (drop_id,)
     r = rng("anchor-brief", *seed_key)
     # earlier drops, including an earlier slot of the same day
-    past = [d for d in history if (d.get("date", ""), d.get("id") or d.get("date", "")) < (day, drop_id)]
+    past = sorted(
+        (d for d in history if (d.get("date", ""), d.get("id") or d.get("date", "")) < (day, drop_id)),
+        key=lambda d: (d.get("date", ""), d.get("id") or d.get("date", "")),
+        reverse=True,
+    )
     recent = past[:3]
 
     # sound lane: weighted, never the same lane two days running, recent lanes down-weighted
@@ -542,12 +546,12 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         # a rap is mastered for the voice: the words loud and clear over the drums
         f"Production: {lane.production}; "
         + (RAP_MASTERING if lane.voice == "rap" else CLUB_MASTERING if lane.feel else music['mastering']),   # 7 production
-        arc(duration_s, textures, shape),                               # 8 arrangement arc
-        f"Special moment: {special}",                                   # 9 special moment
+        f"Arrangement: {songbook.short(arc(duration_s, textures, shape), 190)}",  # 8 arrangement arc
+        f"Special moment: {songbook.short(special, 100)}",              # 9 special moment
     ]
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
     # the caption's budget (1700): the era line goes first, the sound and the rhythm never
-    for drop in (1, 8, 7):
+    for drop in (8, 7, 1):
         if len(caption) < CAPTION_BUDGET:
             break
         layers[drop] = ""

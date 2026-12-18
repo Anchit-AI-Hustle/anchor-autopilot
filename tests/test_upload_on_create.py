@@ -22,7 +22,7 @@ def _run(tmp_path, *, runs, plan='["2026-11-14-2"]', hm="1031", count=None, off=
     bins.mkdir(exist_ok=True)
     py = base / "runner-venv" / "bin" / "python"
     py.write_text(f"#!/bin/sh\nif [ \"$1\" = \"-m\" ]; then echo 'why: 1700 of 8000' >&2; echo '{plan}'; "
-                  f"else exec {sys.executable} \"$@\"; fi\n")
+                  f"else exec \"{sys.executable}\" \"$@\"; fi\n")
     (bins / "gh").write_text("#!/bin/sh\nif [ \"$1\" = run ]; then cat \"$RUNS_FILE\"; "
                              "elif [ \"$1\" = workflow ]; then echo \"$@\" >> \"$DISPATCHED\"; fi\n")
     (bins / "git").write_text("#!/bin/sh\nexit 0\n")
@@ -104,7 +104,7 @@ def test_a_made_song_not_yet_up_is_posted_by_the_next_run(tmp_path, posted, want
     (tmp_path / "python").write_text(
         "#!/bin/sh\nif [ \"$1 $3\" = \"-m plan-drops\" ]; then echo why >&2; "
         f"echo '[\"{today}-2\", \"{today}-3\"]'; elif [ \"$1 $3\" = \"-m has-drop\" ]; then echo {posted}; "
-        f"else exec {sys.executable} \"$@\"; fi\n")
+        f"else exec \"{sys.executable}\" \"$@\"; fi\n")
     (tmp_path / "gh").write_text(
         "#!/bin/sh\ncase \"$2\" in *artifacts*) echo drop-" + today + "-3; echo drop-" + today
         + "-3-video;; *runs*) echo 555;; esac\n")
@@ -146,7 +146,7 @@ def test_the_last_chance_runs_make_one_song_only_on_an_empty_day(tmp_path, poste
     import shutil
     import textwrap
     wf = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
-    assert '- cron: "7 22 * * *"' in wf and '- cron: "47 23 * * *"' in wf
+    assert '- cron: "17 * * * *"' in wf
     block = wf.split("id: plan\n", 1)[1].split("\n      - name:", 1)[0]
     script = textwrap.dedent(block.split("run: |\n", 1)[1])
     script = (script.replace("${{ inputs.date }}", "").replace("${{ inputs.from_run }}", "")
@@ -156,7 +156,7 @@ def test_the_last_chance_runs_make_one_song_only_on_an_empty_day(tmp_path, poste
         "#!/bin/sh\nif [ \"$1 $3\" = \"-m plan-drops\" ]; then echo why >&2; "
         f"echo '[\"{today}\", \"{today}-2\", \"{today}-3\"]'; elif [ \"$1 $3\" = \"-m has-drop\" ]; then "
         f"if [ \"$5\" = \"{today}-2\" ]; then echo {posted}; else echo no; fi; "
-        f"else exec {sys.executable} \"$@\"; fi\n")
+        f"else exec \"{sys.executable}\" \"$@\"; fi\n")
     (tmp_path / "gh").write_text("#!/bin/sh\nexit 0\n")
     if shutil.which("gdate"):
         (tmp_path / "date").write_text(f"#!/bin/sh\nexec {shutil.which('gdate')} \"$@\"\n")
@@ -170,3 +170,12 @@ def test_the_last_chance_runs_make_one_song_only_on_an_empty_day(tmp_path, poste
     assert lines["count"] == str(want)
     if want:
         assert json.loads(lines["drops"]) == [today]
+
+
+
+def test_pages_job_skips_when_mac_rendering_was_skipped_or_no_artifacts_exist():
+    wf = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
+    pages = wf.split("\n  pages:", 1)[1].split("\n  publish:", 1)[0]
+    assert "needs.make.result != 'skipped'" in pages
+    assert "No rendered song artifacts were produced" in pages
+    assert 'DROP_DIRS=(drops/drop-*)' in pages

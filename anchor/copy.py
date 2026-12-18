@@ -135,7 +135,7 @@ def fallback(profile: Profile, brief: dict, r: random.Random | None = None) -> d
             configured.append("#psychedelictechno")
         elif lane.id == "hardtechrap":
             configured.append("#industrialtechno")
-    hashtags = list(dict.fromkeys([f"#{genre}", *configured]))[:6]
+    hashtags = list(dict.fromkeys([f"#{genre}", *configured]))[:3]
     return {"body": " ".join(body.split()), "hashtags": " ".join(hashtags), "source": "template"}
 
 

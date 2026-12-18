@@ -119,7 +119,8 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     exact = {" ".join(t.lower().split()) for t in used_titles}
     recent_titles = (used_titles[-MOVE_GAP:] if recent_titles is None else recent_titles[:MOVE_GAP])
     recent_words = own_words(recent_titles)
-    recent_moves = set().union(*(words(t) for t in recent_titles)) & COMMON if recent_titles else set()
+    recent_moves = ({w.lower() for t in recent_titles for w in re.findall(r"[a-z']+", t.lower())} & COMMON
+                    if recent_titles else set())
     rejected, checks = [], 0
     from .songbook import QUESTION_START, SMALL_LIFE, TITLE_MAX_WORDS
     def _off_brand(cand: str) -> bool:
@@ -131,7 +132,9 @@ def title(theme: Theme, r, used_titles: list[str], taken: Callable[[str], bool |
     ordered = [c for c in fixed_part if not _off_brand(c)] + [c for c in fixed_part if _off_brand(c)] + made_part
     for cand in ordered:
         w = words(cand)
-        if " ".join(cand.lower().split()) in exact or w & recent_words or w & recent_moves or w & HARD_WORDS:
+        all_words = {x.lower() for x in re.findall(r"[a-z']+", cand.lower())}
+        if (" ".join(cand.lower().split()) in exact or w & recent_words
+                or all_words & recent_moves or w & HARD_WORDS):
             continue
         if taken is not None:
             if checks >= max_checks:
