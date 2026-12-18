@@ -348,3 +348,14 @@ def test_songbook_short_never_leaves_dangling_prepositions_or_articles():
     b = brief.make_brief(p, "2026-12-18-2", [], lane_id="acidrap", song=s)
     assert "with a," not in b["engine_caption"]
     assert "warm male rapper with a raspy edge" in b["engine_caption"]
+
+
+def test_dutch_rave_palettes_and_engine_captions_fit_with_emotion():
+    p = config.load_profile()
+    ht_leads = " ".join(p.music["palette"]["hardtech"]["leads"]).lower()
+    assert "zaag" in ht_leads and "donk" in ht_leads and "euro-rave" in ht_leads
+    for lid in ("hardtech", "acidrap", "psytech", "industrialtechno", "warehouse"):
+        b = brief.make_brief(p, "2026-12-18", [], lane_id=lid)
+        ec = b["engine_caption"]
+        assert len(ec) <= brief.ENGINE_CAPTION_MAX, (lid, len(ec))
+        assert "Energy arc:" in ec, (lid, ec)

@@ -132,15 +132,25 @@ reference_songs = [
 [music.renderers.mac]
 # 4B XL SFT DiT with real classifier-free guidance + the 4B planner. Turbo was retired because
 # it clamped guidance to 1.0 and blurred acid, warehouse and industrial into generic techno.
-# Keep the full SFT weights so lane-specific prompts and the negative list can steer the result.
+# Moderate CFG (4.5-5.5) avoids metallic/over-cooked robotic artifacts while steering genres cleanly.
 dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
-# ACE-Step 1.5 inference docs, non-turbo models: 32 to 64 steps, guidance 7 to 9 for best quality, shift 3
 steps = 50
-guidance = 7.0
+guidance = 5.2
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
 best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
+
+[music.renderers.cloud_gpu]
+# Free cloud GPU worker (Google Colab T4 / Kaggle P100-T4 / Lightning.ai L4) via tools/cloud-gpu:
+# identical 4B XL SFT + 4B LM flagship quality with 0% load on the local Mac.
+dit_model = "acestep-v15-xl-sft-Q8_0"
+lm_model = "acestep-5Hz-lm-4B-Q8_0"
+steps = 50
+guidance = 5.2
+shift = 3.0
+takes = 6
+best_of = 3
 
 [music.renderers.cpu]
 # Manual-only CPU renderer; scheduled generation never falls back to this smaller model.
@@ -1132,7 +1142,7 @@ bpm = ["160", "170"]
 weight = 2
 caption = "dutch rave beuk, polska jumpstyle, hard bounce, rawstyle kick-rolls, zaag-kick accents, bouncy donk bass on every off-beat, sharp rave stabs, euphoric euro-rave vocal chops, chanted hook"
 textures = ["zaag kick rolls", "bouncy donk bass stabs", "pitched rave sirens", "sharp snare rolls into drops", "euro-rave vocal chops", "clipped claps"]
-genre_line = "Dutch Rave & Jumpstyle Beuk, Hard Bounce, Rawstyle"
+genre_line = "Dutch Rave & Jumpstyle Beuk, Hard Techno, Hard Bounce, Rawstyle"
 style_line = "Dutch Rave, Jumpstyle, Hard Bounce, Hard Techno, Rawstyle"
 tags = ["dutch rave", "jumpstyle", "hard bounce", "rawstyle", "hard techno"]
 era = "Mid-2020s chaotic Dutch rave, Polska jumpstyle bounce, and festival rawstyle energy"
@@ -1151,15 +1161,15 @@ name = "Acid Trap Hard Techno"
 bpm = ["160", "172"]
 weight = 2
 voice = "rap"
-caption = "acid trap fused with hard techno, distorted four-on-the-floor kick under every verse, clipped 808 sub bass, rapid triplet trap hi-hat rolls, screaming 303 acid line, sharp rave rap, chanted hook"
+caption = "acid trap fused with hard techno, distorted four-on-the-floor kick under every verse, bouncing clipped 808 sub bass, rapid triplet trap hi-hat rolls, screaming 303 acid line, sharp rave rap, chanted hook"
 textures = ["screaming 303 slides", "triplet trap hi-hat rolls", "clipped 808 bass glides", "cowbell accents", "vocal ad-lib echoes", "distorted kick rumble"]
 genre_line = "Acid Trap Hard Techno, Techno Rap, Acid Techno"
 style_line = "Acid Trap, Hard Techno Rap, Acid Techno, Rave Rap"
 tags = ["acid trap", "hard techno rap", "acid techno", "techno rap", "trap techno"]
 era = "Mid-2020s acid trap colliding with fast hard techno and raw rave energy"
-groove = "distorted four-on-the-floor rave kick running under every verse, clipped 808 bass gliding underneath, rapid triplet trap hi-hats"
+groove = "distorted four-on-the-floor rave kick running under every verse, bouncing clipped 808 bass gliding on the off-beat, rapid triplet trap hi-hats"
 production = "Loud and saturated, dry centred rap vocal, 303 acid wide and biting, sub mono and punchy"
-mood_arcs = ["cocky and hypnotic, escalating into an acid-soaked hook, ending on one clipped shout", "dark grin over bubbling 303 slides, exploding into a double-time drop, crisp cutoff", "tight swagger building pressure each bar, peaking in a massive crowd chant"]
+mood_arcs = ["cocky and hypnotic, escalating into an acid-soaked hook, ending on one clipped shout", "wicked grin over bubbling 303 slides, exploding into a double-time drop, crisp cutoff", "tight swagger building pressure each bar, peaking in a massive crowd chant"]
 special_moments = ["the hi-hats double into rapid triplets right before the hook drops", "a screaming 303 slide answers the rapper's last bar", "kick and clipped 808 alone for one bar before the final drop"]
 vocals = "Vocals: {rapper}, sharp confident acid-trap rap bars, natural English, the title sung at the end of each verse, the crowd chants it in the drops"
 negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotune crooning, ballad singing, mumbled vocals, slurred or accented words, rap over an empty beat, kick dropping out under the verses, tech house, soft kick, thin weak bass, acoustic guitar, piano ballad, lo-fi, jazz, cheesy EDM build-ups, silent gaps, sudden stops, tape stops, dropouts, beat cutting out"
