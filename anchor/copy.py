@@ -107,6 +107,8 @@ OPENERS = {
     "acidrap": "Fast clipped flow trading blows with a screaming 303.",
     "allgenres": "Five flavours of techno fused into one relentless floor weapon.",
     "allgenresrap": "Hard verses riding every techno lane at once.",
+    "eurobeuk": "Chaotic Dutch rave bounce, zaag kick-rolls and a floor jumping in lockstep.",
+    "acidtrap": "Clipped 808 glides and a screaming 303 trading blows with sharp rave bars.",
 }
 CLOSERS = ["Turn it up and let it take the week off your hands.", "Once it starts there's no way back up. You won't want one.",
            "Lights off. Let it run.", "Play it too loud. That's the point."]

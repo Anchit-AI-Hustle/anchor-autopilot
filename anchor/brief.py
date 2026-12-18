@@ -586,34 +586,39 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         "twice": "second drop, transformed melodic reprise",
     }
     shape_short = shape_cues.get(shape, shape_cues["classic"])
-    energy_short = f"Energy arc: {musiclib.energy_summary(energy_type)}"
+    energy_short = {
+        "rave": "Energy arc: intimate intro, explosive drop, breathing breakdown",
+        "peak": "Energy arc: rising build, peak drop, breakdown, massive finale",
+        "minimal": "Energy arc: hypnotic pulse, spacious breakdown, controlled peak",
+    }.get(energy_type, "Energy arc: intimate intro, explosive drop, breathing breakdown")
+    mood_short = songbook.short(mood, 36) if mood else ""
     genre = lane.genre_line.split(",")[0]
     timing = ""
     if lane.voice == "rap" and "instrumental" not in voice_short:
         # Keep the pocket in the caption ACE-Step actually sees, along with room for every rhyme.
         if lane.group == "hiphop":
-            timing = f"backbeat at {round(bpm / 2)} BPM, leave a breath after each rhyme"
+            timing = f"backbeat at {round(bpm / 2)} BPM, breathe after rhymes"
         else:
-            timing = f"four-on-floor through rap, one short line per {rap_span(bpm)}, breathe at rhymes"
+            timing = f"four-on-floor through rap, one line per {rap_span(bpm)}, breathe at rhymes"
         space = {
             "acidrap": "303 answers between lines",
+            "acidtrap": "303 slides answer lines",
             "psyrap": "delay tails between lines",
             "hardtechrap": "metal stabs after rhymes",
-            "allgenresrap": "change textures between verses",
-        }.get(lane.id, "pull the lead back under words")
+            "allgenresrap": "textures shift per verse",
+        }.get(lane.id, "pull lead back under words")
         timing += f", {space}"
-        voice_short = songbook.short(voice_short.split(",")[0], 38) + ", whispers, clear rap and chanted hook"
+        voice_short = songbook.short(voice_short.split(",")[0], 36) + ", whispers, clear rap and chanted hook"
     if sound:
-        # The previous compact caption preserved only lead and bass, and could discard even
-        # those. Budget every layer so drum feel, melody and harmony reach the renderer.
-        limits = {"drums": 48, "bass": 44, "lead": 35, "melody": 57, "chords": 38}
+        # Budget every layer cleanly so drums, bass, lead, melody, chords, emotion and mix all fit <= 512 chars.
+        limits = {"drums": 34, "bass": 32, "lead": 28, "melody": 40, "chords": 28}
         timbre = [songbook.short(sound.get(part) or "", limit) for part, limit in limits.items()]
     else:
-        genre = songbook.short(lane.caption, 144)
-        timbre = [songbook.short(f"{t0}, {t1}", 72)]
-    groove_short = songbook.short(groove_variant or groove, 88)
-    parts = [songbook.short(genre, 80), f"{bpm} BPM", groove_short, energy_short, timing,
-             songbook.short(voice_short, 78), *timbre, shape_short]
+        genre = songbook.short(lane.caption, 110)
+        timbre = [songbook.short(f"{t0}, {t1}", 60)]
+    groove_short = "" if timing else songbook.short(groove_variant or groove, 48)
+    parts = [songbook.short(genre, 48), f"{bpm} BPM", mood_short, energy_short, timing,
+             songbook.short(voice_short, 78), *timbre, groove_short, shape_short]
     engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
     if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:
         engine_caption += f" {mix_short}"

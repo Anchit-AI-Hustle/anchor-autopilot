@@ -405,11 +405,9 @@ def one_engine(profile_music: dict, name: str):
     if name == "lyria":
         from .lyria import LyriaEngine
         return LyriaEngine(wav=bool(profile_music.get("lyria_wav", False)))
-    if name == "acestep_cpp":
+    if name in ("acestep_cpp", "acestep_cloud_gpu"):
         profile_music = renderer_settings(profile_music)
-        return AceStepCpp(
-            bin_dir=env("ACESTEP_BIN", "vendor/acestep.cpp/build"),
-            models_dir=env("ACESTEP_MODELS", "vendor/models"),
+        common = dict(
             dit_model=profile_music["dit_model"],
             lm_model=profile_music.get("lm_model") if env("ANCHOR_USE_LM", "1") != "0" else None,
             steps=int(profile_music.get("steps", 8)),
@@ -420,6 +418,19 @@ def one_engine(profile_music: dict, name: str):
             timeout_s=int(env("ANCHOR_ENGINE_TIMEOUT", "10000")),
             ref_dir=env("ANCHOR_REF_DIR", "") or profile_music.get("ref_dir") or None,
             ref_groups=profile_music.get("ref_groups"),
+        )
+        cloud_url = env("ANCHOR_CLOUD_GPU_URL", "").strip()
+        if name == "acestep_cloud_gpu" or (env("ANCHOR_RENDERER", "") == "cloud_gpu" and cloud_url):
+            from .cloud_gpu import CloudGpuAceStepEngine
+            return CloudGpuAceStepEngine(
+                endpoint_url=cloud_url,
+                token=env("ANCHOR_CLOUD_GPU_TOKEN", ""),
+                **common,
+            )
+        return AceStepCpp(
+            bin_dir=env("ACESTEP_BIN", "vendor/acestep.cpp/build"),
+            models_dir=env("ACESTEP_MODELS", "vendor/models"),
+            **common,
         )
     raise ValueError(f"unknown music engine {name!r}")
 
