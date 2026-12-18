@@ -78,7 +78,7 @@ def test_compose_style_handles_instrumental_rap_and_reflects_shape():
     assert "instrumental" in eng.lower()
     assert "natural rhythmic rap flow" not in eng.lower()
     assert "early first drop" in eng.lower()
-    assert "two drops and a breakdown" in eng.lower()
+    assert "breakdown" in eng.lower() and "second drop" in eng.lower()
 
 
 def test_songgate_score_matches_judge_for_non_hardtech():
