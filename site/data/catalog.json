@@ -9901,7 +9901,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-18T00:13:26Z",
+    "checked_at": "2026-12-18T09:56:01Z",
     "total": 38,
     "postable": 25,
     "families": 15,
@@ -13590,14 +13590,6 @@
       {
         "id": "hiphop",
         "name": "Hip-Hop"
-      },
-      {
-        "id": "eurobeuk",
-        "name": "Dutch Rave & Jumpstyle Beuk"
-      },
-      {
-        "id": "acidtrap",
-        "name": "Acid Trap Hard Techno"
       }
     ]
   },
