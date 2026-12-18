@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       renderer:
-        description: "Where songs render: auto prefers free cloud GPU when online, then Mac GPU (never auto-CPU); cpu is manual override"
+        description: "Where songs render: auto uses free cloud GPU only (never requires Mac or silently downgrades quality); mac/cpu are manual overrides"
         type: choice
         options: [auto, cloud_gpu, mac, cpu]
         default: auto
@@ -172,9 +172,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      # The Mac's GPU renders the 4B XL model and planner. Its heartbeat (every 5 minutes)
-      # stamps ANCHOR_MAC_SEEN. If the Mac is older than 20 minutes, automatic runs wait and are
-      # cancelled by the watchdog; only an explicit manual renderer=cpu run can use GitHub CPU.
+      # Production auto-renders must be independent of the user's Mac. Use the same flagship
+      # 4B XL SFT + 4B LM models on a healthy remote cloud GPU; if none is online, wait rather
+      # than waking the Mac or silently downgrading to CPU. Mac/CPU remain explicit manual tests.
       - name: Pick where the songs render
         id: where
         env:
@@ -195,19 +195,22 @@ jobs:
               CLOUD_OK=1
             fi
           fi
-          # Priority: free cloud GPU (0% Mac load) -> local Mac GPU -> wait (never auto-CPU).
-          if [ "$WANT" = "cloud_gpu" ] || { [ "$WANT" = "auto" ] && [ "$CLOUD_OK" = 1 ]; }; then
-            echo "renderer=cloud_gpu" >> "$GITHUB_OUTPUT"
-            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::notice::Rendering on FREE Cloud GPU (${CLOUD_URL%/}) — 0% load on your Mac"
-          elif [ "$WANT" = "auto" ] && [ "$AGE" -gt 1200 ]; then
-            echo "renderer=wait" >> "$GITHUB_OUTPUT"
-            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::notice::Cloud GPU and Mac are offline (Mac heartbeat ${AGE}s ago): waiting for GPU (automatic CPU fallback is disabled)"
-          elif [ "$WANT" = "mac" ] || { [ "$WANT" = "auto" ] && [ "$AGE" -le 1200 ]; }; then
+          # Automatic production rendering is cloud-only: the Mac may be powered off.
+          # No cloud worker means wait; never route to the Mac or downgrade flagship quality.
+          if [ "$WANT" = "auto" ] || [ "$WANT" = "cloud_gpu" ]; then
+            if [ "$CLOUD_OK" = 1 ]; then
+              echo "renderer=cloud_gpu" >> "$GITHUB_OUTPUT"
+              echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+              echo "::notice::Rendering flagship 4B XL SFT + 4B LM on remote cloud GPU; Mac is not required"
+            else
+              echo "renderer=wait" >> "$GITHUB_OUTPUT"
+              echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+              echo "::warning::No healthy remote cloud GPU; keeping the drop queued. Mac and lower-quality CPU fallback are disabled for automatic releases."
+            fi
+          elif [ "$WANT" = "mac" ] && [ "$EVENT" = "workflow_dispatch" ]; then
             echo "renderer=mac" >> "$GITHUB_OUTPUT"
             echo 'runs_on=["self-hosted","macOS","ARM64","anchor-mac"]' >> "$GITHUB_OUTPUT"
-            echo "::notice::Rendering on the Mac GPU (last heartbeat ${AGE}s ago)"
+            echo "::warning::Explicit manual Mac renderer override"
           elif [ "$WANT" = "cpu" ] && [ "$EVENT" = "workflow_dispatch" ]; then
             echo "renderer=cpu" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
@@ -281,8 +284,7 @@ jobs:
           gh run cancel "$RUN_ID"
           exit 1
 
-  # A Mac that sleeps mid-render is cancelled after two stale heartbeats. The next hourly run
-  # retries the unfinished drops on the Mac; no CPU replacement is dispatched or published.
+  # Watchdog for explicit manual Mac renders only. Scheduled production drops are cloud-only.
   mac-alive:
     needs: plan
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.renderer == 'mac' && needs.plan.outputs.from_run == ''
@@ -337,7 +339,7 @@ jobs:
   make:
     needs: plan
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.from_run == ''
-    # the Mac (self-hosted, label anchor-mac); GitHub CPU is manual-only
+    # Cloud renders run on GitHub-hosted orchestration; manual Mac/CPU overrides are opt-in only.
     runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}
     # Explicit CPU runs can take 3.5 h; the Mac 4B XL render normally finishes much faster, but
     # low available memory can stretch it. Keep the Mac timeout generous to avoid truncating songs.
