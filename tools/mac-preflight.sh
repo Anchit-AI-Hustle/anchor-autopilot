@@ -28,10 +28,31 @@ check_once() {
     fi
   fi
 
-  local gpu_hogs
-  gpu_hogs="$(pgrep -il 'llama-server|ollama' 2>/dev/null || true)"
+  # A resident Ollama daemon is not GPU work: `ollama ps` is the source of truth for
+  # loaded models. Treat llama-server as active, but do not block on an idle Ollama app.
+  local gpu_hogs ollama_models ollama_rc
+  gpu_hogs="$(pgrep -il 'llama-server' 2>/dev/null || true)"
+  if command -v ollama >/dev/null 2>&1; then
+    ollama_models="$(ollama ps 2>/dev/null)"
+    ollama_rc=$?
+    if [ "$ollama_rc" -eq 0 ]; then
+      ollama_models="$(printf '%s\n' "$ollama_models" | awk 'NR > 1 && NF {print}')"
+      if [ -n "$ollama_models" ]; then
+        gpu_hogs="${gpu_hogs:+$gpu_hogs; }Ollama models: $(echo "$ollama_models" | tr '\n' ' ')"
+      fi
+    else
+      # If Ollama cannot report its loaded models, fail closed rather than risk GPU contention.
+      local ollama_processes
+      ollama_processes="$(pgrep -il 'ollama' 2>/dev/null || true)"
+      [ -z "$ollama_processes" ] || gpu_hogs="${gpu_hogs:+$gpu_hogs; }$ollama_processes"
+    fi
+  else
+    local ollama_processes
+    ollama_processes="$(pgrep -il 'ollama' 2>/dev/null || true)"
+    [ -z "$ollama_processes" ] || gpu_hogs="${gpu_hogs:+$gpu_hogs; }$ollama_processes"
+  fi
   if [ -n "$gpu_hogs" ]; then
-    echo "::warning::Competing local GPU process(es) active: $(echo "$gpu_hogs" | tr '\n' ' '). Stop them before heavy renders to avoid GPU contention."
+    echo "::warning::Competing local GPU workload(s) active: $(echo "$gpu_hogs" | tr '\n' ' '). Stop them before heavy renders to avoid GPU contention."
     issues=$((issues + 1))
   fi
 
