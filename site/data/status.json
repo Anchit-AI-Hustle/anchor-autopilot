@@ -1,10 +1,12 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-18T09:26:34Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50263526603"
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-18",
+    "title": null,
+    "error": "no song made it through its checks",
+    "finished_at": "2026-12-18T12:44:58Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50297514938"
   },
   "next_post_at": "2026-12-17T23:45:00Z",
   "streak": 3,
@@ -20,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-18T09:26:34Z",
+  "updated_at": "2026-12-18T12:44:58Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
