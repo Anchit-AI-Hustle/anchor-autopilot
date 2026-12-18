@@ -289,7 +289,12 @@ def test_a_title_the_singer_cannot_say_is_replaced_on_the_next_take(fast_profile
 
     def check(raw, sheet, title):
         titles.append(title)
-        return {"heard": "x", "notes": [], "misheard": [title.split()[0].lower()], "checked": True}
+        # the real lyriccheck.check() always returns coverage (None only when the sheet is too
+        # short to measure), so the stub reports it too: without it the pipeline appended a
+        # "0 percent of the written words" failure after the title failure, and the hold was read
+        # as a lyric failure rather than the title this test is about
+        return {"heard": "x", "notes": [], "misheard": [title.split()[0].lower()], "checked": True,
+                "coverage": 1.0}
     monkeypatch.setattr(lyriccheck, "check", check)
 
     class Engine(FixtureEngine):

@@ -597,10 +597,14 @@
     } else if (last.result === "cancelled") {
       cls = "warn";
       text = `Last run cancelled at ${last.stage || "unknown stage"}`;
+    } else if (last.result === "held") {
+      // 2026-12-18: a held drop is a day with no song, not a green run
+      cls = "bad";
+      text = `Last run held: no song posted${last.drop_id ? ` on ${last.drop_id}` : ""}`;
     }
     health.className = "health " + cls;
     $("health-text").textContent = text;
-    const label = last.result === "failed" ? "Failed" : last.result === "cancelled" ? "Cancelled" : last.result === "dry-run" ? "Dry run" : macXL ? "Mac XL" : "CPU";
+    const label = last.result === "failed" ? "Failed" : last.result === "held" ? "Held" : last.result === "cancelled" ? "Cancelled" : last.result === "dry-run" ? "Dry run" : macXL ? "Mac XL" : "CPU";
     $("s-last").textContent = last.finished_at ? `${label} · ${ago(last.finished_at)}` : "-";
     $("s-streak").textContent = s.streak ? `${s.streak} day${s.streak > 1 ? "s" : ""}` : "-";
     $("s-total").textContent = s.totals ? String(s.totals.drops) : String((state.catalog.drops || []).length);

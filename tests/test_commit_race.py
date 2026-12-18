@@ -21,8 +21,10 @@ def git(cwd, *args):
 
 
 def test_every_job_checks_out_the_branch_as_it_is_now():
-    assert WORKFLOW.count("uses: actions/checkout@v4") == 4
-    assert WORKFLOW.count("uses: actions/checkout@v4\n        with:\n          ref: ${{ github.ref }}") == 4
+    # five jobs check out now: plan, make, pages, hold-alert (2026-12-18: it commits the held
+    # status and closes its own issue) and report-failure
+    assert WORKFLOW.count("uses: actions/checkout@v4") == 5
+    assert WORKFLOW.count("uses: actions/checkout@v4\n        with:\n          ref: ${{ github.ref }}") == 5
 
 
 def test_a_moved_main_is_recorded_on_top_not_merged(tmp_path):
