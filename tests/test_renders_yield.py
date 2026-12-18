@@ -39,12 +39,14 @@ def test_the_heartbeat_keeps_the_priority_watcher_running():
     assert not any(re.search(pattern, c) for c in left), [c for c in left if re.search(pattern, c)]
 
 
-def test_renders_are_never_paused():
-    """Anchit, 2026-11-21: "no it should keep happening but ensure no impact on overall system
-    usage and efficiency"."""
+def test_renders_use_background_qos_and_only_pause_on_critical_pressure():
     text = YIELD.read_text()
-    assert "kill -STOP" not in text and '"-$state"' not in text and "HIDIdleTime" not in text
     assert "taskpolicy -b -p" in text and "renice -n 19" in text
+    assert "kill -STOP" in text and "kill -CONT" in text
+    assert "free" in text and "speed" in text and "streak" in text
+    assert "n*3.0" in text and "streak" in text
+    assert "critical system pressure" in text
+    assert "resumed render" in text
 
 
 @pytest.mark.skipif(not shutil.which("taskpolicy"), reason="macOS only: background QoS")
