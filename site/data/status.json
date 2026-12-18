@@ -3,8 +3,8 @@
     "result": "failed",
     "stage": "make",
     "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-18T02:40:46Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50205694615"
+    "finished_at": "2026-12-18T05:46:58Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50231373187"
   },
   "next_post_at": "2026-12-17T23:45:00Z",
   "streak": 3,
@@ -20,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-18T02:40:46Z",
+  "updated_at": "2026-12-18T05:46:58Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
