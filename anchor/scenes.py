@@ -80,9 +80,11 @@ def pick_world(seed: int, recent: list[str] | tuple[str, ...] = (), slot: int | 
     neon wire and two kaleidoscope songs went out the same evening); ``seed`` then picks the day."""
     names = sorted(WORLDS)
     fresh = [n for n in names if n not in set(list(recent)[-WORLD_GAP:])] or names
-    if slot is None:
-        return fresh[int(seed) % len(fresh)]
-    return fresh[(int(seed) + int(slot) - 1) % len(fresh)]
+    start = int(seed) % len(names)
+    # Rotate the eligible pool once per seed; slots index that same rotation so three songs
+    # created together cannot collide even when recent worlds were excluded.
+    ordered = [names[(start + step) % len(names)] for step in range(len(names)) if names[(start + step) % len(names)] in fresh]
+    return ordered[(int(slot) - 1) % len(ordered)] if slot is not None else ordered[0]
 
 
 def world_for(title: str) -> str:

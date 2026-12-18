@@ -45,8 +45,9 @@ def make_title(bank: dict, rnd: random.Random, used_titles: list[str],
         lowered = [w.lower() for w in words]
         if len(set(lowered)) != len(lowered):
             continue
-        # relax the recency rule only if the bank is nearly exhausted
-        if attempt < attempts // 2 and any(w in recent_words for w in lowered):
+        # Recent title words are a hard constraint. If the bank is exhausted, fail
+        # explicitly rather than silently reusing a recent word and shipping a duplicate-feeling title.
+        if any(w in recent_words for w in lowered):
             continue
         title = " ".join(words)
         if _norm(title) in used or title in rejected:

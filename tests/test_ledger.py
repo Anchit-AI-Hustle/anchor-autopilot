@@ -152,4 +152,4 @@ def test_description_is_the_copy_then_the_practical_block():
     assert lines[0] == "Rawstyle Hybrid. An ANCHOR original, free download below." and lines[2] == "Hook line. Bigger line. Biggest line."
     assert d.endswith("#a #b #c") and len(d) < 500 and any(l.endswith("· IG @anchor_at2803") for l in lines)
     ig = description(PROFILE, brief, "instagram")
-    assert ig.startswith("Rawstyle Hybrid.") and "Hook line." in ig and "playlist" not in ig and "#anchortechno" in ig
+    assert ig.startswith("Rawstyle Hybrid.") and "Hook line." in ig and "playlist" not in ig and "#hardtechno" in ig

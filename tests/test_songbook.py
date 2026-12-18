@@ -70,7 +70,7 @@ def test_the_brief_sings_a_whole_songbook_song():
         if b["arrangement"] == "club":
             # the chant lanes sing the club cut of the song (Anchit, 2026-11-15)
             from anchor import songbook_club
-            assert b["title"] == song.title and b["lyrics"] == songbook_club.club_cut(song, b["genre_group"])
+            assert b["title"] == song.title and b["lyrics"] == songbook_club.club_cut(song, b["genre_group"], b["shape"])
             assert "a chanted hook" in b["caption"]
         else:
             from anchor import songbook_club

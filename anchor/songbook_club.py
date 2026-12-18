@@ -282,7 +282,10 @@ def rap_cut(song: Song, shape: str = "classic") -> str:
             return [shout]
         most = 4 if k.startswith(("hook", "chorus", "final")) else 2 if k.startswith(("intro", "outro")) else RAP_VERSE_LINES
         if k.startswith("verse"):
-            return _bars(story_lines(lines, 2, closing=tag == last_verse))
+            bars = _bars(story_lines(lines, 6, closing=tag == last_verse))
+            # Keep both the verse's opening and its final thought when the writer's long
+            # clauses split into more than twelve half-time bars.
+            return bars if len(bars) <= 12 else bars[:6] + bars[-6:]
         if k.startswith(("hook", "chorus", "final")):
             lines = _hook_of(song, lines, 2)
         short: list[str] = []
@@ -328,4 +331,7 @@ def rap_cut(song: Song, shape: str = "classic") -> str:
 
 def rap_vocals_line(vocals_line: str) -> str:
     """The rap caption's vocal layer plus how its drops land."""
+    delivery = "natural breath and pocket, confident delivery"
+    if delivery not in vocals_line.lower():
+        vocals_line = vocals_line.rstrip(" .;") + ", " + delivery
     return f"{vocals_line}; the drops are kick and bass with one shouted chant"

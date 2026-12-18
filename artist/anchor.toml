@@ -126,6 +126,7 @@ reference_songs = [
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-07/ANCHOR-2026-11-07-outrun-your-shadow.mp3",
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-11-10-4/ANCHOR-2026-11-10-move-before-thunder.mp3",
   "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-09-13/ANCHOR-2026-09-13-project-mayhem.mp3",
+  "https://raw.githubusercontent.com/Anchit-AI-Hustle/anchor-autopilot/main/site/legacy/ANCHOR-legacy-kindness-needs-truth.mp3",
 ]
 
 [music.renderers.mac]
@@ -460,7 +461,19 @@ rap = [
   "Every closed gate gave the route a bend",
   "I stopped calling a setback the end",
   "No victory speech, just a notebook page",
-  "A better first bar, then a stronger stage"
+  "A better first bar, then a stronger stage",
+  "I learned to keep my balance when the floor began to move",
+  "I turned the weight against me into something I could use",
+  "The long road taught my patience how to stand up in the rain",
+  "I took the honest lesson, left the bitterness behind",
+  "No borrowed map could tell me what I needed to become",
+  "I found the steady rhythm when the easy road was gone",
+  "The work was never pretty but the promise stayed intact",
+  "I made a little progress then I doubled what I had",
+  "The doubt became a drumbeat and the drumbeat kept me straight",
+  "I stopped waiting for permission and I walked into the day",
+  "Each small decision stacked until the wall gave way",
+  "I kept my word in silence, let the finished work speak loud"
 ]
 
 # genres: what each lane is, from artist/genres.toml; tempo_like: genres whose speed it borrows.
@@ -932,9 +945,9 @@ name = "Rap"
 bpm = ["90", "108"]
 weight = 2
 voice = "rap"
-caption = "modern story-led rap over a bouncy half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook; no four-on-the-floor techno"
+caption = "modern story-led rap over a bouncy half-time 808 pocket, punchy kick and snare, crisp swung hi-hats, syncopated bass pickups and a concise melodic hook"
 textures = ["deep 808 bass", "crisp swung hi-hats", "dry punchy snare", "short vocal chops", "warm keys", "subtle record scratches"]
-genre_line = "Rap, Trap, Alternative Hip-Hop"
+genre_line = "Rap, Trap"
 style_line = "Modern Rap, Half-Time 808, Boom-Bap Breaks, Melodic Hook"
 tags = ["rap", "trap", "alternative rap", "storytelling rap", "hip hop"]
 era = "Modern rap with a strong half-time pocket, clear narrative verses and a hook that earns its repeat"
@@ -945,6 +958,14 @@ special_moments = ["strip to bass and voice for two bars before the drums return
 vocals = "Vocals: {rapper}, clear rhythmic delivery, natural English, conversational story verses with internal rhymes and controlled breath; concise memorable hook with one short theme-specific chant; no generic chants"
 negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
+feel = "grounded, confident and story-led, conversational with a strong rhythmic pocket, never dark"
+flow = "rap locked to the backbeat, one short line per {span}, six to eight syllables, breathe at each rhyme"
+[music.lanes.palette]
+leads = ["warm Rhodes phrase", "short sampled soul hook", "subtle vocal chop", "muted melodic pluck"]
+basses = ["deep rounded 808 bass", "warm electric bass", "syncopated sub bass pickups"]
+drums = ["dusty boom-bap kick and snare, swung hats", "punchy half-time kick, dry snare, crisp swung hats"]
+melodies = ["a memorable two-bar melodic hook", "a warm Rhodes motif with a short answer phrase", "a sampled soul phrase that evolves between verses"]
+chords = ["warm minor seventh Rhodes chords", "soulful suspended chords", "sparse sampled jazz harmony"]
 [[music.lanes]]
 id = "hardtechrap"
 tempo_like = ["hardtek", "gabber"]
@@ -1026,9 +1047,12 @@ groove = "bouncy laid-back boom-bap swing, punchy kick and snare pocket, syncopa
 production = "warm Rhodes and sampled texture, punchy kick and snare, deep controlled bass, vocal front and centre, subtle scratches and tape delay"
 mood_arcs = ["reflective at first, tension building into a confident hook, ending quietly resolved", "from doubt and fatigue to earned conviction, with space between the bars", "story-led verses grow denser, the last hook opens into a hopeful release"]
 special_moments = ["strip to Rhodes and voice for two bars before the full drum break returns", "a scratched vocal phrase answers the last line", "the bass drops out under the final bar, then the hook returns with full drums"]
-vocals = "Vocals: {rapper}, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; concise melodic hook with one short theme-specific chant; avoid generic hype and jokes; title belongs in the hook"
+vocals = "Vocals: {rapper}, natural breath and pocket, confident delivery, grounded conversational storytelling, natural English, internal rhymes, clear consonants, relaxed pocket and precise breath control; concise melodic hook with one short theme-specific chant; avoid generic hype and jokes; title belongs in the hook"
 negative = "four-on-the-floor techno, distorted rawstyle kick, acid 303 stabs, hard techno rave build, generic party chants, mumbling, slurred words, robotic vocals, vocoder, autotune crooning, thin bass, constant full-volume loop, silent gaps, sudden stops"
 
+feel = "warm, reflective and confident, grounded in a head-nodding groove, never dark"
+flow = "rap locked to the backbeat, one short line per {span}, six to eight syllables, breathe at each rhyme"
+palette = { leads = ["warm Rhodes phrase", "short sampled soul hook", "subtle vocal chop", "muted melodic pluck"], basses = ["deep rounded 808 bass", "warm electric bass", "syncopated sub bass pickups"], drums = ["dusty boom-bap kick and snare, swung hats", "punchy half-time kick, dry snare, crisp swung hats"], melodies = ["a memorable two-bar melodic hook", "a warm Rhodes motif with a short answer phrase", "a sampled soul phrase that evolves between verses"], chords = ["warm minor seventh Rhodes chords", "soulful suspended chords", "sparse sampled jazz harmony"] }
 [[music.lanes]]
 id = "psyhiphop"
 retired = true
@@ -1099,6 +1123,7 @@ negative = "robotic vocals, vocoder voice, monotone text-to-speech voice, autotu
 
 [[music.lanes]]
 id = "eurobeuk"
+retired = true
 group = "hardtech"
 genres = ["hard_techno", "hard_bounce", "rawstyle"]
 tempo_like = ["hardtek"]
@@ -1118,6 +1143,7 @@ special_moments = ["a four-beat zaag kick-roll before the second drop", "the don
 
 [[music.lanes]]
 id = "acidtrap"
+retired = true
 group = "rap"
 genres = ["techno_rap", "acid_techno", "trap"]
 tempo_like = ["hardtek"]

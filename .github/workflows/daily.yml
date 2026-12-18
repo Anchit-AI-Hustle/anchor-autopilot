@@ -115,7 +115,7 @@ jobs:
             # run the Mac starts itself (tools/mac-autostart.sh, no date) does the same, so a ready
             # song goes up at once (Anchit, 2026-11-14: "uploaded as soon as they are created")
             TODAY="$(date -u +%F)"
-            SINCE="$(date -u -d '20 hours ago' +%FT%TZ)"
+            SINCE="$(python -c "import datetime;print((datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(hours=20)).strftime('%Y-%m-%dT%H:%M:%SZ'))")"
             for RID in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/daily.yml/runs?status=completed&per_page=30" \
                 -q ".workflow_runs[] | select(.created_at > \"$SINCE\" and (.conclusion == \"success\" or .conclusion == \"failure\" or .conclusion == \"cancelled\")) | .id"); do
               MADE="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RID/artifacts" -q '.artifacts[] | select(.expired | not) | .name' \

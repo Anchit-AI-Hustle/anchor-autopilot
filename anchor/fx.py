@@ -41,6 +41,8 @@ STYLES = {
     "vhs tape": {"draw": {"line", "bars"}, "hue": -0.08},
     "warehouse": {"draw": {"meters", "bars", "riser"}, "hue": 0.0},
     "pop art": {"draw": {"particles", "meters"}, "hue": 0.33},
+    "acid strobe": {"draw": {"shock", "ring", "riser", "line"}, "hue": 0.42},
+    "euro rave": {"draw": {"shock", "particles", "meters", "bars"}, "hue": 0.18},
 }
 
 

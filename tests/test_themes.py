@@ -110,7 +110,11 @@ def test_a_week_of_songs_has_a_theme_title_and_words_of_its_own(no_songbook):
             theme = next(t for t in themes.load() if t.id == b["theme"])
             assert b["title"] in themes.candidates(theme, rng("anchor-title", drop_id)), "the name comes from the song's theme"
             assert theme.idea in b["caption"] and b["theme_name"] == theme.name
-            assert not themes.words(b["title"]) & themes.own_words([d["title"] for d in hist[:themes.MOVE_GAP]])
+            earlier = sorted(
+                (d for d in hist if (d.get("date", ""), d.get("id", "")) < (day, drop_id)),
+                key=lambda d: (d.get("date", ""), d.get("id", "")), reverse=True,
+            )[:themes.MOVE_GAP]
+            assert not themes.words(b["title"]) & themes.own_words([d["title"] for d in earlier])
             sung = [l for l in b["lyrics"].splitlines() if l and not l.startswith("[")]
             lines.update(set(sung) - {l for l in sung if b["title"].upper() in l})
             titles.append(b["title"])

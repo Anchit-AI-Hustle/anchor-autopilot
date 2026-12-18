@@ -518,15 +518,17 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
                 if heard.get("notes"):
                     ok = False
                     fails = [*fails, f"sings production notes: {'; '.join(heard['notes'][:4])}"]
-                if heard.get("misheard"):
+                misheard = heard.get("misheard") or []
+                if misheard:
                     ok = False
-                    fails = [*fails, f"title sung wrong, not standard English: {', '.join(heard['misheard'])}"]
                     misheard_titles.append(brief["title"])
                 cover = heard.get("coverage")
                 if cover is None or cover < lyriccheck.COVERAGE_MIN:
                     ok = False
                     fails = [*fails, f"the words cannot be made out: {round((cover or 0) * 100)} percent "
                                      f"of the written words are heard; {round(lyriccheck.COVERAGE_MIN * 100)} percent required"]
+                if misheard:
+                    fails = [*fails, f"title sung wrong, not standard English: {', '.join(misheard)}"]
                 if heard.get("variant"):
                     warns = [*warns, f"title word also heard as a variant: {', '.join(heard['variant'])}"]
         entry = {"attempt": attempt, "seed": brief["seed"], "ok": ok, "fail": fails, "warn": warns,
