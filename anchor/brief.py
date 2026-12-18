@@ -5,6 +5,7 @@ brief (handy for retries), while the catalog history keeps consecutive days dist
 """
 from __future__ import annotations
 
+import os
 from datetime import date as Date, datetime, timezone
 
 from . import genres, music as musiclib
@@ -503,6 +504,74 @@ def pick_palette(profile: Profile, r, history: list[dict], gap: int = PALETTE_GA
     return out
 
 
+def _join_engine_caption(parts: list[str], optional: tuple[str, ...] = ()) -> str:
+    """Join whole caption clauses, adding optional clauses only when they fit whole.
+
+    The native caption is budgeted before it is written, so this is a safeguard
+    rather than a truncator: a clause that would push the caption past the
+    engine limit is left out instead of being cut mid-thought.
+    """
+    clean = [part.strip().rstrip(".,; ") for part in parts if part and part.strip()]
+    caption = ". ".join(clean) + "."
+    for part in optional:
+        part = part.strip().rstrip(".,; ")
+        if part and len(caption) + 1 + len(part) + 1 <= ENGINE_CAPTION_MAX:
+            caption = caption[:-1] + f". {part}."
+    return songbook.short(caption, ENGINE_CAPTION_MAX)
+
+
+def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
+                           voice_short: str, sound: dict | None,
+                           textures: tuple[str, ...], mood: str, story: str,
+                           special: str, energy_type: str, shape: str,
+                           mix_short: str) -> str:
+    """Write the caption ACE-Step actually reads, natively for 512 characters.
+
+    Priority order is deliberate: genre and groove first, then the hook, the
+    voice, mood/story, the arrangement trajectory and one special moment.
+    Palette fragments (drums/bass/chords) and the mix note are optional extras
+    that only enter when they fit whole; they no longer crowd out the hook,
+    the story or the moment a listener would replay for.
+    """
+    rap = bool(timing)
+    if sound:
+        hook = (f"Hook: {songbook.short(sound.get('lead') or '', 28)} playing "
+                f"{songbook.short(sound.get('melody') or '', 42)}")
+        # Separate optional clauses: drums can fit even when the whole palette cannot.
+        palette = tuple(part for part in (
+            songbook.short(sound.get("drums") or "", 32),
+            songbook.short(sound.get("bass") or "", 32),
+            songbook.short(sound.get("chords") or "", 26),
+        ) if part)
+    else:
+        hook = f"Hook: {songbook.short(', '.join(textures[:2]), 64)}"
+        palette = ()
+    energy = {
+        "rave": "intimate intro, explosive drop, breathing breakdown",
+        "peak": "rising build, peak drop, breakdown, massive finale",
+        "minimal": "hypnotic pulse, spacious breakdown, controlled peak",
+    }.get(energy_type, "intimate intro, explosive drop, breathing breakdown")
+    shape_cue = {
+        "classic": "second drop",
+        "early": "early first drop, second drop",
+        "peak": "late breakdown, final drop",
+        "twice": "second drop, transformed melodic reprise",
+    }.get(shape, "second drop")
+    parts = [
+        genre,
+        f"{bpm} BPM",
+        timing or songbook.short(groove, 48 if rap else 54),
+        hook,
+        songbook.short(voice_short, 84),
+        f"Mood: {songbook.short(mood, 40)}" if mood else "",
+        f"Energy arc: {energy}, {shape_cue}",
+        f"Special moment: {songbook.short(special, 50 if rap else 54)}" if special else "",
+    ]
+    story_clause = f"Story: {songbook.short(story, 44)}" if story else ""
+    return _join_engine_caption(parts, optional=(*palette, story_clause, mix_short))
+
+
+
 def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int, shape: str = "classic",
                   story: str = "", sound: dict | None = None, vocals: str | None = None,
                   groove_variant: str | None = None, energy_type: str = "rave") -> dict:
@@ -609,21 +678,29 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         }.get(lane.id, "pull lead back under words")
         timing += f", {space}"
         voice_short = songbook.short(voice_short.split(",")[0], 36) + ", whispers, clear rap and chanted hook"
-    if sound:
-        # Budget every layer cleanly so drums, bass, lead, melody, chords, emotion and mix all fit <= 512 chars.
-        limits = {"drums": 34, "bass": 32, "lead": 28, "melody": 40, "chords": 28}
-        timbre = [songbook.short(sound.get(part) or "", limit) for part, limit in limits.items()]
+    # Native 512-character caption by default. ANCHOR_ENGINE_CAPTION=legacy keeps
+    # the previous compressed caption available for controlled A/B renders with
+    # the same brief, seed and guidance; anything else uses the native caption.
+    if (os.environ.get("ANCHOR_ENGINE_CAPTION") or "native").lower() == "legacy":
+        if sound:
+            limits = {"drums": 34, "bass": 32, "lead": 28, "melody": 40, "chords": 28}
+            timbre = [songbook.short(sound.get(part) or "", limit) for part, limit in limits.items()]
+        else:
+            genre = songbook.short(lane.caption, 110)
+            timbre = [songbook.short(f"{t0}, {t1}", 60)]
+        groove_short = "" if timing else songbook.short(groove_variant or groove, 48)
+        parts = [songbook.short(genre, 48), f"{bpm} BPM", mood_short, energy_short, timing,
+                 songbook.short(voice_short, 84), *timbre, groove_short, shape_short]
+        engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
+        if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:
+            engine_caption += f" {mix_short}"
+        engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
     else:
-        genre = songbook.short(lane.caption, 110)
-        timbre = [songbook.short(f"{t0}, {t1}", 60)]
-    groove_short = "" if timing else songbook.short(groove_variant or groove, 48)
-    parts = [songbook.short(genre, 48), f"{bpm} BPM", mood_short, energy_short, timing,
-             songbook.short(voice_short, 78), *timbre, groove_short, shape_short]
-    engine_caption = ". ".join(x.rstrip("., ") for x in parts if x) + "."
-    if len(engine_caption) + len(mix_short) + 1 <= ENGINE_CAPTION_MAX:
-        engine_caption += f" {mix_short}"
-    # Custom lanes still have a hard byte-independent character limit.
-    engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
+        engine_caption = _native_engine_caption(
+            genre=genre, bpm=bpm, groove=groove_variant or groove, timing=timing,
+            voice_short=voice_short, sound=sound, textures=textures, mood=mood,
+            story=story, special=special, energy_type=energy_type, shape=shape,
+            mix_short=mix_short)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
             "textures": list(textures), "mood": mood, "special": special, "groove_variant": groove_variant}
 
