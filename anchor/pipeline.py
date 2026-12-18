@@ -1611,6 +1611,20 @@ def fail(stage: str, error: str, run_url: str | None = None, status_path: Path =
                                                  "finished_at": iso(utcnow()), "run_url": run_url})
 
 
+def report_hold(day: str, why: str, stage: str = "song gate", run_url: str | None = None,
+                status_path: Path = STATUS_PATH) -> None:
+    """A held drop is a day with no song, not a green run: the status page says so.
+
+    2026-12-18: a hold exited 0 with only a warning annotation, so the site's machine room still
+    showed the last good run and nothing told Anchit the day had no song.
+    """
+    catalog.update_status(status_path, last_run={
+        "result": "held", "stage": stage, "drop_id": day, "title": None,
+        "error": (why or "the song gate held the drop; nothing was posted")[:600],
+        "finished_at": iso(utcnow()), "run_url": run_url,
+    })
+
+
 def report_run_outcome(stages: list[tuple[str, str]], run_url: str, status_path: Path = STATUS_PATH) -> None:
     """Record real failures before cancellations; a skipped downstream job isn't a failure."""
     for conclusion, result, verb in (("failure", "failed", "failed"), ("cancelled", "cancelled", "was cancelled")):

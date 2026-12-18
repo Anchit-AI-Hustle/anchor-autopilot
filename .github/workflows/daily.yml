@@ -961,6 +961,92 @@ jobs:
           echo "::error::Buffer/YouTube publish failed. The drop is on the website; see the publish step log."
           exit 1
 
+  # 2026-12-18: a held drop exited 0 with a warning annotation and a step summary, so a day could
+  # end with no song and a green run: no issue, no email, and the status page still showing the last
+  # good run. This raises the same kind of issue as the Mac-offline alert (GitHub emails the owner),
+  # records the hold on the status page, and closes itself on the next run that does post a song.
+  hold-alert:
+    needs: [plan, make, pages]
+    if: always() && inputs.dry_run != true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+        continue-on-error: true
+
+      # the make job uploads held-<date>.json for every drop the gate held; a pattern that matches
+      # nothing (a normal day) must not fail this job
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: held-*
+          path: held
+
+      # an alert must never be the reason a good run goes red: if anything here fails, the run
+      # still ends the way it would have without it
+      - name: Tell Anchit when a drop was held, and say so on the status page
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MADE: ${{ needs.pages.outputs.made }}
+          DROPS: ${{ needs.plan.outputs.drops }}
+          PLAN_RESULT: ${{ needs.plan.result }}
+          MAKE_RESULT: ${{ needs.make.result }}
+          PAGES_RESULT: ${{ needs.pages.result }}
+        run: |
+          TITLE="No song posted: the drop was held by its own checks"
+          OPEN="$(gh issue list --state open --limit 100 --json number,title,updatedAt --jq "[.[] | select(.title == \"$TITLE\")][0] // empty | \"\(.number) \(.updatedAt)\"" 2>/dev/null || true)"
+          NUM="${OPEN%% *}"
+          # a failed or cancelled stage is report-failure's business, not a hold
+          case "$MAKE_RESULT $PAGES_RESULT" in
+            *failure*|*cancelled*) exit 0 ;;
+          esac
+          if [ "$PLAN_RESULT" = "failure" ] || [ "$PLAN_RESULT" = "cancelled" ]; then exit 0; fi
+          # a song went out: the run is a normal one, so clear an alert left open by an earlier day
+          if [ -n "${MADE:-}" ]; then
+            [ -n "$NUM" ] && gh issue close "$NUM" --comment "A song posted on the next run ($(date -u +%Y-%m-%d)): the alert is clear." || true
+            exit 0
+          fi
+          WHY="$(python - <<'PY'
+          import glob, json
+          for f in sorted(glob.glob('held/*/held.json')):
+              try:
+                  why = json.load(open(f)).get('why') or []
+              except Exception:
+                  continue
+              if why:
+                  print('; '.join(str(w) for w in why[:5]))
+                  break
+          PY
+          )"
+          [ -n "$WHY" ] || WHY="no song made it through its checks"
+          DATE="$(python -c "import json,sys;d=json.loads(sys.argv[1] or '[]');print(d[0] if d else '')" "${DROPS:-[]}" 2>/dev/null || true)"
+          python -m anchor report-hold --date "${DATE:-}" --why "$WHY" --run-url "$RUN_URL"
+          git config user.name "$ROBOT_NAME"
+          git config user.email "$ROBOT_EMAIL"
+          git add site/data/status.json
+          git commit -m "status: record a held drop (${DATE:-today})" || true
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          for i in 1 2 3; do git pull --rebase -q origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break; sleep 5; done
+          BODY="No song was posted on ${DATE:-the last run}: the drop was held by its own checks.\n\n$(printf '%s' "$WHY")\n\nThe run is here: $RUN_URL\n\nThis is the gate doing its job - nothing bad went out - but the day has no song. The held take and its diagnostics are on the run's artifacts. This issue closes by itself on the next run that posts a song."
+          if [ -z "$NUM" ]; then
+            gh issue create --title "$TITLE" --body "$BODY"
+          else
+            LAST="$(date -d "${OPEN#* }" +%s 2>/dev/null || echo 0)"
+            [ $(( $(date +%s) - LAST )) -gt 79200 ] && gh issue comment "$NUM" --body "Still no song: ${DATE:-the latest run} was held. $(printf '%s' "$WHY")" || true
+          fi
+
   report-failure:
     needs: [plan, make, pages, publish]
     if: (failure() || cancelled()) && inputs.dry_run != true

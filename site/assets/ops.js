@@ -69,13 +69,13 @@
   // ---------------------------------------------------------------- header + totals
   const drawRun = (status) => {
     const r = status.last_run || {};
-    const cls = r.result === "ok" ? "ok" : r.result === "failed" ? "bad" : "warn";
+    const cls = r.result === "ok" ? "ok" : ["failed", "held"].includes(r.result) ? "bad" : "warn";
     const when = r.finished_at ? new Date(r.finished_at).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST" : "-";
     const next = status.next_post_at ? new Date(status.next_post_at).toLocaleString("en-GB", { timeZone: "Asia/Kolkata", dateStyle: "medium", timeStyle: "short" }) + " IST" : "-";
     $("#run").innerHTML = `Last run <b class="${cls}">${esc(r.result || "unknown")}</b>` +
       (r.drop_id ? ` · ${esc(r.drop_id)} ${esc(r.title || "")}` : "") + ` · ${esc(when)}` +
       (r.run_url ? ` · <a href="${esc(r.run_url)}" rel="noopener" target="_blank">log ↗</a>` : "") +
-      ` &nbsp;·&nbsp; Next slot <b>${esc(next)}</b>` + (r.error && ["failed", "cancelled"].includes(r.result) ? ` · <span class="${cls}">${esc(r.error)}</span>` : "");
+      ` &nbsp;·&nbsp; Next slot <b>${esc(next)}</b>` + (r.error && ["failed", "cancelled", "held"].includes(r.result) ? ` · <span class="${cls}">${esc(r.error)}</span>` : "");
   };
 
   const drawStats = (entries) => {

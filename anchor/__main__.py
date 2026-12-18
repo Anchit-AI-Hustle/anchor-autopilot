@@ -64,6 +64,12 @@ def main(argv: list[str] | None = None) -> int:
         outcome.add_argument(f"--{stage}", default="")
     outcome.add_argument("--run-url", required=True)
 
+    hold = sub.add_parser("report-hold", help="record a drop the song gate held on the status page")
+    hold.add_argument("--date", default="", help="drop id(s), comma separated; the first is recorded")
+    hold.add_argument("--why", default="", help="the reasons the song was held")
+    hold.add_argument("--stage", default="song gate")
+    hold.add_argument("--run-url", default=None)
+
     ss = sub.add_parser("suno-sync", help="read a public Suno profile, rate every song, publish it to the site")
     ss.add_argument("--handle", default=None)
 
@@ -372,6 +378,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "report-run":
         stages = [(stage, getattr(args, stage)) for stage in ("plan", "make", "pages", "publish")]
         pipeline.report_run_outcome(stages, args.run_url)
+    elif args.cmd == "report-hold":
+        day = (args.date or "").strip().strip("[]\"'").split(",")[0].strip().strip("\"'")
+        pipeline.report_hold(day or pipeline.today_utc(), args.why, stage=args.stage, run_url=args.run_url)
     elif args.cmd == "check":
         return check(profile)
     elif args.cmd == "ledger":
