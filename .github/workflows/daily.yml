@@ -28,9 +28,9 @@ on:
         type: boolean
         default: false
       renderer:
-        description: "Where songs render: auto uses free cloud GPU only (never requires Mac or silently downgrades quality); mac/cpu are manual overrides; kaggle renders on Kaggle's free T4 GPU (opt-in, needs the KAGGLE_* secrets, docs/KAGGLE-RENDERER.md)"
+        description: "Production rendering uses the remote flagship cloud GPU; Kaggle T4 is an explicit free-GPU opt-in. Mac and CPU are disabled."
         type: choice
-        options: [auto, cloud_gpu, mac, cpu, kaggle]
+        options: [auto, cloud_gpu, kaggle]
         default: auto
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
@@ -174,7 +174,7 @@ jobs:
 
       # Production auto-renders must be independent of the user's Mac. Use the same flagship
       # 4B XL SFT + 4B LM models on a healthy remote cloud GPU; if none is online, wait rather
-      # than waking the Mac or silently downgrading to CPU. Mac/CPU remain explicit manual tests.
+      # than waking the Mac or silently downgrading to CPU. Mac/CPU rendering is disabled for release workflows.
       - name: Pick where the songs render
         id: where
         env:
@@ -218,18 +218,12 @@ jobs:
               echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
               echo "::warning::No healthy remote cloud GPU; keeping the drop queued. Mac and lower-quality CPU fallback are disabled for automatic releases."
             fi
-          elif [ "$WANT" = "mac" ] && [ "$EVENT" = "workflow_dispatch" ]; then
-            echo "renderer=mac" >> "$GITHUB_OUTPUT"
-            echo 'runs_on=["self-hosted","macOS","ARM64","anchor-mac"]' >> "$GITHUB_OUTPUT"
-            echo "::warning::Explicit manual Mac renderer override"
-          elif [ "$WANT" = "cpu" ] && [ "$EVENT" = "workflow_dispatch" ]; then
-            echo "renderer=cpu" >> "$GITHUB_OUTPUT"
-            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::notice::Explicit manual CPU render requested"
           else
+            # Fail closed even if an old queued/manual dispatch still carries renderer=mac/cpu.
+            # No production or manual release is allowed to consume the user's laptop or downgrade.
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-            echo "::warning::Unsupported renderer selection; leaving batch queued instead of using CPU"
+            echo "::warning::Unsupported renderer selection; only a healthy remote flagship cloud GPU may render releases"
           fi
           echo "mac_age=$AGE" >> "$GITHUB_OUTPUT"
           echo "mac_seen=$SEEN" >> "$GITHUB_OUTPUT"

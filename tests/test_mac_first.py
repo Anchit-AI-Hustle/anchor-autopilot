@@ -1,4 +1,4 @@
-"""Production scheduling is remote-cloud-only; Mac/CPU are explicit manual overrides."""
+"""Production rendering is remote-cloud-only; no Mac/CPU override is permitted."""
 import os
 import subprocess
 from pathlib import Path
@@ -57,11 +57,13 @@ def test_last_run_of_the_day_also_waits_for_remote_gpu(tmp_path):
     assert pick(tmp_path, age=3 * 3600, event="schedule", hour=19) == "wait"
 
 
-def test_mac_and_cpu_are_manual_overrides_only(tmp_path):
-    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="mac") == "mac"
-    assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
-    assert pick(tmp_path, age=60, event="schedule", hour=9, want="mac") == "wait"
-    assert pick(tmp_path, age=60, event="schedule", hour=9, want="cpu") == "wait"
+def test_legacy_manual_mac_and_cpu_dispatches_fail_closed(tmp_path):
+    # Old in-flight links or cached inputs must not send a render to the Mac or CPU.
+    for want in ("mac", "cpu"):
+        assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want=want) == "wait"
+        assert pick(tmp_path, age=60, event="schedule", hour=9, want=want) == "wait"
+    assert "options: [auto, cloud_gpu, kaggle]" in WF.read_text()
+    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "kaggle"
 
 
 def test_a_waiting_run_plans_no_songs():
