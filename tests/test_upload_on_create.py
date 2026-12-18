@@ -170,3 +170,12 @@ def test_the_last_chance_runs_make_one_song_only_on_an_empty_day(tmp_path, poste
     assert lines["count"] == str(want)
     if want:
         assert json.loads(lines["drops"]) == [today]
+
+
+
+def test_pages_job_skips_when_mac_rendering_was_skipped_or_no_artifacts_exist():
+    wf = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
+    pages = wf.split("\n  pages:", 1)[1].split("\n  publish:", 1)[0]
+    assert "needs.make.result != 'skipped'" in pages
+    assert "No rendered song artifacts were produced" in pages
+    assert 'DROP_DIRS=(drops/drop-*)' in pages
