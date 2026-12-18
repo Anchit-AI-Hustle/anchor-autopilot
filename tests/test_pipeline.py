@@ -32,6 +32,8 @@ def test_full_drop_cycle_site_only(fast_profile, site_dir, tmp_path, monkeypatch
                            short_url="https://example.com/v.mp4", catalog_path=cat_path,
                            status_path=status_path, site_dir=site_dir)
     assert drop["status"] == "released"
+    assert drop["qc"]["attempt_count"] == len(meta["qc"]["attempts"])
+    assert drop["energy_type"] == meta["brief"]["energy_type"]
     assert drop["audio_url"].endswith(f"/releases/download/drop-2026-09-11/{files['mp3']}")
     assert (site_dir / drop["cover"]).exists() and (site_dir / "og.jpg").exists()
     status = read_json(status_path)

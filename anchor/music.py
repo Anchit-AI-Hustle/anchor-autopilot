@@ -70,14 +70,61 @@ def section_names(duration_s: float, shape: str = "classic") -> list[str]:
     return list(parts)
 
 
-def arrangement(duration_s: float, textures: tuple[str, ...] = (), shape: str = "classic") -> list[tuple[str, str]]:
-    """The ordered sections for a track of this length, each with its direction."""
+ENERGY_CURVES = {
+    "rave": {
+        "intro": 0.30, "build": 0.55, "drop": 1.00, "breakdown": 0.60,
+        "build2": 0.78, "drop2": 1.00, "outro": 0.35,
+    },
+    "peak": {
+        "intro": 0.55, "build": 0.82, "drop": 1.00, "breakdown": 0.72,
+        "build2": 0.92, "drop2": 1.00, "outro": 0.45,
+    },
+    "minimal": {
+        "intro": 0.18, "build": 0.32, "drop": 0.55, "breakdown": 0.35,
+        "build2": 0.45, "drop2": 0.62, "outro": 0.15,
+    },
+}
+
+# Energy is genre-specific, then rotates within that genre so consecutive drops do not
+# all use the same loudness trajectory. This changes dynamics without borrowing another
+# genre's drum, bass or melodic vocabulary.
+DNA_MATRIX = {
+    "hardtech": {"energy": ("peak", "rave")},
+    "psy": {"energy": ("rave", "minimal")},
+    "rap": {"energy": ("peak", "rave")},
+    "hiphop": {"energy": ("minimal", "peak")},
+}
+
+
+def pick_energy(group: str, r, recent: tuple[str, ...] | list[str] = ()) -> str:
+    options = DNA_MATRIX.get(group, {"energy": ("rave", "peak")})["energy"]
+    fresh = [item for item in options if item not in recent]
+    return r.choice(fresh or list(options))
+
+
+def energy_summary(energy_type: str) -> str:
+    return {
+        "rave": "restrained intro, rising build, peak drop, breathing breakdown, second drop peak, fading outro",
+        "peak": "high-energy rise, sustained drop, brief breakdown reset, final second drop peak, strong fade",
+        "minimal": "low pulse, gradual build, controlled drop, spacious breakdown, restrained second drop, fade",
+    }.get(energy_type, "rising build, peak drop, breathing breakdown, final peak and fade")
+
+
+def arrangement(duration_s: float, textures: tuple[str, ...] = (), shape: str = "classic",
+                energy_type: str = "rave") -> list[tuple[str, str]]:
+    """The ordered sections for a track, with its genre-specific energy intensity."""
     parts = section_names(duration_s, shape)
     tex = list(textures) or ["noise", "percussion", "drone"]
     while len(tex) < 3:
         tex.append(tex[-1])
     fill = {"t0": tex[0], "t1": tex[1], "t2": tex[2]}
-    return [(name.rstrip("2"), SECTION_DIRECTIONS[name].format(**fill)) for name in parts]
+    curve = ENERGY_CURVES.get(energy_type, ENERGY_CURVES["rave"])
+    final_arr = []
+    for name in parts:
+        intensity = curve.get(name, curve.get(name.rstrip("2"), 0.5))
+        direction = SECTION_DIRECTIONS[name.rstrip("2")].format(**fill)
+        final_arr.append((name, f"{direction} (energy intensity {intensity:.0%})"))
+    return final_arr
 
 
 def structure(duration_s: float, textures: tuple[str, ...] = (), shape: str = "classic") -> str:
@@ -85,19 +132,21 @@ def structure(duration_s: float, textures: tuple[str, ...] = (), shape: str = "c
     # bare tags only: the planner sings any words written into a tag (2026-10-25), so the
     # per-section directions stay out of the sheet; arc() puts the shape into the caption
     from .brief import section_tag
-    return "\n".join(f"[{section_tag(tag)}]" for tag, _direction in arrangement(duration_s, textures, shape))
+    return "\n".join(f"[{section_tag(tag.rstrip('2'))}]" for tag, _direction in arrangement(duration_s, textures, shape))
 
 
-def arc(duration_s: float, textures: tuple[str, ...] = (), shape: str = "classic") -> str:
+def arc(duration_s: float, textures: tuple[str, ...] = (), shape: str = "classic",
+        energy_type: str = "rave") -> str:
     """The arrangement as one line of prose for the style prompt.
 
     The lyrics field carries the full per-section directions; the caption only needs the
     shape, so the encoder's budget goes on sound rather than on repeating the sheet.
     """
-    steps = arrangement(duration_s, textures, shape)
-    tags = " -> ".join(tag for tag, _ in steps)
-    last = steps[-1][1]
-    return f"Arrangement: {tags}; {steps[0][1]} at the start, and the outro {last}"
+    steps = arrangement(duration_s, textures, shape, energy_type)
+    tags = " -> ".join(tag.rstrip("2") for tag, _ in steps)
+    levels = ENERGY_CURVES.get(energy_type, ENERGY_CURVES["rave"])
+    curve = " -> ".join(f"{levels.get(tag, levels.get(tag.rstrip('2'), 0.5)):.0%}" for tag, _ in steps)
+    return f"Arrangement: {tags}; energy curve {curve}"
 
 
 def _has_words(sheet: str) -> bool:

@@ -130,7 +130,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("check", help="validate profile and site data")
     sub.add_parser("ledger", help="refresh the /ops ledger's upload rows from the catalog")
 
-    h = sub.add_parser("has-drop", help="print yes/no: is there already a published drop for the date")
+    h = sub.add_parser("has-drop", help="print yes/no: is the drop already public or held by release QC")
     h.add_argument("--date", default=None)
     cm = sub.add_parser("can-make", help="print yes/no: is there a song from Suno or ElevenLabs for today (the reason goes to stderr)")
     cm.add_argument("--date", default=None)
@@ -456,8 +456,10 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "has-drop":
         day = args.date or pipeline.today_utc()
         drops = catalog.load(CATALOG_PATH).get("drops", [])
-        done = any(d.get("id") == day and (quota.drop_complete(d) or (d.get("audio_url") and d.get("video_url")))
-                     for d in drops)
+        done = any(d.get("id") == day and (
+            quota.drop_complete(d) or d.get("status") in ("held", "rejected")
+            or bool(pipeline.catalog_release_blockers(d))
+        ) for d in drops)
         if not done and lyriccheck.unchecked(Path("build") / day):
             # a take rendered before every take was listened to (Anchit, 2026-10-26): it is not
             # posted unless it was heard by hand and listed in site/data/lyrics_verified.json

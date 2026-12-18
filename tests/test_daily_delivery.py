@@ -20,7 +20,7 @@ def release(tmp_path, monkeypatch):
         "engine": {"engine": "queue"},
         "files": files,
         "video": {"size_bytes": 10},
-        "qc": {"attempts": [{
+        "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempts": [{
             "attempt": 1, "ok": True, "chosen": True,
             "song_gate": {"verdict": "PASS"},
             "nearest_audio": {"envelope": 0.0, "sequence": 0.0},

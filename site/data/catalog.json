@@ -28,7 +28,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-17-4/ANCHOR-2026-12-17-circle-of-lanterns-short.mp4",
       "youtube_url": null,
       "buffer_post_id": null,
-      "status": "made",
+      "status": "held",
       "post_at": "2026-12-17T23:00:00Z",
       "qc": {
         "bpm_est": 165.0,
@@ -45,7 +45,7 @@
       "created_at": "2026-12-17T22:49:00Z",
       "genre_line": "Psychedelic Acid, Psychedelic Techno, Acid Techno",
       "style_line": "Psychedelic Acid, Acid Techno, Psychedelic Techno, Rave Techno",
-      "error": null,
+      "error": "Held from release: identical title, theme and lyrics to the sibling drop; zero passing QC takes, no lyric-recognition check, and the previous non-XL renderer.",
       "accent": "#d8742f",
       "caption": "psychedelic acid techno, squelching 303 acid line with slides, rolling psychedelic bass bouncing on the off-beat, punchy kick, phased acid sequences, trippy delays. 1990s acid colours over a fast psychedelic techno low end. Mood: hypnotic and rolling, the acid getting wilder every section, then cut, the story: whenever the trail splits in the trees. Feel: trippy, squelching and euphoric, colourful and fast, never dark. 165 BPM, tight punchy kick, the kick on every beat, rolling off-beat bass, crisp off-beat hats and shakers, claps on two and four, tribal toms, the 303 in eighth notes with slides, one acid phrase per bar, phased hypnotic sequences and swirling arps answer in the breakdown and join the last drop. Instruments: punchy kick, swung off-beat hats, shaker sixteenths, rolling psychedelic off-beat bass, phased resonant sweep lead playing a call and response between the acid line and the lead over open fifths; phased acid sequences intro, trippy delay throws build, swirling filtered arps breakdown. Vocals: male voice, natural English, every word clear, a chanted hook, drops instrumental. Production: Wide and colourful, 303 centred and squelching, delays and phasers around it, kick punchy and dominant; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> drop -> breakdown -> build -> drop -> outro; filtered kick alone, no sub bass yet, phased acid sequences far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, phased acid sequences last, a smooth fade out. Special moment: the acid line rises a full octave under the final drop.",
       "seed": 534505453,
@@ -88,7 +88,8 @@
       "groove_variant": null,
       "arrangement": "club",
       "instrumental": false,
-      "best_of_required": 1
+      "best_of_required": 1,
+      "release_hold_reason": "Held from release: identical title, theme and lyrics to the sibling drop; zero passing QC takes, no lyric-recognition check, and the previous non-XL renderer."
     },
     {
       "id": "2026-12-17-2",
@@ -109,7 +110,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-17-2/ANCHOR-2026-12-17-circle-of-lanterns-short.mp4",
       "youtube_url": null,
       "buffer_post_id": null,
-      "status": "made",
+      "status": "held",
       "post_at": "2026-12-17T19:30:00Z",
       "qc": {
         "bpm_est": 182.0,
@@ -127,7 +128,7 @@
       "created_at": "2026-12-17T22:41:18Z",
       "genre_line": "Psychedelic Hard Techno, Psychedelic Techno, Hard Techno",
       "style_line": "Psychedelic Hard Techno, Hard Techno, Psychedelic Techno, Rave Techno",
-      "error": null,
+      "error": "Held from release: identical title, theme and lyrics to the sibling drop; zero passing QC takes, no lyric-recognition check, and the previous non-XL renderer.",
       "accent": "#b6ff00",
       "caption": "psychedelic hard techno, distorted kick, bouncing off-beat bass, phased acid sequences, trippy delays, industrial stabs, short chanted hook. Hard techno and psychedelic techno. Mood: driving from the first bar, more colourful every drop, then one last big lift, the story: whenever the trail splits in the trees. Feel: hard, trippy and euphoric, fast and colourful, never dark. 182 BPM, heavy distorted kick with a rumbling tail, the kick on every beat, rolling off-beat bass, crisp off-beat hats and shakers, claps on two and four, tribal toms, a hypnotic sequence that turns once per bar, hard industrial stabs answer in the breakdown and join the last drop. Instruments: hard kick with rumble, crisp off-beat hats, tribal toms, rolling off-beat bass in eighths, bubbling resonant sequence playing a spiralling sequence that climbs each bar over open fifths; swirling 303 acid lines intro, distorted kick rumble build, phasing psychedelic leads breakdown. Vocals: male voice, natural English, every word clear, a chanted hook, drops instrumental. Production: Loud and wide, distorted kick dry and up front, sequences swirling around a centred rolling bass; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; filtered kick alone, no sub bass yet, swirling 303 acid lines far back, tension only at the start, and the outro kick and bass strip back slowly, filter closing, swirling 303 acid lines last, a smooth fade out. Special moment: the acid line rises a full octave under the final drop.",
       "seed": 1213510100,
@@ -170,7 +171,8 @@
       "groove_variant": null,
       "arrangement": "club",
       "instrumental": false,
-      "best_of_required": 1
+      "best_of_required": 1,
+      "release_hold_reason": "Held from release: identical title, theme and lyrics to the sibling drop; zero passing QC takes, no lyric-recognition check, and the previous non-XL renderer."
     },
     {
       "id": "2026-12-17",
