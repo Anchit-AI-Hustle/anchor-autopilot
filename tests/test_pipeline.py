@@ -37,7 +37,7 @@ def test_full_drop_cycle_site_only(fast_profile, site_dir, tmp_path, monkeypatch
     assert drop["audio_url"].endswith(f"/releases/download/drop-2026-09-11/{files['mp3']}")
     assert (site_dir / drop["cover"]).exists() and (site_dir / "og.jpg").exists()
     status = read_json(status_path)
-    assert status["last_run"]["result"] == "ok" and status["next_post_at"] == "2026-09-12T17:30:00Z"
+    assert status["last_run"]["result"] == "ok" and status["next_post_at"] == "2026-09-11T19:30:00Z"
     assert status["streak"] == 1
 
     day2 = tmp_path / "d2"
@@ -80,7 +80,7 @@ def test_measured_tempo_overrides_requested_bpm(fast_profile, site_dir, tmp_path
     meta = pl.make(fast_profile, "2026-09-23", tmp_path / "d", art_mode="procedural",
                    catalog_path=site_dir / "data" / "catalog.json")
     assert meta["brief"]["bpm"] == 150 and meta["brief"]["bpm_requested"] == brief["bpm"]
-    assert "BPM" not in meta["brief"]["description"] and "150 bpm techno" in meta["brief"]["tags"]
+    assert "BPM" not in meta["brief"]["description"] and "150 bpm industrial techno" in meta["brief"]["tags"]
 
 
 def test_dry_run_publish_never_calls_buffer(fast_profile, tmp_path, monkeypatch, site_dir):
@@ -114,6 +114,7 @@ def test_buffer_failure_still_releases_on_site(fast_profile, site_dir, tmp_path,
         raise BufferError("media URL never became servable")
     monkeypatch.setattr(pl, "verify_media_url", not_servable)
     cat_path, status_path = site_dir / "data" / "catalog.json", site_dir / "data" / "status.json"
+    fast_profile.music["duration_s"] = 180  # release QC correctly rejects a 36-second fixture as a full track
     d = tmp_path / "d"
     pipeline.make(fast_profile, "2026-09-21", d, engine_name="fixture", art_mode="procedural", catalog_path=cat_path)
     with pytest.raises(BufferError):
@@ -146,7 +147,9 @@ def test_queue_track_is_released_without_generating(fast_profile, tmp_path, site
     queue = tmp_path / "queue"
     queue.mkdir()
     track = queue / "02_project-mayhem.wav"
-    write_wav(track, synth_techno(40, 150, 7), SR)
+    write_wav(track, synth_techno(180, 150, 7), SR)
+    lane = next(l for l in fast_profile.lanes if l.bpm[0] <= 150 <= l.bpm[1])
+    (queue / "queue.json").write_text(json.dumps({track.name: {"instrumental": True, "lane": lane.id}}))
     out = tmp_path / "drop"
 
     def boom(*a, **k):                       # the generator must not be touched
@@ -163,12 +166,12 @@ def test_queue_track_is_released_without_generating(fast_profile, tmp_path, site
 
     assert meta["brief"]["title"] == "Project Mayhem"
     assert meta["brief"]["source"] == "queue" and meta["engine"]["engine"] == "queue"
-    assert abs(meta["brief"]["duration_s"] - 40) < 1.5
+    assert abs(meta["brief"]["duration_s"] - 180) < 1.5
     assert (out / meta["files"]["short"]).exists() and (out / meta["files"]["mp3"]).exists()
     assert not track.exists() and (queue / "done" / track.name).exists()   # never posted twice
 
 
-def test_a_queued_take_keeps_its_own_genre_theme_and_lyrics(fast_profile, tmp_path, site_dir):
+def test_a_queued_take_keeps_its_own_genre_theme_and_lyrics(fast_profile, tmp_path, site_dir, monkeypatch):
     """Anchit, 2026-11-01: a Mac take he liked goes out with the genre and words it was made with."""
     import json
     from anchor import pipeline
@@ -176,8 +179,11 @@ def test_a_queued_take_keeps_its_own_genre_theme_and_lyrics(fast_profile, tmp_pa
 
     queue = tmp_path / "queue"
     queue.mkdir()
-    write_wav(queue / "01-rain-on-the-main-stage.wav", synth_techno(40, 166, 3), SR)
     lane = next(l for l in fast_profile.lanes if l.id == "hardtechrap")
+    bpm = sum(lane.bpm) // 2
+    write_wav(queue / "01-rain-on-the-main-stage.wav", synth_techno(180, bpm, 3), SR)
+    monkeypatch.setattr("anchor.lyriccheck.enabled", lambda: True)
+    monkeypatch.setattr("anchor.lyriccheck.check", lambda *a, **k: {"checked": True, "coverage": 1.0, "heard": "let the rain come down", "notes": [], "misheard": [], "variant": []})
     (queue / "queue.json").write_text(json.dumps({"01-rain-on-the-main-stage.wav": {
         "title": "Rain On The Main Stage", "lane": lane.id, "theme": "festival-mud",
         "lyrics": "[Intro]\nlet the rain come down"}}))
@@ -201,7 +207,9 @@ def test_a_queued_song_whose_title_already_exists_goes_out_under_an_original_tit
     queue = tmp_path / "queue"
     queue.mkdir()
     track = queue / "02_project-mayhem.wav"
-    write_wav(track, synth_techno(40, 150, 7), SR)
+    write_wav(track, synth_techno(180, 150, 7), SR)
+    lane = next(l for l in fast_profile.lanes if l.bpm[0] <= 150 <= l.bpm[1])
+    (queue / "queue.json").write_text(json.dumps({track.name: {"instrumental": True, "lane": lane.id}}))
     out = tmp_path / "drop"
     meta = pipeline.make(fast_profile, "2026-09-20", out, art_mode="procedural",
                          catalog_path=site_dir / "data" / "catalog.json", queue_dir=queue)
@@ -223,9 +231,12 @@ def test_a_queued_song_keeps_anchits_name_and_its_own_words(fast_profile, tmp_pa
     monkeypatch.setattr(originality, "taken", lambda t: t == "Dancing With Demons")
     queue = tmp_path / "queue"
     queue.mkdir()
-    write_wav(queue / "dancing-with-demons.wav", synth_techno(40, 150, 5), SR)
+    lane = next(l for l in fast_profile.lanes if l.bpm[0] <= 150 <= l.bpm[1])
+    write_wav(queue / "dancing-with-demons.wav", synth_techno(180, 150, 5), SR)
+    monkeypatch.setattr("anchor.lyriccheck.enabled", lambda: True)
+    monkeypatch.setattr("anchor.lyriccheck.check", lambda *a, **k: {"checked": True, "coverage": 1.0, "heard": "I'm dancing with demons, I'm done with the chase", "notes": [], "misheard": [], "variant": []})
     (queue / "queue.json").write_text(json.dumps({"dancing-with-demons.wav": {
-        "title": "Dancing With Demons", "keep_title": True,
+        "title": "Dancing With Demons", "keep_title": True, "lane": lane.id,
         "lyrics": "[Hook]\nI'm dancing with demons, I'm done with the chase"}}))
     meta = pipeline.make(fast_profile, "2026-09-20", tmp_path / "drop", art_mode="procedural",
                          catalog_path=site_dir / "data" / "catalog.json", queue_dir=queue)

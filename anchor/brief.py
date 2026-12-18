@@ -130,7 +130,10 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         song = songbook.pick(songbook.load(), lane.group or "any", rng("anchor-song", *seed_key), history,
                              used_titles=[d.get("title", "") for d in history] + list(profile.artist["existing_titles"]),
                              avoid_titles=tuple(avoid_titles), taken=check, report=title_report,
-                             prefer=_cinematic_ready())
+                             # A failed slot must try a different song on its next variant.
+                             # Re-prioritising the only cinematic-ready song on every variant
+                             # made all four retries select the same track, even with new seeds.
+                             prefer=_cinematic_ready() if not variant else frozenset())
     if duration_wanted:
         duration_s = max(60, min(int(profile.music.get("max_duration_s", 300)), int(duration_wanted)))
     # the tempo follows what the song is about, inside its genre's own range (Anchit, 2026-11-29:

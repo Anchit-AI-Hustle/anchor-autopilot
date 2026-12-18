@@ -129,7 +129,7 @@ def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
     year = datetime.now(timezone.utc).year
     genre = genre_phrase(lane).lower()
     return list(dict.fromkeys([*lane.tags, *specific, *yt.get("base_tags", []),
-                               genre, f"{int(bpm)} bpm", f"{genre} {year}", "AI-generated music", "ANCHOR music"]))
+                               genre, f"{int(bpm)} bpm", f"{int(bpm)} bpm {genre}", f"{genre} {year}", "AI-generated music", "ANCHOR music"]))
 
 
 def vibe_copy(brief: dict) -> str:
