@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-17-4",
-    "title": "Circle Of Lanterns",
-    "finished_at": "2026-12-18T00:13:24Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50128222763",
-    "error": null
+    "result": "failed",
+    "stage": "publish",
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-18T00:18:33Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/50128222763"
   },
   "next_post_at": "2026-12-17T23:45:00Z",
   "streak": 3,
@@ -22,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-18T00:13:24Z",
+  "updated_at": "2026-12-18T00:18:33Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
