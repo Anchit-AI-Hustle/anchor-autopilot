@@ -236,7 +236,7 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
 def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml").read_text()
     assert "runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}" in text
-    assert '"self-hosted","macOS","ARM64","anchor-mac"' in text and "ANCHOR_MAC_SEEN" in text
+    assert "options: [auto, cloud_gpu, kaggle]" in text and "ANCHOR_CLOUD_GPU_URL" in text and "ANCHOR_MAC_SEEN" in text
     assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" not in text
     assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") >= 3
     assert "ANCHOR_SEED_SALT: ${{ github.run_id }}" in text and "requirements-gate.txt" in text

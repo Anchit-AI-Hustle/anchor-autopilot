@@ -4,12 +4,12 @@ of quietly producing nothing or dropping to the CPU."""
 import importlib.util
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 WF = ROOT / ".github" / "workflows" / "daily.yml"
@@ -24,10 +24,6 @@ def load_tool():
     return module
 
 
-def workflow() -> dict:
-    return yaml.safe_load(WF.read_text())
-
-
 def make_step() -> str:
     text = WF.read_text()
     return text.split("      - name: Make the drop", 1)[1].split("\n      - name: Keep song gate", 1)[0]
@@ -36,9 +32,13 @@ def make_step() -> str:
 # ------------------------------------------------------------------ the workflow's shape
 
 def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
-    inputs = workflow()[True]["workflow_dispatch"]["inputs"]["renderer"]
-    assert "kaggle" in inputs["options"] and inputs["default"] == "auto"
-    plan = WF.read_text().split("      - name: Pick where the songs render", 1)[1].split("      # 2026-11-28 audit", 1)[0]
+    text = WF.read_text()
+    block = text.split("      renderer:\n", 1)[1].split("      from_run:\n", 1)[0]
+    m_opts = re.search(r"options:\s*\[([^\]]+)\]", block)
+    m_def = re.search(r"default:\s*(\S+)", block)
+    assert m_opts and "kaggle" in [o.strip() for o in m_opts.group(1).split(",")]
+    assert m_def and m_def.group(1) == "auto"
+    plan = text.split("      - name: Pick where the songs render", 1)[1].split("      # 2026-11-28 audit", 1)[0]
     kaggle = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("fi\n", 1)[0]
     assert 'echo "renderer=kaggle"' in kaggle and 'runs_on="ubuntu-24.04"' in kaggle
     # auto is untouched by kaggle: on main it is cloud-only (2026-12-18) and waits when no
@@ -220,6 +220,7 @@ def test_auto_never_lands_on_kaggle(tmp_path):
     assert "kaggle" not in fresh["renderer"] and "kaggle" not in stale["renderer"]
 
 
-def test_asking_for_the_cpu_or_the_mac_still_works(tmp_path):
-    assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "cpu"
-    assert run_where(tmp_path, renderer="mac", seen_age_s=40 * 60)["renderer"] == "mac"
+def test_asking_for_the_cpu_or_the_mac_fails_closed(tmp_path):
+    # 2026-12-18 (26277b8): Mac and CPU release render overrides are disabled and fail closed.
+    assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "wait"
+    assert run_where(tmp_path, renderer="mac", seen_age_s=40 * 60)["renderer"] == "wait"
