@@ -1,4 +1,4 @@
-# The night before (Anchit, 2026-11-13: "ensure max song creation and uploads"): the Mac makes
+# The night before (Anchit, 2026-11-13: "ensure max song creation and uploads"): a remote GPU makes
 # the next day's AI songs overnight, render only, so they are ready the moment the YouTube quota
 # resets. The 08:37 UTC daily run finds this batch and posts it (daily.yml, "Use the songs made
 # overnight"); slot 1 stays free for a queued Suno song or a song made during the day.
@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Start the render-only batch on the Mac
+      - name: Start the render-only batch on an available remote GPU
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           T="$(date -u -d tomorrow +%F)"
-          gh workflow run daily.yml --ref main -f date="$T-2,$T-3,$T-4" -f renderer=mac \
+          gh workflow run daily.yml --ref main -f date="$T-2,$T-3,$T-4" -f renderer=auto \
             -f dry_run=true -f ignore_queue=true
-          echo "::notice::Making $T-2, $T-3 and $T-4 overnight"
+          echo "::notice::Queueing $T-2, $T-3 and $T-4 for the available remote GPU overnight"

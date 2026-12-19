@@ -90,7 +90,12 @@ class CloudGpuAceStepEngine(AceStepCpp):
                 lm_ms = resp.headers.get("X-Anchor-LM-Ms")
                 dit_ms = resp.headers.get("X-Anchor-DiT-Ms")
         except urllib.error.HTTPError as exc:
-            detail = exc.read().decode("utf-8", errors="replace")[:300]
+            # Some reverse proxies close/reset the response stream after sending the status
+            # (notably 401/403). Reading the body must never mask the original HTTP failure.
+            try:
+                detail = exc.read(300).decode("utf-8", errors="replace")
+            except Exception:  # noqa: BLE001 - preserve the HTTP status even on a broken body
+                detail = "response body unavailable"
             raise RuntimeError(f"cloud GPU render failed ({exc.code}): {detail}") from exc
         except Exception as exc:  # noqa: BLE001
             raise RuntimeError(f"cloud GPU render error: {exc}") from exc

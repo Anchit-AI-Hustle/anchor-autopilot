@@ -1,6 +1,4 @@
-"""Kaggle as the third rendering path (Anchit, 2026-12-18: "Do it then"): an explicit opt-in
-beside the Mac and the CPU that renders on Kaggle's free T4 GPU, and that fails loudly instead
-of quietly producing nothing or dropping to the CPU."""
+"""Kaggle is an automatic free-GPU option when configured; Mac and CPU release routes are disabled."""
 import importlib.util
 import json
 import os
@@ -31,7 +29,7 @@ def make_step() -> str:
 
 # ------------------------------------------------------------------ the workflow's shape
 
-def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
+def test_the_workflow_offers_kaggle_and_auto_uses_it_only_when_configured():
     text = WF.read_text()
     block = text.split("      renderer:\n", 1)[1].split("      from_run:\n", 1)[0]
     m_opts = re.search(r"options:\s*\[([^\]]+)\]", block)
@@ -41,11 +39,11 @@ def test_the_workflow_offers_kaggle_and_auto_never_picks_it():
     plan = text.split("      - name: Pick where the songs render", 1)[1].split("      # 2026-11-28 audit", 1)[0]
     kaggle = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("fi\n", 1)[0]
     assert 'echo "renderer=kaggle"' in kaggle and 'runs_on="ubuntu-24.04"' in kaggle
-    # auto is untouched by kaggle: on main it is cloud-only (2026-12-18) and waits when no
-    # cloud worker is healthy
-    assert '[ "$WANT" = "auto" ] || [ "$WANT" = "cloud_gpu" ]' in plan
-    auto = plan.split('if [ "$WANT" = "kaggle" ]', 1)[1].split("          fi\n", 1)[1]
-    assert 'renderer=wait' in auto and "kaggle" not in auto.split("elif")[0]
+    assert '[ "$WANT" = "auto" ]' in plan
+    auto = plan.split('if [ "$WANT" = "auto" ]', 1)[1].split('elif [ "$WANT" = "cloud_gpu" ]', 1)[0]
+    assert 'renderer=cloud_gpu' in auto and 'renderer=kaggle' in auto and 'renderer=wait' in auto
+    for name in ('KAGGLE_USERNAME', 'KAGGLE_KEY', 'KAGGLE_DATASET'):
+        assert name in plan
 
 
 def test_a_kaggle_run_never_builds_the_cpu_engine_or_its_models():
@@ -211,16 +209,14 @@ def test_a_run_that_asks_for_kaggle_gets_kaggle(tmp_path):
     assert written["renderer"] == "kaggle" and written["runs_on"] == '"ubuntu-24.04"'
 
 
-def test_auto_never_lands_on_kaggle(tmp_path):
-    # main made automatic renders cloud-only (43fdcc9): with no healthy cloud worker an auto run
-    # waits, whether the Mac heartbeat is fresh or old, and never picks Kaggle or the CPU
+def test_auto_waits_without_remote_gpu_credentials_and_ignores_mac_heartbeat(tmp_path):
+    # With no configured remote endpoint or Kaggle credentials/dataset, auto safely queues work.
     fresh = run_where(tmp_path, renderer="auto", seen_age_s=60)
     stale = run_where(tmp_path, renderer="auto", seen_age_s=40 * 60)
     assert fresh["renderer"] == "wait" and stale["renderer"] == "wait"
-    assert "kaggle" not in fresh["renderer"] and "kaggle" not in stale["renderer"]
 
 
-def test_asking_for_the_cpu_or_the_mac_fails_closed(tmp_path):
-    # 2026-12-18 (26277b8): Mac and CPU release render overrides are disabled and fail closed.
+def test_legacy_cpu_and_mac_dispatches_fail_closed(tmp_path):
+    # Old dispatch inputs fail closed; neither the Mac nor CPU may be used for production.
     assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "wait"
     assert run_where(tmp_path, renderer="mac", seen_age_s=40 * 60)["renderer"] == "wait"
