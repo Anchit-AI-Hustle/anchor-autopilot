@@ -19,7 +19,7 @@ def test_no_two_songs_of_a_day_share_a_world():
 def test_the_mac_makes_tomorrows_songs_overnight():
     text = (WF / "prerender.yml").read_text()
     assert '- cron: "37 21 * * *"' in text
-    assert "gh workflow run daily.yml" in text and "dry_run=true" in text and "renderer=mac" in text
+    assert "gh workflow run daily.yml" in text and "dry_run=true" in text and "renderer=auto" in text
     assert '$T-2,$T-3,$T-4' in text, "slot 1 stays free for a queued Suno song"
 
 
