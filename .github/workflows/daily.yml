@@ -150,6 +150,12 @@ jobs:
               echo "::notice::$TODAY has no song yet: last-chance run for $DROPS"
             fi
           fi
+          if [ -z "${{ inputs.date }}" ] && [ "${{ inputs.dry_run }}" != "true" ] && [ -z "$FROM" ]; then
+            # Continuous one-after-the-other pipeline: create and upload the next missing song
+            # immediately, then publish chains the following slot automatically until quota is full.
+            DROPS="$(python -c "import json,sys;d=json.loads(sys.argv[1]);print(json.dumps(d[:1]))" "$DROPS")"
+            echo "::notice::Continuous pipeline: making and uploading next slot $DROPS"
+          fi
           echo "from_run=$FROM" >> "$GITHUB_OUTPUT"
           echo "drops=$DROPS" >> "$GITHUB_OUTPUT"
           echo "count=$(python -c "import json,sys;print(len(json.loads(sys.argv[1])))" "$DROPS")" >> "$GITHUB_OUTPUT"
@@ -841,7 +847,7 @@ jobs:
 
   publish:
     needs: [plan, make, pages]
-    if: ${{ !cancelled() && needs.pages.result == 'success' && needs.pages.outputs.made != '' && inputs.dry_run != true }}
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.pages.result == 'success' && needs.pages.outputs.made != '' && inputs.dry_run != true }}
     runs-on: ubuntu-24.04
     timeout-minutes: 355   # up to 5.5 h waiting for the quota reset, then the uploads one after the other
     env:
@@ -1005,6 +1011,23 @@ jobs:
           done
           exit 1
 
+      - name: Trigger next song in continuous queue
+        if: ${{ !cancelled() && env.PUBLISH_FAILED != '1' && inputs.dry_run != true && inputs.date == '' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          NEXT="$(python -m anchor plan-drops 2>/dev/null || echo '[]')"
+          COUNT="$(python -c "import json,sys;print(len(json.loads(sys.argv[1])))" "$NEXT" 2>/dev/null || echo 0)"
+          if [ "$COUNT" -gt 0 ]; then
+            BRANCH="${GITHUB_REF_NAME:-main}"
+            echo "::notice::Continuous pipeline: $COUNT slot(s) still open today ($NEXT); starting next song now."
+            gh workflow run daily.yml --ref "$BRANCH" -f renderer="${{ inputs.renderer || 'auto' }}"
+          else
+            echo "::notice::All slots for today are complete."
+          fi
+
       - name: Fail the run if publishing failed (sends the GitHub alert email)
         if: env.PUBLISH_FAILED == '1'
         run: |
@@ -1017,7 +1040,7 @@ jobs:
   # records the hold on the status page, and closes itself on the next run that does post a song.
   hold-alert:
     needs: [plan, make, pages]
-    if: always() && inputs.dry_run != true
+    if: always() && inputs.dry_run != true && needs.plan.outputs.renderer != 'wait' && needs.make.result != 'skipped'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

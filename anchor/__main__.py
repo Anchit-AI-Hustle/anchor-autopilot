@@ -511,7 +511,7 @@ def check(profile) -> int:
         if d.get("cover") and not cover.exists():
             problems.append(f"drop {d.get('id')}: cover file {d['cover']} missing")
     status = read_json(STATUS_PATH, {}) or {}
-    if status and "last_run" in status and status["last_run"].get("result") not in ("ok", "failed", "cancelled", "dry-run", "pending"):
+    if status and "last_run" in status and status["last_run"].get("result") not in ("ok", "failed", "cancelled", "dry-run", "pending", "held"):
         problems.append("status.last_run.result invalid")
     book = ledger.load(LEDGER_PATH)
     problems.extend(ledger.problems(book))

@@ -137,9 +137,10 @@ def _plan_step() -> str:
 
 
 @pytest.mark.parametrize("date_input,planned,want", [
-    ("", '["2026-10-25", "2026-10-25-2", "2026-10-25-3"]', ["2026-10-25", "2026-10-25-2", "2026-10-25-3"]),
+    ("", '["2026-10-25", "2026-10-25-2", "2026-10-25-3"]', ["2026-10-25"]),
     ("", "[]", []),
     ("2026-10-25-2", "ignored", ["2026-10-25-2"]),
+    ("2026-10-25,2026-10-25-2", "ignored", ["2026-10-25", "2026-10-25-2"]),
 ])
 def test_the_plan_step_lists_the_drops(tmp_path, date_input, planned, want):
     """Run the workflow's own plan shell with a stand-in for `python -m anchor plan-drops`."""
