@@ -1,6 +1,95 @@
 {
   "entries": [
     {
+      "id": "mix-week-2026-12-20",
+      "date": "2026-12-20",
+      "title": "Industrial Techno Mix 2026 | ANCHOR Vol. 7 | 6 tracks, 19 min, 160+ BPM warehouse rave",
+      "source": "mix",
+      "made_at": "2026-12-20T16:16:00Z",
+      "recorded_at": "2026-12-20T16:16:20Z",
+      "lane": "mix",
+      "bpm": null,
+      "family": null,
+      "accent": null,
+      "cover": "covers/mix-week-2026-12-20.jpg",
+      "engine": {
+        "name": "mix",
+        "model": null,
+        "render_s": null,
+        "fallback_from": null
+      },
+      "variants": [],
+      "files": [
+        {
+          "role": "mix master",
+          "file": "ANCHOR-week-mix-2026-12-20-vol-7.mp3",
+          "spec": "MP3 320k, -14.08 LUFS, 1134 s"
+        },
+        {
+          "role": "full video 16:9",
+          "file": "ANCHOR-week-mix-2026-12-20-vol-7-full-169.mp4",
+          "spec": "1920x1080, 1134 s"
+        },
+        {
+          "role": "thumbnail 16:9",
+          "file": "frame-169.jpg",
+          "spec": "1920x1080 frame"
+        }
+      ],
+      "uploads": [
+        {
+          "target": "youtube_full",
+          "file": "ANCHOR-week-mix-2026-12-20-vol-7-full-169.mp4",
+          "status": "public",
+          "url": "https://youtu.be/GrnXrqOaCME",
+          "post_id": "GrnXrqOaCME",
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "github_release",
+          "file": "ANCHOR-week-mix-2026-12-20-vol-7.mp3",
+          "status": "released",
+          "url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/mix-week-2026-12-20/ANCHOR-week-mix-2026-12-20-vol-7.mp3",
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        },
+        {
+          "target": "site",
+          "file": "cover_600.jpg",
+          "status": "listed",
+          "url": null,
+          "post_id": null,
+          "due_at": null,
+          "error": null
+        }
+      ],
+      "fields": [
+        {
+          "field": "tracks",
+          "value": "Miles Of Bounce (168 BPM) at 0 s, Monsoon Street Party (170 BPM) at 178 s, Drum On My Back (173 BPM) at 359 s, Lipstick Wiggle (188 BPM) at 555 s, Bus Lane Disco (190 BPM) at 742 s, Room In The Ribcage (186 BPM) at 936 s",
+          "rule": "The period's released drops in tempo order, so the set climbs; each matched to -14 LUFS and joined with an eight-bar equal-power crossfade, the incoming record entering on its own downbeat. No time-stretching.",
+          "evidence": null,
+          "group": "record"
+        },
+        {
+          "field": "youtube title",
+          "value": "Industrial Techno Mix 2026 | ANCHOR Vol. 7 | 6 tracks, 19 min, 160+ BPM warehouse rave",
+          "rule": "The genre phrase and the year first, then the artist and the volume, then what is inside: a mix is found by search, and every breakout mix in this niche is titled this way.",
+          "evidence": "86 chars",
+          "group": "content"
+        },
+        {
+          "field": "description",
+          "value": "Industrial Techno mix, 19 minutes, 6 original ANCHOR tracks back to back. The week in one set, climbing in tempo and in key. Free downloads of every track below.\n\nTracklist\n0:00 Miles Of Bounce (168 BPM)\n2:57 Monsoon Street Party (170 BPM)\n5:59 Drum On My Back (173 BPM)\n9:15 Lipstick Wiggle (188 BPM)\n12:22 Bus Lane Disco (190 BPM)\n15:35 Room In The Ribcage (186 BPM)\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #technomix #industrialtechno #psychedelicacid",
+          "rule": "One search line, then the tracklist as chapters (a clock time per track, which is navigation, not hype), then the footer.",
+          "evidence": null,
+          "group": "content"
+        }
+      ]
+    },
+    {
       "id": "2026-12-17-4",
       "date": "2026-12-17",
       "title": "Circle Of Lanterns",
@@ -54644,5 +54733,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-12-18T00:13:24Z"
+  "updated_at": "2026-12-20T16:16:20Z"
 }

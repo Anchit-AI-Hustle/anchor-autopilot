@@ -13595,6 +13595,29 @@
   },
   "mixes": [
     {
+      "id": "mix-week-2026-12-20",
+      "period": "week",
+      "vol": 7,
+      "date": "2026-12-20",
+      "title": "Industrial Techno Mix 2026 | ANCHOR Vol. 7 | 6 tracks, 19 min, 160+ BPM warehouse rave",
+      "tracks": [
+        "2026-12-15",
+        "2026-12-16-3",
+        "2026-12-15-4",
+        "2026-12-16",
+        "2026-12-17",
+        "2026-12-16-2"
+      ],
+      "duration_s": 1134.2,
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/mix-week-2026-12-20/ANCHOR-week-mix-2026-12-20-vol-7.mp3",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/mix-week-2026-12-20/ANCHOR-week-mix-2026-12-20-vol-7-full-169.mp4",
+      "cover": "covers/mix-week-2026-12-20.jpg",
+      "youtube_url": "https://youtu.be/GrnXrqOaCME",
+      "post_id": "GrnXrqOaCME",
+      "status": "public",
+      "created_at": "2026-12-20T16:16:00Z"
+    },
+    {
       "id": "mix-week-2026-12-14",
       "period": "week",
       "vol": 6,
