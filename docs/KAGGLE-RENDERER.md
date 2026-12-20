@@ -34,27 +34,15 @@ Kaggle gives about 30 GPU hours a week. `tools/kaggle-render.py` refuses more th
 in a UTC day or ten in seven days, counting them in the `ANCHOR_KAGGLE_USES` repository
 variable. One render is about 1.5 h.
 
-## One-time setup (needs Anchit: this creates an account, so nothing here does it for him)
+## One-time setup (no Mac required)
 
-1. **A Kaggle account with a verified phone number.** GPU is not available without it.
-2. **An API token:** kaggle.com > Settings > API > *Create New Token* (it downloads
-   `kaggle.json` with a username and a key). Add them as repository secrets:
-   `KAGGLE_USERNAME` and `KAGGLE_KEY`.
-3. **The models as a private dataset**, so a render never downloads 11 GB again. Either
-   ```
-   # on the Mac, where ~/anchor-gpu/models already holds them
-   KAGGLE_USERNAME=... KAGGLE_KEY=... KAGGLE_DATASET=<user>/anchor-models \
-     python tools/kaggle-render.py --mode build-dataset
-   ```
-   or create a private dataset by hand with these four files from
-   huggingface.co/Serveurperso/ACE-Step-1.5-GGUF:
-   `acestep-v15-xl-sft-Q8_0.gguf`, `acestep-5Hz-lm-4B-Q8_0.gguf`,
-   `Qwen3-Embedding-0.6B-Q8_0.gguf`, `vae-BF16.gguf`.
-   Then set the repository variable `KAGGLE_DATASET=<user>/anchor-models`.
-4. **Optional, for full-quality copy and art:** add `GEMINI_API_KEY`, `CF_ACCOUNT_ID`,
-   `CF_API_TOKEN` and `POLLINATIONS_TOKEN` as Kaggle Secrets on the kernel page
-   (*Add-ons > Secrets*). Without them the song still renders, with template copy and
-   fallback art, and the run says so in its log.
+1. **Create/verify a Kaggle account.** Kaggle requires a verified phone number before GPU access is enabled.
+2. **Create a Kaggle API token:** Kaggle > Settings > API > *Create New Token*. Add the token values to the repository's GitHub Actions secrets as `KAGGLE_USERNAME` and `KAGGLE_KEY`. Never commit the token or paste it into chat.
+3. **Create the private model dataset from GitHub Actions:** open Actions > *Prepare Kaggle free GPU* > Run workflow. Enter a dataset ID in the form `<your-kaggle-username>/anchor-models`. The workflow downloads the pinned ACE-Step GGUF files from Hugging Face and uploads them as a private Kaggle dataset; it does not need the Mac.
+4. **Add the repository Actions variable** `KAGGLE_DATASET` with the exact dataset ID entered in step 3. The daily workflow checks this variable, the Kaggle credentials and the weekly usage budget before selecting Kaggle automatically.
+5. **Optional copy/art integrations:** add `GEMINI_API_KEY`, `CF_ACCOUNT_ID`, `CF_API_TOKEN` and `POLLINATIONS_TOKEN` as Kaggle Notebook Secrets. Without these, the music render can still run, using the configured fallback copy/art paths.
+
+The setup workflow only prepares the model dataset. It does not create a Kaggle account, verify a phone number or create an API token on the user's behalf.
 
 ## Running it
 
