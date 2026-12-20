@@ -1,0 +1,64 @@
+name: Prepare Kaggle free GPU
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_slug:
+        description: "Kaggle dataset ID, e.g. your-kaggle-username/anchor-models"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: anchor-kaggle-setup
+  cancel-in-progress: false
+
+jobs:
+  prepare-model-dataset:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Check out ANCHOR
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --upgrade kaggle
+
+      - name: Validate setup inputs
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          DATASET_SLUG: ${{ inputs.dataset_slug }}
+        run: |
+          set -euo pipefail
+          test -n "$KAGGLE_USERNAME" || { echo "::error::Add KAGGLE_USERNAME as a repository Actions secret."; exit 1; }
+          test -n "$KAGGLE_KEY" || { echo "::error::Add KAGGLE_KEY as a repository Actions secret."; exit 1; }
+          [[ "$DATASET_SLUG" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]] || {
+            echo "::error::Dataset ID must be username/dataset-name."; exit 1;
+          }
+          echo "Kaggle credentials and dataset ID are present."
+
+      - name: Download ACE-Step models and create private Kaggle dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_DATASET: ${{ inputs.dataset_slug }}
+          ANCHOR_MODEL_DIR: ${{ runner.temp }}/anchor-models
+        run: |
+          set -euo pipefail
+          python tools/kaggle-render.py --mode build-dataset
+
+      - name: Print next configuration step
+        env:
+          DATASET_SLUG: ${{ inputs.dataset_slug }}
+        run: |
+          echo "Kaggle model dataset created: $DATASET_SLUG"
+          echo "Now add a repository Actions variable named KAGGLE_DATASET with this exact value: $DATASET_SLUG"
+          echo "Then run the Drop (daily) workflow with renderer=kaggle, or leave renderer=auto for automatic free-GPU selection when quota is available."
