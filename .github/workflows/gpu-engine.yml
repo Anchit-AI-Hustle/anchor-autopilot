@@ -1,0 +1,50 @@
+name: Build the GPU engine
+
+# One CUDA build of acestep.cpp for every GPU a song may render on (T4, A10, L4, RTX Pro 6000).
+# The providers download it from the release instead of compiling it on GPU time.
+# Run it again only when ACESTEP_CPP_REF moves; then copy the printed sha256 into tools/gpu/worker.py.
+on:
+  workflow_dispatch:
+  push:
+    paths: [".github/workflows/gpu-engine.yml"]
+    branches-ignore: [main]
+
+permissions:
+  contents: write
+
+env:
+  ACESTEP_CPP_REPO: https://github.com/ServeurpersoCom/acestep.cpp.git
+  ACESTEP_CPP_REF: c9045e270c3145a288579fee4f298286e03aa881
+  CUDA_IMAGE: nvidia/cuda:12.8.1-devel-ubuntu22.04
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Compile ace-lm and ace-synth with CUDA
+        run: |
+          git clone -q --recurse-submodules "$ACESTEP_CPP_REPO" src
+          git -C src checkout -q "$ACESTEP_CPP_REF"
+          git -C src submodule update -q --init --recursive
+          docker run --rm -v "$PWD/src:/src" -w /src "$CUDA_IMAGE" bash -ec '
+            apt-get update -qq && apt-get install -y -qq cmake git g++ >/dev/null
+            git config --global --add safe.directory "*"
+            cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DGGML_CUDA=ON -DGGML_NATIVE=OFF \
+              -DBUILD_SHARED_LIBS=OFF -DCMAKE_CUDA_ARCHITECTURES="75-real;86-real;89-real;120-real"
+            cmake --build build -j "$(nproc)" --target ace-synth ace-lm
+            strip build/ace-synth build/ace-lm
+            ldd build/ace-synth
+          '
+      - name: Publish the engine
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="gpu-engine-${ACESTEP_CPP_REF:0:7}-cu128"
+          sudo tar -C src/build -czf ace-cuda.tar.gz ace-synth ace-lm
+          ls -la ace-cuda.tar.gz; sha256sum ace-cuda.tar.gz | tee -a "$GITHUB_STEP_SUMMARY"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false \
+            --title "GPU engine (acestep.cpp ${ACESTEP_CPP_REF:0:7}, CUDA 12.8)" \
+            --notes "Built by gpu-engine.yml for the cloud GPU workers. Not a song."
+          gh release upload "$TAG" ace-cuda.tar.gz --clobber
