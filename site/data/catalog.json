@@ -9901,7 +9901,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-21T10:55:57Z",
+    "checked_at": "2026-12-22T10:31:51Z",
     "total": 38,
     "postable": 25,
     "families": 15,
@@ -10310,6 +10310,100 @@
           "bpm": 156,
           "youtube_title": "Project Mayhem Part 2 | ANCHOR",
           "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 2. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "style": "motion"
+        }
+      },
+      {
+        "id": "92e63fb9-bc78-4004-971c-a3221ef0b359",
+        "title": "Crossing The Threshold",
+        "duration_s": 247.6,
+        "tags": "Hard Techno, Rawstyle Hybrid, Industrial Techno, Peak Time Techno, Hypnotic Techno, Festival Techno, Warehouse Techno, Berlin Techno, Underground Techno, Driving Techno, Mechanical Techno, Modern Techno, Industrial Rave, cinematic techno atmosphere, immersive hypnotic rhythm structure, aggressive but clean sound design, powerful punchy distorted kick as dominant element with rawstyle character and controlled saturation, deep tight mono sub bass aligned with kick phase, clean low frequency response, minimal industrial percussion, mechanical rhythmic precision, subtle atmospheric tension layers.\n\nProfessional festival master audio quality, clean distortion-free mastering, high loudness clarity, limiter controlled peaks, punchy transient response, balanced frequency spectrum, wide stereo imaging in mid and high frequencies, strict mono compatibility in sub bass, optimized for large sound system playback, club-ready mixdown, peak-time festival performance ready, Tomorrowland mainstage soun",
+        "lyrics": "There was a point\nWhere everything changed\nNot suddenly\nBut completely\nI felt it before I understood it\nSomething opening\nSomething shifting\n\nThere was no resistance\nOnly movement\nOnly forward\nI crossed into it\nWithout knowing how\nWithout knowing when\nAnd nothing was the same again\nNo past\nNo future\nOnly this\nOnly this moment\nI stayed with it\nI let it happen\n\n\nCrossing the threshold\nCrossing the threshold\nThere was no turning back\nOnly becoming\nCrossing the threshold\nCrossing the threshold\nAnd I am still here",
+        "instrumental": false,
+        "style": "Hard Techno, Rawstyle Hybrid, Industrial Techno, Peak Time Techno, Hypnotic Techno, Festival Techno, Warehouse Techno, Berlin Techno, Underground Techno, Driving Techno, Mechanical Techno, Modern Techno, Industrial Rave, cinematic techno atmosphere, immersive hypnotic rhythm structure, aggressive but clean sound design, powerful punchy distorted kick as dominant element with rawstyle character and controlled saturation, deep tight mono sub bass aligned with kick phase, clean low frequency response, minimal industrial percussion, mechanical rhythmic precision, subtle atmospheric tension layers.\n\nProfessional festival master audio quality, clean distortion-free mastering, high loudness clarity, limiter controlled peaks, punchy transient response, balanced frequency spectrum, wide stereo imaging in mid and high frequencies, strict mono compatibility in sub bass, optimized for large sound system playback, club-ready mixdown, peak-time festival performance ready, Tomorrowland mainstage soun",
+        "model": "v4.5-all",
+        "plays": 12,
+        "upvotes": 1,
+        "created_at": "2026-02-24T20:08:35.846Z",
+        "image": "https://cdn2.suno.ai/image_large_92e63fb9-bc78-4004-971c-a3221ef0b359.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/92e63fb9-bc78-4004-971c-a3221ef0b359.m4a",
+        "video_url": "https://cdn1.suno.ai/92e63fb9-bc78-4004-971c-a3221ef0b359.mp4",
+        "url": "https://suno.com/song/92e63fb9-bc78-4004-971c-a3221ef0b359",
+        "rating": 8.2,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, industrial, rawstyle), 4:07",
+        "factors": [
+          {
+            "name": "Prompt-tag fit",
+            "score": 4.0,
+            "max": 4.0,
+            "note": "prompt names techno, industrial, rawstyle, warehouse - straight down the middle of the channel (metadata only; audio is checked at release)"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:07 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.2,
+            "max": 1.5,
+            "note": "made on Suno v4.5-all - good, half a point behind v5"
+          },
+          {
+            "name": "Traction",
+            "score": 0.6,
+            "max": 1.5,
+            "note": "12 plays and 1 upvote on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "Prompt tags fit the channel format",
+            "detail": "the prompt names techno, industrial, rawstyle, warehouse"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough for a full release",
+            "detail": "4:07 against a 2:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "4.0 against a 2.0 floor"
+          }
+        ],
+        "summary": "Metadata fit 8.2/10. Audio quality and genre remain unverified until release QC. Queue-eligible: prompt names techno, industrial, rawstyle, warehouse - straight down the middle of the channel. 4:07 - full release length. made on Suno v4.5-all - good, half a point behind v5.",
+        "similar": [
+          {
+            "id": "324147b3-967b-4f51-8be4-f820d6e21341",
+            "title": "Crossing The Threshold",
+            "score": 0.992
+          }
+        ],
+        "group": "92e63fb9-bc78-4004-971c-a3221ef0b359",
+        "group_size": 2,
+        "group_pick": false,
+        "idea_posted": true,
+        "decision": {
+          "verdict": "held",
+          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
+        },
+        "post": {
+          "lane": "warehouse",
+          "lane_name": "Warehouse Techno",
+          "bpm": 165,
+          "youtube_title": "Crossing The Threshold | ANCHOR",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
           "hashtags": "#hardtechno #industrialtechno #acidtechno",
           "style": "motion"
         }
@@ -10780,100 +10874,6 @@
           "bpm": 154,
           "youtube_title": "Stay With Me | ANCHOR",
           "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "92e63fb9-bc78-4004-971c-a3221ef0b359",
-        "title": "Crossing The Threshold",
-        "duration_s": 247.6,
-        "tags": "Hard Techno, Rawstyle Hybrid, Industrial Techno, Peak Time Techno, Hypnotic Techno, Festival Techno, Warehouse Techno, Berlin Techno, Underground Techno, Driving Techno, Mechanical Techno, Modern Techno, Industrial Rave, cinematic techno atmosphere, immersive hypnotic rhythm structure, aggressive but clean sound design, powerful punchy distorted kick as dominant element with rawstyle character and controlled saturation, deep tight mono sub bass aligned with kick phase, clean low frequency response, minimal industrial percussion, mechanical rhythmic precision, subtle atmospheric tension layers.\n\nProfessional festival master audio quality, clean distortion-free mastering, high loudness clarity, limiter controlled peaks, punchy transient response, balanced frequency spectrum, wide stereo imaging in mid and high frequencies, strict mono compatibility in sub bass, optimized for large sound system playback, club-ready mixdown, peak-time festival performance ready, Tomorrowland mainstage soun",
-        "lyrics": "There was a point\nWhere everything changed\nNot suddenly\nBut completely\nI felt it before I understood it\nSomething opening\nSomething shifting\n\nThere was no resistance\nOnly movement\nOnly forward\nI crossed into it\nWithout knowing how\nWithout knowing when\nAnd nothing was the same again\nNo past\nNo future\nOnly this\nOnly this moment\nI stayed with it\nI let it happen\n\n\nCrossing the threshold\nCrossing the threshold\nThere was no turning back\nOnly becoming\nCrossing the threshold\nCrossing the threshold\nAnd I am still here",
-        "instrumental": false,
-        "style": "Hard Techno, Rawstyle Hybrid, Industrial Techno, Peak Time Techno, Hypnotic Techno, Festival Techno, Warehouse Techno, Berlin Techno, Underground Techno, Driving Techno, Mechanical Techno, Modern Techno, Industrial Rave, cinematic techno atmosphere, immersive hypnotic rhythm structure, aggressive but clean sound design, powerful punchy distorted kick as dominant element with rawstyle character and controlled saturation, deep tight mono sub bass aligned with kick phase, clean low frequency response, minimal industrial percussion, mechanical rhythmic precision, subtle atmospheric tension layers.\n\nProfessional festival master audio quality, clean distortion-free mastering, high loudness clarity, limiter controlled peaks, punchy transient response, balanced frequency spectrum, wide stereo imaging in mid and high frequencies, strict mono compatibility in sub bass, optimized for large sound system playback, club-ready mixdown, peak-time festival performance ready, Tomorrowland mainstage soun",
-        "model": "v4.5-all",
-        "plays": 10,
-        "upvotes": 0,
-        "created_at": "2026-02-24T20:08:35.846Z",
-        "image": "https://cdn2.suno.ai/image_large_92e63fb9-bc78-4004-971c-a3221ef0b359.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/92e63fb9-bc78-4004-971c-a3221ef0b359.m4a",
-        "video_url": "https://cdn1.suno.ai/92e63fb9-bc78-4004-971c-a3221ef0b359.mp4",
-        "url": "https://suno.com/song/92e63fb9-bc78-4004-971c-a3221ef0b359",
-        "rating": 8.0,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, industrial, rawstyle), 4:07",
-        "factors": [
-          {
-            "name": "Prompt-tag fit",
-            "score": 4.0,
-            "max": 4.0,
-            "note": "prompt names techno, industrial, rawstyle, warehouse - straight down the middle of the channel (metadata only; audio is checked at release)"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:07 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.2,
-            "max": 1.5,
-            "note": "made on Suno v4.5-all - good, half a point behind v5"
-          },
-          {
-            "name": "Traction",
-            "score": 0.2,
-            "max": 1.5,
-            "note": "10 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "Prompt tags fit the channel format",
-            "detail": "the prompt names techno, industrial, rawstyle, warehouse"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough for a full release",
-            "detail": "4:07 against a 2:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "4.0 against a 2.0 floor"
-          }
-        ],
-        "summary": "Metadata fit 8.0/10. Audio quality and genre remain unverified until release QC. Queue-eligible: prompt names techno, industrial, rawstyle, warehouse - straight down the middle of the channel. 4:07 - full release length. made on Suno v4.5-all - good, half a point behind v5.",
-        "similar": [
-          {
-            "id": "324147b3-967b-4f51-8be4-f820d6e21341",
-            "title": "Crossing The Threshold",
-            "score": 0.992
-          }
-        ],
-        "group": "92e63fb9-bc78-4004-971c-a3221ef0b359",
-        "group_size": 2,
-        "group_pick": false,
-        "idea_posted": true,
-        "decision": {
-          "verdict": "held",
-          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
-        },
-        "post": {
-          "lane": "warehouse",
-          "lane_name": "Warehouse Techno",
-          "bpm": 165,
-          "youtube_title": "Crossing The Threshold | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
           "hashtags": "#hardtechno #industrialtechno #acidtechno",
           "style": "motion"
         }
