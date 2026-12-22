@@ -7,7 +7,7 @@ import time
 from datetime import date as Date, datetime, timedelta, timezone
 from pathlib import Path
 
-from . import catalog, craft, gapfill, ledger, lyric_dupes, lyriccheck, lyrics, originality, quota, songgate
+from . import catalog, cloud_gpu, craft, gapfill, ledger, lyric_dupes, lyriccheck, lyrics, originality, quota, songgate
 from .art import make_cover, og_card
 from .audio import (same_octave, analyze, arc, beat_phase, best_window, cut, decode, encode_flac, encode_mp3,
                     estimate_key, master, quality_gate)
@@ -424,7 +424,10 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             queued = next_track(queue_dir)
     if queue_only:
         raise SongGateHeld("queue-only run found no queued track that passed release QC; no replacement will be generated", [])
-    engine = get_engine(profile.music, engine_name)
+    from .producer import room
+    # our own room writes and plays the song and the engine only sings over it (anchor/producer)
+    engine = room.seat(get_engine(profile.music, engine_name), profile.music, hist)
+    out_of_gpus = getattr(cloud_gpu, "NoGpuLeft", ())
     takes, best_of = take_plan(profile, retries)
     # a slot held by an earlier run gets new seeds in the next one, never the same takes again
     salt = env("ANCHOR_SEED_SALT", "")
@@ -464,13 +467,26 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             log(f"preflight: take {attempt + 1} not rendered: {'; '.join(wrong)}")
             attempts_log.append({"attempt": attempt, "title": brief["title"], "preflight": wrong})
             continue
-        raw, stats = engine.generate(brief, out_dir / f"gen-{attempt}")
+        try:
+            raw, stats = engine.generate(brief, out_dir / f"gen-{attempt}")
+        except room.NotGoodEnough as exc:
+            log(f"make: take {attempt + 1} not sung: {exc}")
+            attempts_log.append({"attempt": attempt, "title": brief["title"], "ok": False, "fail": [str(exc)]})
+            continue
+        except out_of_gpus:
+            if not passing:
+                raise
+            # takes that passed every check are not thrown away because the free minutes ran out
+            log(f"make: no GPU left; choosing from the {len(passing)} take(s) that passed")
+            best_of = len(passing)
+            break
         stats_audio = analyze(decode(raw))
         raw, stats_audio = to_tempo(raw, stats_audio, brief, stats.get("engine"))
         # a dropout no longer than a bar is mended with the bar before it (anchor/gapfill.py):
         # 2026-11-21, every take of a rap song held for 0.3 to 0.8 s holes, nothing posted
         mended = []
-        if stats.get("engine") != "fixture":
+        # (a song from our own room has only the silences it was written with)
+        if stats.get("engine") != "fixture" and not stats.get("room"):
             raw, mended = gapfill.mend_file(Path(raw), float(brief["bpm"]))
             if mended:
                 stats_audio = analyze(decode(raw))
@@ -484,6 +500,8 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             # the test engine is a fixed tone loop: its tempo is not a take to make again
             fails = [f for f in fails if not f.startswith("too slow:")]
             ok = not fails
+        if stats.get("critic"):
+            ok, fails = False, [*fails, *(f"critic: {n}" for n in stats["critic"])]
         # a record that resembles one already out is a failed attempt, same as bad audio
         sim, twin, score = check_audio(raw, catalog_path, out_dir / "unique-audio")
         if twin and (is_same_record(score) or sounds_alike(score)):
@@ -1465,6 +1483,7 @@ def record(profile: Profile, drop_dir: Path, *, repo: str | None = None, short_u
         "instrumental": bool(brief.get("instrumental")),
         "best_of_required": int(brief.get("best_of_required") or 1),
         "sound": brief.get("sound"),
+        "room": brief.get("room"),                    # the groove and hook later songs must stay clear of
         "engine": {"name": meta["engine"].get("engine"), "steps": meta["engine"].get("steps"),
                    "render_s": meta["engine"].get("total_s"), "threads": meta["engine"].get("threads"),
                    "model": meta["engine"].get("model"), "guidance": meta["engine"].get("guidance"),

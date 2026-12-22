@@ -129,6 +129,17 @@ reference_songs = [
   "https://raw.githubusercontent.com/Anchit-AI-Hustle/anchor-autopilot/main/site/legacy/ANCHOR-legacy-kindness-needs-truth.mp3",
 ]
 
+# Anchit, 2026-12-22: "the beats, the drops nothing are unique ... song structures are completely
+# broken ... no bounce feeling". The song is written and played by our own room (anchor/producer:
+# story, score, player, critic) and the engine only sings over it. It needs an engine that takes a
+# backing (sings_over) and a base DiT, the only kind that has the "lego" task.
+[music.producer]
+enabled = true
+sing_model = "acestep-v15-xl-base-Q8_0"
+# 11 trials, 2026-12-22: at guidance 1 (the acestep.cpp example) 10 to 29 percent of the words could
+# be made out; at 5 with shift 3, 57 to 74 percent
+sampler = { guidance_scale = 5.0, shift = 3.0 }
+
 [music.renderers.mac]
 # 4B XL SFT DiT with real classifier-free guidance + the 4B planner. Turbo was retired because
 # it clamped guidance to 1.0 and blurred acid, warehouse and industrial into generic techno.
