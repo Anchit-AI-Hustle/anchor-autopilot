@@ -54,8 +54,8 @@ def test_the_mac_is_never_used_and_cpu_can_be_asked_for(tmp_path):
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="mac") == "wait"
     assert pick(tmp_path, age=60, event="schedule", hour=9, want="mac") == "wait"
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
-    assert "options: [auto, cloud_gpu, kaggle, cpu]" in WF.read_text()
-    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "kaggle"
+    assert "options: [auto, modal, huggingface, kaggle, worker, cpu]" in WF.read_text()
+    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "wait", "no Kaggle keys here"
 
 
 def test_a_waiting_run_plans_no_songs():

@@ -269,50 +269,29 @@ def where_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-@pytest.mark.parametrize("ready,renderer", [("modal,kaggle", "cloud_gpu"), ("", "wait")])
-def test_the_plan_waits_only_when_no_service_is_ready(tmp_path, ready, renderer):
+@pytest.mark.parametrize("want,ready,renderer", [
+    ("auto", "modal,kaggle", "cloud_gpu"), ("auto", "", "cpu"),
+    ("kaggle", "kaggle", "cloud_gpu"), ("kaggle", "", "wait"), ("cpu", "modal", "cpu")])
+def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, renderer):
     fake = tmp_path / "python"
     fake.write_text(f'#!/bin/sh\necho "modal: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
     fake.chmod(0o755)
     out = tmp_path / "out"
-    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": "kaggle", "GITHUB_OUTPUT": str(out)}
-    subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True, capture_output=True)
-    text = out.read_text()
-    assert f"renderer={renderer}\n" in text and "modal: said why" in text and "only=kaggle" in text
+    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": want, "GITHUB_OUTPUT": str(out)}
+    said = subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True,
+                          capture_output=True, text=True).stdout
+    assert out.read_text().splitlines() == ['runs_on="ubuntu-24.04"', f"renderer={renderer}"]
+    if want != "cpu":
+        assert "modal: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
 
 
-def test_scheduled_songs_never_render_on_the_mac_or_a_cpu():
-    assert "options: [auto, modal, huggingface, kaggle, worker]" in WF
-    assert "renderer=mac" not in where_script() and "renderer=cpu" not in where_script()
+def test_songs_never_render_on_the_mac():
+    assert "options: [auto, modal, huggingface, kaggle, worker, cpu]" in WF
+    assert "renderer=mac" not in where_script()
     assert "steps.where.outputs.renderer == 'wait'" in WF
 
 
-def run_alert(tmp_path, renderer, open_issue=""):
-    step = WF.split("      - name: Tell Anchit when songs are waiting for a GPU", 1)[1]
-    block = step.split("        run: |\n", 1)[1].split("\n  # A Mac run whose Mac", 1)[0]
-    calls = tmp_path / "calls"
-    calls.write_text("")
-    gh = tmp_path / "gh"
-    gh.write_text(f'#!/bin/sh\nif [ "$2" = list ]; then echo "{open_issue}"; else echo "$@" >> {calls}; fi\n')
-    gh.chmod(0o755)
-    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "RENDERER": renderer, "WHY": "modal: credit used",
-           "DROPS": '["2026-12-22"]', "RUN_URL": "https://example.com/run"}
-    subprocess.run(["bash", "-e", "-c", textwrap.dedent(block)], env=env, check=True, capture_output=True)
-    return calls.read_text()
-
-
-def test_a_waiting_song_opens_one_issue_whatever_the_mac_does(tmp_path):
-    said = run_alert(tmp_path, "wait")
-    assert "issue create" in said and "modal: credit used" in said
-    step = WF.split("      - name: Tell Anchit when songs are waiting for a GPU", 1)[1].split("        run: |", 1)[0]
-    assert "MAC" not in step
-    import datetime
-    now = datetime.datetime.now(datetime.timezone.utc)
-    assert run_alert(tmp_path, "wait", f"9 {now:%Y-%m-%dT%H:%M:%SZ}") == "", "at most one comment a day"
-    assert "issue comment 9" in run_alert(tmp_path, "wait", f"9 {now - datetime.timedelta(days=2):%Y-%m-%dT%H:%M:%SZ}")
-
-
-def run_hold(tmp_path, made="", held=None):
+def run_hold(tmp_path, made="", held=None, want="auto"):
     """The hold-alert step with a fake gh, git and python -m anchor."""
     block = WF.split("      - name: Tell Anchit when a drop was held", 1)[1].split("        run: |\n", 1)[1]
     block = block.split("\n  report-failure:", 1)[0]
@@ -323,24 +302,23 @@ def run_hold(tmp_path, made="", held=None):
     calls = work / "calls"
     calls.write_text("")
     (work / "gh").write_text(f"""#!/bin/sh
-case "$*" in *"issue list"*"| .number") echo 9;; *"issue list"*) ;; *) echo "$@" >> {calls};; esac
+case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
 """)
     (work / "git").write_text("#!/bin/sh\n")
     (work / "python").write_text(f'#!/bin/sh\n[ "$2" = anchor ] || exec {sys.executable} "$@"\n')
     for name in ("gh", "git", "python"):
         (work / name).chmod(0o755)
     env = {"PATH": f"{work}:{os.environ['PATH']}", "MADE": made, "DROPS": '["2026-12-22"]', "PLAN_RESULT": "success",
-           "MAKE_RESULT": "success", "PAGES_RESULT": "success", "RUN_URL": "u", "ROBOT_NAME": "r", "ROBOT_EMAIL": "e"}
+           "WANT": want, "MAKE_RESULT": "success", "PAGES_RESULT": "success", "RUN_URL": "u", "ROBOT_NAME": "r", "ROBOT_EMAIL": "e"}
     subprocess.run(["bash", "-e", "-c", textwrap.dedent(block)], env=env, cwd=work, check=True, capture_output=True)
     return calls.read_text()
 
 
-def test_the_waiting_issue_stays_until_a_song_is_made(tmp_path):
-    assert run_alert(tmp_path, "cloud_gpu", "9 2026-12-20T00:00:00Z") == "", "ready to try is not a song"
-    said = run_hold(tmp_path, held={"why": ["no cloud GPU is free: modal: credit used"], "no_gpu": True})
-    assert "issue create --title Songs are waiting: no cloud GPU is free" in said and "credit used" in said
+def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
+    out = {"why": ["no cloud GPU is free: modal: credit used"], "no_gpu": True}
+    assert run_hold(tmp_path, held=out) == "workflow run daily.yml --ref main -f renderer=cpu\n"
+    assert "held by its own checks" in run_hold(tmp_path, held=out, want="modal"), "a service asked for by name: no CPU"
     assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
-    assert "issue close 9" in run_hold(tmp_path, made="2026-12-22")
 
 
 def test_a_hung_modal_call_is_cancelled(monkeypatch, tmp_path):

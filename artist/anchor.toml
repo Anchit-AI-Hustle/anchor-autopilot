@@ -153,7 +153,7 @@ takes = 6
 best_of = 3
 
 [music.renderers.cpu]
-# Manual-only CPU renderer; scheduled generation never falls back to this smaller model.
+# GitHub's own runner, when no cloud GPU is ready (docs/CLOUD-GPU.md).
 dit_model = "acestep-v15-sft-Q8_0"
 steps = 32
 guidance = 5.0
