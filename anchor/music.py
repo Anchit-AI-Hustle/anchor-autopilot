@@ -159,6 +159,8 @@ class AceStepCpp:
     # Free and open source; the daily run builds the binary and downloads the models after
     # it has decided the day can be made, so can-make treats it as ready before that.
     built_in_run = True
+    # it honours brief["src_audio"] and brief["engine_request"]: a vocal over a finished backing
+    sings_over = True
 
     def __init__(self, bin_dir: str | Path, models_dir: str | Path, dit_model: str,
                  lm_model: str | None, steps: int = 8, shift: float = 3.0,
@@ -225,6 +227,11 @@ class AceStepCpp:
         if self.lm_model:
             req["lm_model"] = self.lm_model
             req["lm_negative_prompt"] = brief.get("negative", "")
+        # e.g. {"task_type": "lego", "track": "vocals", "synth_model": "..."}, with brief["src_audio"]
+        req.update(brief.get("engine_request") or {})
+        for key in ("synth_model", "lm_model"):         # the engine finds models by file name
+            if req.get(key) and not req[key].endswith(".gguf"):
+                req[key] += ".gguf"
         return req
 
     def reference(self, brief: dict) -> Path | None:
@@ -242,11 +249,12 @@ class AceStepCpp:
     def generate(self, brief: dict, out_dir: Path) -> tuple[Path, dict]:
         self.check()
         out_dir.mkdir(parents=True, exist_ok=True)
-        stats: dict = {"engine": self.name, "threads": self.threads, "steps": self.steps,
-                       "model": self.dit_model, "guidance": self.guidance}
+        request = self.request(brief)
+        stats: dict = {"engine": self.name, "threads": self.threads, "steps": request["inference_steps"],
+                       "model": request["synth_model"], "guidance": request["guidance_scale"]}
         proc_env = {**os.environ, "ACE_THREADS": str(self.threads)}
         req_path = out_dir / "gen.json"
-        req_path.write_text(json.dumps(self.request(brief), indent=2))
+        req_path.write_text(json.dumps(request, indent=2))
         synth_input = req_path.name
         started = time.monotonic()
         if self.lm_model:
@@ -263,7 +271,8 @@ class AceStepCpp:
             log(f"acestep.cpp: timbre reference {ref.name}")
         proc = run([self.bin_dir / "ace-synth", "--models", self.models_dir, "--request", synth_input,
                     "--vae-chunk", str(self.vae_chunk), "--vae-overlap", "64",
-                    *(["--ref-audio", str(ref)] if ref else [])],
+                    *(["--ref-audio", str(ref)] if ref else []),
+                    *(["--src-audio", str(Path(brief["src_audio"]).resolve())] if brief.get("src_audio") else [])],
                    cwd=out_dir, env=proc_env, timeout=self.timeout_s)
         (out_dir / "ace-synth.log").write_text(proc.stdout)
         stats["dit_ms"] = _ms(proc.stdout, r"\[DiT-Generate\] Total: ([\d.]+) ms")
@@ -405,7 +414,7 @@ def one_engine(profile_music: dict, name: str):
     if name == "lyria":
         from .lyria import LyriaEngine
         return LyriaEngine(wav=bool(profile_music.get("lyria_wav", False)))
-    if name in ("acestep_cpp", "acestep_cloud_gpu"):
+    if name == "acestep_cpp":
         profile_music = renderer_settings(profile_music)
         common = dict(
             dit_model=profile_music["dit_model"],
@@ -419,14 +428,9 @@ def one_engine(profile_music: dict, name: str):
             ref_dir=env("ANCHOR_REF_DIR", "") or profile_music.get("ref_dir") or None,
             ref_groups=profile_music.get("ref_groups"),
         )
-        cloud_url = env("ANCHOR_CLOUD_GPU_URL", "").strip()
-        if name == "acestep_cloud_gpu" or (env("ANCHOR_RENDERER", "") == "cloud_gpu" and cloud_url):
-            from .cloud_gpu import CloudGpuAceStepEngine
-            return CloudGpuAceStepEngine(
-                endpoint_url=cloud_url,
-                token=env("ANCHOR_CLOUD_GPU_TOKEN", ""),
-                **common,
-            )
+        if env("ANCHOR_RENDERER", "") == "cloud_gpu":
+            from .cloud_gpu import CloudGpuEngine
+            return CloudGpuEngine(ref_urls=profile_music.get("reference_songs") or [], **common)
         return AceStepCpp(
             bin_dir=env("ACESTEP_BIN", "vendor/acestep.cpp/build"),
             models_dir=env("ACESTEP_MODELS", "vendor/models"),

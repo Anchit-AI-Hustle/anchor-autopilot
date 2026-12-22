@@ -8,7 +8,7 @@ It costs nothing to run.
 ```
 15:07 UTC  GitHub Actions cron ─┐
                                 ├─ brief      artist/anchor.toml + catalog history (no repeats)
-                                ├─ music      ACE-Step 1.5 turbo via acestep.cpp, CPU only (MIT licence)
+                                ├─ music      ACE-Step 1.5 XL via acestep.cpp on a free cloud GPU (docs/CLOUD-GPU.md)
                                 ├─ QC         duration, silence, dropouts, low end, tempo; 1 retry
                                 ├─ master     gain + limiter to -14 LUFS / -1.5 dBTP → FLAC + MP3
                                 ├─ cover      Cloudflare Workers AI FLUX.1 schnell (free) → procedural fallback
@@ -58,7 +58,8 @@ Real generation needs acestep.cpp and the GGUF models (see `.github/workflows/da
 
 ## Limits worth knowing
 
-- Generation runs on a free 4-vCPU GitHub runner: about 25-40 minutes a day, well inside the 6-hour job limit.
+- The model runs on free cloud GPUs, with automatic fallback between services; everything else runs on a free
+  GitHub runner. When every service is out of quota the song waits and an issue says so (`docs/CLOUD-GPU.md`).
 - YouTube's monetisation rules penalise templated mass production. Every drop varies the sound lane, key, tempo,
   cover and visual family, and the AI disclosure is always on. Keep an eye on quality rather than quantity.
 - Buffer's free plan allows 10 scheduled posts per channel and 250 API calls a day; the robot uses a handful.

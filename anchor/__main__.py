@@ -144,6 +144,9 @@ def main(argv: list[str] | None = None) -> int:
     cd.add_argument("--date", default=None)
     nd = sub.add_parser("next-drop", help="print the drop id the next run should make today, or none (the reason goes to stderr)")
     nd.add_argument("--date", default=None)
+    sub.add_parser("gpu-status", help="print the cloud GPU services that can render now (why the others cannot goes to stderr)")
+    gt = sub.add_parser("gpu-take", help="render one take of today's brief on the cloud GPUs; nothing is released")
+    gt.add_argument("--out", default="build/gpu-take")
     pd = sub.add_parser("plan-drops", help="print the JSON list of drop ids one run makes side by side today (the reason goes to stderr)")
     pd.add_argument("--date", default=None)
     rs = sub.add_parser("reserve", help="add the briefs of the drops planned before this one to the local catalogue (never committed), "
@@ -188,7 +191,23 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps({"held": True, "why": reasons[:8]}))
             return 3
         print(json.dumps({k: meta[k] for k in ("title", "genre", "bpm", "key", "duration_s", "mp3", "arrangement")}))
+    elif args.cmd == "gpu-status":
+        from .cloud_gpu import status
+        ready = []
+        for service, why in status().items():
+            print(f"{service}: {why or 'ready'}", file=sys.stderr)
+            if not why:
+                ready.append(service)
+        print(",".join(ready))
+    elif args.cmd == "gpu-take":
+        from . import brief, music
+        os.environ["ANCHOR_RENDERER"] = "cloud_gpu"
+        take = brief.make_brief(profile, pipeline.today_utc(), [])
+        wav, stats = music.one_engine(profile.music, "acestep_cpp").generate(take, Path(args.out))
+        save_json(Path(args.out) / "stats.json", {"duration_s": take["duration_s"], **stats})
+        print(json.dumps({"wav": str(wav), "duration_s": take["duration_s"], **stats}, indent=2))
     elif args.cmd == "make":
+        from .cloud_gpu import NoGpuLeft
         day = args.date or pipeline.today_utc()
         out = Path(args.out or f"build/{day}")
         deadline = float(os.environ["ANCHOR_MAKE_DEADLINE"]) if os.environ.get("ANCHOR_MAKE_DEADLINE") else None
@@ -203,6 +222,12 @@ def main(argv: list[str] | None = None) -> int:
             reasons = sorted({r for a in held.attempts for r in ((a.get("song_gate") or {}).get("fails") or a.get("fail") or [])})
             save_json(out / "held.json", {"id": day, "reason": str(held), "why": reasons, "attempts": held.attempts})
             print(f"{day}: held by the song gate: {held}; " + "; ".join(reasons[:6]), file=sys.stderr)
+            return 3
+        except NoGpuLeft as out_of_gpu:
+            # nothing is wrong with the song: the slot stays empty and the next hourly run makes it
+            out.mkdir(parents=True, exist_ok=True)
+            save_json(out / "held.json", {"id": day, "reason": str(out_of_gpu), "why": [str(out_of_gpu)], "attempts": [], "no_gpu": True})
+            print(f"{day}: waiting for a GPU: {out_of_gpu}", file=sys.stderr)
             return 3
         print(json.dumps({"out": str(out), "title": meta["brief"]["title"], "files": meta["files"]}))
     elif args.cmd == "publish":
