@@ -33,7 +33,7 @@ jobs:
         run: bash scripts/install-ffmpeg.sh
 
       - name: Install Python dependencies
-        run: pip install -r requirements.txt -r requirements-dev.txt -r requirements-gpu.txt
+        run: pip install -r requirements.txt -r requirements-dev.txt -r requirements-gate.txt -r requirements-gpu.txt
 
       - name: Validate artist profile and site data
         run: python -m anchor check

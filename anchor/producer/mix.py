@@ -14,8 +14,8 @@ from .score import Score
 
 SR = S.SR
 DROPS = ("drop", "drop2", "final")
-LEVEL = {"kick": 0.76, "drums": 0.32, "bass": 0.62, "rumble": 0.50, "lead": 0.62, "acid": 0.42, "pad": 0.58,
-         "string": 0.62, "foley": 0.42, "fx": 0.42, "voice": 0.95}
+LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.74, "acid": 0.48, "pad": 0.66,
+         "string": 0.70, "foley": 0.42, "fx": 0.42, "voice": 0.95}
 
 
 class Desk:
@@ -75,6 +75,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
     mute = np.ones(d.n, np.float32)
     highpass = np.zeros(d.n, np.float32)
     thin = np.zeros(d.n, np.float32)
+    off = {"stop": 8, "half": 0, "roll": 4}[snd["turn"]]                      # the step the floor drops out on
 
     def hook(b0: int, answer: bool, bright: float, gain: float, octave: int = 0, kind: str | None = None, harmony: bool = False,
              stretch: int = 1, only_bars: int = 2) -> None:
@@ -112,11 +113,22 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
         cut_curve[i0:i1] = {"drop": 500 + 1500 * u, "drop2": 700 + 2100 * u, "final": 1200 + 3200 * u, "build": 300 + 1200 * u ** 2,
                             "build2": 300 + 2500 * u ** 2}.get(name, 350 + 350 * u)
 
-        # the last bar of every sixteen in a drop breathes: a listener feels the floor by losing it
-        breath = [b0 + i for i in range(bars) if is_drop and i % 16 == 15 and i < bars - 1]
+        # every sixteen bars of a drop the floor goes away, for a beat or two, or for four bars when
+        # more drop is coming: a listener feels it most when it comes back
+        breath, lull = [], []
+        for i in range(15, bars, 16):
+            if is_drop and (i < bars - 1 or name == "drop2"):
+                long = bars >= 24 and i == 15 or name == "drop2" and i == bars - 1
+                (lull if long else breath).append(b0 + i)
         for b in breath:
-            a = when(b, {"stop": 8, "half": 0, "roll": 4}[snd["turn"]])
-            thin[int(a * SR):int((b + 1) * bar * SR)] = 1
+            thin[int(when(b, off) * SR):int((b + 1) * bar * SR)] = 1
+        for b in lull:
+            thin[int((b - 3) * bar * SR):int((b + 1) * bar * SR)] = 1
+            d.put("fx", S.riser(3.75 * bar, rs, S.hz(48 + s.root)), (b - 3) * bar, 0.6)
+            d.put("impact", S.impact(rs, S.hz(low_root)), (b + 1) * bar, 0.45)
+            chords(b - 3, 4, 500, 3600, 0.8)
+            hook(b - 3, False, 0.6, 0.9, kind="pluck", stretch=2, only_bars=4)
+        lulled = {b - k for b in lull for k in range(4)}
 
         # -------------------------------------------------- drums and bass, bar by bar
         for i in range(bars):
@@ -131,12 +143,12 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 if is_drop and phrase_end and left > 1:
                     beats = [[0, 4, 8], [0, 4, 8, 11], [0, 3, 6, 12]][(eight + s.seed) % 3]       # the bar that turns the corner
                 for st in beats:
-                    if b in breath and st >= {"stop": 8, "half": 0, "roll": 4}[snd["turn"]]:
+                    if b in lulled or b in breath and st >= off:
                         continue
                     at = when(b, st)
                     d.put("kick", kick, at, {"intro": 0.55, "outro": 0.8, "verse": 0.6, "verse2": 0.68, "build": 0.6}.get(name, 1.0))
                     d.kicks.append(at)
-                if is_drop and i % 2 and not phrase_end:
+                if is_drop and i % 2 and not phrase_end and b not in lulled:
                     for st in g["ghost_kick"]:
                         d.put("drums", S.band(kick, 180) * 0.5, when(b, st), rs.uniform(0.25, 0.4))
             if bass_on:
@@ -156,7 +168,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             # clap, hats, percussion: each comes in at its own time, never all at once
             clap_in = {"verse": i >= 8 or bars <= 8, "verse2": True, "build": i < bars // 2}.get(name, full and not (strip and i < 8))
             if clap_in:
-                for st in ((8,) if g["clap"] == "half" else (4, 12)):
+                for st in ((8,) if (g["clap"] == "half") != (full and eight % 4 == 2) else (4, 12)):
                     d.put("drums", claps[(b + st) % 4], when(b, st) + ms["clap"], rs.uniform(0.86, 1.0))
                 if (name == "drop2" and snd["drop2"] == "double" or name == "final") and i % 4 == 3:
                     d.put("drums", claps[b % 4], when(b, 14), 0.55)
@@ -166,7 +178,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                     if g["hat"] == "skip" and st == 10 and b % 2:
                         continue
                     d.put("drums", opened[rs.integers(4)], when(b, st) + ms["hat"], rs.uniform(0.42, 0.55) * (1.0 if full else 0.7), 0.12)
-                if full and (eight or name != "drop") or name == "verse2":
+                if full and (eight % 2 or name == "final") or name == "verse2":
                     for st in range(16):
                         if st % 4 != 2 and rs.random() < (0.95 if g["hat"] == "ride" else 0.8):
                             vel = (0.30, 0.13, 0.0, 0.2)[st % 4] * rs.uniform(0.75, 1.15)
@@ -214,11 +226,13 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             for k in range(0, bars, 2):
                 if strip and k < 8:
                     continue
+                tone = snd["second"] if k // 8 % 2 and not lift else None             # every eight bars another instrument takes the tune
                 quiet = k % 8 == 6 and k // 8 % 2 == 0                               # two bars where something else answers
-                if quiet:
+                if any(b0 + k + j in lulled for j in (0, 1)):
+                    continue
+                if quiet or tone and k % 4 == 2:                                     # the second instrument asks, a sound from the story answers
                     d.put("foley", hits.get(second, [S.foley(second, 0.45, rs)])[0], (b0 + k) * bar + 4 * step, 0.9)
                     continue
-                tone = snd["second"] if k // 8 % 2 and not lift else None             # every eight bars another instrument takes the tune
                 if k % 16 == 14 and k + 2 < bars:                                     # and the bar that breathes keeps one string
                     hook(b0 + k, True, 0.7, 0.9, kind="pluck")
                     continue
@@ -255,7 +269,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             mute[j - w:j] = np.linspace(1, 0, w)
             highpass[i0:j] = np.linspace(0, 1, j - i0) ** 0.7
             highpass[j:i1] = 1
-            d.put("foley", hits.get(main_foley, [S.foley("heart", 0.45, rs)])[1], t1 - gap + 2 * step, 1.5)     # one sound alone in the quiet
+            d.put("foley", hits.get(main_foley, [S.foley("heart", 0.45, rs)])[1], t1 - gap + 2 * step, 0.5)     # one sound alone in the quiet
             d.put("impact", S.impact(rs, S.hz(low_root)), t1, 0.55)
 
     if acid_notes:
@@ -338,15 +352,18 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
         for b in ("lead", "acid", "pad", "string", "fx"):                       # everything with a tune makes room for the words
             if b in B:
                 B[b] *= room_for[:, None].astype(np.float32)
-    backing = sum(B.values())
+    # kick, bass and rumble go through one amp together: hard techno's low end is a single driven thing
+    hot, out_gain = {"hard": (2.0, 0.86), "acid": (2.0, 0.80), "psy": (1.6, 0.80)}.get(s.kind, (1.5, 0.84))
+    under = sum(B[k] for k in ("kick", "bass", "rumble") if k in B)
+    backing = np.tanh(under * hot) * out_gain + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
     full = backing if sung is None else backing + sung
     # glue: two gentle stages of saturation, the drops pushed into it and the quiet parts left clean
-    out = np.tanh(full * 0.95) / np.tanh(0.95)
+    out = np.tanh(S.band(full, 28) * 0.95)
     n = int(s.duration_s * SR) + int(2.5 * SR)
     fade = np.ones(d.n, np.float32)
     fade[n - int(2.0 * SR):n] = np.linspace(1, 0, int(2.0 * SR)) ** 1.5
     fade[n:] = 0
-    res = {"mix": S.band(out * fade[:, None], 28)[:n] * 0.89, "backing": np.tanh(backing * 0.8)[:n] * 0.8, "kicks": d.kicks}
+    res = {"mix": (out * fade[:, None])[:n] * 0.96, "backing": np.tanh(S.band(backing, 28) * 0.8)[:n] * 0.9, "kicks": d.kicks}
     if stems:
         res["bus"] = {k: v[:n] for k, v in B.items()} | ({"voice": sung[:n]} if sung is not None else {})
     return res
