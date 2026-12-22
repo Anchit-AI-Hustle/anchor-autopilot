@@ -96,10 +96,10 @@ def test_one_run_a_day_after_the_quota_reset_and_a_backup_that_fills_gaps():
     head = WORKFLOW.split("workflow_dispatch:", 1)[0]
     crons = re.findall(r'- cron: "([^"]+)"', head)
     assert crons == ["17 * * * *"], "hourly checks start the next missing song promptly"
-    assert 'echo "renderer=cpu" >> "$GITHUB_OUTPUT"' in WORKFLOW, "no cloud GPU still makes the song"
+    assert "automatic CPU fallback is disabled" in WORKFLOW
     assert "WANT: ${{ inputs.renderer || 'auto' }}" in WORKFLOW
     assert 'echo "renderer=cloud_gpu" >> "$GITHUB_OUTPUT"' in WORKFLOW
-    assert 'echo "renderer=wait" >> "$GITHUB_OUTPUT"' in WORKFLOW
+    assert 'echo "renderer=cpu" >> "$GITHUB_OUTPUT"' in WORKFLOW, "no free GPU still makes the song"
     assert "|| 'daily-drop' }}\n  cancel-in-progress: false" in WORKFLOW, "the runs that post go one after the other"
     assert "inputs.dry_run && format('daily-render-{0}', github.run_id)" in WORKFLOW, "a render-only run never waits"
     for other in ("fullvideos.yml", "uploads.yml"):
