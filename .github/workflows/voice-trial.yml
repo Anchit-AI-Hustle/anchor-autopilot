@@ -1,0 +1,82 @@
+name: Voice trial (branch only)
+on:
+  push:
+    branches: [claude/project-thread-6me0gb]
+    paths: [".github/workflows/voice-trial.yml"]
+permissions:
+  contents: write
+env:
+  REPO: https://github.com/ServeurpersoCom/acestep.cpp.git
+  REF: c9045e270c3145a288579fee4f298286e03aa881
+  HF: https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main
+jobs:
+  sing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        song: [envy, sprint, shore]
+        how: [plain, nolm, guided]
+        include:
+          - {song: envy, how: whole}
+          - {song: envy, how: acappella}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: bash scripts/install-ffmpeg.sh
+      - run: pip install -q -r requirements.txt -r requirements-gate.txt soundfile faster-whisper==1.2.1 "av<16"
+      - run: |
+          git clone -q --recurse-submodules "$REPO" /tmp/ace && cd /tmp/ace && git checkout -q "$REF" && git submodule update -q --init --recursive
+          cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON >/dev/null && cmake --build build --config Release -j "$(nproc)" --target ace-synth ace-lm | tail -2
+          mkdir -p /tmp/models && cd /tmp/models
+          for f in acestep-v15-base-Q8_0.gguf acestep-5Hz-lm-0.6B-Q8_0.gguf Qwen3-Embedding-0.6B-Q8_0.gguf vae-BF16.gguf; do curl -fsSL --retry 5 -O "$HF/$f"; done; ls -la
+      - name: Play and sing
+        run: |
+          case ${{ matrix.song }} in
+            envy) A="starve-the-envy --bpm 150 --group rap --shape twice --seed 33"; K="D minor";;
+            sprint) A="sprint-for-the-wall --bpm 173 --group hardtech --shape classic --seed 11"; K="F minor";;
+            shore) A="leaving-the-shoreline --bpm 160 --group psy --lane acidtechno --shape peak --seed 22"; K="A minor";;
+          esac
+          python -m anchor.producer play $A --key "$K" --out out
+          HOW=${{ matrix.how }} KEY="$K" python - <<'PY'
+          import json, os, subprocess, time
+          from pathlib import Path
+          how, v, a = os.environ["HOW"], json.load(open("out/voice.json")), json.load(open("out/args.json"))
+          src = "backing.mp3" if how == "whole" else "under.mp3"
+          req = {"caption": v["caption"], "lyrics": v["lyrics"], "bpm": int(a["bpm"]), "keyscale": os.environ["KEY"], "timesignature": "4",
+                 "vocal_language": "en", "seed": 7, "inference_steps": 50, "guidance_scale": 1.0, "shift": 1.0, "use_cot_caption": False,
+                 "output_format": "wav16", "synth_model": "acestep-v15-base-Q8_0.gguf", "lm_model": "acestep-5Hz-lm-0.6B-Q8_0.gguf", **v["engine_request"]}
+          from anchor.audio import probe_duration
+          req["duration"] = round(probe_duration(Path("out") / src), 2)
+          if how == "guided":
+              req |= {"guidance_scale": 5.0, "shift": 3.0, "inference_steps": 32}
+          if how == "acappella":
+              req |= {"task_type": "text2music", "guidance_scale": 5.0, "shift": 3.0, "inference_steps": 32, "caption": "a cappella, no instruments, " + req["caption"]}
+              req.pop("track")
+          Path("out/gen.json").write_text(json.dumps(req, indent=2))
+          env = {**os.environ, "ACE_THREADS": "4"}
+          name = "gen.json"
+          def sh(*c):
+              t = time.time(); p = subprocess.run(c, cwd="out", env=env, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+              print(p.stdout[-3500:]); print(c[0], "took", round(time.time() - t), "s, exit", p.returncode, flush=True); p.check_returncode()
+          if how != "nolm":
+              sh("/tmp/ace/build/ace-lm", "--models", "/tmp/models", "--request", name); name = "gen0.json"
+          sh("/tmp/ace/build/ace-synth", "--models", "/tmp/models", *([] if how == "acappella" else ["--src-audio", src]), "--request", name, "--vae-chunk", "256", "--vae-overlap", "64")
+          wav = sorted(Path("out").glob("gen*.wav"))[-1]
+          from anchor import lyriccheck
+          from anchor.audio import encode_mp3, decode
+          from anchor.producer import voice
+          encode_mp3(wav, Path("out/take.mp3"), 256)
+          heard = lyriccheck.hear(wav) or ""
+          left = voice.band_left(decode(wav), decode(Path("out") / src))
+          Path("out/result.json").write_text(json.dumps({"how": how, "band_left": left, "coverage": lyriccheck.coverage(heard, v["lyrics"]), "heard": heard}, indent=2))
+          print(Path("out/result.json").read_text())
+          PY
+      - name: Hand back (a draft release, never public)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp out/take.mp3 "${{ matrix.song }}-${{ matrix.how }}.mp3"; cp out/result.json "${{ matrix.song }}-${{ matrix.how }}.json"
+          gh release create "voice-trial-${{ github.run_id }}-${{ matrix.song }}-${{ matrix.how }}" --draft --title "voice trial" --notes "temporary" "${{ matrix.song }}-${{ matrix.how }}.mp3" "${{ matrix.song }}-${{ matrix.how }}.json"
