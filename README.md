@@ -59,7 +59,7 @@ Real generation needs acestep.cpp and the GGUF models (see `.github/workflows/da
 ## Limits worth knowing
 
 - The model runs on free cloud GPUs, with automatic fallback between services; everything else runs on a free
-  GitHub runner. When every service is out of quota the song waits and an issue says so (`docs/CLOUD-GPU.md`).
+  GitHub runner. When every service is out, GitHub's CPU renders (`docs/CLOUD-GPU.md`).
 - YouTube's monetisation rules penalise templated mass production. Every drop varies the sound lane, key, tempo,
   cover and visual family, and the AI disclosure is always on. Keep an eye on quality rather than quantity.
 - Buffer's free plan allows 10 scheduled posts per channel and 250 API calls a day; the robot uses a handful.

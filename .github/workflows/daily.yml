@@ -28,7 +28,7 @@ on:
         type: boolean
         default: false
       renderer:
-        description: "auto tries every free cloud GPU service in order; a name uses that service alone (docs/CLOUD-GPU.md)"
+        description: "auto tries every free cloud GPU service in order, then GitHub's CPU; a name uses that one alone (docs/CLOUD-GPU.md)"
         type: choice
         options: [auto, modal, huggingface, kaggle, worker, cpu]
         default: auto
@@ -963,7 +963,7 @@ jobs:
           if [ "$COUNT" -gt 0 ]; then
             BRANCH="${GITHUB_REF_NAME:-main}"
             echo "::notice::Continuous pipeline: $COUNT slot(s) still open today ($NEXT); starting next song now."
-            gh workflow run daily.yml --ref "$BRANCH" -f renderer="${{ inputs.renderer || 'auto' }}"
+            gh workflow run daily.yml --ref "$BRANCH" -f renderer="${{ inputs.renderer != 'cpu' && inputs.renderer || 'auto' }}"
           else
             echo "::notice::All slots for today are complete."
           fi
@@ -1017,6 +1017,7 @@ jobs:
           PLAN_RESULT: ${{ needs.plan.result }}
           MAKE_RESULT: ${{ needs.make.result }}
           PAGES_RESULT: ${{ needs.pages.result }}
+          WANT: ${{ inputs.renderer || 'auto' }}
         run: |
           WAITING="Songs are waiting: no cloud GPU is free"      # the plan job opens the same issue
           TITLE="No song posted: the drop was held by its own checks"

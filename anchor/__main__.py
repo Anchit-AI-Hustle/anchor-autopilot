@@ -224,7 +224,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"{day}: held by the song gate: {held}; " + "; ".join(reasons[:6]), file=sys.stderr)
             return 3
         except NoGpuLeft as out_of_gpu:
-            # nothing is wrong with the song: the slot stays empty and the next hourly run makes it
+            # nothing is wrong with the song: the slot stays empty and a CPU run takes it (daily.yml)
             out.mkdir(parents=True, exist_ok=True)
             save_json(out / "held.json", {"id": day, "reason": str(out_of_gpu), "why": [str(out_of_gpu)], "attempts": [], "no_gpu": True})
             print(f"{day}: waiting for a GPU: {out_of_gpu}", file=sys.stderr)

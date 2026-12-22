@@ -3,7 +3,7 @@
 A song is several takes, and every take is offered to the services in ORDER until one renders
 it: Modal, Hugging Face ZeroGPU, Kaggle, then any GPU machine that runs tools/cloud-gpu/server.py.
 A service that is out of quota or broken is left alone for the rest of the run. When none is
-left, NoGpuLeft says why for each one; the slot stays empty and the hourly run tries it again.
+left, NoGpuLeft says why for each one and GitHub's CPU takes the slot (daily.yml).
 
 Only the model runs remotely. The brief, the gates, the master and the videos stay on the
 GitHub runner. Setup, limits and terms: docs/CLOUD-GPU.md.

@@ -108,3 +108,18 @@ def alone(voice: np.ndarray, backing: np.ndarray, work: Path) -> tuple[np.ndarra
     if stem is None:
         raise RuntimeError("the take has the band in it and the voice could not be separated")
     return decode(stem), left
+
+
+def silent_lines(s: Score, voice: np.ndarray) -> list[str]:
+    """The sung stretches where nobody sings. A story with its turn missing is not a story."""
+    n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
+    a = np.abs(voice).max(1) if voice.ndim == 2 else np.abs(voice)
+    if not len(a) or a.max() < 1e-3:
+        return ["nobody sings"]
+    floor, hop, out = np.percentile(a, 99) * 0.08, SR // 20, []
+    for p in sheet(s):
+        x = a[n(p["at"]):n(p["at"]) + n(p["bars"])]
+        x = x[: len(x) // hop * hop].reshape(-1, hop).max(1) if len(x) >= hop else np.zeros(1)
+        if (x > floor).mean() < 0.12:
+            out.append(f"nobody sings in the {p['name']}")
+    return out
