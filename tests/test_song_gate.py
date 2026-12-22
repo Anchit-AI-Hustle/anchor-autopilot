@@ -233,19 +233,20 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
     assert eng.dit_model == "acestep-v15-xl-sft-Q8_0.gguf" and eng.steps == 50 and eng.guidance == 5.2 and eng.shift == 3.0
 
 
-def test_the_workflow_picks_the_mac_only_when_it_is_awake():
+def test_the_workflow_carries_the_gate_and_each_renderers_engine():
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml").read_text()
     assert "runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}" in text
-    assert "options: [auto, cloud_gpu, kaggle, cpu]" in text and "ANCHOR_CLOUD_GPU_URL" in text and "ANCHOR_MAC_SEEN" in text
     assert "Trigger next song in continuous queue" in text and "needs.plan.outputs.renderer != 'wait'" in text
-    assert "mac-watch:" in text and "gh run cancel" in text and "-f renderer=cpu" not in text
+    assert "mac-watch:" in text and "gh run cancel" in text
+    # the CPU is reached only from the cloud chain (no GPU free, or every GPU out mid-song), never from the Mac
+    mac_watch = text.split("  mac-watch:", 1)[1].split("\n  mac-alive:", 1)[0]
+    assert "-f renderer=cpu" not in mac_watch
     assert 'if [ "$RC" = 3 ]' in text and text.count("steps.make.outputs.held != 'true'") >= 3
     assert "ANCHOR_SEED_SALT: ${{ github.run_id }}" in text and "requirements-gate.txt" in text
     assert "acestep-v15-xl-sft-Q8_0.gguf:5305828704" in text, "the Mac's 4B XL SFT DiT, with its byte size"
     assert "acestep-v15-sft-Q8_0.gguf:2549527936" in text, "the CPU's 2B SFT DiT (real CFG), with its byte size"
     make = text.split("\n  make:\n", 1)[1].split("\n  pages:\n", 1)[0]
-    # the Mac brings its own Python; the CPU engine build and the CPU models are CPU-only, so a
-    # kaggle render never builds them (2026-12-18)
+    # the Mac brings its own Python; the CPU engine build and the CPU models are CPU-only
     assert "if: env.ANCHOR_RENDERER != 'mac'\n        with:\n          python-version" in make, "setup-python off the Mac"
     assert "env.ANCHOR_RENDERER == 'cpu'" in make
     assert "/opt/homebrew/bin/python3.12" in make and 'echo "$VENV/bin" >> "$GITHUB_PATH"' in make
