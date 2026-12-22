@@ -1,156 +1,425 @@
-"""Free cloud GPU integration tests (Colab T4 / Kaggle P100-T4 / Lightning.ai L4):
-zero Mac slowdown while preserving flagship 4B XL SFT + 4B LM quality."""
-from __future__ import annotations
-
+"""Every take is offered to the cloud GPU services in turn until one renders it (anchor/cloud_gpu.py)."""
 import json
 import os
+import re
+import shutil
 import subprocess
+import sys
+import textwrap
 import threading
-import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import numpy as np
 import pytest
 
-from anchor import cloud_gpu, config, music, brief
-from anchor.music import write_wav
+from anchor import brief, cloud_gpu, config, music
+from anchor.cloud_gpu import NoGpuLeft, ProviderDown
 
 ROOT = Path(__file__).resolve().parent.parent
+WF = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
+WAV = b"RIFF" + bytes(60)
+KEYS = ("ANCHOR_GPU_PROVIDERS", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET", "HF_TOKEN", "ANCHOR_HF_SPACE",
+        "KAGGLE_USERNAME", "KAGGLE_KEY", "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_TOKEN")
 
 
-def _start_fake_worker(tmp_path: Path, *, token: str = "secret123"):
-    received: list[dict] = []
-    wav_path = tmp_path / "sample.wav"
-    sr = 48_000
-    t = np.arange(sr // 2) / sr
-    tone = (0.2 * np.sin(2 * np.pi * 220 * t)).astype(np.float32)
-    write_wav(wav_path, np.stack([tone, tone], axis=1), sr=sr)
-    wav_bytes = wav_path.read_bytes()
-
-    class FakeHandler(BaseHTTPRequestHandler):
-        def log_message(self, *args):
-            pass
-
-        def do_GET(self):  # noqa: N802
-            if self.path == "/health":
-                body = json.dumps({"ok": True, "gpu": "Tesla T4, 15360 MiB", "busy": False}).encode()
-                self.send_response(200)
-                self.send_header("Content-Type", "application/json")
-                self.send_header("Content-Length", str(len(body)))
-                self.end_headers()
-                self.wfile.write(body)
-                return
-            self.send_response(404)
-            self.end_headers()
-
-        def do_POST(self):  # noqa: N802
-            if token and self.headers.get("Authorization") != f"Bearer {token}":
-                self.send_response(401)
-                self.end_headers()
-                return
-            n = int(self.headers.get("Content-Length") or 0)
-            received.append(json.loads(self.rfile.read(n).decode()))
-            self.send_response(200)
-            self.send_header("Content-Type", "audio/wav")
-            self.send_header("Content-Length", str(len(wav_bytes)))
-            self.send_header("X-Anchor-GPU", "Tesla T4, 15360 MiB")
-            self.send_header("X-Anchor-LM-Ms", "3100")
-            self.send_header("X-Anchor-DiT-Ms", "19500")
-            self.end_headers()
-            self.wfile.write(wav_bytes)
-
-    srv = ThreadingHTTPServer(("127.0.0.1", 0), FakeHandler)
-    port = srv.server_address[1]
-    th = threading.Thread(target=srv.serve_forever, daemon=True)
-    th.start()
-    return srv, f"http://127.0.0.1:{port}", received
+@pytest.fixture(autouse=True)
+def no_keys(monkeypatch):
+    for name in KEYS:
+        monkeypatch.delenv(name, raising=False)
 
 
-def test_cloud_gpu_renderer_settings_and_engine_routing(monkeypatch):
-    p = config.load_profile()
-    cg = music.renderer_settings(p.music, "cloud_gpu")
-    assert cg["dit_model"] == "acestep-v15-xl-sft-Q8_0"
-    assert cg["lm_model"] == "acestep-5Hz-lm-4B-Q8_0"
-    assert cg["steps"] == 50 and cg["guidance"] == 5.2 and cg["takes"] == 6 and cg["best_of"] == 3
+@pytest.fixture
+def services(monkeypatch):
+    """Three fake services; set .fails[name] to make one break, read .calls for who was asked."""
+    class Services:
+        calls, fails, payloads = [], {}, []
 
+    def fake(service):
+        class Fake:
+            name, needs = service, ()
+
+            def check(self):
+                if service in Services.fails and Services.fails[service].startswith("check:"):
+                    raise ProviderDown(Services.fails[service][6:])
+
+            def render(self, payload, out):
+                Services.calls.append(service)
+                Services.payloads.append(payload)
+                if service in Services.fails:
+                    raise ProviderDown(Services.fails[service])
+                out.write_bytes(WAV)
+                return {"gpu": f"{service} GPU", "lm_ms": None}
+        return Fake
+
+    Services.calls, Services.fails, Services.payloads = [], {}, []
+    names = ("modal", "huggingface", "kaggle")
+    monkeypatch.setattr(cloud_gpu, "ORDER", names)
+    monkeypatch.setattr(cloud_gpu, "PROVIDERS", {n: fake(n) for n in names})
+    return Services
+
+
+def engine(monkeypatch):
     monkeypatch.setenv("ANCHOR_RENDERER", "cloud_gpu")
-    monkeypatch.setenv("ANCHOR_CLOUD_GPU_URL", "https://example.trycloudflare.com")
-    monkeypatch.setenv("ANCHOR_CLOUD_GPU_TOKEN", "tok")
-    eng = music.one_engine(p.music, "acestep_cpp")
-    assert isinstance(eng, cloud_gpu.CloudGpuAceStepEngine)
-    assert eng.endpoint_url == "https://example.trycloudflare.com"
-    assert eng.guidance == 5.2
+    return music.one_engine(config.load_profile().music, "acestep_cpp")
 
 
-def test_cloud_gpu_engine_health_and_render_roundtrip(tmp_path):
-    srv, url, received = _start_fake_worker(tmp_path, token="my-tok")
+def a_brief(lane="hardtech"):
+    return brief.make_brief(config.load_profile(), "2026-12-22", [], lane_id=lane)
+
+
+# ------------------------------------------------------------------ failover
+
+def test_the_first_service_renders_and_the_release_checks_know_the_engine(services, monkeypatch, tmp_path):
+    eng = engine(monkeypatch)
+    wav, stats = eng.generate(a_brief(), tmp_path)
+    assert wav.read_bytes() == WAV and services.calls == ["modal"]
+    # pipeline.release_blockers approves acestep_cpp with an XL model and nothing else
+    assert stats["engine"] == "acestep_cpp" and "xl" in stats["model"]
+    assert stats["provider"] == "modal" and "skipped_providers" not in stats
+    sent = services.payloads[0]
+    assert sent["request"]["synth_model"] == "acestep-v15-xl-sft-Q8_0.gguf"
+    assert sent["ref_url"].endswith("project-mayhem.mp3"), "the hard tech reference, as an address"
+
+
+def test_a_service_that_breaks_mid_song_hands_the_take_on_and_is_not_asked_again(services, monkeypatch, tmp_path):
+    eng = engine(monkeypatch)
+    eng.generate(a_brief(), tmp_path / "1")
+    services.fails["modal"] = "this month's free credit is used"
+    _, second = eng.generate(a_brief(), tmp_path / "2")
+    _, third = eng.generate(a_brief(), tmp_path / "3")
+    assert services.calls == ["modal", "modal", "huggingface", "huggingface"]
+    assert second["provider"] == third["provider"] == "huggingface"
+    assert second["skipped_providers"] == {"modal": "this month's free credit is used"}
+
+
+def test_when_every_service_is_out_it_says_why_for_each(services, monkeypatch, tmp_path):
+    services.fails.update(modal="check:credit used", huggingface="quota exceeded", kaggle="weekly GPU quota")
+    with pytest.raises(NoGpuLeft) as out:
+        engine(monkeypatch).generate(a_brief(), tmp_path)
+    assert services.calls == ["huggingface", "kaggle"], "a service that is down before the song is not asked"
+    for why in ("modal: credit used", "huggingface: quota exceeded", "kaggle: weekly GPU quota"):
+        assert why in str(out.value)
+
+
+def test_a_reply_that_is_not_audio_counts_as_a_failure(services, monkeypatch, tmp_path):
+    monkeypatch.setattr(cloud_gpu.PROVIDERS["modal"], "render",
+                        lambda self, payload, out: out.write_bytes(b"<html>") and {})
+    _, stats = engine(monkeypatch).generate(a_brief(), tmp_path)
+    assert stats["provider"] == "huggingface" and "WAV" in stats["skipped_providers"]["modal"]
+
+
+def test_a_run_can_name_its_service(services, monkeypatch, tmp_path):
+    monkeypatch.setenv("ANCHOR_GPU_PROVIDERS", "kaggle")
+    engine(monkeypatch).generate(a_brief(), tmp_path)
+    assert services.calls == ["kaggle"]
+    monkeypatch.setenv("ANCHOR_GPU_PROVIDERS", "mac")
+    with pytest.raises(ValueError, match="unknown GPU service mac"):
+        cloud_gpu.order()
+
+
+def test_a_service_without_its_keys_names_them():
+    status = cloud_gpu.status()
+    assert list(status) == ["modal", "huggingface", "kaggle", "worker"]
+    assert status["modal"] == "not set up (MODAL_TOKEN_ID, MODAL_TOKEN_SECRET)"
+    assert all(why.startswith("not set up") for why in status.values())
+
+
+def test_a_song_with_no_gpu_left_is_held_with_the_reason(monkeypatch, tmp_path):
+    from anchor import __main__ as cli
+    from anchor import pipeline
+
+    def no_gpu(*a, **k):
+        raise NoGpuLeft("no cloud GPU is free: modal: credit used")
+    monkeypatch.setattr(pipeline, "make", no_gpu)
+    assert cli.main(["make", "--date", "2026-12-22", "--out", str(tmp_path)]) == 3
+    assert json.loads((tmp_path / "held.json").read_text())["why"] == ["no cloud GPU is free: modal: credit used"]
+
+
+# ------------------------------------------------------------------ the services
+
+def test_the_kaggle_notebook_is_the_worker_and_one_take(monkeypatch, tmp_path):
+    payload = {"request": {"seed": 7, "lyrics": "it's \"quoted\"\\n{}\n'''"}}
+    source = cloud_gpu.kernel_source(payload)
+    compile(source, "kernel.py", "exec")
+    sent = re.search(r"render\(json\.loads\((.*)\), ROOT\)", source).group(1)
+    assert json.loads(eval(sent)) == payload  # noqa: S307 - our own literal
+
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    said = []
+
+    def cli(self, *args, timeout=600):
+        said.append(args)
+        if args[1] == "push":
+            meta = json.loads((Path(args[3]) / "kernel-metadata.json").read_text())
+            assert meta["is_private"] and meta["enable_gpu"] and meta["id"] == "someone/anchor-take-7"
+        if args[1] == "status":
+            if sum(a[1] == "status" for a in said) == 1:
+                raise ProviderDown("502")           # one bad poll does not abandon the notebook
+            return 'has status "KernelWorkerStatus.COMPLETE"'
+        if args[1] == "output":
+            folder = Path(args[4])
+            folder.mkdir()
+            (folder / "take.wav").write_bytes(WAV)
+            (folder / "stats.json").write_text('{"gpu": "Tesla T4"}')
+        return ""
+    monkeypatch.setattr(cloud_gpu.Kaggle, "_cli", cli)
+    monkeypatch.setattr(cloud_gpu.Kaggle, "poll_s", 0)
+    assert cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav") == {"gpu": "Tesla T4"}
+    assert (tmp_path / "raw.wav").read_bytes() == WAV
+    assert [a[1] for a in said] == ["push", "status", "status", "output", "delete"]
+
+
+def test_a_gpu_machine_of_your_own_renders_over_http(worker, monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "tools" / "cloud-gpu"))
+    import server
+    monkeypatch.setattr(server, "TOKEN", "tok")
+    got = []
+
+    def take(payload, root):
+        if payload["request"]["seed"] == 2:
+            raise RuntimeError("out of memory")
+        got.append(payload)
+        folder = tmp_path / "take"
+        folder.mkdir()
+        (folder / "gen00.wav").write_bytes(WAV)
+        return folder / "gen00.wav", {"gpu": "Tesla T4"}
+    monkeypatch.setattr(worker, "render", take)
+    http = server.ThreadingHTTPServer(("127.0.0.1", 0), server.Handler)
+    threading.Thread(target=http.serve_forever, daemon=True).start()
     try:
-        info = cloud_gpu.health(url, token="my-tok")
-        assert info and info["ok"] is True and "Tesla T4" in info["gpu"]
-
-        ref_dir = tmp_path / "refs"
-        ref_dir.mkdir()
-        (ref_dir / "ANCHOR-2026-09-13-project-mayhem.mp3").write_bytes(b"FAKE-MP3-DATA")
-
-        p = config.load_profile()
-        b = brief.make_brief(p, "2026-12-18", [], lane_id="hardtech")
-        eng = cloud_gpu.CloudGpuAceStepEngine(
-            endpoint_url=url,
-            token="my-tok",
-            dit_model="acestep-v15-xl-sft-Q8_0",
-            lm_model="acestep-5Hz-lm-4B-Q8_0",
-            steps=50,
-            guidance=5.2,
-            ref_dir=ref_dir,
-            ref_groups=p.music["ref_groups"],
-        )
-        wav, stats = eng.generate(b, tmp_path / "out")
-        assert wav.exists() and wav.read_bytes()[:4] == b"RIFF"
-        assert stats["engine"] == "acestep_cloud_gpu"
-        assert stats["lm_ms"] == 3100 and stats["dit_ms"] == 19500
-        assert stats["ref_audio"] == "ANCHOR-2026-09-13-project-mayhem.mp3"
-        assert len(received) == 1
-        assert received[0]["request"]["use_cot_caption"] is False
-        assert received[0]["request"]["use_cot_metas"] is False
-        assert received[0]["ref_name"] == "ANCHOR-2026-09-13-project-mayhem.mp3"
-
-        bad_eng = cloud_gpu.CloudGpuAceStepEngine(endpoint_url=url, token="wrong", dit_model="m", lm_model=None)
-        with pytest.raises(RuntimeError, match="401"):
-            bad_eng.generate(b, tmp_path / "out2")
+        monkeypatch.setenv("ANCHOR_CLOUD_GPU_URL", f"http://127.0.0.1:{http.server_address[1]}/")
+        monkeypatch.setenv("ANCHOR_CLOUD_GPU_TOKEN", "tok")
+        machine = cloud_gpu.Worker()
+        machine.poll_s = 0.05
+        machine.check()
+        payload = {"request": {"seed": 1}, "src_name": "b.mp3", "src_b64": "eA=="}
+        assert machine.render(payload, tmp_path / "raw.wav") == {"gpu": "Tesla T4"}
+        assert got == [payload] and (tmp_path / "raw.wav").read_bytes() == WAV
+        with pytest.raises(OSError, match="500"):
+            machine.render({"request": {"seed": 2}}, tmp_path / "raw.wav")
+        monkeypatch.setenv("ANCHOR_CLOUD_GPU_TOKEN", "wrong")
+        with pytest.raises(OSError, match="401"):
+            machine.check()
     finally:
-        srv.shutdown()
+        http.shutdown()
 
 
-def test_daily_workflow_prefers_healthy_cloud_gpu_over_mac(tmp_path):
-    from test_mac_first import where_script
-    srv, url, _ = _start_fake_worker(tmp_path, token="")
-    try:
-        out = tmp_path / "out.txt"
-        out.write_text("")
-        seen = str(int(time.time()) - 60)  # Mac is also awake
-        env = {
-            **os.environ,
-            "SEEN": seen,
-            "CLOUD_URL": url,
-            "CLOUD_TOKEN": "",
-            "WANT": "auto",
-            "EVENT": "schedule",
-            "GITHUB_OUTPUT": str(out),
-        }
-        subprocess.run(["bash", "-e", "-c", where_script()], env=env, check=True, capture_output=True)
-        got = dict(line.split("=", 1) for line in out.read_text().splitlines())
-        assert got["renderer"] == "cloud_gpu"
-        assert got["runs_on"] == '"ubuntu-24.04"'
-    finally:
-        srv.shutdown()
+@pytest.fixture
+def worker(monkeypatch):
+    monkeypatch.syspath_prepend(str(ROOT / "tools" / "gpu"))
+    import worker
+    return worker
 
 
-def test_cloud_gpu_worker_scripts_and_notebook_are_valid():
-    script = ROOT / "tools" / "cloud-gpu" / "setup_cloud_gpu.sh"
-    server = ROOT / "tools" / "cloud-gpu" / "server.py"
-    nb = ROOT / "tools" / "cloud-gpu" / "anchor_colab_gpu.ipynb"
-    assert subprocess.run(["bash", "-n", str(script)]).returncode == 0
-    assert subprocess.run(["python3", "-m", "py_compile", str(server)]).returncode == 0
-    parsed = json.loads(nb.read_text())
-    assert parsed["nbformat"] == 4 and len(parsed["cells"]) >= 2
+def test_the_worker_runs_the_engine_on_cuda_only(worker, tmp_path):
+    engine_dir = worker.engine_dir(tmp_path)
+    engine_dir.mkdir()
+    (engine_dir / "ace-lm").write_text('#!/bin/sh\n[ "$GGML_BACKEND" = CUDA0 ] || exit 9\ncp gen.json gen0.json\n'
+                                       'echo "[Ace-LM] Total 3100ms"\n')
+    (engine_dir / "ace-synth").write_text('#!/bin/sh\n[ "$GGML_BACKEND" = CUDA0 ] || exit 9\nprintf RIFFdata > gen00.wav\n'
+                                          'echo "[DiT-Generate] Total: 19500.4 ms"\n')
+    for name in ("ace-lm", "ace-synth"):
+        (engine_dir / name).chmod(0o755)
+    wav, stats = worker.render({"request": {"lm_model": "x"}}, tmp_path)
+    assert wav.read_bytes() == b"RIFFdata" and stats["lm_ms"] == 3100 and stats["dit_ms"] == 19500
+    shutil.rmtree(wav.parent)
+    (engine_dir / "ace-synth").write_text("#!/bin/sh\necho GGML_BACKEND=CUDA0 not found\nexit 1\n")
+    with pytest.raises(RuntimeError, match="CUDA0 not found"):
+        worker.render({"request": {}}, tmp_path)
+
+
+def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker, monkeypatch, tmp_path):
+    backing = tmp_path / "backing.mp3"
+    backing.write_bytes(b"ID3 the beat")
+    job = {**a_brief(), "src_audio": str(backing),
+           "engine_request": {"task_type": "lego", "track": "vocals", "synth_model": "acestep-v15-xl-base-Q8_0"}}   # no .gguf, as in anchor.toml
+    eng = engine(monkeypatch)
+    assert eng.sings_over
+    _, stats = eng.generate(job, tmp_path / "out")
+    payload = services.payloads[0]
+    assert payload["request"]["track"] == "vocals" and stats["model"] == "acestep-v15-xl-base-Q8_0.gguf"
+    engine_dir = worker.engine_dir(tmp_path)
+    engine_dir.mkdir()
+    (engine_dir / "ace-lm").write_text("#!/bin/sh\ncp gen.json gen0.json\n")
+    (engine_dir / "ace-synth").write_text('#!/bin/sh\nfor a; do last=$a; done\n[ "$(cat "$last")" = "ID3 the beat" ] '
+                                          '|| exit 9\nprintf RIFFsung > gen00.wav\n')
+    for name in ("ace-lm", "ace-synth"):
+        (engine_dir / name).chmod(0o755)
+    wav, _ = worker.render(payload, tmp_path)
+    assert wav.read_bytes() == b"RIFFsung"
+    shutil.rmtree(wav.parent)
+    with pytest.raises(ProviderDown, match="backing track"):
+        cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav")
+
+
+def test_the_worker_downloads_the_models_the_profile_asks_for(worker):
+    settings = music.renderer_settings(config.load_profile().music, "cloud_gpu")
+    assert {settings["dit_model"] + ".gguf", "acestep-v15-xl-base-Q8_0.gguf", settings["lm_model"] + ".gguf"} <= set(worker.MODELS)
+    assert re.fullmatch(r"[0-9a-f]{64}", worker.ENGINE_SHA256)
+
+
+# ------------------------------------------------------------------ the workflow
+
+def where_script() -> str:
+    block = WF.split("        id: where\n", 1)[1].split("        run: |\n", 1)[1]
+    lines = []
+    for line in block.splitlines():
+        if line.strip() and not line.startswith("          "):
+            break
+        lines.append(line)
+    return textwrap.dedent("\n".join(lines))
+
+
+@pytest.mark.parametrize("ready,renderer", [("modal,kaggle", "cloud_gpu"), ("", "wait")])
+def test_the_plan_waits_only_when_no_service_is_ready(tmp_path, ready, renderer):
+    fake = tmp_path / "python"
+    fake.write_text(f'#!/bin/sh\necho "modal: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
+    fake.chmod(0o755)
+    out = tmp_path / "out"
+    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": "kaggle", "GITHUB_OUTPUT": str(out)}
+    subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True, capture_output=True)
+    text = out.read_text()
+    assert f"renderer={renderer}\n" in text and "modal: said why" in text and "only=kaggle" in text
+
+
+def test_scheduled_songs_never_render_on_the_mac_or_a_cpu():
+    assert "options: [auto, modal, huggingface, kaggle, worker]" in WF
+    assert "renderer=mac" not in where_script() and "renderer=cpu" not in where_script()
+    assert "steps.where.outputs.renderer == 'wait'" in WF
+
+
+def run_alert(tmp_path, renderer, open_issue=""):
+    step = WF.split("      - name: Tell Anchit when songs are waiting for a GPU", 1)[1]
+    block = step.split("        run: |\n", 1)[1].split("\n  # A Mac run whose Mac", 1)[0]
+    calls = tmp_path / "calls"
+    calls.write_text("")
+    gh = tmp_path / "gh"
+    gh.write_text(f'#!/bin/sh\nif [ "$2" = list ]; then echo "{open_issue}"; else echo "$@" >> {calls}; fi\n')
+    gh.chmod(0o755)
+    env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "RENDERER": renderer, "WHY": "modal: credit used",
+           "DROPS": '["2026-12-22"]', "RUN_URL": "https://example.com/run"}
+    subprocess.run(["bash", "-e", "-c", textwrap.dedent(block)], env=env, check=True, capture_output=True)
+    return calls.read_text()
+
+
+def test_a_waiting_song_opens_one_issue_whatever_the_mac_does(tmp_path):
+    said = run_alert(tmp_path, "wait")
+    assert "issue create" in said and "modal: credit used" in said
+    step = WF.split("      - name: Tell Anchit when songs are waiting for a GPU", 1)[1].split("        run: |", 1)[0]
+    assert "MAC" not in step
+    import datetime
+    now = datetime.datetime.now(datetime.timezone.utc)
+    assert run_alert(tmp_path, "wait", f"9 {now:%Y-%m-%dT%H:%M:%SZ}") == "", "at most one comment a day"
+    assert "issue comment 9" in run_alert(tmp_path, "wait", f"9 {now - datetime.timedelta(days=2):%Y-%m-%dT%H:%M:%SZ}")
+
+
+def run_hold(tmp_path, made="", held=None):
+    """The hold-alert step with a fake gh, git and python -m anchor."""
+    block = WF.split("      - name: Tell Anchit when a drop was held", 1)[1].split("        run: |\n", 1)[1]
+    block = block.split("\n  report-failure:", 1)[0]
+    work = tmp_path / f"hold{len(list(tmp_path.iterdir()))}"
+    (work / "held" / "held-1").mkdir(parents=True)
+    if held:
+        (work / "held" / "held-1" / "held.json").write_text(json.dumps(held, indent=2))
+    calls = work / "calls"
+    calls.write_text("")
+    (work / "gh").write_text(f"""#!/bin/sh
+case "$*" in *"issue list"*"| .number") echo 9;; *"issue list"*) ;; *) echo "$@" >> {calls};; esac
+""")
+    (work / "git").write_text("#!/bin/sh\n")
+    (work / "python").write_text(f'#!/bin/sh\n[ "$2" = anchor ] || exec {sys.executable} "$@"\n')
+    for name in ("gh", "git", "python"):
+        (work / name).chmod(0o755)
+    env = {"PATH": f"{work}:{os.environ['PATH']}", "MADE": made, "DROPS": '["2026-12-22"]', "PLAN_RESULT": "success",
+           "MAKE_RESULT": "success", "PAGES_RESULT": "success", "RUN_URL": "u", "ROBOT_NAME": "r", "ROBOT_EMAIL": "e"}
+    subprocess.run(["bash", "-e", "-c", textwrap.dedent(block)], env=env, cwd=work, check=True, capture_output=True)
+    return calls.read_text()
+
+
+def test_the_waiting_issue_stays_until_a_song_is_made(tmp_path):
+    assert run_alert(tmp_path, "cloud_gpu", "9 2026-12-20T00:00:00Z") == "", "ready to try is not a song"
+    said = run_hold(tmp_path, held={"why": ["no cloud GPU is free: modal: credit used"], "no_gpu": True})
+    assert "issue create --title Songs are waiting: no cloud GPU is free" in said and "credit used" in said
+    assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
+    assert "issue close 9" in run_hold(tmp_path, made="2026-12-22")
+
+
+def test_a_hung_modal_call_is_cancelled(monkeypatch, tmp_path):
+    cancelled = []
+
+    class Call:
+        def get(self, timeout):
+            raise TimeoutError
+
+        def cancel(self):
+            cancelled.append(1)
+    fake = type("modal", (), {"Function": type("F", (), {
+        "from_name": staticmethod(lambda *a: type("G", (), {"spawn": lambda self, *a: Call()})())})})
+    monkeypatch.setitem(sys.modules, "modal", fake)
+    with pytest.raises(ProviderDown, match="no answer"):
+        cloud_gpu.Modal().render({}, tmp_path / "raw.wav")
+    assert cancelled == [1]
+
+
+def test_a_hung_or_failed_space_hands_the_take_on(monkeypatch, tmp_path):
+    monkeypatch.setenv("HF_TOKEN", "hf_x")
+    monkeypatch.setenv("ANCHOR_HF_SPACE", "me/space")
+    stages = iter(["APP_STARTING", "RUNNING"])
+    space = cloud_gpu.HuggingFace()
+    space.poll_s = 0
+    monkeypatch.setattr(space, "_stage", lambda: next(stages, "RUNNING"))
+
+    def hang(cmd, timeout, **k):
+        raise subprocess.TimeoutExpired(cmd, timeout)
+    monkeypatch.setattr(cloud_gpu.subprocess, "run", hang)
+    with pytest.raises(ProviderDown, match="no answer"):
+        space.render({}, tmp_path / "raw.wav")
+    monkeypatch.setattr(space, "_stage", lambda: "RUNTIME_ERROR")
+    with pytest.raises(ProviderDown, match="RUNTIME_ERROR"):
+        space.check()
+
+
+def test_reasons_never_carry_a_key_or_a_name(monkeypatch):
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    assert cloud_gpu.why(cloud_gpu.Kaggle(), RuntimeError("403 for someone/anchor-take-7")) == "403 for ***/anchor-take-7"
+
+
+def test_kaggle_without_hours_left_is_not_ready(monkeypatch):
+    monkeypatch.setattr(cloud_gpu.Kaggle, "_cli", lambda *a, **k: '[{"resource": "GPU", "remaining": "0.10h"}]')
+    with pytest.raises(ProviderDown, match="hours are used"):
+        cloud_gpu.Kaggle().check()
+
+
+@pytest.fixture
+def modal_app(monkeypatch, tmp_path, worker):
+    pytest.importorskip("modal")
+    import modal_app
+    monkeypatch.setattr(modal_app, "LEDGER", tmp_path / "spend.json")
+    monkeypatch.setattr(modal_app, "volume", type("V", (), {"reload": lambda s: None, "commit": lambda s: None})())
+    return modal_app
+
+
+def test_the_modal_cap_counts_every_take_and_stops_before_the_credit(modal_app, worker, monkeypatch, tmp_path):
+    wav = tmp_path / "t" / "gen00.wav"
+
+    def take(*a, **k):
+        assert json.loads(modal_app.LEDGER.read_text())[-1][1] == modal_app.MAX_TAKE_USD, "reserved while it runs"
+        wav.parent.mkdir(exist_ok=True)
+        wav.write_bytes(WAV)
+        return wav, {}
+    monkeypatch.setattr(worker, "render", take)
+    render, budget = modal_app.render.local, modal_app.budget_left.local
+    assert render({})[0] == WAV
+    rows = json.loads(modal_app.LEDGER.read_text())
+    assert len(rows) == 1 and 0 < rows[0][1] < modal_app.MAX_TAKE_USD
+    import time
+    modal_app.LEDGER.write_text(json.dumps([[time.time(), modal_app.CAP_USD - modal_app.MAX_TAKE_USD]]))
+    assert budget() <= 0, "not ready as soon as one more take might not fit"
+    with pytest.raises(RuntimeError, match="credit is used"):
+        render({})
+
+
+def test_the_modal_app_and_the_space_are_valid_python():
+    for name in ("modal_app.py", "space/app.py", "deploy_space.py", "worker.py"):
+        path = ROOT / "tools" / "gpu" / name
+        assert subprocess.run([sys.executable, "-m", "py_compile", str(path)]).returncode == 0, name
+    assert subprocess.run(["bash", "-n", str(ROOT / "tools" / "cloud-gpu" / "setup_cloud_gpu.sh")]).returncode == 0

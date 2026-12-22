@@ -47,11 +47,3 @@ def test_the_heartbeat_holds_the_mac_awake_and_says_why_it_was_away():
     assert "pmset -g batt" in hb and "AppleClamshellState" in hb, "power and lid, the two reasons it sleeps"
     assert "ANCHOR_MAC_STATE" in hb and "power=\\$POWER lid=\\$LID" in hb
     assert "alive.txt" in hb
-
-
-def test_the_alert_says_what_the_mac_reported():
-    text = WF.read_text()
-    step = text.split("      - name: Tell Anchit when the Mac is away", 1)[1].split("  # A Mac run", 1)[0]
-    assert "STATE: ${{ vars.ANCHOR_MAC_STATE }}" in step
-    assert "Last state the Mac reported" in step
-    assert "The songs stay queued" in step

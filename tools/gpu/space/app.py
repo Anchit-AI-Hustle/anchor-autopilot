@@ -1,0 +1,31 @@
+"""ANCHOR's take renderer on Hugging Face ZeroGPU. tools/gpu/deploy_space.py uploads it with worker.py."""
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import gradio as gr
+import spaces
+import worker
+
+ROOT = Path(os.environ.get("ANCHOR_GPU_ROOT", "/tmp/anchor-gpu"))
+SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "150"))
+worker.ensure(ROOT)
+
+
+@spaces.GPU(duration=SECONDS)
+def on_gpu(payload: dict):
+    wav, stats = worker.render(payload, ROOT, timeout=SECONDS)
+    return str(wav), stats
+
+
+def render(payload_json: str):
+    try:
+        wav, stats = on_gpu(json.loads(payload_json))
+    except (RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        raise gr.Error(str(exc)[-600:]) from exc
+    return wav, json.dumps(stats)
+
+
+gr.Interface(render, gr.Textbox(label="take request"), [gr.File(label="wav"), gr.Textbox(label="stats")],
+             api_name="render", title="ANCHOR take renderer").launch()

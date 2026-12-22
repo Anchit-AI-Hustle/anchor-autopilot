@@ -1,0 +1,4 @@
+# the clients of the cloud GPU services (anchor/cloud_gpu.py)
+modal==1.7.1
+gradio_client==2.7.2
+kaggle==2.2.6
