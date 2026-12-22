@@ -2,11 +2,12 @@
 
 Songs render on cloud GPUs. Each take goes to the first service that can take it; when one is out of quota
 or broken, the take moves to the next and that service is left alone for the rest of the run.
+With none left, GitHub's CPU renders.
 
 | Order | Service | GPU | Free allowance | Needs |
 |---|---|---|---|---|
 | 1 | Modal | A10, 24 GB | 30 USD credit a month | a card on file |
-| 2 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day | a free account |
+| 2 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 5 takes | a free account |
 | 3 | Kaggle | T4, 16 GB | about 30 GPU hours a week | **personal, non-commercial use only** |
 | 4 | Your own machine | any CUDA GPU of 16 GB or more | | `tools/cloud-gpu/README.md` |
 
@@ -41,9 +42,9 @@ Modal a wrong key on purpose and checks that the take moves on.
 
 ## When every service is out
 
-The song is not lost and never falls back to a Mac or a CPU. Its slot stays empty, the hourly run tries again,
-and an issue named "Songs are waiting: no cloud GPU is free" says why for each service. The issue closes itself
-when a song is made. Free allowances can run out, so a gap is still possible with all services set up.
+GitHub's own CPU renders instead, slowly and with a smaller model (`[music.renderers.cpu]`). That also happens
+when the GPUs run out part-way through a song: the next run takes the same slot on the CPU. The Mac is never used.
+A run started by hand for one service does not switch: it waits.
 
 ## How it fits together
 

@@ -80,7 +80,10 @@ def test_measured_tempo_overrides_requested_bpm(fast_profile, site_dir, tmp_path
     meta = pl.make(fast_profile, "2026-09-23", tmp_path / "d", art_mode="procedural",
                    catalog_path=site_dir / "data" / "catalog.json")
     assert meta["brief"]["bpm"] == 150 and meta["brief"]["bpm_requested"] == brief["bpm"]
-    assert "BPM" not in meta["brief"]["description"] and "150 bpm industrial techno" in meta["brief"]["tags"]
+    assert "BPM" not in meta["brief"]["description"]
+    # the tempo tag names the brief's own genre, which the date picks
+    tempo_tags = [t for t in meta["brief"]["tags"] if " bpm" in t]
+    assert tempo_tags and all(t.startswith("150 bpm") for t in tempo_tags), tempo_tags
 
 
 def test_dry_run_publish_never_calls_buffer(fast_profile, tmp_path, monkeypatch, site_dir):
@@ -113,6 +116,9 @@ def test_buffer_failure_still_releases_on_site(fast_profile, site_dir, tmp_path,
     def not_servable(*a, **k):
         raise BufferError("media URL never became servable")
     monkeypatch.setattr(pl, "verify_media_url", not_servable)
+    # the test engine is never an approved one, so its songs are recorded as held; this test is about
+    # an approved song whose upload fails
+    monkeypatch.setattr(pl, "release_blockers", lambda meta: [])
     cat_path, status_path = site_dir / "data" / "catalog.json", site_dir / "data" / "status.json"
     fast_profile.music["duration_s"] = 180  # release QC correctly rejects a 36-second fixture as a full track
     d = tmp_path / "d"
