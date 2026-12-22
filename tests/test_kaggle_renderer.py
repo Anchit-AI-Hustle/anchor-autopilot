@@ -41,7 +41,7 @@ def test_the_workflow_offers_kaggle_and_auto_uses_it_only_when_configured():
     assert 'echo "renderer=kaggle"' in kaggle and 'runs_on="ubuntu-24.04"' in kaggle
     assert '[ "$WANT" = "auto" ]' in plan
     auto = plan.split('if [ "$WANT" = "auto" ]', 1)[1].split('elif [ "$WANT" = "cloud_gpu" ]', 1)[0]
-    assert 'renderer=cloud_gpu' in auto and 'renderer=kaggle' in auto and 'renderer=wait' in auto
+    assert 'renderer=cloud_gpu' in auto and 'renderer=kaggle' in auto and 'renderer=cpu' in auto and 'renderer=wait' not in auto
     for name in ('KAGGLE_USERNAME', 'KAGGLE_KEY', 'KAGGLE_DATASET'):
         assert name in plan
 
@@ -71,7 +71,7 @@ def test_the_make_job_renders_on_kaggle_and_fails_the_step_when_it_breaks():
 def test_the_mac_alert_stays_out_of_a_kaggle_run_and_fires_as_soon_as_a_drop_waits():
     text = WF.read_text()
     step = text.split("      - name: Tell Anchit when the Mac is away", 1)[1].split("  # A Mac run whose Mac never picks up", 1)[0]
-    assert "steps.where.outputs.renderer != 'kaggle'" in step
+    assert "if: always() && steps.where.outputs.renderer == 'wait'" in step     # never on a kaggle or cpu run
     assert '[ "${WAITING:-no}" = yes ]' in step and "steps.where.outputs.renderer == 'wait'" in step
 
 
@@ -209,14 +209,13 @@ def test_a_run_that_asks_for_kaggle_gets_kaggle(tmp_path):
     assert written["renderer"] == "kaggle" and written["runs_on"] == '"ubuntu-24.04"'
 
 
-def test_auto_waits_without_remote_gpu_credentials_and_ignores_mac_heartbeat(tmp_path):
-    # With no configured remote endpoint or Kaggle credentials/dataset, auto safely queues work.
+def test_auto_without_a_cloud_gpu_renders_on_githubs_cpu_and_ignores_the_mac(tmp_path):
+    # 2026-12-17 to 12-22 nothing posted: every run waited for a cloud GPU that was never connected
     fresh = run_where(tmp_path, renderer="auto", seen_age_s=60)
     stale = run_where(tmp_path, renderer="auto", seen_age_s=40 * 60)
-    assert fresh["renderer"] == "wait" and stale["renderer"] == "wait"
+    assert fresh["renderer"] == "cpu" and stale["renderer"] == "cpu"
 
 
-def test_legacy_cpu_and_mac_dispatches_fail_closed(tmp_path):
-    # Old dispatch inputs fail closed; neither the Mac nor CPU may be used for production.
-    assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "wait"
+def test_cpu_can_be_asked_for_and_the_mac_never_renders(tmp_path):
+    assert run_where(tmp_path, renderer="cpu", seen_age_s=60)["renderer"] == "cpu"
     assert run_where(tmp_path, renderer="mac", seen_age_s=40 * 60)["renderer"] == "wait"

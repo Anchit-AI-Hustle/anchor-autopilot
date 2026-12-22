@@ -1,4 +1,4 @@
-"""Production rendering is remote-cloud-only; no Mac/CPU override is permitted."""
+"""Releases render on a cloud GPU when one is connected, else on GitHub's CPU; never on the Mac."""
 import os
 import subprocess
 from pathlib import Path
@@ -39,30 +39,22 @@ def pick(tmp_path, *, age, event, hour, want="auto"):
 
 def test_auto_never_requires_an_awake_mac(tmp_path):
     # Even a fresh Mac heartbeat cannot make an automatic run depend on the laptop.
-    assert pick(tmp_path, age=60, event="schedule", hour=8) == "wait"
+    assert pick(tmp_path, age=60, event="schedule", hour=8) == "cpu"
 
 
-def test_scheduled_run_waits_when_remote_gpu_is_not_configured(tmp_path):
-    assert pick(tmp_path, age=30 * 60, event="schedule", hour=16) == "wait"
+def test_with_no_cloud_gpu_the_day_still_gets_a_song(tmp_path):
+    """Anchit, 2026-12-22: "ensure continuous song generation one after the other - laptop being on
+    must not be a blocker". 12-17 to 12-22 posted nothing: every run waited for a cloud GPU."""
+    for hour in (8, 13, 16, 19):
+        assert pick(tmp_path, age=3 * 3600, event="schedule", hour=hour) == "cpu"
+    assert pick(tmp_path, age=61 * 60, event="workflow_dispatch", hour=10) == "cpu"
 
 
-def test_mac_offline_never_triggers_cpu_fallback(tmp_path):
-    """Automatic releases wait for remote flagship GPU; they never downgrade to CPU."""
-    for hour in (8, 13, 16):
-        assert pick(tmp_path, age=3 * 3600, event="schedule", hour=hour) == "wait"
-    assert pick(tmp_path, age=61 * 60, event="schedule", hour=10) == "wait"
-
-
-def test_last_run_of_the_day_also_waits_for_remote_gpu(tmp_path):
-    assert pick(tmp_path, age=3 * 3600, event="schedule", hour=19) == "wait"
-
-
-def test_legacy_manual_mac_and_cpu_dispatches_fail_closed(tmp_path):
-    # Old in-flight links or cached inputs must not send a render to the Mac or CPU.
-    for want in ("mac", "cpu"):
-        assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want=want) == "wait"
-        assert pick(tmp_path, age=60, event="schedule", hour=9, want=want) == "wait"
-    assert "options: [auto, cloud_gpu, kaggle]" in WF.read_text()
+def test_the_mac_is_never_used_and_cpu_can_be_asked_for(tmp_path):
+    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="mac") == "wait"
+    assert pick(tmp_path, age=60, event="schedule", hour=9, want="mac") == "wait"
+    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
+    assert "options: [auto, cloud_gpu, kaggle, cpu]" in WF.read_text()
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "kaggle"
 
 

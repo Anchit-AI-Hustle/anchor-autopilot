@@ -30,7 +30,7 @@ on:
       renderer:
         description: "Production rendering uses the remote flagship cloud GPU; Kaggle T4 is an explicit free-GPU opt-in. Mac and CPU are disabled."
         type: choice
-        options: [auto, cloud_gpu, kaggle]
+        options: [auto, cloud_gpu, kaggle, cpu]
         default: auto
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
@@ -41,7 +41,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
-  actions: write   # the Mac watch cancels stale waits; automatic CPU fallback is disabled
+  actions: write   # the Mac watch cancels stale waits; with no cloud GPU the songs render on GitHub's CPU
   issues: write    # the Mac-offline alert: one open issue (GitHub emails the owner) while the Mac is away
 
 concurrency:
@@ -230,14 +230,18 @@ jobs:
                 echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
                 echo "::notice::No persistent cloud worker; using configured Kaggle free GPU within its weekly budget"
               else
-                echo "renderer=wait" >> "$GITHUB_OUTPUT"
+                # GitHub's own runner: slower and the smaller model, but it never needs the laptop
+                echo "renderer=cpu" >> "$GITHUB_OUTPUT"
                 echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-                echo "::warning::Kaggle GPU is unavailable or at its usage limit; keeping the drop queued"
+                echo "::warning::Kaggle GPU is unavailable or at its usage limit; rendering on GitHub's CPU so the day still gets its song"
               fi
             else
-              echo "renderer=wait" >> "$GITHUB_OUTPUT"
+              # No cloud GPU is connected (2026-12-17 to 12-22: five days without a song because every
+              # run waited). Anchit, 2026-12-22: "ensure continuous song generation one after the
+              # other - laptop being on must not be a blocker". GitHub's own runner renders instead.
+              echo "renderer=cpu" >> "$GITHUB_OUTPUT"
               echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-              echo "::warning::No configured remote GPU (cloud endpoint or Kaggle credentials + model dataset); keeping the drop queued without using the Mac or CPU"
+              echo "::warning::No cloud GPU connected (cloud endpoint or Kaggle credentials + model dataset); rendering on GitHub's CPU, never the Mac"
             fi
           elif [ "$WANT" = "cloud_gpu" ]; then
             if [ "$CLOUD_OK" = 1 ]; then
@@ -248,9 +252,12 @@ jobs:
               echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
               echo "::warning::No healthy remote cloud GPU; keeping the drop queued"
             fi
+          elif [ "$WANT" = "cpu" ]; then
+            echo "renderer=cpu" >> "$GITHUB_OUTPUT"
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+            echo "::notice::Rendering on GitHub's CPU (asked for)"
           else
-            # Fail closed even if an old queued/manual dispatch still carries renderer=mac/cpu.
-            # No production or manual release is allowed to consume the user's laptop or downgrade.
+            # The Mac is never used for releases: the laptop being on is never a blocker.
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
             echo "::warning::Unsupported renderer selection; only a healthy remote flagship cloud GPU may render releases"
@@ -262,7 +269,9 @@ jobs:
       # One open issue says so (GitHub emails the owner once), gets a comment at most once a day,
       # and closes itself when the Mac is back. It never stops the drop.
       - name: Tell Anchit when the Mac is away and songs are waiting
-        if: always() && steps.where.outputs.renderer != 'kaggle'
+        # only a run that actually waits: releases never need the Mac (2026-12-22), so a Mac that is
+        # away is not news unless songs are held for it
+        if: always() && steps.where.outputs.renderer == 'wait'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
@@ -286,8 +295,8 @@ jobs:
           [ "${AGE:-0}" -gt 21600 ] || [ "${WAITING:-no}" = yes ] || exit 0
           HOURS=$(( ${AGE:-0} / 3600 ))
           [ "${SEEN:-0}" = 0 ] && HOURS=unknown
-          BODY="The Mac's heartbeat is ${HOURS} h old, so scheduled drops are waiting for the Mac GPU (automatic CPU fallback is disabled). To fix: wake the Mac, keep it on the charger with the lid open, and check that the runner in ~/actions-runner-anchor is running (bash scripts/mac-runner-setup.sh starts it again). This issue closes by itself when the Mac is back."
-          [ "${WAITING:-no}" = yes ] && BODY="A scheduled drop had songs to make and is waiting for the Mac, whose heartbeat is ${HOURS} h old (automatic CPU fallback is disabled). The songs stay queued: the Mac's own heartbeat starts a run for them as soon as the Mac is back. To fix now: wake the Mac, keep it on the charger with the lid open, and check the runner in ~/actions-runner-anchor. $([ -n "${STATE:-}" ] && echo "Last state the Mac reported: ${STATE}.") This issue closes by itself when the Mac is back."
+          BODY="The Mac's heartbeat is ${HOURS} h old, so scheduled drops are waiting for the Mac GPU (this run asked for the Mac). To fix: wake the Mac, keep it on the charger with the lid open, and check that the runner in ~/actions-runner-anchor is running (bash scripts/mac-runner-setup.sh starts it again). This issue closes by itself when the Mac is back."
+          [ "${WAITING:-no}" = yes ] && BODY="A scheduled drop had songs to make and is waiting for the Mac, whose heartbeat is ${HOURS} h old (this run asked for the Mac). The songs stay queued: the Mac's own heartbeat starts a run for them as soon as the Mac is back. To fix now: wake the Mac, keep it on the charger with the lid open, and check the runner in ~/actions-runner-anchor. $([ -n "${STATE:-}" ] && echo "Last state the Mac reported: ${STATE}.") This issue closes by itself when the Mac is back."
           [ -n "${STATE:-}" ] && BODY="$BODY Last state the Mac reported: ${STATE}."
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
