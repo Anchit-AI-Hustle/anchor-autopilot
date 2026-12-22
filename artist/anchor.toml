@@ -142,26 +142,12 @@ takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, s
 best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
 
 [music.renderers.cloud_gpu]
-# Free cloud GPU worker (Google Colab T4 / Kaggle P100-T4 / Lightning.ai L4) via tools/cloud-gpu:
-# identical 4B XL SFT + 4B LM flagship quality with 0% load on the local Mac.
+# Every scheduled song renders here: the same models as the Mac, a take at a time, on whichever free
+# cloud GPU is available (anchor/cloud_gpu.py, docs/CLOUD-GPU.md).
 dit_model = "acestep-v15-xl-sft-Q8_0"
 lm_model = "acestep-5Hz-lm-4B-Q8_0"
 steps = 50
 guidance = 5.2
-shift = 3.0
-takes = 6
-best_of = 3
-
-[music.renderers.kaggle]
-# Kaggle's free GPU (2x T4 16 GB, about 30 GPU hours a week), an opt-in path beside the Mac
-# (Anchit, 2026-12-18: "Do it then"). It renders exactly what the Mac renders - the 4B XL DiT and
-# 4B planner, same sampler - so a day the Mac is away still ships the same quality take instead of
-# waiting or dropping to the CPU. tools/kaggle-render.py caps the volume (two a day, ten a week)
-# so the free GPU hours are never near the cap.
-dit_model = "acestep-v15-xl-sft-Q8_0"
-lm_model = "acestep-5Hz-lm-4B-Q8_0"
-steps = 50
-guidance = 7.0
 shift = 3.0
 takes = 6
 best_of = 3

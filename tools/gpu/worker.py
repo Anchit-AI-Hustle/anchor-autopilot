@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Render one take on whatever CUDA GPU this runs on. Standard library only.
+
+Every provider runs this same file: Modal (modal_app.py), the Hugging Face Space (space/app.py)
+and Kaggle (sent as the kernel), so a take is the same take wherever it renders.
+
+  ensure(root)            the engine, the CUDA runtime and the 4B models, downloaded once and verified
+  render(payload, root)   payload {"request": {...}, "ref_url": "https://...", "src_name": "backing.mp3",
+                          "src_b64": "..."} -> (wav path, stats); only the request is required
+
+It never renders on a CPU: GGML_BACKEND=CUDA0 makes the engine stop when it finds no GPU.
+"""
+from __future__ import annotations
+
+import base64
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+# built by .github/workflows/gpu-engine.yml from acestep.cpp c9045e2 with CUDA 12.8
+ENGINE_URL = ("https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/"
+              "gpu-engine-c9045e2-cu128/ace-cuda.tar.gz")
+ENGINE_SHA256 = "0000000000000000000000000000000000000000000000000000000000000000"
+CUDA_LIBS = ["nvidia-cuda-runtime-cu12==12.8.90", "nvidia-cublas-cu12==12.8.4.1"]
+MODELS_URL = "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/"
+MODELS = {
+    "acestep-v15-xl-sft-Q8_0.gguf": 5305828704,
+    "acestep-v15-xl-base-Q8_0.gguf": 5305828704,      # lego (a track over a backing) is a base-model task
+    "acestep-5Hz-lm-4B-Q8_0.gguf": 4457323648,
+    "Qwen3-Embedding-0.6B-Q8_0.gguf": 784144960,
+    "vae-BF16.gguf": 337420928,
+}
+
+
+def log(message: str) -> None:
+    print(f"[anchor-gpu] {message}", flush=True)
+
+
+def fetch(url: str, dest: Path, tries: int = 4) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(url, timeout=60) as src, open(part, "wb") as out:
+                shutil.copyfileobj(src, out, 8 << 20)
+            part.replace(dest)
+            return
+        except OSError as exc:
+            if attempt == tries - 1:
+                raise RuntimeError(f"could not download {url}: {exc}") from exc
+            time.sleep(5 * (attempt + 1))
+
+
+def engine_dir(root: Path) -> Path:
+    return Path(root) / f"engine-{ENGINE_SHA256[:12]}"      # a new build never reuses an old one
+
+
+def ensure(root: Path) -> None:
+    root = Path(root)
+    engine = engine_dir(root)
+    if not engine.exists():
+        archive = root / "ace-cuda.tar.gz"
+        fetch(ENGINE_URL, archive)
+        got = hashlib.sha256(archive.read_bytes()).hexdigest()
+        if got != ENGINE_SHA256:
+            raise RuntimeError(f"the engine download is not the pinned build (sha256 {got})")
+        part = engine.with_name(engine.name + ".part")
+        shutil.rmtree(part, ignore_errors=True)
+        with tarfile.open(archive) as tar:
+            tar.extractall(part, filter="data")
+        for name in ("ace-lm", "ace-synth"):
+            (part / name).chmod(0o755)
+        part.rename(engine)
+        archive.unlink()
+    if not (root / "libs" / "nvidia").is_dir():
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target",
+                        str(root / "libs"), *CUDA_LIBS], check=True)
+    for name, size in MODELS.items():
+        path = root / "models" / name
+        if not path.exists() or path.stat().st_size != size:
+            log(f"downloading {name}")
+            fetch(MODELS_URL + name, path)
+            if path.stat().st_size != size:
+                raise RuntimeError(f"{name} is {path.stat().st_size} bytes, expected {size}")
+
+
+def _run(cmd: list, cwd: Path, root: Path, timeout: float) -> str:
+    libs = sorted(str(p) for p in (root / "libs" / "nvidia").glob("*/lib"))
+    env = {**os.environ, "GGML_BACKEND": "CUDA0",
+           "LD_LIBRARY_PATH": ":".join([*libs, os.environ.get("LD_LIBRARY_PATH", "")])}
+    proc = subprocess.run([str(c) for c in cmd], cwd=cwd, env=env, text=True, timeout=timeout,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    if proc.returncode != 0:
+        raise RuntimeError(f"{Path(cmd[0]).name} exited {proc.returncode}: {proc.stdout[-600:]}")
+    return proc.stdout
+
+
+def _ms(text: str, pattern: str) -> int | None:
+    found = re.findall(pattern, text)
+    return round(float(found[-1])) if found else None
+
+
+def gpu_name() -> str:
+    try:
+        return subprocess.check_output(["nvidia-smi", "--query-gpu=name,memory.total",
+                                        "--format=csv,noheader"], text=True, timeout=10).splitlines()[0]
+    except (OSError, subprocess.SubprocessError, IndexError):
+        return "unknown GPU"
+
+
+def render(payload: dict, root: Path, timeout: float = 1500) -> tuple[Path, dict]:
+    """One take. The caller owns (and removes) the folder the WAV is in."""
+    root = Path(root)
+    work = Path(tempfile.mkdtemp(prefix="anchor-take-"))
+    started = time.monotonic()
+    try:
+        request = payload["request"]
+        (work / "gen.json").write_text(json.dumps(request))
+        models, engine = root / "models", engine_dir(root)
+        stats = {"gpu": gpu_name()}
+        synth_input = "gen.json"
+        if request.get("lm_model"):
+            out = _run([engine / "ace-lm", "--models", models, "--request", "gen.json"], work, root, timeout)
+            stats["lm_ms"] = _ms(out, r"\[Ace-LM\] Total (\d+)ms")
+            synth_input = "gen0.json"
+        cmd = [engine / "ace-synth", "--models", models, "--request", synth_input,
+               "--vae-chunk", str(payload.get("vae_chunk") or 1024), "--vae-overlap", "64"]
+        if payload.get("ref_url"):
+            if not payload["ref_url"].startswith("https://"):
+                raise ValueError("ref_url must be https")
+            ref = work / ("ref" + (Path(payload["ref_url"].split("?")[0]).suffix or ".mp3"))
+            fetch(payload["ref_url"], ref)
+            cmd += ["--ref-audio", ref]
+        if payload.get("src_b64"):
+            src = work / ("src-" + Path(payload["src_name"]).name)
+            src.write_bytes(base64.b64decode(payload["src_b64"]))
+            cmd += ["--src-audio", src]
+        out = _run(cmd, work, root, timeout)
+        stats["dit_ms"] = _ms(out, r"\[DiT-Generate\] Total: ([\d.]+) ms")
+        stats["vae_ms"] = _ms(out, r"Decode: ([\d.]+) ms")
+        wavs = sorted(work.glob("gen*.wav"))
+        if not wavs:
+            raise RuntimeError(f"ace-synth wrote no WAV: {out[-400:]}")
+        stats["gpu_s"] = round(time.monotonic() - started, 1)
+        return wavs[0], stats
+    except BaseException:
+        shutil.rmtree(work, ignore_errors=True)
+        raise

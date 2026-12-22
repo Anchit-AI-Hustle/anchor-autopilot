@@ -33,7 +33,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        file: [test_pipeline, test_release_v2, test_fullvideos, test_scenes, test_mix_youtube, test_art_video, test_versions, test_song_gate, test_lyriccheck, test_mixbalance]
+        # test_pipeline hit the 60 min limit on one machine (run 51016219686, 2026-12-22), so its
+        # tests are dealt out over four; a new test lands in one of them by itself
+        file: [test_pipeline 1/4, test_pipeline 2/4, test_pipeline 3/4, test_pipeline 4/4, test_release_v2, test_fullvideos, test_scenes, test_mix_youtube, test_art_video, test_versions, test_song_gate, test_lyriccheck, test_mixbalance]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -41,8 +43,14 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: bash scripts/install-ffmpeg.sh
-      - run: pip install -r requirements.txt -r requirements-dev.txt -r requirements-gate.txt
-      # the whole-pipeline file is the long one (36 min on one core): it runs on all four cores
-      - run: python -m pytest -q -m slow -n ${{ matrix.file == 'test_pipeline' && '4' || '0' }} --durations=8 tests/${{ matrix.file }}.py
+      - run: pip install -r requirements.txt -r requirements-dev.txt -r requirements-gate.txt -r requirements-gpu.txt
+      - name: Run the slow tests
+        run: |
+          read -r file part <<< "${{ matrix.file }}"
+          python -m pytest -q -m slow --collect-only "tests/$file.py" | grep '::' > all.txt
+          [ -z "$part" ] && cp all.txt mine.txt || split -n "r/$part" all.txt > mine.txt
+          cat mine.txt
+          mapfile -t tests < mine.txt
+          python -m pytest -q -m slow -n ${{ startsWith(matrix.file, 'test_pipeline') && '3' || '0' }} --durations=8 "${tests[@]}"
         env:
           ANCHOR_SCENE_WORKERS: "1"     # the test files run side by side already
