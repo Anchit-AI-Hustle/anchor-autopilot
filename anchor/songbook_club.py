@@ -321,7 +321,9 @@ def rap_cut(song: Song, shape: str = "classic") -> str:
         if shape == "early":
             out = intro + verses[:1] + drops[:1] + bridges + verses[1:] + hooks + drops[1:] + other + outro
         elif shape == "peak":
-            out = intro + verses[:1] + hooks[:1] + drops[:1] + drops[1:2] + bridges + hooks[1:] + drops[-1:] + other + outro
+            # every verse stays: the peak shape once dropped the second verse, and with it the story's
+            # ending (a studio rap came back with Verse 1 only, 2026-12-22)
+            out = intro + verses[:1] + hooks[:1] + drops[:1] + bridges + verses[1:] + drops[1:2] + hooks[1:] + other + outro
         elif shape == "twice":
             out = intro + verses[:1] + hooks[:1] + drops[:1] + verses[1:] + bridges + drops[1:2] + hooks[1:] + drops[-1:] + other + outro
     text = "\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]" for tag, lines in out)
