@@ -7,7 +7,7 @@ With none left, GitHub's CPU renders.
 | Order | Service | GPU | Free allowance | Needs |
 |---|---|---|---|---|
 | 1 | Modal | A10, 24 GB | 30 USD credit a month | a card on file |
-| 2 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day | a free account |
+| 2 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 5 takes | a free account |
 | 3 | Kaggle | T4, 16 GB | about 30 GPU hours a week | **personal, non-commercial use only** |
 | 4 | Your own machine | any CUDA GPU of 16 GB or more | | `tools/cloud-gpu/README.md` |
 

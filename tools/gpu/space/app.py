@@ -9,7 +9,8 @@ import spaces
 import worker
 
 ROOT = Path(os.environ.get("ANCHOR_GPU_ROOT", "/tmp/anchor-gpu"))
-SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "150"))
+# a 212 s song took 52 s (2026-12-22); the day's free minutes must cover this whole figure to start a take
+SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "90"))
 worker.ensure(ROOT)
 
 

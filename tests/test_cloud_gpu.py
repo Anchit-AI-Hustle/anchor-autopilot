@@ -279,7 +279,7 @@ def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, rendere
     out = tmp_path / "out"
     env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": want, "GITHUB_OUTPUT": str(out)}
     said = subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True,
-                          capture_output=True, text=True).stdout
+                          capture_output=True, text=True).stderr
     assert out.read_text().splitlines() == ['runs_on="ubuntu-24.04"', f"renderer={renderer}"]
     if want != "cpu":
         assert "modal: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
