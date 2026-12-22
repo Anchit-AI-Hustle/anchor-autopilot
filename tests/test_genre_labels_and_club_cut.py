@@ -161,3 +161,11 @@ def test_rap_songs_are_built_like_outrun_your_shadow():
         for i, lines in enumerate(verses):
             line = lines[-1] if len(verses) > 1 and i == len(verses) - 1 else lines[0]
             assert " ".join(line.split()[:2]).rstrip(",") in cut, (s.title, line)
+
+
+def test_every_rap_shape_keeps_every_verse():
+    for s in [s for s in songbook.load() if set(s.groups) & {"rap", "hiphop"}][:12]:
+        n = sum(1 for tag, lines in songbook.sections(s.lyrics) if tag.startswith("verse") and lines)
+        for shape in ("classic", "early", "peak", "twice"):
+            cut = songbook_club.rap_cut(s, shape)
+            assert cut.count("[Verse") == n, (s.id, shape)
