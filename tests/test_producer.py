@@ -253,6 +253,48 @@ def test_a_missing_turn_is_noticed():
     assert voice.silent_lines(s, take) == ["nobody sings in the break"]
 
 
+def test_only_the_part_she_missed_is_sung_again_and_the_rest_is_kept(tmp_path, monkeypatch, short):
+    """The daily run of 2026-12-23: 61 percent of the words, and a breakdown nobody sang. It lost the song."""
+    s, played = short
+    asked = []
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            out_dir.mkdir(parents=True)
+            t = np.arange(int(brief["duration_s"] * 48000)) / 48000
+            first = not asked
+            x = 0.3 * np.sin(2 * np.pi * (330 if first else 440) * t) * (np.sin(2 * np.pi * 1.5 * t) > 0)
+            if first:
+                p = next(p for p in voice.sheet(s) if p["name"] == "break")
+                x[int(p["at"] * s.bar_s * 48000):int((p["at"] + p["bars"]) * s.bar_s * 48000)] = 0
+            asked.append(brief)
+            room.write_wav(out_dir / "take.wav", np.stack([x, x], 1))
+            return out_dir / "take.wav", {"total_s": 10}
+    monkeypatch.setattr(room.RoomEngine, "can_hear", staticmethod(lambda: False))
+    lead, _, stats, clear = room.RoomEngine(Singer()).sing(s, played["backing"], {"seed": 5}, tmp_path)
+    assert len(asked) == 2 and "[Bridge - soft]" in asked[1]["lyrics"] and "[Verse]" not in asked[1]["lyrics"]
+    assert asked[1]["duration_s"] < asked[0]["duration_s"] / 2 and asked[0]["seed"] != asked[1]["seed"]
+    assert asked[0]["caption"] == asked[1]["caption"] and stats["total_s"] == 20
+    assert voice.silent_lines(s, lead) == [] and set(clear.values()) == {1.0}
+    pitch = lambda p: np.argmax(np.abs(np.fft.rfft(lead[int(p["at"] * s.bar_s * 48000):][:48000, 0])))  # noqa: E731
+    assert {p["name"]: round(int(pitch(p)), -1) for p in voice.sheet(s)} == {p["name"]: 440 if p["name"] == "break" else 330 for p in voice.sheet(s)}
+
+
+def test_a_section_is_judged_on_its_own_words_and_a_wrong_title_costs_it():
+    s = write()
+    x = np.random.default_rng(0).normal(0, 0.1, (int(voice.request(s)["duration_s"] * voice.SR), 2)).astype(np.float32)
+    said = []
+    for p in voice.sheet(s):
+        ws = " ".join(p["words"]).split()
+        said += [(w, p["at"] * s.bar_s + i * 0.1, p["at"] * s.bar_s + i * 0.1 + 0.05) for i, w in enumerate(ws)]
+    assert set(voice.made_out(s, x, said).values()) == {1.0}
+    wrong = voice.made_out(s, x, [(w.replace("Starve", "Star").replace("starve", "star"), a, b) for w, a, b in said])
+    assert wrong["build"] < 0.5 and wrong["verse"] == 1.0
+    brk = next(p for p in voice.sheet(s) if p["name"] == "break")
+    lost = voice.made_out(s, x, [w for w in said if not brk["at"] * s.bar_s <= w[1] < (brk["at"] + brk["bars"]) * s.bar_s])
+    assert lost["break"] < 0.1 and lost["verse"] == 1.0
+
+
 def test_every_take_gets_a_band_of_its_own(tmp_path, monkeypatch, short):
     """A band the song gate refuses must not be sung over again for the next hour."""
     s, played = short

@@ -61,6 +61,11 @@ separates with demucs. In the 3 finished takes 40, 64 and 75 percent of the word
 nobody sang in the drop or the outro. So she is not asked to: the drop calls with a two-bar phrase
 sampled from her own build, and the outro remembers it once, quietly (`voice.chop`).
 
+The first daily run with the producer (2026-12-23) lost one take with 61 percent of the words because
+nobody sang the breakdown. So a take is now built as a studio builds one: after the whole take, only the
+sections whose words cannot be made out are sung again (up to twice), and each section keeps its
+clearest pass (`RoomEngine.sing`, `voice.made_out`).
+
 ## What the critic cannot do
 
 It hears bounce, repetition, drops, breath and likeness to older songs. It does not hear a missing tune or
