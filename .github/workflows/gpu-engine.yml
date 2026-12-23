@@ -3,6 +3,8 @@ name: Build the GPU engine
 # One CUDA build of acestep.cpp for every GPU a song may render on (T4, A10, L4, RTX Pro 6000).
 # The providers download it from the release instead of compiling it on GPU time.
 # Run it again only when ACESTEP_CPP_REF moves; then copy the printed sha256 into tools/gpu/worker.py.
+# A published engine is never replaced: a rebuild has another sha256, and every GPU would refuse it
+# (2026-12-22: two branches rebuilt the same engine and broke the pin).
 on:
   workflow_dispatch:
   push:
@@ -22,7 +24,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     steps:
+      - name: Stop if this engine is already published
+        id: have
+        run: |
+          TAG="gpu-engine-${ACESTEP_CPP_REF:0:7}-cu128"
+          if curl -fsI -o /dev/null "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/ace-cuda.tar.gz"; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$TAG is already published; nothing to build"
+          fi
+
       - name: Compile ace-lm and ace-synth with CUDA
+        if: steps.have.outputs.built != 'true'
         run: |
           git clone -q --recurse-submodules "$ACESTEP_CPP_REPO" src
           git -C src checkout -q "$ACESTEP_CPP_REF"
@@ -37,6 +49,7 @@ jobs:
             ldd build/ace-synth
           '
       - name: Publish the engine
+        if: steps.have.outputs.built != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -47,4 +60,4 @@ jobs:
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --prerelease --latest=false \
             --title "GPU engine (acestep.cpp ${ACESTEP_CPP_REF:0:7}, CUDA 12.8)" \
             --notes "Built by gpu-engine.yml for the cloud GPU workers. Not a song."
-          gh release upload "$TAG" ace-cuda.tar.gz --clobber
+          gh release upload "$TAG" ace-cuda.tar.gz

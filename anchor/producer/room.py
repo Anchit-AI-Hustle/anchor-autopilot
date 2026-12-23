@@ -18,7 +18,7 @@ import numpy as np
 
 from .. import songbook
 from ..audio import decode, encode_mp3
-from ..music import write_wav
+from ..music import renderer_settings, write_wav
 from ..util import log
 from . import critic, mix, score, story, voice
 
@@ -119,4 +119,5 @@ def seat(engine, profile_music: dict, history: list[dict]):
     cfg = profile_music.get("producer") or {}
     if not cfg.get("enabled") or not getattr(engine, "sings_over", False):
         return engine
-    return RoomEngine(engine, history, cfg.get("sing_model"), dict(cfg.get("sampler") or {}))
+    model = renderer_settings(profile_music).get("sing_model") or cfg.get("sing_model")   # a renderer may hold another one
+    return RoomEngine(engine, history, model, dict(cfg.get("sampler") or {}))
