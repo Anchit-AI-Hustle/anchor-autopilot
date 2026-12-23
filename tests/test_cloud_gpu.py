@@ -1,4 +1,5 @@
 """Every take is offered to the cloud GPU services in turn until one renders it (anchor/cloud_gpu.py)."""
+import importlib.util
 import json
 import os
 import re
@@ -205,9 +206,13 @@ def test_a_gpu_machine_of_your_own_renders_over_http(worker, monkeypatch, tmp_pa
 
 @pytest.fixture
 def worker(monkeypatch):
+    # another tool has a worker.py too: this one is "worker" only while the test runs
+    spec = importlib.util.spec_from_file_location("worker", ROOT / "tools" / "gpu" / "worker.py")
+    module = importlib.util.module_from_spec(spec)
+    monkeypatch.setitem(sys.modules, "worker", module)
+    spec.loader.exec_module(module)
     monkeypatch.syspath_prepend(str(ROOT / "tools" / "gpu"))
-    import worker
-    return worker
+    return module
 
 
 def test_the_worker_runs_the_engine_on_cuda_only(worker, tmp_path):

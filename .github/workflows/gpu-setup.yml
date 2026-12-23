@@ -24,7 +24,7 @@ jobs:
       MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
       MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE }}
+      ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
     steps:
