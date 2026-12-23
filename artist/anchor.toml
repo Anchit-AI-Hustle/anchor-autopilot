@@ -166,6 +166,7 @@ best_of = 3
 [music.renderers.cpu]
 # GitHub's own runner, when no cloud GPU is ready (docs/CLOUD-GPU.md).
 dit_model = "acestep-v15-sft-Q8_0"
+sing_model = "acestep-v15-base-Q8_0"    # over the producer's band; the size the 2026-12-22 trials used on this runner
 steps = 32
 guidance = 5.0
 shift = 3.0

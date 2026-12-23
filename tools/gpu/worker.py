@@ -29,7 +29,7 @@ from pathlib import Path
 # built by .github/workflows/gpu-engine.yml from acestep.cpp c9045e2 with CUDA 12.8
 ENGINE_URL = ("https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/"
               "gpu-engine-c9045e2-cu128/ace-cuda.tar.gz")
-ENGINE_SHA256 = "8583f7e07b1fdf469381726b71e1aefeea8c0eae50d55dbb5b8cb6afdab6fac0"
+ENGINE_SHA256 = "74d8b141962ec7bdb68b8b3b861df49cf7398fd93af7523984c27c4bdeb9c57a"
 CUDA_LIBS = ["nvidia-cuda-runtime-cu12==12.8.90", "nvidia-cublas-cu12==12.8.4.1", "nvidia-nccl-cu12==2.27.7"]
 MODELS_URL = "https://huggingface.co/Serveurperso/ACE-Step-1.5-GGUF/resolve/main/"
 MODELS = {

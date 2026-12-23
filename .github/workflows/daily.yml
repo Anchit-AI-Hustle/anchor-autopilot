@@ -59,10 +59,11 @@ env:
   # (guidance 1.0 produced generic/glitchy takes).
   MODEL_FILES: >-
     acestep-v15-sft-Q8_0.gguf:2549527936
+    acestep-v15-base-Q8_0.gguf:2549527936
     acestep-5Hz-lm-0.6B-Q8_0.gguf:709846656
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
-  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-v1
+  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-base-lm06-v2
   # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-
