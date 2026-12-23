@@ -47,22 +47,15 @@ jobs:
           def told(name, x):
               write_wav(w / f"{name}.wav", x)
               h = lyriccheck.check(w / f"{name}.wav", ask["lyrics"], s.title)
-              print(f"RESULT {t} {name:14s} cover {h['coverage']} misheard {h['misheard']} variant {h.get('variant')} :: {h['heard'][:500]}", flush=True)
-          told("dry", lead)
+              print(f"RESULT {t} {name:14s} cover {h['coverage']} misheard {h['misheard']} variant {h.get('variant')} :: {h['heard'][:900]}", flush=True)
           write_wav(w / "lead.wav", lead)
           words = heard_words(w / "lead.wav")
-          print("RESULT", t, "sections", voice.made_out(s, lead, words), "silent", voice.silent_lines(s, lead))
-          placed = voice.place(s, lead)
-          told("placed", placed)
-          told("mix", mix.play(s, voice=placed)["mix"])
-          stem = vocal_stem(w / "mix.wav", w)
-          if stem: told("mix-stem", decode(stem))
-          real = voice.chop
-          voice.chop = lambda *_: None
-          bare = voice.place(s, lead); voice.chop = real
-          told("placed-nochop", bare)
-          told("mix-nochop", mix.play(s, voice=bare)["mix"])
-          for up in (1.25, 1.5):
-              mix.LEVEL["voice"] = 0.95 * up
-              told(f"mix-voice{up}", mix.play(s, voice=placed)["mix"])
+          placed = voice.place(s, lead, words)
+          c = voice.chop(s, lead, words)
+          if c is None: print("RESULT", t, "no clear hook to sample")
+          else: told("chop", np.concatenate([c, c]))
+          for name, carve, close, top in (("old", 0, 0.0, False), ("carve6", 6, 0.0, False), ("carve10", 10, 0.0, False),
+                                          ("carve6close", 6, 0.6, False), ("carve6closetop", 6, 0.6, True), ("carve10closetop", 10, 0.6, True)):
+              mix.CARVE_DB, mix.CLOSE, mix.VOICE_ON_TOP = carve, close, top
+              told(name, mix.play(s, voice=placed)["mix"])
           PY

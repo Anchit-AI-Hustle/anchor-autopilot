@@ -169,7 +169,11 @@ class RoomEngine:
                                  past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
-        final = mix.play(s, voice=voice.place(s, lead))["mix"]
+        said = None
+        if self.can_hear():
+            write_wav(out_dir / "lead.wav", lead)
+            said = heard_words(out_dir / "lead.wav")
+        final = mix.play(s, voice=voice.place(s, lead, said))["mix"]
         heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)

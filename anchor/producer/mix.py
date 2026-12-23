@@ -14,6 +14,10 @@ from .score import Score
 
 SR = S.SR
 DROPS = ("drop", "drop2", "final")
+CARVE_DB = 8.0                  # how far the band steps back under her words, only where words live
+CARVE_HZ = (450, 4500)
+CLOSE = 0.0                     # how much of the voice's own 2 to 5 kHz is added back, for the consonants
+VOICE_ON_TOP = False            # her voice after the glue, so a kick cannot flatten a word
 LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80, "acid": 0.50, "pad": 0.72,
          "string": 0.76, "foley": 0.42, "fx": 0.42, "voice": 0.95}
 LOW_HEAVY = {"kick": 0.86, "bass": 0.92, "rumble": 0.82, "drums": 0.24, "lead": 0.76, "pad": 0.68}
@@ -178,7 +182,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                     d.put("drums", claps[(b + st) % 4], when(b, st) + ms["clap"], rs.uniform(0.86, 1.0))
                 if (name == "drop2" and snd["drop2"] == "double" or name == "final") and i % 4 == 3:
                     d.put("drums", claps[b % 4], when(b, 14), 0.55)
-            hats_in = {"verse": i >= 4 or slow, "verse2": True, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
+            hats_in = {"verse": i >= 4 or slow, "verse2": not slow or late, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
             if hats_in and not (is_build and left <= 1):
                 for st in (2, 6, 10, 14):
                     if g["hat"] == "skip" and st == 10 and b % 2:
@@ -189,7 +193,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                         if st % 4 != 2 and rs.random() < (0.95 if g["hat"] == "ride" else 0.8):
                             vel = (0.30, 0.13, 0.0, 0.2)[st % 4] * rs.uniform(0.75, 1.15)
                             d.put("drums", closed[rs.integers(6)], when(b, st) + ms["hat"], vel, -0.2)
-            perc_in = {"verse": i >= 8, "verse2": True}.get(name, full and (i >= 8 or name != "drop"))
+            perc_in = {"verse": i >= 8, "verse2": not slow}.get(name, full and (i >= 8 or name != "drop"))
             if perc_in:
                 for st in g["perc"]:
                     if st // 16 == b % 2:
@@ -211,7 +215,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             for k in range(6, bars, 8):                                               # it answers the voice, never talks over it
                 hook(b0 + k, k % 16 > 8, 0.25, 0.5, kind="pluck" if snd["lead"] == "pluck" else "stab", only_bars=2)
             if slow:                                                                  # a slow verse turns a corner of its own half way
-                chords(b0, bars // 2, 250, 450, 0.4)
+                chords(b0, bars // 2, 250, 450, 0.4 if name == "verse" else 0.25)          # and the second verse is told closer, with less round it
                 chords(b0 + bars // 2, bars - bars // 2, 400, 1900, 0.7)
             elif bars > 8:
                 chords(b0 + 8, bars - 8, 400, 1500, 0.6)                              # the second half of the verse opens a door
@@ -374,9 +378,16 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     hot, out_gain = {"hard": (2.0, 0.86), "acid": (2.0, 0.80), "psy": (1.6, 0.80)}.get(s.kind, (1.5, 0.84))
     under = sum(B[k] for k in ("kick", "bass", "rumble") if k in B)
     backing = np.tanh(under * hot) * out_gain + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
-    full = backing if sung is None else backing + sung
+    if sung is not None:                                                        # the kick keeps its weight and the words their place
+        carve = (1 - 10 ** (-CARVE_DB / 20)) * np.clip(e / 0.10, 0, 1)[:, None].astype(np.float32)
+        backing = backing - S.band(backing, *CARVE_HZ) * carve
+        if CLOSE:
+            sung = sung + S.band(sung, 2000, 5000) * CLOSE
+    full = backing if sung is None or VOICE_ON_TOP else backing + sung
     # glue: two gentle stages of saturation, the drops pushed into it and the quiet parts left clean
     out = np.tanh(S.band(full, 28) * 0.95)
+    if sung is not None and VOICE_ON_TOP:
+        out = out + sung * 0.9
     n = int(s.duration_s * SR) + int(2.5 * SR)
     fade = np.ones(d.n, np.float32)
     fade[n - int(2.0 * SR):n] = np.linspace(1, 0, int(2.0 * SR)) ** 1.5

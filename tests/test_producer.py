@@ -230,6 +230,21 @@ def test_the_singer_is_never_asked_to_sing_over_a_drop_and_her_own_hook_calls_th
     assert voice.chop(s, np.zeros_like(take)) is None and not voice.place(s, np.zeros_like(take)).any()
 
 
+def test_the_drop_samples_the_hook_where_it_is_clear_not_where_it_is_loud():
+    """Rehearsal of 2026-12-23: the loudest two bars were "sprint for the lap and suns", and every drop repeated them."""
+    s = write()
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                                # noqa: E731
+    take = np.full((n(voice.sheet(s)[-1]["at"] + voice.sheet(s)[-1]["bars"]), 2), 0.1, np.float32)
+    b1, b2 = (next(p for p in voice.sheet(s) if p["name"] == k) for k in ("build", "build2"))
+    take[n(b1["at"] + 4):n(b1["at"] + 6)] = 0.5                                     # loud and garbled
+    take[n(b2["at"] + 2):n(b2["at"] + 4)] = 0.2                                     # quieter, and the title
+    said = lambda words, bar: [(w, bar * s.bar_s + 0.3 * i, bar * s.bar_s + 0.3 * i + 0.2) for i, w in enumerate(words.split())]  # noqa: E731
+    heard = said("star the end he", b1["at"] + 4) + said("starve the envy", b2["at"] + 2)
+    assert abs(float(voice.chop(s, take, heard).mean()) - 0.2) < 1e-3
+    assert abs(float(voice.chop(s, take).mean()) - 0.5) < 1e-3, "without a recogniser the loudest is the best guess"
+    assert voice.chop(s, take, said("mmm la da", b1["at"])) is None, "a drop repeats clear words or none"
+
+
 def test_a_take_whose_voice_cannot_be_separated_costs_a_take_and_not_the_run(tmp_path, monkeypatch, short):
     s, played = short
 

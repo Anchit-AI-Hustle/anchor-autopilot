@@ -67,22 +67,30 @@ def request(s: Score, only: set[str] | None = None) -> dict:
             "engine_request": {"task_type": "lego", "track": "vocals"}}
 
 
-def chop(s: Score, voice: np.ndarray) -> np.ndarray | None:
-    """The hook as a sample: the two bars of a build where she sings out most, or None if she never does."""
+def chop(s: Score, voice: np.ndarray, heard: list[tuple[str, float, float]] | None = None) -> np.ndarray | None:
+    """The hook as a sample: the two bars of a build where the title is clearest, then loudest, or
+    None if there is no such place. Every drop repeats it, so a mumbled one would be the song's
+    most heard line. ``heard`` is (word, start, end) on the short track; without it, the loudest."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
-    best, most = None, 1e-3
+    title = lyriccheck._words(s.title)
+    best, most = None, (0.0, 1e-3)
     for p in sheet(s):
         if p["name"] not in ("build", "build2"):
             continue
         for k in range(p["bars"] - CHOP_BARS + 1):
             x = voice[n(p["at"] + k):n(p["at"] + k) + n(CHOP_BARS)]
             loud = min((float(np.sqrt(np.mean(h ** 2))) for h in np.array_split(x, CHOP_BARS) if len(h)), default=0.0)   # both bars sung
-            if loud > most:
-                best, most = x, loud
+            clear = 1.0
+            if heard is not None:
+                a, b = (p["at"] + k) * s.bar_s - 0.1, (p["at"] + k + CHOP_BARS) * s.bar_s + 0.1
+                said = lyriccheck._words(" ".join(w for w, t0, t1 in heard if a <= t0 and t1 <= b))
+                clear = sum(m.size for m in SequenceMatcher(None, title, said, autojunk=False).get_matching_blocks()) / max(1, len(title))
+            if clear >= 0.5 and loud > 1e-3 and (clear, loud) > most:
+                best, most = x, (clear, loud)
     return best
 
 
-def place(s: Score, voice: np.ndarray) -> np.ndarray:
+def place(s: Score, voice: np.ndarray, heard: list[tuple[str, float, float]] | None = None) -> np.ndarray:
     """The take cut at its bars and laid back into the song; her hook, sampled, calls in every drop
     and comes back once, quietly, in the outro."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
@@ -97,7 +105,7 @@ def place(s: Score, voice: np.ndarray) -> np.ndarray:
 
     for p in sheet(s):
         lay(voice[n(p["at"]):n(p["at"]) + n(p["bars"])], n(p["bar"]))
-    phrase = chop(s, voice)
+    phrase = chop(s, voice, heard)
     if phrase is not None:
         for sec in s.sections:
             if sec.name in ("drop", "drop2", "final"):
