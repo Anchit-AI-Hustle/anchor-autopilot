@@ -20,7 +20,6 @@ import numpy as np
 from .. import lyriccheck, songbook
 from ..audio import decode, encode_mp3
 from ..cloud_gpu import NoGpuLeft
-from ..lyrics import heard_words
 from ..music import renderer_settings, write_wav
 from ..util import log
 from . import critic, mix, score, story, voice
@@ -110,19 +109,14 @@ class RoomEngine:
     def sing(self, s, backing, brief: dict, out_dir: Path) -> tuple[np.ndarray, float, dict, dict]:
         """A lead put together the way a studio does it: the clearest whole pass, its weak sections
         taken from the other passes, and what is still weak sung again."""
-        def clear(x: np.ndarray, name: str) -> dict[str, float]:
-            if not self.can_hear():
-                return voice.made_out(s, x, None)
-            write_wav(out_dir / name, x)
-            return voice.made_out(s, x, heard_words(out_dir / name))
-
+        hear = self.hearing(out_dir)
         try:
             sung, stats = self._take(s, backing, brief, out_dir, None, 0)
         except RuntimeError as exc:
             if isinstance(exc, NoGpuLeft):
                 raise
             raise NotGoodEnough([{"part": "voice", "why": str(exc)}]) from exc       # one lost take, never a lost run
-        heard = [(clear(x, f"lead-0-{i}.wav"), x, left) for i, (x, left) in enumerate(sung)]
+        heard = [(voice.made_out(s, x, hear), x, left) for x, left in sung]
         # one pass carries the song, so she keeps one voice; the others only fill what it lost
         heard.sort(key=lambda h: -sum(min(v, 0.8) for v in h[0].values()))
         got, lead, left = heard[0]
@@ -143,8 +137,8 @@ class RoomEngine:
                 log(f"room: pass {n + 1} lost ({str(exc)[:120]})")
                 break
             stats["total_s"] = round(float(stats.get("total_s") or 0) + float(st.get("total_s") or 0), 1)
-            for i, (x, _) in enumerate(more):
-                new = clear(voice.patch(s, lead, x, weak, weak), f"lead-{n}-{i}.wav")
+            for x, _ in more:
+                new = voice.made_out(s, voice.patch(s, lead, x, weak, weak), hear)
                 better = {k for k in weak if new[k] > got[k]}
                 lead = voice.patch(s, lead, x, weak, better)
                 got = got | {k: new[k] for k in better}
@@ -153,6 +147,16 @@ class RoomEngine:
     @staticmethod
     def can_hear() -> bool:
         return lyriccheck.enabled() and importlib.util.find_spec("faster_whisper") is not None
+
+    def hearing(self, work: Path) -> voice.Hear | None:
+        """What a clip of her voice says, by the recogniser that judges the finished song."""
+        if not self.can_hear():
+            return None
+
+        def hear(x: np.ndarray) -> str:
+            write_wav(work / "clip.wav", x)
+            return lyriccheck.hear(work / "clip.wav") or ""
+        return hear
 
     def generate(self, brief: dict, out_dir: Path) -> tuple[Path, dict]:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -169,11 +173,8 @@ class RoomEngine:
                                  past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
-        said = None
-        if self.can_hear():
-            write_wav(out_dir / "lead.wav", lead)
-            said = heard_words(out_dir / "lead.wav")
-        final = mix.play(s, voice=voice.place(s, lead, said))["mix"]
+        write_wav(out_dir / "lead.wav", lead)
+        final = mix.play(s, voice=voice.place(s, lead, self.hearing(out_dir)))["mix"]
         heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)

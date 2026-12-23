@@ -238,11 +238,10 @@ def test_the_drop_samples_the_hook_where_it_is_clear_not_where_it_is_loud():
     b1, b2 = (next(p for p in voice.sheet(s) if p["name"] == k) for k in ("build", "build2"))
     take[n(b1["at"] + 4):n(b1["at"] + 6)] = 0.5                                     # loud and garbled
     take[n(b2["at"] + 2):n(b2["at"] + 4)] = 0.2                                     # quieter, and the title
-    said = lambda words, bar: [(w, bar * s.bar_s + 0.3 * i, bar * s.bar_s + 0.3 * i + 0.2) for i, w in enumerate(words.split())]  # noqa: E731
-    heard = said("star the end he", b1["at"] + 4) + said("starve the envy", b2["at"] + 2)
-    assert abs(float(voice.chop(s, take, heard).mean()) - 0.2) < 1e-3
+    hear = lambda x: {0.5: "star the end he", 0.2: "starve the envy"}.get(round(float(x.mean()), 2), "mm")  # noqa: E731
+    assert abs(float(voice.chop(s, take, hear).mean()) - 0.2) < 1e-3
     assert abs(float(voice.chop(s, take).mean()) - 0.5) < 1e-3, "without a recogniser the loudest is the best guess"
-    assert voice.chop(s, take, said("mmm la da", b1["at"])) is None, "a drop repeats clear words or none"
+    assert voice.chop(s, take, lambda x: "mmm la da") is None, "a drop repeats clear words or none"
 
 
 def test_a_take_whose_voice_cannot_be_separated_costs_a_take_and_not_the_run(tmp_path, monkeypatch, short):
@@ -341,17 +340,15 @@ def test_an_engine_that_sings_once_is_asked_once_and_read_as_one(tmp_path, monke
 
 def test_a_section_is_judged_on_its_own_words_and_a_wrong_title_costs_it():
     s = write()
-    x = np.random.default_rng(0).normal(0, 0.1, (int(voice.request(s)["duration_s"] * voice.SR), 2)).astype(np.float32)
-    said = []
-    for p in voice.sheet(s):
-        ws = " ".join(p["words"]).split()
-        said += [(w, p["at"] * s.bar_s + i * 0.1, p["at"] * s.bar_s + i * 0.1 + 0.05) for i, w in enumerate(ws)]
-    assert set(voice.made_out(s, x, said).values()) == {1.0}
-    wrong = voice.made_out(s, x, [(w.replace("Starve", "Star").replace("starve", "star"), a, b) for w, a, b in said])
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                                # noqa: E731
+    x = np.random.default_rng(0).normal(0, 0.1, (n(sum(p["bars"] for p in voice.sheet(s))), 2)).astype(np.float32)
+    parts = {x[n(p["at"]):n(p["at"]) + n(p["bars"])].tobytes(): p for p in voice.sheet(s)}
+    words = lambda clip: " ".join(parts[clip.tobytes()]["words"])                   # noqa: E731  each section is played alone
+    assert set(voice.made_out(s, x, words).values()) == {1.0}
+    wrong = voice.made_out(s, x, lambda c: words(c).replace("Starve", "Star").replace("starve", "star"))
     assert wrong["build"] < 0.5 and wrong["verse"] == 1.0
-    brk = next(p for p in voice.sheet(s) if p["name"] == "break")
-    lost = voice.made_out(s, x, [w for w in said if not brk["at"] * s.bar_s <= w[1] < (brk["at"] + brk["bars"]) * s.bar_s])
-    assert lost["break"] < 0.1 and lost["verse"] == 1.0
+    lost = voice.made_out(s, x, lambda c: "" if parts[c.tobytes()]["name"] == "break" else words(c))
+    assert lost["break"] == 0 and lost["verse"] == 1.0
 
 
 def test_every_take_gets_a_band_of_its_own(tmp_path, monkeypatch, short):

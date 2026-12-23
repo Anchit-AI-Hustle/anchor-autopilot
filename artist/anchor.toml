@@ -163,7 +163,7 @@ shift = 3.0
 takes = 6
 best_of = 3
 sing_batch = 2      # passes she sings in one GPU call; the clearest of each part is kept (2026-12-23)
-sing_passes = 2     # calls: the whole song, then once more only what is still unclear
+sing_passes = 1     # calls a take: the free GPU gives about three a day, so nothing is sung again there
 
 [music.renderers.cpu]
 # GitHub's own runner, when no cloud GPU is ready (docs/CLOUD-GPU.md).

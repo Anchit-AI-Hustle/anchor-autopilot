@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 import subprocess
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 from .util import log
@@ -120,12 +121,19 @@ def sung_notes(heard: str, sheet: str | None, notes: list[str] | None = None) ->
     return hits
 
 
+@lru_cache(maxsize=1)
+def recogniser(size: str = "small"):
+    """Loaded once a run: a take is heard section by section."""
+    from faster_whisper import WhisperModel
+    return WhisperModel(size, device="cpu", compute_type="int8")
+
+
 def hear(audio: Path, title: str | None = None, model_size: str = "small") -> str | None:
     """What the vocal says, as text (faster-whisper on CPU). None when the recogniser is not
     installed or fails, so a missing model never blocks a song; it is reported instead."""
     try:
         import soundfile as sf
-        from faster_whisper import WhisperModel
+        import faster_whisper  # noqa: F401
     except Exception as exc:                          # noqa: BLE001
         log(f"lyriccheck: recogniser unavailable ({str(exc)[:120]})")
         return None
@@ -135,7 +143,7 @@ def hear(audio: Path, title: str | None = None, model_size: str = "small") -> st
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(audio), "-ac", "1", "-ar", "16000", str(wav)],
                            check=True, capture_output=True)
             samples, _sr = sf.read(str(wav), dtype="float32")
-        model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        model = recogniser(model_size)
         # no hint with the title: a prompt makes the recogniser spell the title right even when
         # the singer says it wrong, and the pronunciation check below needs to hear what was sung
         segs, _info = model.transcribe(samples, language="en", vad_filter=False,
