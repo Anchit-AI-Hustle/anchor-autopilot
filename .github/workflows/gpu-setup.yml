@@ -8,8 +8,8 @@ on:
       service:
         description: "Service to set up and test"
         type: choice
-        options: [modal, huggingface, kaggle, failover]
-        default: modal
+        options: [huggingface, kaggle]
+        default: huggingface
 
 permissions:
   contents: read
@@ -21,8 +21,6 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -34,11 +32,6 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -q -r requirements.txt -r requirements-gpu.txt
-      - name: Install the worker on Modal
-        if: inputs.service == 'modal'
-        run: |
-          modal run tools/gpu/modal_app.py::prepare
-          modal deploy tools/gpu/modal_app.py
       - name: Install the worker on Hugging Face
         if: inputs.service == 'huggingface'
         run: |
@@ -46,10 +39,8 @@ jobs:
           sleep 60          # the take below waits for the build, once the Space says it is building
       - name: Render one take
         env:
-          SERVICE: ${{ inputs.service }}
+          ANCHOR_GPU_PROVIDERS: ${{ inputs.service }}
         run: |
-          # failover: the first service gets a wrong key, so the take must move to the next one
-          if [ "$SERVICE" = failover ]; then export MODAL_TOKEN_SECRET=wrong; else export ANCHOR_GPU_PROVIDERS="$SERVICE"; fi
           python -m anchor gpu-status || true
           python -m anchor gpu-take --out build/gpu-take
       - uses: actions/upload-artifact@v4

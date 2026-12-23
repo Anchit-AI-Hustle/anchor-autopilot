@@ -1,7 +1,7 @@
 """Render each take on a free cloud GPU, moving to the next service when one is out.
 
 A song is several takes, and every take is offered to the services in ORDER until one renders
-it: Modal, Hugging Face ZeroGPU, Kaggle, then any GPU machine that runs tools/cloud-gpu/server.py.
+it: Hugging Face ZeroGPU, Kaggle, then any GPU machine that runs tools/cloud-gpu/server.py.
 A service that is out of quota or broken is left alone for the rest of the run. When none is
 left, NoGpuLeft says why for each one and GitHub's CPU takes the slot (daily.yml).
 
@@ -11,7 +11,6 @@ GitHub runner. Setup, limits and terms: docs/CLOUD-GPU.md.
 from __future__ import annotations
 
 import base64
-import importlib
 import json
 import shutil
 import subprocess
@@ -25,7 +24,7 @@ from .config import ROOT, env
 from .music import AceStepCpp
 from .util import log
 
-ORDER = ("modal", "huggingface", "kaggle", "worker")
+ORDER = ("huggingface", "kaggle", "worker")
 WORKER = ROOT / "tools" / "gpu" / "worker.py"
 
 
@@ -43,33 +42,6 @@ def _get_json(url: str, token: str = "", timeout_s: float = 10.0) -> dict:
         req.add_header("Authorization", f"Bearer {token}")
     with urllib.request.urlopen(req, timeout=timeout_s) as resp:
         return json.loads(resp.read())
-
-
-class Modal:
-    """tools/gpu/modal_app.py on the Starter plan's monthly credit. The app itself refuses a take
-    that could go over its own cap, so the card on file is not charged."""
-
-    name = "modal"
-    needs = ("MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET")
-    timeout_s = 2400                # its queue for a GPU and the take
-
-    def _call(self, name: str, *args, timeout: float):
-        """The result, or ProviderDown: a plain .remote() would wait for a GPU without a limit."""
-        call = importlib.import_module("modal").Function.from_name("anchor-gpu", name).spawn(*args)
-        try:
-            return call.get(timeout=timeout)
-        except TimeoutError as exc:
-            call.cancel()
-            raise ProviderDown(f"no answer in {timeout:.0f}s") from exc
-
-    def check(self) -> None:
-        if self._call("budget_left", timeout=120) <= 0:
-            raise ProviderDown("this month's free credit is used")
-
-    def render(self, payload: dict, out: Path) -> dict:
-        wav, stats = self._call("render", payload, timeout=self.timeout_s)
-        out.write_bytes(wav)
-        return stats
 
 
 class HuggingFace:
@@ -232,7 +204,7 @@ class Worker:
         raise ProviderDown(f"no take in {self.timeout_s}s")
 
 
-PROVIDERS = {p.name: p for p in (Modal, HuggingFace, Kaggle, Worker)}
+PROVIDERS = {p.name: p for p in (HuggingFace, Kaggle, Worker)}
 
 
 def order() -> list[str]:
@@ -321,7 +293,8 @@ class CloudGpuEngine(AceStepCpp):
                 stats["skipped_providers"] = dict(self.down)
             if ref:
                 stats["ref_audio"] = ref.rsplit("/", 1)[-1]
-            log(f"cloud gpu: {name} ({stats.get('gpu')}) rendered the take in {stats['total_s']}s")
+            log(f"cloud gpu: {name} ({stats.get('gpu')}) rendered the take in {stats['total_s']}s"
+                + "".join(f", {k} {stats[k]}" for k in ("lm_ms", "dit_ms", "vae_ms", "gpu_s") if stats.get(k)))
             return raw, stats
         self.check()
         raise AssertionError("unreachable: check() raises when every service is down")

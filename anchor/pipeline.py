@@ -38,6 +38,17 @@ class SongGateHeld(QualityError):
         self.attempts = attempts or []
 
 
+def keep_takes(out_dir: Path, takes: list[dict]) -> None:
+    """The sung takes of a song that is held, as MP3s beside held.json, so they can be heard."""
+    for t in takes:
+        (out_dir / "held-takes").mkdir(parents=True, exist_ok=True)
+        heard = t["mastered"]["master_wav"] if t["mastered"] else t["raw"]
+        try:
+            encode_mp3(heard, out_dir / "held-takes" / f"take-{t['attempt'] + 1}.mp3", 192)
+        except RuntimeError as exc:                  # a copy to listen to must not hide why the song is held
+            log(f"make: take {t['attempt'] + 1} was not kept: {exc}")
+
+
 # a take is never published if it is broken, not original, or sings words it must not, even when
 # every take was held (a production note sung, 2026-10-26; a title sung wrong, 2026-10-30)
 NEVER_SHIP = ("audio contains NaN", "too quiet / near silent", "sounds like released drop",
@@ -476,6 +487,7 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             continue
         except out_of_gpus:
             if not passing:
+                keep_takes(out_dir, held_takes)
                 raise
             # takes that passed every check are not thrown away because the free minutes ran out
             log(f"make: no GPU left; choosing from the {len(passing)} take(s) that passed")
@@ -598,11 +610,13 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
                 f"(gate score {best_held['score']}): {best_held['fails'][:4]}")
             passing.append(best_held)
     if not passing:
+        keep_takes(out_dir, held_takes)
         if gate_on or any(a.get("song_gate") for a in attempts_log):
             raise SongGateHeld(f"no take passed the song gate in {len(take_s)} take{'' if len(take_s) == 1 else 's'}",
                                attempts_log)
         raise QualityError(f"track failed QC after {len(take_s)} attempts: {attempts_log}")
     if len(passing) < best_of and not all(p["stats"].get("engine") == "fixture" for p in passing):
+        keep_takes(out_dir, held_takes + passing)
         raise SongGateHeld(f"only {len(passing)} of {best_of} required takes passed; not releasing a first-pass compromise",
                            attempts_log)
     best = max(passing, key=lambda c: (c["score"], -c["attempt"]))

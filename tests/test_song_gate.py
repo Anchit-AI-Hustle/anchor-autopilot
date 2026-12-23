@@ -197,7 +197,14 @@ def test_a_queued_suno_song_gets_the_gate_as_a_note(fast_profile, site_dir, tmp_
         pipeline.make(fast_profile, "2026-10-25", tmp_path / "d", art_mode="procedural",
                       catalog_path=site_dir / "data" / "catalog.json", queue_dir=q, retries=0)
     assert asked == ["queue", "fixture"]
+    takes = sorted((tmp_path / "d" / "held-takes").glob("*.mp3"))
+    assert takes and all(t.stat().st_size > 10_000 for t in takes), "a held song can be listened to"
     assert any("song gate:" in f for f in held.value.attempts[0]["fail"])
+
+
+def test_a_take_that_cannot_be_copied_does_not_hide_the_hold(tmp_path):
+    pipeline.keep_takes(tmp_path, [{"attempt": 0, "raw": tmp_path / "missing.wav", "mastered": None}])
+    assert not list((tmp_path / "held-takes").glob("*.mp3"))
 
 
 def test_make_on_the_command_line_exits_3_and_writes_why(tmp_path, monkeypatch):
@@ -236,7 +243,7 @@ def test_the_mac_and_the_cpu_render_the_xl_model_with_their_own_planners(fast_pr
 def test_the_workflow_picks_the_mac_only_when_it_is_awake():
     text = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily.yml").read_text()
     assert "runs-on: ${{ fromJSON(needs.plan.outputs.runs_on) }}" in text
-    assert "options: [auto, modal, huggingface, kaggle, worker, cpu]" in text and "ANCHOR_CLOUD_GPU_URL" in text
+    assert "options: [auto, huggingface, kaggle, worker, cpu]" in text and "ANCHOR_CLOUD_GPU_URL" in text
     assert "Trigger next song in continuous queue" in text and "needs.plan.outputs.renderer != 'wait'" in text
     assert "mac-watch:" in text and "gh run cancel" in text
     assert "-f renderer=cpu" not in text.split("\n  mac-watch:\n", 1)[1].split("\n  make:\n", 1)[0]

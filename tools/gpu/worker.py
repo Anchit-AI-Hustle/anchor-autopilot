@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render one take on whatever CUDA GPU this runs on. Standard library only.
 
-Every provider runs this same file: Modal (modal_app.py), the Hugging Face Space (space/app.py)
+Every provider runs this same file: the Hugging Face Space (space/app.py)
 and Kaggle (sent as the kernel), so a take is the same take wherever it renders.
 
   ensure(root)            the engine, the CUDA runtime and the 4B models, downloaded once and verified
