@@ -59,6 +59,7 @@ env:
   # (guidance 1.0 produced generic/glitchy takes).
   MODEL_FILES: >-
     acestep-v15-sft-Q8_0.gguf:2549527936
+    acestep-v15-base-Q8_0.gguf:2549527936
     acestep-5Hz-lm-0.6B-Q8_0.gguf:709846656
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
