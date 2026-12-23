@@ -13,11 +13,12 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
-from .. import lyriccheck, songbook
+from .. import lyriccheck, songbook, songgate
 from ..audio import decode, encode_mp3
 from ..cloud_gpu import NoGpuLeft
 from ..music import renderer_settings, write_wav
@@ -41,19 +42,51 @@ def past_songs(history: list[dict], n: int = 40) -> list[dict]:
     return [d["room"] for d in history[:n] if (d.get("room") or {}).get("bass")]
 
 
+def weigh(mix_: np.ndarray) -> dict:
+    """The song gate's own measures of a band nobody has sung over yet."""
+    with tempfile.TemporaryDirectory() as d:
+        write_wav(Path(d) / "band.wav", mix_)
+        return songgate.measure(str(Path(d) / "band.wav"))
+
+
+def balance(sound: dict, m: dict, hard: bool) -> float | None:
+    """How far everything over the kick and sub has to come down (dB, sound["over_db"]), or None when
+    the band weighs right. Two of six rehearsals on 2026-12-23 failed the song gate for a balance
+    their bands already had before an hour of singing: low end 0.45 of 0.62, melody a hair under.
+    The voice takes up to 0.05 of the low end's share, so a band needs room to spare."""
+    low, want = float(m.get("low_end_share") or 1), songgate.CHECKS["low_end_share"][1] + 0.07
+    now = float(sound.get("over_db", 0))
+    down = 0.0
+    if hard and low < want:
+        down = 10 * np.log10(want / (1 - want) * (1 - low) / low) + 0.5
+    if float(m.get("melody_share") or 1) < songgate.CHECKS["melody_share"][1] + 0.01:
+        down = max(down, 2.0)                                                   # a kick's click is what drowns the tune
+    new = round(float(min(7.0, now + down)), 1)
+    return new if new > now else None
+
+
 def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", shape: str = "classic", past: list[dict] = (),
-         want_s: float = 185.0, play=mix.play, listen=critic.listen) -> tuple[score.Score, dict, list[dict]]:
+         want_s: float = 185.0, play=mix.play, listen=critic.listen, scales=None) -> tuple[score.Score, dict, list[dict]]:
     """(sheet, the played band, what each round of listening said)."""
     words = story.words_for(song)
     wrong = story.problems(words, song.title)
     if wrong:
         log(f"room: the words of {song.title!r}: {'; '.join(wrong)}")
     redo: dict[str, int] = {}
+    faders: dict[str, float] = {}
     rounds, kept = [], None
     for turn in range(ROUNDS):
         s = score.write(song.title, bpm=bpm, key=key, seed=seed, group=group, lane=lane, shape=shape, words=words,
                         foley=story.foley_for(song), past=list(past), want_s=want_s, redo=redo, story=song.about)
+        s.sound.update(faders)
         played = play(s)
+        for _ in range(2 if scales else 0):
+            over = balance(s.sound, scales(played["mix"]), group == "hardtech")
+            if over is None:
+                break
+            log(f"room: the low end is too light, so the rest comes down {over} dB")
+            faders["over_db"] = s.sound["over_db"] = over
+            played = play(s)
         heard = listen(played["mix"], bpm, ours=True)
         heard["alike"] = critic.alike(heard["profile"], [p["profile"] for p in past if p.get("profile")])
         notes = critic.judge(heard)
@@ -170,7 +203,7 @@ class RoomEngine:
         k = (brief["id"], song.id, brief["bpm"], brief["key"], int(brief.get("attempt") or 0))
         s, played, rounds = band(song, bpm=float(brief["bpm"]), key=brief["key"], seed=seed_from("anchor-room", *map(str, k)) % 2_000_000_000,
                                  group=brief.get("genre_group") or "", lane=brief.get("lane") or "", shape=brief.get("shape") or "classic",
-                                 past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
+                                 past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))), scales=weigh)
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
         write_wav(out_dir / "lead.wav", lead)

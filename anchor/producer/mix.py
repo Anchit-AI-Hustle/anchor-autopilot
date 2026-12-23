@@ -8,6 +8,7 @@ the last eight, and the second drop is not the first one again.
 from __future__ import annotations
 
 import numpy as np
+from scipy.signal import butter, sosfiltfilt
 
 from . import synth as S
 from .score import Score
@@ -379,10 +380,14 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     hot, out_gain = {"hard": (2.0, 0.86), "acid": (2.0, 0.80), "psy": (1.6, 0.80)}.get(s.kind, (1.5, 0.84))
     under = sum(B[k] for k in ("kick", "bass", "rumble") if k in B)
     backing = np.tanh(under * hot) * out_gain + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
+    if s.sound.get("over_db"):                                                  # the scales found the low end too light (room.balance)
+        floor = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), backing, axis=0).astype(np.float32)
+        backing = floor + (backing - floor) * 10 ** (-s.sound["over_db"] / 20)
     if sung is not None:                                                        # the kick keeps its weight and the words their place
         carve = (1 - 10 ** (-CARVE_DB / 20)) * np.clip(e / 0.10, 0, 1)[:, None].astype(np.float32)
         backing = backing - S.band(backing, *CARVE_HZ) * carve
         sung = sung + S.band(sung, 2000, 5000) * CLOSE
+        sung = sung * 10 ** (-s.sound.get("over_db", 0) / 40)                   # she follows the band half way down
     # glue: gentle saturation, the drops pushed into it and the quiet parts left clean; her voice goes
     # on after it, so a kick cannot flatten a word
     out = np.tanh(S.band(backing, 28) * 0.95)
