@@ -12,13 +12,13 @@ env:
 jobs:
   sing:
     runs-on: ubuntu-24.04
-    timeout-minutes: 180
+    timeout-minutes: 340
     strategy:
       fail-fast: false
       matrix:
-        song: [envy, sprint, shore]
+        song: [envy, shore, rivets]
         model: [base]
-        seed: [1, 2]
+        seed: [3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +43,7 @@ jobs:
           from anchor.producer.room import RoomEngine
           song = {"envy": ("starve-the-envy", 150, "D minor", "rap", "raptechno", "twice"),
                   "sprint": ("sprint-for-the-wall", 173, "F minor", "hardtech", "hardtech", "classic"),
+                  "rivets": ("crack-the-rivets", 170, "F minor", "hardtech", "acidtechno", "twice"),
                   "shore": ("leaving-the-shoreline", 160, "A minor", "psy", "acidtechno", "peak")}[os.environ["SONG"]]
           n, model = int(os.environ["SEED"]), f"acestep-v15-{os.environ['MODEL']}-Q8_0"
           from anchor import songbook
@@ -56,8 +57,8 @@ jobs:
           final = master_take(load_profile(), wav, out / "take")["master_wav"]
           m = songgate.measure(str(final))
           encode_mp3(final, out / "song.mp3", 256)
-          sep = list((out / "gen").rglob("vocals.wav"))
-          encode_mp3(sep[0] if sep else next((out / "gen/sing").glob("gen0*.wav")), out / "voice.mp3", 192)
+          sep = []
+          encode_mp3(sep[0] if sep else sorted((out / "gen").glob("lead-*.wav"))[-1], out / "voice.mp3", 192)
           shutil.copy(out / "gen/room.json", out / "room.json")
           (out / "result.json").write_text(json.dumps({"stats": stats, "coverage": heard.get("coverage"), "heard": heard.get("heard"), "misheard": heard.get("misheard"),
                                                        "gate": m, "gate_fails": songgate.reasons({"fails": songgate.judge(m, hard=song[3] == "hardtech")})}, indent=2, default=str))
