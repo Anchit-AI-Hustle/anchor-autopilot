@@ -134,7 +134,8 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
                              # A failed slot must try a different song on its next variant.
                              # Re-prioritising the only cinematic-ready song on every variant
                              # made all four retries select the same track, even with new seeds.
-                             prefer=_cinematic_ready() if not variant else frozenset())
+                             prefer=_cinematic_ready() if not variant else frozenset(),
+                             last=_storyless(profile))
     if duration_wanted:
         duration_s = max(60, min(int(profile.music.get("max_duration_s", 300)), int(duration_wanted)))
     # the tempo follows what the song is about, inside its genre's own range (Anchit, 2026-11-29:
@@ -740,6 +741,14 @@ def apply_overrides(out: dict, ov: dict) -> dict:
         short_tags = " ".join(dict.fromkeys([*tags.split()[:2], "#shorts"]))
         out["description_short"] = (short[0] if short[-1].lstrip().startswith("#") else out["description_short"]) + "\n" + short_tags
     return out
+
+
+def _storyless(profile: Profile) -> frozenset[str]:
+    """Songs whose club words hold no person or no change, when our own producer makes the song."""
+    if not (profile.music.get("producer") or {}).get("enabled"):
+        return frozenset()
+    from .producer import story                       # the producer reads the songbook, which the brief loads first
+    return frozenset(s.id for s in songbook.load() if story.problems(story.words_for(s), s.title))
 
 
 def _cinematic_ready() -> set[str]:

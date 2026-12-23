@@ -175,6 +175,16 @@ def misheard_title(heard: str, title: str | None, min_ratio: float = 0.8, min_ex
     if not words:
         return []
     seq = _words(heard)
+    # "leavin' the shoreline" is written "leave in the shoreline": the dropped g is how people sing it
+    # (all three rehearsals of 2026-12-23), not another word
+    dropped = {spelt: w for w in words if w.endswith("ing") for stem in [w[:-3]]
+               for spelt in ((stem, "in"), (stem + "e", "in"), (stem + "in",), (stem + "in'",))}
+    said, i = [], 0
+    while i < len(seq):
+        two, one = tuple(seq[i:i + 2]), (seq[i],)
+        said.append(dropped.get(two) or dropped.get(one) or seq[i])
+        i += 2 if two in dropped else 1
+    seq = said
     # the recogniser may glue or split a sung word: also look at each pair of heard words joined
     cands = seq + [a + b for a, b in zip(seq, seq[1:])]
     bad = []

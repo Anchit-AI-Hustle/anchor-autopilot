@@ -136,3 +136,17 @@ def test_no_two_songs_in_a_row_share_a_theme_family():
             if others:
                 assert s.family != prev.family, (s.title, prev.title)
         history.insert(0, {"theme": s.id, "title": s.title})
+
+
+def test_a_song_with_nobody_in_it_waits_until_the_others_are_used():
+    """"Vault The Iron Gate" was picked twice on 2026-12-23: no I, you or we, and nobody could make it out."""
+    from anchor import brief, config
+    last = brief._storyless(config.load_profile())
+    assert "vault-the-iron-gate" in last and "throw-me-the-morning" not in last
+    songs, history = songbook.load(), []
+    left = [s for s in songs if "hardtech" in s.groups]
+    for i in range(len(left)):
+        s = songbook.pick(songs, "hardtech", random.Random(i), history, last=last)
+        history.insert(0, {"theme": s.id, "title": s.title})
+    order = [d["theme"] in last for d in reversed(history)]
+    assert any(order) and order == sorted(order)

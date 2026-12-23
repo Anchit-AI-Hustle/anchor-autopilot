@@ -176,10 +176,11 @@ def structure_signature(song: Song) -> tuple[str, ...]:
 
 def pick(songs: tuple[Song, ...], group: str, r, history: list[dict], *, used_titles: list[str] = (),
          avoid_titles: tuple[str, ...] = (), taken=None, recent: int = 10, report: dict | None = None,
-         prefer: set[str] | frozenset[str] = frozenset()) -> Song | None:
+         prefer: set[str] | frozenset[str] = frozenset(), last: set[str] | frozenset[str] = frozenset()) -> Song | None:
     """The next song for a drop of ``group``: never used before (by id or title), not a title the
     singer got wrong on an earlier take, not the same form as the song before it, no word
     shared with the last ``recent`` titles, and not an existing song elsewhere (``taken``).
+    Songs in ``last`` (no person or no turn in them, producer.story.problems) wait until the rest is used.
     ``history`` is newest first. None when the book has nothing left for the group."""
     used_ids = {d.get("theme") for d in history}
     used = {t.lower() for t in used_titles} | {t.lower() for t in avoid_titles}
@@ -202,7 +203,7 @@ def pick(songs: tuple[Song, ...], group: str, r, history: list[dict], *, used_ti
     # a song whose cinematic shots are all made goes first (``prefer``), then a new form and fresh
     # words, then a new form, then anything
     last_family = next((by_id[d["theme"]].family for d in history if d.get("theme") in by_id), None)
-    order.sort(key=lambda s: (s.id not in prefer,
+    order.sort(key=lambda s: (s.id in last, s.id not in prefer,
                               bool(last_signature) and structure_signature(s) == last_signature,
                               s.form == last_form, bool(last_family) and s.family == last_family,
                               bool(_words(s.title) & recent_words)))

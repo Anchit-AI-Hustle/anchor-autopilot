@@ -228,3 +228,12 @@ def test_has_drop_skips_qc_held_but_not_valid_unpublished_songs(monkeypatch, tmp
         with contextlib.redirect_stdout(out):
             main(["has-drop", "--date", drop_id])
         assert out.getvalue().strip() == expected
+
+
+def test_a_dropped_g_is_the_word_sung_right():
+    """Rehearsals of 2026-12-23: "leaving the shoreline" sung three times over, heard as "leave in"."""
+    lost = lambda heard, title: lyriccheck.misheard_title(heard, title, min_exact=0.4)      # noqa: E731
+    assert lost("leave in the shoreline leave in the shoreline we're gone", "Leaving The Shoreline") == []
+    assert lost("walkin out of winter walkin' out of winter", "Walking Out Of Winter") == []
+    assert lost("leave it your life leave it your life the shoreline", "Leaving The Shoreline") == ["leaving"]
+    assert lost("leave the shoreline leave the shoreline", "Leaving The Shoreline") == ["leaving"]

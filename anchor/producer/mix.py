@@ -182,7 +182,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                     d.put("drums", claps[(b + st) % 4], when(b, st) + ms["clap"], rs.uniform(0.86, 1.0))
                 if (name == "drop2" and snd["drop2"] == "double" or name == "final") and i % 4 == 3:
                     d.put("drums", claps[b % 4], when(b, 14), 0.55)
-            hats_in = {"verse": i >= 4 or slow, "verse2": not slow or late, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
+            hats_in = {"verse": i >= 4 or slow, "verse2": True, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
             if hats_in and not (is_build and left <= 1):
                 for st in (2, 6, 10, 14):
                     if g["hat"] == "skip" and st == 10 and b % 2:
@@ -193,7 +193,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                         if st % 4 != 2 and rs.random() < (0.95 if g["hat"] == "ride" else 0.8):
                             vel = (0.30, 0.13, 0.0, 0.2)[st % 4] * rs.uniform(0.75, 1.15)
                             d.put("drums", closed[rs.integers(6)], when(b, st) + ms["hat"], vel, -0.2)
-            perc_in = {"verse": i >= 8, "verse2": not slow}.get(name, full and (i >= 8 or name != "drop"))
+            perc_in = {"verse": i >= 8, "verse2": True}.get(name, full and (i >= 8 or name != "drop"))
             if perc_in:
                 for st in g["perc"]:
                     if st // 16 == b % 2:
@@ -215,7 +215,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             for k in range(6, bars, 8):                                               # it answers the voice, never talks over it
                 hook(b0 + k, k % 16 > 8, 0.25, 0.5, kind="pluck" if snd["lead"] == "pluck" else "stab", only_bars=2)
             if slow:                                                                  # a slow verse turns a corner of its own half way
-                chords(b0, bars // 2, 250, 450, 0.4 if name == "verse" else 0.25)          # and the second verse is told closer, with less round it
+                chords(b0, bars // 2, 250, 450, 0.4)
                 chords(b0 + bars // 2, bars - bars // 2, 400, 1900, 0.7)
             elif bars > 8:
                 chords(b0 + 8, bars - 8, 400, 1500, 0.6)                              # the second half of the verse opens a door
