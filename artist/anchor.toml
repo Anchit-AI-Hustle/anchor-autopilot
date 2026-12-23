@@ -161,7 +161,7 @@ steps = 50
 guidance = 5.2
 shift = 3.0
 takes = 6
-best_of = 3
+best_of = 1         # one take that passes every check posts by itself (Anchit, 2026-12-23)
 sing_batch = 2      # passes she sings in one GPU call; the clearest of each part is kept (2026-12-23)
 sing_passes = 1     # calls a take: the free GPU gives about three a day, so nothing is sung again there
 

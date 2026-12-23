@@ -126,6 +126,26 @@ def test_it_rings_out_and_never_clips(short):
     assert np.abs(x[-mix.SR // 10:]).max() < 0.01
 
 
+def test_the_band_steps_back_under_her_words_and_a_kick_cannot_flatten_them(short):
+    """Rehearsals of 2026-12-23: words that were clear on her own were lost in the mix."""
+    s, _ = short
+    n = int(s.duration_s * mix.SR)
+    a, b = int(s.at("verse").start * s.bar_s * mix.SR), int(s.at("build").start * s.bar_s * mix.SR)
+    t = np.arange(n) / mix.SR
+    lead = np.zeros((n, 2), np.float32)
+    syllables = 0.35 * np.clip(np.sin(2 * np.pi * 3 * t), 0, 1) * sum(np.sin(2 * np.pi * 220 * k * t) / k for k in range(1, 16))
+    lead[a:b] = syllables[a:b, None]
+    sung, bare = mix.play(s, voice=lead, stems=True), short[1]["mix"]
+    x, own = sung["mix"], sung["bus"]["voice"]
+    assert np.isfinite(x).all() and np.abs(x).max() <= 0.97                    # she goes on last, and it still cannot clip
+    words = lambda y: 10 * np.log10(np.mean(mix.S.band(y[a:b], 800, 4500) ** 2))      # noqa: E731
+    over = words(bare) - words(x - own * 0.86)
+    assert over > 4, f"where words live the band steps back, not {over:.1f} dB"
+    c = int((s.at("drop").start + 4) * s.bar_s * mix.SR)
+    drop = lambda y: 10 * np.log10(np.mean(y[c:c + 8 * mix.SR] ** 2))                 # noqa: E731
+    assert abs(drop(x) - drop(bare)) < 0.5, "a drop nobody sings in is left alone"
+
+
 # ---------------------------------------------------------------- the critic and the room
 HEARD = {"pulse_db": 6.0, "repeat": 0.9, "drops": 2, "drop_jump_db": 7.0, "low_return_db": 30.0, "quiet_share": 0.45, "alike": 0.5,
          "profile": [0.0, 1.0, 2.0]}

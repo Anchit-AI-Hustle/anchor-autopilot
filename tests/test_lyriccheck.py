@@ -237,3 +237,37 @@ def test_a_dropped_g_is_the_word_sung_right():
     assert lost("walkin out of winter walkin' out of winter", "Walking Out Of Winter") == []
     assert lost("leave it your life leave it your life the shoreline", "Leaving The Shoreline") == ["leaving"]
     assert lost("leave the shoreline leave the shoreline", "Leaving The Shoreline") == ["leaving"]
+
+
+def _record(model="acestep-v15-xl-base-Q8_0.gguf", **qc):
+    """A sung record that passed every check, as its meta.json and as its catalogue row."""
+    take = {"attempt": 0, "ok": True, "chosen": True, "song_gate": {"verdict": "PASS"},
+            "nearest_audio": {"envelope": 0.1, "sequence": 0.1},
+            "lyric_check": {"checked": True, "coverage": 0.7, "notes": [], "misheard": []}}
+    meta = {"brief": {"duration_s": 190}, "engine": {"engine": "acestep_cpp", "model": model},
+            "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempts": [take]} | qc}
+    row = {"duration_s": 190, "engine": {"name": "acestep_cpp", "model": model},
+           "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempt_count": 1, "lyric_checked": True,
+                  "lyric_coverage": 0.7} | {k: v for k, v in qc.items() if k != "attempts"}}
+    from anchor import pipeline
+    return pipeline.release_blockers(meta), pipeline.catalog_release_blockers(row)
+
+
+def test_one_take_that_passes_every_check_posts_by_itself():
+    """Anchit, 2026-12-23, asked how many takes must pass: "One good take, post by itself"."""
+    assert _record() == ([], [])
+    assert all(_record(passing_takes=1, required_passing_takes=3)), "a renderer set to compare three still has to"
+    assert all(_record(model="acestep-v15-base-Q8_0.gguf")), "the smaller model on GitHub's CPU is still held"
+
+
+def test_a_take_that_failed_never_posts():
+    bad = {"attempt": 0, "ok": False, "chosen": True, "song_gate": {"verdict": "PASS"},
+           "lyric_check": {"checked": True, "coverage": 0.7, "notes": [], "misheard": []}}
+    full, row = _record(passing_takes=0, attempts=[bad])
+    assert "selected take did not pass QC" in full and any("0 passing" in b for b in full) and any("0 passing" in b for b in row)
+
+
+def test_the_cloud_gpu_stops_at_its_first_good_take(monkeypatch):
+    from anchor import config, music
+    monkeypatch.delenv("ANCHOR_BEST_OF", raising=False)
+    assert music.renderer_settings(config.load_profile().music, "cloud_gpu")["best_of"] == 1
