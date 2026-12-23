@@ -20,13 +20,12 @@ import numpy as np
 from .. import lyriccheck, songbook
 from ..audio import decode, encode_mp3
 from ..cloud_gpu import NoGpuLeft
-from ..lyrics import heard_words
 from ..music import renderer_settings, write_wav
 from ..util import log
 from . import critic, mix, score, story, voice
 
 ROUNDS = 4
-PASSES = 3                  # one whole take, then up to two of only the parts she missed
+PASSES = 3                  # calls of the singer: one for the whole song, then up to two for only the parts she missed
 CLEAR = 0.5                 # the share of a section's words that must be made out for it to be kept
 SR = mix.SR
 
@@ -72,63 +71,92 @@ class RoomEngine:
     """Stands where the music engine stood: same call, but the song is ours and the engine sings."""
     name = "room"
 
-    def __init__(self, singer, history: list[dict] = (), model: str | None = None, sampler: dict | None = None):
+    def __init__(self, singer, history: list[dict] = (), model: str | None = None, sampler: dict | None = None,
+                 sing_batch: int = 1, passes: int = PASSES):
         self.singer, self.past = singer, past_songs(list(history))
         self.model, self.sampler = model, sampler or {}
+        # a GPU sings several passes in one call for little more than one; a CPU pays for each in full
+        self.sing_batch, self.passes = max(1, int(sing_batch)), max(1, int(passes))
 
-    def _take(self, s, backing, brief: dict, out_dir: Path, only: set[str] | None, n: int) -> tuple[np.ndarray, float, dict]:
-        """One pass of the singer over the whole sheet or only some of it: (voice alone, band left, stats)."""
+    def _take(self, s, backing, brief: dict, out_dir: Path, only: set[str] | None, n: int) -> tuple[list[tuple[np.ndarray, float]], dict]:
+        """One call of the singer over the whole sheet or only some of it: ([(voice alone, band left)
+        for every pass it sang], stats)."""
         out_dir.mkdir(parents=True, exist_ok=True)
         under = voice.backing_for(s, backing, only)
         write_wav(out_dir / "under.wav", under)
         encode_mp3(out_dir / "under.wav", out_dir / "under.mp3", 320)
         ask = voice.request(s, only)
         req = ask["engine_request"] | self.sampler | ({"synth_model": self.model} if self.model else {})
+        if self.sing_batch > 1:
+            req["synth_batch_size"] = self.sing_batch
         take, stats = self.singer.generate(
             brief | {"lyrics": ask["lyrics"], "caption": ask["caption"], "engine_caption": ask["caption"], "duration_s": ask["duration_s"],
                      "seed": int(brief.get("seed") or 0) + 7919 * n, "src_audio": str(out_dir / "under.mp3"), "engine_request": req}, out_dir / "sing")
-        lead, left = voice.alone(decode(take), under, out_dir / "sep")
-        full = np.zeros_like(under)                                          # the engine may hand back a little more or less
-        full[: len(lead)] = lead[: len(full)]
-        return full, left, stats
+        sung, lost = [], None
+        for i, x in enumerate(np.array_split(decode(take), int(stats.get("batch") or 1))):      # equal lengths, joined end to end
+            try:
+                lead, left = voice.alone(x, under, out_dir / f"sep-{i}")
+            except RuntimeError as exc:
+                lost = exc
+                continue
+            full = np.zeros_like(under)                                      # the engine may hand back a little more or less
+            full[: len(lead)] = lead[: len(full)]
+            sung.append((full, left))
+        if not sung:
+            raise lost or RuntimeError("the singer handed back nothing")
+        return sung, stats
 
     def sing(self, s, backing, brief: dict, out_dir: Path) -> tuple[np.ndarray, float, dict, dict]:
-        """A lead put together the way a studio does it: one whole take, then only the sections whose
-        words cannot be made out are sung again, and each section keeps its clearest pass."""
-        def clear(x: np.ndarray, name: str) -> dict[str, float]:
-            if not self.can_hear():
-                return voice.made_out(s, x, None)
-            write_wav(out_dir / name, x)
-            return voice.made_out(s, x, heard_words(out_dir / name))
-
+        """A lead put together the way a studio does it: the clearest whole pass, its weak sections
+        taken from the other passes, and what is still weak sung again."""
+        hear = self.hearing(out_dir)
         try:
-            lead, left, stats = self._take(s, backing, brief, out_dir, None, 0)
+            sung, stats = self._take(s, backing, brief, out_dir, None, 0)
         except RuntimeError as exc:
             if isinstance(exc, NoGpuLeft):
                 raise
             raise NotGoodEnough([{"part": "voice", "why": str(exc)}]) from exc       # one lost take, never a lost run
-        got = clear(lead, "lead-0.wav")
-        for n in range(1, PASSES):
+        heard = [(voice.made_out(s, x, hear), x, left) for x, left in sung]
+        # one pass carries the song, so she keeps one voice; the others only fill what it lost
+        heard.sort(key=lambda h: -sum(min(v, 0.8) for v in h[0].values()))
+        got, lead, left = heard[0]
+        lost = {k for k, v in got.items() if v < CLEAR}
+        for other, x, _ in heard[1:]:
+            better = {k for k in lost if other[k] > got[k]}
+            lead = voice.patch(s, lead, x, None, better)
+            got = got | {k: other[k] for k in better}
+        for n in range(1, self.passes + 1):
             weak = {k for k, v in got.items() if v < CLEAR}
-            log(f"room: words made out by section {got}" + (f"; singing again: {', '.join(sorted(weak))}" if weak else ""))
-            if not weak:
+            again = bool(weak) and n < self.passes
+            log(f"room: words made out by section {got}" + (f"; singing again: {', '.join(sorted(weak))}" if again else ""))
+            if not again:
                 break
             try:
-                more, _, st = self._take(s, backing, brief, out_dir / f"again-{n}", weak, n)
+                more, st = self._take(s, backing, brief, out_dir / f"again-{n}", weak, n)
             except RuntimeError as exc:                                      # what was sung so far still stands
                 log(f"room: pass {n + 1} lost ({str(exc)[:120]})")
                 break
             stats["total_s"] = round(float(stats.get("total_s") or 0) + float(st.get("total_s") or 0), 1)
-            tried = voice.patch(s, lead, more, weak, weak)
-            new = clear(tried, f"lead-{n}.wav")
-            better = {k for k in weak if new[k] > got[k]}
-            lead = voice.patch(s, lead, more, weak, better)
-            got |= {k: new[k] for k in better}
+            for x, _ in more:
+                new = voice.made_out(s, voice.patch(s, lead, x, weak, weak), hear)
+                better = {k for k in weak if new[k] > got[k]}
+                lead = voice.patch(s, lead, x, weak, better)
+                got = got | {k: new[k] for k in better}
         return lead, left, stats, got
 
     @staticmethod
     def can_hear() -> bool:
         return lyriccheck.enabled() and importlib.util.find_spec("faster_whisper") is not None
+
+    def hearing(self, work: Path) -> voice.Hear | None:
+        """What a clip of her voice says, by the recogniser that judges the finished song."""
+        if not self.can_hear():
+            return None
+
+        def hear(x: np.ndarray) -> str:
+            write_wav(work / "clip.wav", x)
+            return lyriccheck.hear(work / "clip.wav") or ""
+        return hear
 
     def generate(self, brief: dict, out_dir: Path) -> tuple[Path, dict]:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -145,7 +173,8 @@ class RoomEngine:
                                  past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
-        final = mix.play(s, voice=voice.place(s, lead))["mix"]
+        write_wav(out_dir / "lead.wav", lead)
+        final = mix.play(s, voice=voice.place(s, lead, self.hearing(out_dir)))["mix"]
         heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)
@@ -171,5 +200,6 @@ def seat(engine, profile_music: dict, history: list[dict]):
     cfg = profile_music.get("producer") or {}
     if not cfg.get("enabled") or not getattr(engine, "sings_over", False):
         return engine
-    model = renderer_settings(profile_music).get("sing_model") or cfg.get("sing_model")   # a renderer may hold another one
-    return RoomEngine(engine, history, model, dict(cfg.get("sampler") or {}))
+    here = renderer_settings(profile_music)                                                # a renderer may hold another model
+    return RoomEngine(engine, history, here.get("sing_model") or cfg.get("sing_model"), dict(cfg.get("sampler") or {}),
+                      sing_batch=here.get("sing_batch") or 1, passes=here.get("sing_passes") or PASSES)

@@ -126,6 +126,26 @@ def test_it_rings_out_and_never_clips(short):
     assert np.abs(x[-mix.SR // 10:]).max() < 0.01
 
 
+def test_the_band_steps_back_under_her_words_and_a_kick_cannot_flatten_them(short):
+    """Rehearsals of 2026-12-23: words that were clear on her own were lost in the mix."""
+    s, _ = short
+    n = int(s.duration_s * mix.SR)
+    a, b = int(s.at("verse").start * s.bar_s * mix.SR), int(s.at("build").start * s.bar_s * mix.SR)
+    t = np.arange(n) / mix.SR
+    lead = np.zeros((n, 2), np.float32)
+    syllables = 0.35 * np.clip(np.sin(2 * np.pi * 3 * t), 0, 1) * sum(np.sin(2 * np.pi * 220 * k * t) / k for k in range(1, 16))
+    lead[a:b] = syllables[a:b, None]
+    sung, bare = mix.play(s, voice=lead, stems=True), short[1]["mix"]
+    x, own = sung["mix"], sung["bus"]["voice"]
+    assert np.isfinite(x).all() and np.abs(x).max() <= 0.97                    # she goes on last, and it still cannot clip
+    words = lambda y: 10 * np.log10(np.mean(mix.S.band(y[a:b], 800, 4500) ** 2))      # noqa: E731
+    over = words(bare) - words(x - own * 0.86)
+    assert over > 4, f"where words live the band steps back, not {over:.1f} dB"
+    c = int((s.at("drop").start + 4) * s.bar_s * mix.SR)
+    drop = lambda y: 10 * np.log10(np.mean(y[c:c + 8 * mix.SR] ** 2))                 # noqa: E731
+    assert abs(drop(x) - drop(bare)) < 0.5, "a drop nobody sings in is left alone"
+
+
 # ---------------------------------------------------------------- the critic and the room
 HEARD = {"pulse_db": 6.0, "repeat": 0.9, "drops": 2, "drop_jump_db": 7.0, "low_return_db": 30.0, "quiet_share": 0.45, "alike": 0.5,
          "profile": [0.0, 1.0, 2.0]}
@@ -230,6 +250,20 @@ def test_the_singer_is_never_asked_to_sing_over_a_drop_and_her_own_hook_calls_th
     assert voice.chop(s, np.zeros_like(take)) is None and not voice.place(s, np.zeros_like(take)).any()
 
 
+def test_the_drop_samples_the_hook_where_it_is_clear_not_where_it_is_loud():
+    """Rehearsal of 2026-12-23: the loudest two bars were "sprint for the lap and suns", and every drop repeated them."""
+    s = write()
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                                # noqa: E731
+    take = np.full((n(voice.sheet(s)[-1]["at"] + voice.sheet(s)[-1]["bars"]), 2), 0.1, np.float32)
+    b1, b2 = (next(p for p in voice.sheet(s) if p["name"] == k) for k in ("build", "build2"))
+    take[n(b1["at"] + 4):n(b1["at"] + 6)] = 0.5                                     # loud and garbled
+    take[n(b2["at"] + 2):n(b2["at"] + 4)] = 0.2                                     # quieter, and the title
+    hear = lambda x: {0.5: "star the end he", 0.2: "starve the envy"}.get(round(float(x.mean()), 2), "mm")  # noqa: E731
+    assert abs(float(voice.chop(s, take, hear).mean()) - 0.2) < 1e-3
+    assert abs(float(voice.chop(s, take).mean()) - 0.5) < 1e-3, "without a recogniser the loudest is the best guess"
+    assert voice.chop(s, take, lambda x: "mmm la da") is None, "a drop repeats clear words or none"
+
+
 def test_a_take_whose_voice_cannot_be_separated_costs_a_take_and_not_the_run(tmp_path, monkeypatch, short):
     s, played = short
 
@@ -280,19 +314,61 @@ def test_only_the_part_she_missed_is_sung_again_and_the_rest_is_kept(tmp_path, m
     assert {p["name"]: round(int(pitch(p)), -1) for p in voice.sheet(s)} == {p["name"]: 440 if p["name"] == "break" else 330 for p in voice.sheet(s)}
 
 
+def test_several_passes_from_one_gpu_call_give_the_clearest_of_each_part(tmp_path, monkeypatch, short):
+    """The free GPU gives a few calls a day (2026-12-23), so one call sings several passes."""
+    s, played = short
+    asked, hz = [], (300, 400, 500)
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            asked.append(brief)
+            out_dir.mkdir(parents=True)
+            t = np.arange(int(brief["duration_s"] * 48000)) / 48000
+            x = np.concatenate([0.3 * np.sin(2 * np.pi * f * t) for f in hz])           # joined end to end, as the worker does
+            room.write_wav(out_dir / "take.wav", np.stack([x, x], 1))
+            return out_dir / "take.wav", {"total_s": 40, "batch": 3}
+    names = [p["name"] for p in voice.sheet(s)]
+    # pass 2 is clearest overall and keeps every part it sings well; only its lost breakdown comes from another
+    says = {300: dict.fromkeys(names, 0.4) | {"break": 0.7}, 400: dict.fromkeys(names, 0.8) | {"break": 0.1},
+            500: dict.fromkeys(names, 0.5) | {"build": 0.9, "break": 0.6}}
+
+    def made_out(_s, x, _heard):
+        return dict(says[round(int(np.argmax(np.abs(np.fft.rfft(x[:48000, 0])))), -2)])
+    monkeypatch.setattr(voice, "made_out", made_out)
+    monkeypatch.setattr(room.RoomEngine, "can_hear", staticmethod(lambda: False))
+    lead, _, stats, clear = room.RoomEngine(Singer(), sing_batch=3, passes=1).sing(s, played["backing"], {"seed": 5}, tmp_path)
+    assert len(asked) == 1 and asked[0]["engine_request"]["synth_batch_size"] == 3
+    assert clear == dict.fromkeys(names, 0.8) | {"break": 0.7} and len(lead) == len(voice.backing_for(s, played["backing"]))
+    at = {p["name"]: int(p["at"] * s.bar_s * 48000) for p in voice.sheet(s)}
+    pitch = {k: round(int(np.argmax(np.abs(np.fft.rfft(lead[a + 4000:a + 52000, 0])))), -1) for k, a in at.items()}
+    assert pitch == dict.fromkeys(names, 400) | {"break": 300}
+
+
+def test_an_engine_that_sings_once_is_asked_once_and_read_as_one(tmp_path, monkeypatch, short):
+    s, played = short
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            assert "synth_batch_size" not in brief["engine_request"]
+            return Path(brief["src_audio"]), {"total_s": 1}
+    monkeypatch.setattr(voice, "alone", lambda x, *_: (x, 0.0))
+    monkeypatch.setattr(voice, "made_out", lambda *a: {"verse": 1.0})
+    monkeypatch.setattr(room.RoomEngine, "can_hear", staticmethod(lambda: False))
+    lead, *_ = room.RoomEngine(Singer()).sing(s, played["backing"], {"seed": 5}, tmp_path)
+    assert abs(np.abs(lead).max() - np.abs(voice.backing_for(s, played["backing"])).max()) < 0.1
+
+
 def test_a_section_is_judged_on_its_own_words_and_a_wrong_title_costs_it():
     s = write()
-    x = np.random.default_rng(0).normal(0, 0.1, (int(voice.request(s)["duration_s"] * voice.SR), 2)).astype(np.float32)
-    said = []
-    for p in voice.sheet(s):
-        ws = " ".join(p["words"]).split()
-        said += [(w, p["at"] * s.bar_s + i * 0.1, p["at"] * s.bar_s + i * 0.1 + 0.05) for i, w in enumerate(ws)]
-    assert set(voice.made_out(s, x, said).values()) == {1.0}
-    wrong = voice.made_out(s, x, [(w.replace("Starve", "Star").replace("starve", "star"), a, b) for w, a, b in said])
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                                # noqa: E731
+    x = np.random.default_rng(0).normal(0, 0.1, (n(sum(p["bars"] for p in voice.sheet(s))), 2)).astype(np.float32)
+    parts = {x[n(p["at"]):n(p["at"]) + n(p["bars"])].tobytes(): p for p in voice.sheet(s)}
+    words = lambda clip: " ".join(parts[clip.tobytes()]["words"])                   # noqa: E731  each section is played alone
+    assert set(voice.made_out(s, x, words).values()) == {1.0}
+    wrong = voice.made_out(s, x, lambda c: words(c).replace("Starve", "Star").replace("starve", "star"))
     assert wrong["build"] < 0.5 and wrong["verse"] == 1.0
-    brk = next(p for p in voice.sheet(s) if p["name"] == "break")
-    lost = voice.made_out(s, x, [w for w in said if not brk["at"] * s.bar_s <= w[1] < (brk["at"] + brk["bars"]) * s.bar_s])
-    assert lost["break"] < 0.1 and lost["verse"] == 1.0
+    lost = voice.made_out(s, x, lambda c: "" if parts[c.tobytes()]["name"] == "break" else words(c))
+    assert lost["break"] == 0 and lost["verse"] == 1.0
 
 
 def test_every_take_gets_a_band_of_its_own(tmp_path, monkeypatch, short):

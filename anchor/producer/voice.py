@@ -11,6 +11,7 @@ nobody sang there. The drop gets what a producer gives it, a phrase sampled from
 """
 from __future__ import annotations
 
+from collections.abc import Callable
 from difflib import SequenceMatcher
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from . import synth as S
 from .score import Score
 
 SR = S.SR
+Hear = Callable[[np.ndarray], str]                                               # what a clip of the voice says
 TAGS = {"intro": "Intro - spoken", "verse": "Verse", "verse2": "Verse 2", "build": "Pre-Chorus",
         "break": "Bridge - soft", "build2": "Pre-Chorus"}
 MOST_BARS = {"intro": 4}
@@ -67,22 +69,34 @@ def request(s: Score, only: set[str] | None = None) -> dict:
             "engine_request": {"task_type": "lego", "track": "vocals"}}
 
 
-def chop(s: Score, voice: np.ndarray) -> np.ndarray | None:
-    """The hook as a sample: the two bars of a build where she sings out most, or None if she never does."""
+def chop(s: Score, voice: np.ndarray, hear: Hear | None = None) -> np.ndarray | None:
+    """The hook as a sample: the two bars of a build where the title is clearest, then loudest, or
+    None if there is no such place. Every drop repeats it, so a mumbled one would be the song's
+    most heard line. ``hear`` tells what a clip says; without it the loudest is the best guess."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
-    best, most = None, 1e-3
+    title = lyriccheck._words(s.title)
+    best, most = None, (0.0, 1e-3)
     for p in sheet(s):
         if p["name"] not in ("build", "build2"):
             continue
         for k in range(p["bars"] - CHOP_BARS + 1):
             x = voice[n(p["at"] + k):n(p["at"] + k) + n(CHOP_BARS)]
             loud = min((float(np.sqrt(np.mean(h ** 2))) for h in np.array_split(x, CHOP_BARS) if len(h)), default=0.0)   # both bars sung
-            if loud > most:
-                best, most = x, loud
+            if loud <= 1e-3:
+                continue
+            clear = _share(title, hear(x)) if hear else 1.0
+            if clear >= 0.5 and (clear, loud) > most:
+                best, most = x, (clear, loud)
     return best
 
 
-def place(s: Score, voice: np.ndarray) -> np.ndarray:
+def _share(want: list[str], said: str) -> float:
+    """How much of ``want`` is in ``said``, in order (0 to 1)."""
+    got = lyriccheck._words(said)
+    return sum(m.size for m in SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()) / max(1, len(want))
+
+
+def place(s: Score, voice: np.ndarray, hear: Hear | None = None) -> np.ndarray:
     """The take cut at its bars and laid back into the song; her hook, sampled, calls in every drop
     and comes back once, quietly, in the outro."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
@@ -97,7 +111,7 @@ def place(s: Score, voice: np.ndarray) -> np.ndarray:
 
     for p in sheet(s):
         lay(voice[n(p["at"]):n(p["at"]) + n(p["bars"])], n(p["bar"]))
-    phrase = chop(s, voice)
+    phrase = chop(s, voice, hear)
     if phrase is not None:
         for sec in s.sections:
             if sec.name in ("drop", "drop2", "final"):
@@ -136,30 +150,33 @@ def alone(voice: np.ndarray, backing: np.ndarray, work: Path) -> tuple[np.ndarra
     return decode(stem), left
 
 
-def made_out(s: Score, voice: np.ndarray, heard: list[tuple[str, float, float]] | None) -> dict[str, float]:
-    """How much of each section's words can be made out (0 to 1). ``heard`` is (word, start, end) on
-    the short track, or None when there is no recogniser: then a section that is sung counts whole."""
+def made_out(s: Score, voice: np.ndarray, hear: Hear | None) -> dict[str, float]:
+    """How much of each section's words can be made out (0 to 1). ``hear`` tells what a clip says, or
+    is None when there is no recogniser: then a section that is sung counts whole.
+
+    Each section is played to it alone. Cutting one transcript of the whole take by its word times
+    gave a verse 0 that the same recogniser read back word for word (envy, 2026-12-23)."""
+    n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
     silent = {x.rsplit(" ", 1)[-1] for x in silent_lines(s, voice)}
     out = {}
     for p in sheet(s):
         if p["name"] in silent or "sings" in silent:
             out[p["name"]] = 0.0
             continue
-        if heard is None:
+        if hear is None:
             out[p["name"]] = 1.0
             continue
-        a, b = p["at"] * s.bar_s - 0.5, (p["at"] + p["bars"]) * s.bar_s + 0.5
-        said = " ".join(w for w, t0, t1 in heard if a <= (t0 + t1) / 2 < b)
-        want, got = lyriccheck._words(" ".join(p["words"])), lyriccheck._words(said)
-        share = sum(m.size for m in SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()) / max(1, len(want))
+        said = hear(voice[n(p["at"]):n(p["at"]) + n(p["bars"])])
+        want = lyriccheck._words(" ".join(p["words"]))
         # a title sung as another word costs the song its release, so it costs the section half
         named = " ".join(w for w in lyriccheck._words(s.title) if w in want)
-        out[p["name"]] = round(share * (0.5 if lyriccheck.misheard_title(said, named, sheet="\n".join(p["words"])) else 1.0), 2)
+        wrong = lyriccheck.misheard_title(said, named, sheet="\n".join(p["words"]), min_exact=0.4)      # the release check's own measure
+        out[p["name"]] = round(_share(want, said) * (0.5 if wrong else 1.0), 2)
     return out
 
 
-def patch(s: Score, voice: np.ndarray, again: np.ndarray, sung: set[str], take: set[str]) -> np.ndarray:
-    """``voice`` with the sections in ``take`` cut in from ``again``, a take of only the ``sung`` ones."""
+def patch(s: Score, voice: np.ndarray, again: np.ndarray, sung: set[str] | None, take: set[str]) -> np.ndarray:
+    """``voice`` with the sections in ``take`` cut in from ``again``, a take of only the ``sung`` ones (None: of all)."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
     out, where = voice.copy(), {p["name"]: p["at"] for p in sheet(s)}
     size = lambda x: float(np.percentile(np.abs(x), 99)) if len(x) else 0.0         # noqa: E731

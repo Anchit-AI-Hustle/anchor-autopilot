@@ -276,8 +276,8 @@ def to_tempo(raw: Path, stats_audio: dict, brief: dict, engine: str | None) -> t
 def take_plan(profile: Profile, retries: int) -> tuple[int, int]:
     """(takes, best_of): how many takes a slot may render, and after how many passing takes it
     stops and keeps the best. The renderer the run picked sets them ([music.renderers]: the
-    Mac GPU renders up to six and keeps the best of three; the CPU fallback stops at the first
-    pass); ANCHOR_TAKES / ANCHOR_BEST_OF win over that, and ``retries`` is the default."""
+    Mac GPU renders up to six and keeps the best of three; the cloud GPU and the CPU stop at the
+    first pass); ANCHOR_TAKES / ANCHOR_BEST_OF win over that, and ``retries`` is the default."""
     from .music import renderer_settings
     music = renderer_settings(profile.music)
     takes = int(env("ANCHOR_TAKES", "") or music.get("takes") or retries + 1)
@@ -1036,10 +1036,11 @@ def release_blockers(meta: dict) -> list[str]:
             blockers.append("vocal take contains production notes or a misheard title")
 
     if engine_name == "acestep_cpp":
-        required = int(qc.get("required_passing_takes") or brief.get("best_of_required") or 1)
+        # one take that passes every check is enough (Anchit, 2026-12-23: "One good take, post by itself")
+        required = max(1, int(qc.get("required_passing_takes") or brief.get("best_of_required") or 1))
         passing = int(qc.get("passing_takes") or sum(1 for a in attempts if a.get("ok")))
-        if required < 3 or passing < 3:
-            blockers.append(f"only {passing} passing take(s); at least three are required for an AI-generated release")
+        if passing < required:
+            blockers.append(f"only {passing} passing take(s); {required} required")
     return blockers
 
 
@@ -1057,12 +1058,10 @@ def catalog_release_blockers(drop: dict) -> list[str]:
     if float(drop.get("duration_s") or 0) < 120:
         blockers.append("full release is shorter than 120 seconds")
     qc = drop.get("qc") or {}
-    required = int(qc.get("required_passing_takes") or drop.get("best_of_required") or 1)
+    required = max(1, int(qc.get("required_passing_takes") or drop.get("best_of_required") or 1))
     passing = int(qc.get("passing_takes") or 0)
     if int(qc.get("attempt_count") or 0) < 1:
         blockers.append("no recorded QC attempt")
-    if name == "acestep_cpp":
-        required = max(required, 3)
     if passing < required:
         blockers.append(f"only {passing} passing take(s); {required} required")
     if not drop.get("instrumental") and drop.get("arrangement") != "instrumental":

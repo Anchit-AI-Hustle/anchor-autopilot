@@ -15,6 +15,7 @@ from __future__ import annotations
 import re
 import subprocess
 import tempfile
+from functools import lru_cache
 from pathlib import Path
 
 from .util import log
@@ -120,12 +121,19 @@ def sung_notes(heard: str, sheet: str | None, notes: list[str] | None = None) ->
     return hits
 
 
+@lru_cache(maxsize=1)
+def recogniser(size: str = "small"):
+    """Loaded once a run: a take is heard section by section."""
+    from faster_whisper import WhisperModel
+    return WhisperModel(size, device="cpu", compute_type="int8")
+
+
 def hear(audio: Path, title: str | None = None, model_size: str = "small") -> str | None:
     """What the vocal says, as text (faster-whisper on CPU). None when the recogniser is not
     installed or fails, so a missing model never blocks a song; it is reported instead."""
     try:
         import soundfile as sf
-        from faster_whisper import WhisperModel
+        import faster_whisper  # noqa: F401
     except Exception as exc:                          # noqa: BLE001
         log(f"lyriccheck: recogniser unavailable ({str(exc)[:120]})")
         return None
@@ -135,7 +143,7 @@ def hear(audio: Path, title: str | None = None, model_size: str = "small") -> st
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(audio), "-ac", "1", "-ar", "16000", str(wav)],
                            check=True, capture_output=True)
             samples, _sr = sf.read(str(wav), dtype="float32")
-        model = WhisperModel(model_size, device="cpu", compute_type="int8")
+        model = recogniser(model_size)
         # no hint with the title: a prompt makes the recogniser spell the title right even when
         # the singer says it wrong, and the pronunciation check below needs to hear what was sung
         segs, _info = model.transcribe(samples, language="en", vad_filter=False,
@@ -172,9 +180,25 @@ def misheard_title(heard: str, title: str | None, min_ratio: float = 0.8, min_ex
     words = [w for w in _words(title or "") if len(w) >= 4 and w not in EVERYDAY]
     # words the sheet itself sings ("brothers", "window") are lyrics, not a title sung wrong
     written = set(_words(" ".join(sung_lines(sheet)))) if sheet else set()
-    if not words:
-        return []
     seq = _words(heard)
+    if not words:
+        # a title of everyday words ("Give Back My Fire") has no word to judge by itself, so the whole
+        # line has to be heard at least once, or "give back my father" would pass
+        line = _words(title or "")
+        there = any(seq[i:i + len(line)] == line for i in range(len(seq) - len(line) + 1))
+        return [] if there or not any(len(w) >= 4 for w in line) else [" ".join(line)]
+    # "leavin' the shoreline" is written "leave in the shoreline": the dropped g is how people sing it
+    # (all three rehearsals of 2026-12-23), not another word
+    dropped = {spelt: w for w in words if w.endswith("ing") and len(w) > 5 for stem in [w[:-3]]
+               for spelt in ((stem, "in"), (stem + "e", "in"), (stem + "in",), (stem + "in'",))}
+    if "bury" in words:
+        dropped[("berry",)] = "bury"                       # one sound, two spellings
+    said, i = [], 0
+    while i < len(seq):
+        two, one = tuple(seq[i:i + 2]), (seq[i],)
+        said.append(dropped.get(two) or dropped.get(one) or seq[i])
+        i += 2 if two in dropped else 1
+    seq = said
     # the recogniser may glue or split a sung word: also look at each pair of heard words joined
     cands = seq + [a + b for a, b in zip(seq, seq[1:])]
     bad = []

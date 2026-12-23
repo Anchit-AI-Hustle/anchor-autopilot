@@ -1,0 +1,451 @@
+# Written 2026-12-23 for the producer that plays the band itself: one person, one night, one change.
+# Short lines in plain words with open vowels, because a listener has to make them out over a hard kick.
+# The second hook says something the first one could not. Titles are long enough not to be a song already.
+
+[[songs]]
+id = "throw-me-the-morning"
+title = "Throw Me The Morning"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "awakening"
+voice = "young woman, clear close voice, slight rasp, quiet at first and wide open in the hook"
+about = "I have not slept since you left, and tonight the crowd hands me the first day I actually want"
+lyrics = """
+[Intro]
+I have been awake since you walked out
+
+[Verse]
+Every night I lie and count the ceiling
+Every day I wear the same old feeling
+Then a stranger pulled me through the door
+Now my heart is running on the floor
+
+[Hook]
+Throw me the morning
+Throw me the morning, I can hold it now
+
+[Drop]
+Throw it to me
+
+[Breakdown]
+I was so afraid of waking up
+In a room that only knew your name
+But the sun came in without you
+And I was warm all the same
+
+[Hook 2]
+Throw me the morning
+Throw me the morning, I am ready now
+
+[Drop]
+Throw it to me
+
+[Outro]
+I slept
+"""
+
+[[songs]]
+id = "nobody-carries-me-home"
+title = "Nobody Carries Me Home"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "drive"
+voice = "young man, warm low voice close to the microphone, breaking a little on the long notes"
+about = "I waited years for someone to come and save me, and tonight I find out my own legs know the way"
+lyrics = """
+[Intro]
+I left a light on for a hero
+
+[Verse]
+I sat down on the road and waited
+All my life I sat and waited
+For a hand to lift me up
+For a voice to say enough
+But the road stayed cold and empty
+And the only one was me
+
+[Hook]
+Nobody carries me home
+Nobody carries me home, so I run
+
+[Drop]
+Run home
+
+[Breakdown]
+Halfway there I heard you crying
+You were sitting on the stone
+So I said get on my shoulders
+I know the way from here on
+
+[Hook 2]
+Nobody carries me home
+Nobody carries me home, but I carry you
+
+[Drop]
+Run home
+
+[Outro]
+We are home
+"""
+
+[[songs]]
+id = "tell-the-mountain-no"
+title = "Tell The Mountain No"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "defiance"
+voice = "raw male tenor, honest, half a shout in the hook, real breaths between lines"
+about = "I was told to go around the thing I feared most, and I climbed it with my bare hands"
+lyrics = """
+[Intro]
+They said go around, go around
+
+[Verse]
+There was a mountain on my chest
+It told me lie down, take a rest
+It told me I was made too small
+It told me all the good ones fall
+I put my hands into the snow
+And my own heart told me, go
+
+[Hook]
+Tell the mountain no
+Tell the mountain no, I am coming up
+
+[Drop]
+Higher
+
+[Breakdown]
+At the top there was no anger
+At the top there was no war
+Just the wind, and me still breathing
+Nothing heavy any more
+
+[Hook 2]
+Tell the mountain no
+Tell the mountain no, I am looking down
+
+[Drop]
+Higher
+
+[Outro]
+It was only snow
+"""
+
+[[songs]]
+id = "dance-until-i-forgive"
+title = "Dance Until I Forgive"
+form = "vibe"
+groups = ["hardtech", "psy"]
+model = "A"
+family = "truth"
+voice = "woman, low smoky voice, intimate, opening up without shouting"
+about = "I came to dance the anger out, and the person I end up forgiving is me"
+lyrics = """
+[Intro]
+I came here angry, I came here alone
+
+[Verse]
+I still have the words you said
+Going round inside my head
+I could scream or I could stay
+I could give it all away
+So I gave it to the floor
+One more hour, then one more
+
+[Hook]
+Dance until I forgive
+Dance until I forgive you
+
+[Drop]
+Let it go
+
+[Breakdown]
+Somewhere in the early morning
+I forgot to keep the score
+And the face that I was fighting
+Was my own, and nothing more
+
+[Hook 2]
+Dance until I forgive
+Dance until I forgive me
+
+[Drop]
+Let it go
+
+[Outro]
+I forgive me
+"""
+
+[[songs]]
+id = "give-back-my-fire"
+title = "Give Back My Fire"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "defiance"
+voice = "young woman, clear close voice, slight rasp, calm and dangerous"
+about = "I made myself small to keep you comfortable, and I have come to collect what I gave up"
+lyrics = """
+[Intro]
+You said I was too loud
+
+[Verse]
+I turned it down when you were near
+I turned it down for seven years
+I learned to laugh the way you like
+I learned to sit outside the light
+Now I am standing at your door
+And I am not quiet any more
+
+[Hook]
+Give back my fire
+Give back my fire, it was never yours
+
+[Drop]
+Give it back
+
+[Breakdown]
+You opened up your empty hands
+You never had it, now I see
+All those years that I was freezing
+It was burning low in me
+
+[Hook 2]
+Give back my fire
+Keep your hands, I had my fire all along
+
+[Drop]
+Give it back
+
+[Outro]
+Now I am loud
+"""
+
+[[songs]]
+id = "walking-out-of-winter"
+title = "Walking Out Of Winter"
+form = "vibe"
+groups = ["hardtech", "psy"]
+model = "A"
+family = "escape"
+voice = "young man, warm low voice close to the microphone, wonder in it"
+about = "a long numb season ends in one night, and the first thing I feel is my own hands"
+lyrics = """
+[Intro]
+I could not feel my hands
+
+[Verse]
+It was winter in my body
+It was winter in my bed
+I said I am fine to everybody
+Every single word was dead
+Then a low drum in the distance
+Like a heart beneath the snow
+
+[Hook]
+Walking out of winter
+Walking out of winter, I can feel it now
+
+[Drop]
+Feel it now
+
+[Breakdown]
+And I cried in front of strangers
+And they did not look away
+Someone put a coat around me
+Someone asked my name
+
+[Hook 2]
+Walking out of winter
+Walking out of winter, you can feel it too
+
+[Drop]
+Feel it now
+
+[Outro]
+I can feel my hands
+"""
+
+[[songs]]
+id = "hold-the-night-open"
+title = "Hold The Night Open"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "devotion"
+voice = "woman, low smoky voice, intimate, pleading in the hook"
+about = "you leave at sunrise and I ask a room full of strangers to help me keep the night from ending"
+lyrics = """
+[Intro]
+Your plane goes when the sun comes up
+
+[Verse]
+Your bag is packed beside the door
+Your coat is lying on the floor
+You wrote your number on my hand
+As if I would not understand
+I hear the birds, I shut them out
+I pull you back into the crowd
+
+[Hook]
+Hold the night open
+Hold the night open, do not let it go
+
+[Drop]
+Hold it open
+
+[Breakdown]
+Then you said it in the quiet
+With your mouth against my ear
+You do not have to hold it open
+I will be back here
+
+[Hook 2]
+Hold the night open
+Hold the night open, I can let you go
+
+[Drop]
+Hold it open
+
+[Outro]
+Come back here
+"""
+
+[[songs]]
+id = "louder-than-that-lie"
+title = "Louder Than That Lie"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "inner-demons"
+voice = "raw male tenor, honest, voice breaking a little"
+about = "the voice in my head says I am nothing, and one by one the crowd answers it for me"
+lyrics = """
+[Intro]
+There is a voice that knows my name
+
+[Verse]
+It says nobody wants you here
+It says it softly in my ear
+It says go home, it says be small
+It says they do not know you at all
+And I believed it every day
+Until I heard the whole room say
+
+[Hook]
+Louder, louder
+Louder than that lie, sing it over me
+
+[Drop]
+Louder
+
+[Breakdown]
+So I asked the voice, who are you
+And it answered like a child
+It was me when I was seven
+So I held him for a while
+
+[Hook 2]
+Softer, softer
+Louder than that lie, I am here with you
+
+[Drop]
+Louder
+
+[Outro]
+You can stay
+"""
+
+[[songs]]
+id = "my-heart-came-running"
+title = "My Heart Came Running"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "awakening"
+voice = "young woman, clear close voice, slight rasp, laughing on the last line"
+about = "I had promised to feel nothing ever again, and then you looked up from across the floor"
+lyrics = """
+[Intro]
+I told my heart to stay outside
+
+[Verse]
+I had a rule, I had a wall
+I did not need a soul at all
+I only came to lose the day
+I only came to get away
+Then you looked up, then you looked down
+And there was no one else around
+
+[Hook]
+My heart came running
+My heart came running, I could not hold it back
+
+[Drop]
+Run to me
+
+[Breakdown]
+And I told it, do you remember
+How we ended up last time
+And it said, I remember all of it
+And I would do it one more time
+
+[Hook 2]
+My heart came running
+My heart came running, and I let it go
+
+[Drop]
+Run to me
+
+[Outro]
+Hello
+"""
+
+[[songs]]
+id = "bury-the-old-me"
+title = "Bury The Old Me"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "inner-demons"
+voice = "man, low and warm, dry humour in the verse, wide open in the hook"
+about = "I hold a funeral for the person I used to be, and find I have to thank them before I can leave"
+lyrics = """
+[Intro]
+Thank you all for coming here tonight
+
+[Verse]
+He was careful, he was kind
+He was always left behind
+He said sorry to the rain
+He said sorry for his name
+Put the flowers on the ground
+Bring the big drum, bring it down
+
+[Hook]
+Bury the old me
+Bury the old me, deep and low
+
+[Drop]
+Deep and low
+
+[Breakdown]
+But he got me through the winter
+But he held on in the dark
+So before we close the ground up
+Let me thank him from the heart
+
+[Hook 2]
+I thank the old me
+Bury the old me, let him go
+
+[Drop]
+Deep and low
+
+[Outro]
+Goodbye, my friend
+"""

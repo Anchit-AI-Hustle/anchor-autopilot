@@ -14,6 +14,11 @@ from .score import Score
 
 SR = S.SR
 DROPS = ("drop", "drop2", "final")
+# Nine rehearsals, each mixed six ways on 2026-12-23 and read back by the speech recogniser: these
+# three together lost the fewest words and the fewest titles.
+CARVE_DB = 10.0                 # how far the band steps back under her words: this much near 1.4 kHz, 2 to 3 dB at 700 Hz and 3 kHz
+CARVE_HZ = (450, 4500)
+CLOSE = 0.6                     # how much of the voice's own 2 to 5 kHz is added back, for the consonants
 LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80, "acid": 0.50, "pad": 0.72,
          "string": 0.76, "foley": 0.42, "fx": 0.42, "voice": 0.95}
 LOW_HEAVY = {"kick": 0.86, "bass": 0.92, "rumble": 0.82, "drums": 0.24, "lead": 0.76, "pad": 0.68}
@@ -374,9 +379,15 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     hot, out_gain = {"hard": (2.0, 0.86), "acid": (2.0, 0.80), "psy": (1.6, 0.80)}.get(s.kind, (1.5, 0.84))
     under = sum(B[k] for k in ("kick", "bass", "rumble") if k in B)
     backing = np.tanh(under * hot) * out_gain + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
-    full = backing if sung is None else backing + sung
-    # glue: two gentle stages of saturation, the drops pushed into it and the quiet parts left clean
-    out = np.tanh(S.band(full, 28) * 0.95)
+    if sung is not None:                                                        # the kick keeps its weight and the words their place
+        carve = (1 - 10 ** (-CARVE_DB / 20)) * np.clip(e / 0.10, 0, 1)[:, None].astype(np.float32)
+        backing = backing - S.band(backing, *CARVE_HZ) * carve
+        sung = sung + S.band(sung, 2000, 5000) * CLOSE
+    # glue: gentle saturation, the drops pushed into it and the quiet parts left clean; her voice goes
+    # on after it, so a kick cannot flatten a word
+    out = np.tanh(S.band(backing, 28) * 0.95)
+    if sung is not None:
+        out = _ceiling(out + sung * 0.9)
     n = int(s.duration_s * SR) + int(2.5 * SR)
     fade = np.ones(d.n, np.float32)
     fade[n - int(2.0 * SR):n] = np.linspace(1, 0, int(2.0 * SR)) ** 1.5
@@ -385,6 +396,12 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     if stems:
         res["bus"] = {k: v[:n] for k, v in B.items()} | ({"voice": sung[:n]} if sung is not None else {})
     return res
+
+
+def _ceiling(x: np.ndarray, knee: float = 0.8) -> np.ndarray:
+    """Untouched up to ``knee``, then bent so that it never reaches 1."""
+    a = np.abs(x)
+    return np.where(a <= knee, x, np.sign(x) * (knee + (1 - knee) * np.tanh((a - knee) / (1 - knee)))).astype(np.float32)
 
 
 def voice_bus(v: np.ndarray, n: int, step: float, ir: np.ndarray) -> np.ndarray:

@@ -228,3 +228,68 @@ def test_has_drop_skips_qc_held_but_not_valid_unpublished_songs(monkeypatch, tmp
         with contextlib.redirect_stdout(out):
             main(["has-drop", "--date", drop_id])
         assert out.getvalue().strip() == expected
+
+
+def test_a_dropped_g_is_the_word_sung_right():
+    """Rehearsals of 2026-12-23: "leaving the shoreline" sung three times over, heard as "leave in"."""
+    lost = lambda heard, title: lyriccheck.misheard_title(heard, title, min_exact=0.4)      # noqa: E731
+    assert lost("leave in the shoreline leave in the shoreline we're gone", "Leaving The Shoreline") == []
+    assert lost("walkin out of winter walkin' out of winter", "Walking Out Of Winter") == []
+    assert lost("leave it your life leave it your life the shoreline", "Leaving The Shoreline") == ["leaving"]
+    assert lost("leave the shoreline leave the shoreline", "Leaving The Shoreline") == ["leaving"]
+
+
+def _record(model="acestep-v15-xl-base-Q8_0.gguf", **qc):
+    """A sung record that passed every check, as its meta.json and as its catalogue row."""
+    take = {"attempt": 0, "ok": True, "chosen": True, "song_gate": {"verdict": "PASS"},
+            "nearest_audio": {"envelope": 0.1, "sequence": 0.1},
+            "lyric_check": {"checked": True, "coverage": 0.7, "notes": [], "misheard": []}}
+    meta = {"brief": {"duration_s": 190}, "engine": {"engine": "acestep_cpp", "model": model},
+            "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempts": [take]} | qc}
+    row = {"duration_s": 190, "engine": {"name": "acestep_cpp", "model": model},
+           "qc": {"passing_takes": 1, "required_passing_takes": 1, "attempt_count": 1, "lyric_checked": True,
+                  "lyric_coverage": 0.7} | {k: v for k, v in qc.items() if k != "attempts"}}
+    from anchor import pipeline
+    return pipeline.release_blockers(meta), pipeline.catalog_release_blockers(row)
+
+
+def test_one_take_that_passes_every_check_posts_by_itself():
+    """Anchit, 2026-12-23, asked how many takes must pass: "One good take, post by itself"."""
+    assert _record() == ([], [])
+    assert all(_record(passing_takes=1, required_passing_takes=3)), "a renderer set to compare three still has to"
+    assert all(_record(model="acestep-v15-base-Q8_0.gguf")), "the smaller model on GitHub's CPU is still held"
+
+
+def test_a_take_that_failed_never_posts():
+    bad = {"attempt": 0, "ok": False, "chosen": True, "song_gate": {"verdict": "PASS"},
+           "lyric_check": {"checked": True, "coverage": 0.7, "notes": [], "misheard": []}}
+    full, row = _record(passing_takes=0, attempts=[bad])
+    assert "selected take did not pass QC" in full and any("0 passing" in b for b in full) and any("0 passing" in b for b in row)
+
+
+def test_the_cloud_gpu_stops_at_its_first_good_take(monkeypatch):
+    from anchor import config, music
+    monkeypatch.delenv("ANCHOR_BEST_OF", raising=False)
+    assert music.renderer_settings(config.load_profile().music, "cloud_gpu")["best_of"] == 1
+
+
+def test_a_title_of_everyday_words_has_to_be_heard_whole():
+    lost = lyriccheck.misheard_title
+    assert lost("give back my father give back my father I had my fire", "Give Back My Fire") == ["give back my fire"]
+    assert lost("so give back my fire", "Give Back My Fire") == []
+
+
+def test_a_short_word_is_not_another_word_that_lost_its_g():
+    assert lyriccheck.misheard_title("sin for me sin for me", "Sing For Me") == ["sing"]
+    assert lyriccheck.misheard_title("berry the old me berry the old me", "Bury The Old Me") == []
+
+
+def test_a_repair_never_delivers_a_song_its_checks_refused():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("backfill", Path(__file__).parents[1] / "scripts/backfill_deliveries.py")
+    backfill = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(backfill)
+    small = {"status": "made", "duration_s": 190, "engine": {"name": "acestep_cpp", "model": "acestep-v15-base"}, "qc": {}}
+    assert backfill.held_back({"status": "held"}) and backfill.held_back({"status": "rejected"}) and backfill.held_back(small)
+    assert not backfill.held_back({"status": "published"})
