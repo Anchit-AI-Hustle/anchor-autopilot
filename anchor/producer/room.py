@@ -77,7 +77,8 @@ class RoomEngine:
         out_dir.mkdir(parents=True, exist_ok=True)
         song = songbook.find(brief.get("theme"))
         if song is None:
-            raise ValueError(f"{brief.get('theme')!r} is not in the songbook")
+            # the book had no song left for this take: the take is lost, not the run (2026-12-23)
+            raise NotGoodEnough([{"part": "story", "why": f"{brief.get('theme')!r} is not in the songbook"}])
         from ..util import seed_from
         k = (brief["id"], song.id, brief["bpm"], brief["key"])
         if k not in self.done:                                              # one band a song: every take is sung over the same one

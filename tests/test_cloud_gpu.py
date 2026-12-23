@@ -279,10 +279,8 @@ def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, rendere
     out = tmp_path / "out"
     env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": want, "GITHUB_OUTPUT": str(out)}
     said = subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True,
-                          capture_output=True, text=True).stdout
-    wrote = out.read_text().splitlines()
-    assert 'runs_on="ubuntu-24.04"' in wrote
-    assert [line for line in wrote if line.startswith("renderer=")] == [f"renderer={renderer}"]
+                          capture_output=True, text=True).stderr
+    assert out.read_text().splitlines() == ['runs_on="ubuntu-24.04"', f"renderer={renderer}"]
     if want != "cpu":
         assert "modal: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
 
@@ -316,29 +314,10 @@ case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
     return calls.read_text()
 
 
-def hand_over(tmp_path, held, dry="false") -> str:
-    """The make step's hand-over to the CPU after `anchor make` ended with 3, with a fake gh."""
-    block = WF[WF.index('          if [ "$RC" = 3 ] && grep'):]
-    block = textwrap.dedent(block[:block.index("\n          fi\n") + len("\n          fi\n")])
-    block = block.replace("${{ inputs.dry_run || false }}", dry).replace("${{ github.ref_name }}", "main")
-    assert "${{" not in block
-    work = tmp_path / f"make{len(list(tmp_path.iterdir()))}"
-    (work / "build" / "2026-12-22").mkdir(parents=True)
-    (work / "build" / "2026-12-22" / "held.json").write_text(json.dumps(held, indent=2))
-    (work / "gh").write_text(f'#!/bin/sh\necho "$@" >> {work}/calls\n')
-    (work / "gh").chmod(0o755)
-    env = {"PATH": f"{work}:{os.environ['PATH']}", "RC": "3", "DATE": "2026-12-22"}
-    subprocess.run(["bash", "-e", "-c", block], env=env, cwd=work, check=True, capture_output=True)
-    calls = work / "calls"
-    return calls.read_text() if calls.exists() else ""
-
-
 def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
     out = {"why": ["no cloud GPU is free: modal: credit used"], "no_gpu": True}
-    assert hand_over(tmp_path, out) == "workflow run daily.yml --ref main -f renderer=cpu -f date=2026-12-22\n"
-    assert hand_over(tmp_path, out, dry="true") == ""
-    assert hand_over(tmp_path, {"why": ["silence"]}) == "", "a song its checks refused is not made again on the CPU"
-    assert "Songs are waiting" in run_hold(tmp_path, held=out)
+    assert run_hold(tmp_path, held=out) == "workflow run daily.yml --ref main -f renderer=cpu\n"
+    assert "held by its own checks" in run_hold(tmp_path, held=out, want="modal"), "a service asked for by name: no CPU"
     assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
 
 

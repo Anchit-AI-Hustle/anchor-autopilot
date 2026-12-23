@@ -63,10 +63,10 @@ env:
     acestep-5Hz-lm-0.6B-Q8_0.gguf:709846656
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
-    acestep-v15-xl-base-Q8_0.gguf:5305828704
-  # 2026-12-23: the producer sings over its own backing with the "lego" task, which only the base DiT
-  # has ([music.producer] sing_model); without it every CPU take failed in 0 s
-  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-xlbase-v2
+  # 2026-12-23: the producer sings over its own backing with the "lego" task, which only a base DiT
+  # has; here that is the 2B one ([music.renderers.cpu] sing_model). All files stay under GitHub's
+  # 10 GB cache limit
+  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-base-lm06-v2
   # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-

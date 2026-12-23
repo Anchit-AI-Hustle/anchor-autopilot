@@ -218,3 +218,9 @@ def test_a_take_end_to_end_with_a_stand_in_singer(tmp_path, monkeypatch, short):
     assert (tmp_path / "under.mp3").exists() and asked["src_audio"].endswith("under.mp3")
     assert asked["duration_s"] < s.duration_s and "Starve the envy" in brief["lyrics"] and brief["room"]["bass"] == s.groove["bass"]
     assert json.loads((tmp_path / "room.json").read_text())["sheet"]["title"] == "Starve The Envy"
+
+
+def test_a_theme_without_a_song_costs_a_take_and_not_the_run(tmp_path):
+    """2026-12-23: the third take had no song left in the book, and the ValueError ended the run."""
+    with pytest.raises(room.NotGoodEnough, match="not in the songbook"):
+        room.RoomEngine(None).generate({"id": "2026-12-26", "theme": "last-song"}, tmp_path / "take")
