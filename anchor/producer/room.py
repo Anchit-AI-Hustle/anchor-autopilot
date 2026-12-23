@@ -50,7 +50,7 @@ def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", s
         s = score.write(song.title, bpm=bpm, key=key, seed=seed, group=group, lane=lane, shape=shape, words=words,
                         foley=story.foley_for(song), past=list(past), want_s=want_s, redo=redo, story=song.about)
         played = play(s)
-        heard = listen(played["mix"], bpm)
+        heard = listen(played["mix"], bpm, ours=True)
         heard["alike"] = critic.alike(heard["profile"], [p["profile"] for p in past if p.get("profile")])
         notes = critic.judge(heard)
         rounds.append({"round": turn + 1, "heard": heard, "notes": notes, "redone": dict(redo)})
@@ -70,8 +70,6 @@ class RoomEngine:
     def __init__(self, singer, history: list[dict] = (), model: str | None = None, sampler: dict | None = None):
         self.singer, self.past = singer, past_songs(list(history))
         self.model, self.sampler = model, sampler or {}
-        self.done: dict[tuple, tuple] = {}
-        self.refused: dict[tuple, int] = {}
 
     def generate(self, brief: dict, out_dir: Path) -> tuple[Path, dict]:
         out_dir.mkdir(parents=True, exist_ok=True)
@@ -80,14 +78,12 @@ class RoomEngine:
             # the book had no song left for this take: the take is lost, not the run (2026-12-23)
             raise NotGoodEnough([{"part": "story", "why": f"{brief.get('theme')!r} is not in the songbook"}])
         from ..util import seed_from
-        k = (brief["id"], song.id, brief["bpm"], brief["key"])
-        if k not in self.done:                                              # one band a song: every take is sung over the same one
-            again = self.refused.get(k, 0)                                  # a refused band starts from a new page
-            self.refused[k] = again + 1
-            self.done[k] = band(song, bpm=float(brief["bpm"]), key=brief["key"], seed=seed_from("anchor-room", *map(str, k), again) % 2_000_000_000,
-                                group=brief.get("genre_group") or "", lane=brief.get("lane") or "", shape=brief.get("shape") or "classic",
-                                past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
-        s, played, rounds = self.done[k]
+        # a band of its own for every take: writing one costs under a minute, singing one most of an
+        # hour, so a band the song gate would refuse must never be sung over twice
+        k = (brief["id"], song.id, brief["bpm"], brief["key"], int(brief.get("attempt") or 0))
+        s, played, rounds = band(song, bpm=float(brief["bpm"]), key=brief["key"], seed=seed_from("anchor-room", *map(str, k)) % 2_000_000_000,
+                                 group=brief.get("genre_group") or "", lane=brief.get("lane") or "", shape=brief.get("shape") or "classic",
+                                 past=self.past, want_s=max(165.0, min(205.0, float(brief["duration_s"]))))
         under = voice.backing_for(s, played["backing"])
         write_wav(out_dir / "under.wav", under)
         encode_mp3(out_dir / "under.wav", out_dir / "under.mp3", 320)
@@ -96,14 +92,20 @@ class RoomEngine:
         sung_brief = brief | {"lyrics": ask["lyrics"], "caption": ask["caption"], "engine_caption": ask["caption"],
                               "duration_s": ask["duration_s"], "src_audio": str(out_dir / "under.mp3"), "engine_request": req}
         take, stats = self.singer.generate(sung_brief, out_dir / "sing")
-        lead, left = voice.alone(decode(take), under, out_dir / "sep")
+        try:
+            lead, left = voice.alone(decode(take), under, out_dir / "sep")
+        except RuntimeError as exc:                                         # one lost take, never a lost run
+            raise NotGoodEnough([{"part": "voice", "why": str(exc)}]) from exc
         final = mix.play(s, voice=voice.place(s, lead))["mix"]
-        heard = critic.listen(final, s.bpm)
+        heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)
         wav = out_dir / "song.wav"
         write_wav(wav, final)
-        brief.update(lyrics=ask["lyrics"], duration_s=round(len(final) / SR, 1), arrangement="club",
+        # what is written about the song is what is in it, not the old engine's prompt
+        brief.update(lyrics=ask["lyrics"], duration_s=round(len(final) / SR, 1), arrangement="club", shape=s.shape,
+                     textures=[story.SOUND_OF[f] for f in s.foley], special=story.moment(s.foley),
+                     sound={"lead": s.sound["lead"], "bass": s.sound["bass"], "drums": s.sound["perc"]},
                      room=s.fingerprint() | {"profile": rounds[-1]["heard"]["profile"]})
         (out_dir / "room.json").write_text(json.dumps({"sheet": s.as_dict(), "rounds": rounds, "band_left_in_voice": round(left, 3),
                                                        "song": heard, "notes": notes}, indent=1, default=_plain))

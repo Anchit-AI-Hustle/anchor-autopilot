@@ -46,6 +46,7 @@ class Score:
     foley: list[str] = field(default_factory=list)
     sound: dict = field(default_factory=dict)
     story: str = ""
+    shape: str = "classic"
 
     @property
     def bar_s(self) -> float:
@@ -75,7 +76,8 @@ class Score:
     def fingerprint(self) -> dict:
         """What makes this song itself: kept in the catalogue so later songs stay clear of it."""
         return {"bass": self.groove["bass"], "perc": self.groove["perc"], "hook_steps": self.hook["steps"],
-                "hook_degrees": self.hook["degrees"], "clap": self.groove["clap"]}
+                "hook_degrees": self.hook["degrees"], "clap": self.groove["clap"],
+                "lead": self.sound["lead"], "bass_sound": self.sound["bass"]}
 
     def as_dict(self) -> dict:
         return asdict(self) | {"duration_s": round(self.duration_s, 2)}
@@ -137,9 +139,12 @@ def write_groove(kind: str, bpm: float, r: random.Random, past: list[dict] = ())
             if far >= 0.34:
                 break
     # the same bass with one beat a bar rewritten: every other eight bars of a drop plays this one
-    swap = {b: r.choice([c for c in CELLS[:6] if [4 * b + x for x in c] != [s for s in best["bass"] if s // 4 == b]]) for b in (2, 5)}
-    other = sorted([(s, d) for s, d in zip(best["bass"], best["degrees"]) if s // 4 not in swap]
-                   + [(4 * b + x, r.choice((0, 0, 7, 4))) for b, c in swap.items() for x in c])
+    for _ in range(50):
+        swap = {b: r.choice([c for c in CELLS[:6] if [4 * b + x for x in c] != [s for s in best["bass"] if s // 4 == b]]) for b in (2, 5)}
+        other = sorted([(s, d) for s, d in zip(best["bass"], best["degrees"]) if s // 4 not in swap]
+                       + [(4 * b + x, r.choice((0, 0, 7, 4))) for b, c in swap.items() for x in c])
+        if 1.0 <= pull([s for s, _ in other]) <= 2.25:
+            break
     best["bass_b"], best["degrees_b"] = [s for s, _ in other], [d for _, d in other]
     best["accent"] = [round(r.uniform(0.62, 0.8) if s % 4 == 1 else r.uniform(0.85, 1.0), 2) for s in best["bass"]]
     # 150 and up: the head nods at half time, so one big clap a bar is as much groove as two
@@ -193,7 +198,7 @@ def write_hook(kind: str, r: random.Random, past: list[dict] = ()) -> dict:
                 q -= 6 * max(0.0, (same + same_tune) / 2 - 0.45)
         if q > score:
             score = q
-            tail = [degs[-1] + r.choice((-2, -1, 1, 2)), r.choice((0, 2, 4, 7))]
+            tail = [degs[-1] + r.choice((-2, -1, 1, 2)), r.choice([x for x in (0, 2, 4, 7) if x != degs[-1]])]     # never the question again
             best = {"steps": steps, "degrees": degs, "answer": degs[:-2] + tail, "quality": round(q, 2)}
     lengths = [b - a for a, b in zip(best["steps"], best["steps"][1:] + [32])]
     hold = r.uniform(0.45, 0.9)
@@ -204,7 +209,7 @@ def write_hook(kind: str, r: random.Random, past: list[dict] = ()) -> dict:
 # ------------------------------------------------------------- arrangement
 SHAPES = {
     "classic": (("intro", 8), ("verse", 16), ("build", 8), ("drop", 24), ("break", 16), ("build2", 8), ("drop2", 16), ("final", 16), ("outro", 8)),
-    "early": (("intro", 4), ("build", 4), ("drop", 16), ("verse", 16), ("break", 16), ("build2", 8), ("drop2", 16), ("final", 24), ("outro", 8)),
+    "early": (("intro", 4), ("build", 8), ("drop", 16), ("verse", 16), ("break", 16), ("build2", 8), ("drop2", 16), ("final", 24), ("outro", 8)),
     "peak": (("intro", 8), ("verse", 16), ("build", 8), ("drop", 32), ("break", 16), ("build2", 8), ("final", 24), ("outro", 8)),
     "twice": (("intro", 8), ("verse", 8), ("build", 8), ("drop", 16), ("verse2", 8), ("break", 16), ("build2", 8), ("drop2", 16), ("final", 16), ("outro", 8)),
 }
@@ -219,6 +224,14 @@ def write_sections(shape: str, bpm: float, words: dict[str, list[str]], want_s: 
     while sum(b for _, b in plan) * bar < want_s - 6 and i < 6:
         next(p for p in plan if p[0] == grow[i % len(grow)])[1] += 8
         i += 1
+    # a slow song has fewer bars, not more minutes: the longest part gives up eight at a time
+    least = {"intro": 4, "outro": 4, "build": 8, "build2": 8}
+    while sum(b for _, b in plan) * bar > want_s + 15:
+        long = [p for p in plan if p[1] - (8 if p[1] > 8 else 4) >= least.get(p[0], 8)]
+        if not long:
+            break
+        p = max(long, key=lambda q: q[1])
+        p[1] -= 8 if p[1] > 8 else 4
     out, at = [], 0
     for name, bars in plan:
         said = {"verse2": [], "final": words.get("drop", []), "drop2": words.get("drop", [])}.get(name, words.get(name, []))
@@ -249,12 +262,18 @@ def write(title: str, *, bpm: float, key: str, seed: int, group: str = "hardtech
               turn=r.choice(TURNS["major" if scale == "major" else "minor"]), foley=list(foley), story=story)
     s.groove = write_groove(kind, bpm, draw("groove"), list(past))
     s.hook = write_hook(kind, draw("hook"), list(past))
-    s.sections = write_sections(shape, bpm, words or {}, want_s)
+    # sent back for its shape: another bar map, and what leads to the drop steps further back
+    again, maps = redo.get("sections", 0), list(SHAPES)
+    if bpm < 120 and shape in ("classic", "peak"):
+        shape = "twice"                                                   # fewer bars, so more turns in them
+    s.shape = maps[(maps.index(shape if shape in SHAPES else "classic") + again) % len(maps)]
+    s.sections = write_sections(s.shape, bpm, words or {}, want_s)
     q = draw("sound")
     s.sound = {"second": "", "kick_drive": round(q.uniform(2.5, 6.0) if kind in ("hard", "acid") else q.uniform(1.8, 3.2), 2),
                "kick_len": round(q.uniform(0.20, 0.29), 3), "kick_top": round(q.uniform(190, 420)),
-               "lead": q.choice({"hard": ("hoover", "stab", "saw"), "acid": ("acid", "stab", "acid"), "psy": ("acid", "fm", "pluck"),
-                                 "rap": ("pluck", "stab", "fm")}[kind]),
+               "lead": q.choice([x for x in {"hard": ("hoover", "stab", "saw"), "acid": ("acid", "stab", "acid"), "psy": ("acid", "fm", "pluck"),
+                                             "rap": ("pluck", "stab", "fm")}[kind] if not past or x != past[0].get("lead")]),
+               "back_db": 1.5 * again,
                "bass": q.choice(("saw", "square", "reese")), "drive": round(q.uniform(1.5, 3.5), 2),
                "detune": round(q.uniform(6, 22), 1), "cut": round(q.uniform(900, 2600)), "res": round(q.uniform(0.25, 0.7), 2),
                "perc": q.choice(("tom", "conga", "rim", "metal")), "room": round(q.uniform(0.8, 2.2), 2),

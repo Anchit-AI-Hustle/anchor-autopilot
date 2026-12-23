@@ -94,7 +94,7 @@ def words_for(song: Song) -> dict[str, list[str]]:
 
 def problems(words: dict[str, list[str]], title: str) -> list[str]:
     """Why these words do not tell a story (empty when they do)."""
-    out, flat = [], [ln for ls in words.values() for ln in ls]
+    out, flat = [], [ln for part, ls in words.items() if part not in ("drop", "outro") for ln in ls]     # what she sings
     text = " ".join(flat).lower()
     n = len(text.split())
     if n > MAX_WORDS:
@@ -129,3 +129,12 @@ def foley_for(song: Song, n: int = 2) -> list[str]:
     count = {k: sum(ws.count(w) + 3 * (w in title) for w in v) for k, v in FOLEY.items()}
     best = sorted((k for k in order if count[k]), key=lambda k: (-count[k], order.index(k)))[:n]
     return (best + [k for k in ("breath", "heart") if k not in best])[:n]
+
+
+SOUND_OF = {"steps": "footsteps", "waves": "waves breaking", "rain": "rain", "match": "a match being struck", "glass": "breaking glass",
+            "door": "a door closing", "train": "a train on its rails", "breath": "a breath", "heart": "a heartbeat", "clock": "a clock ticking"}
+
+
+def moment(foley: list[str]) -> str:
+    """The one detail worth a line under the song: the sound left alone in the quiet."""
+    return f"for a second everything stops and all that is left is {SOUND_OF[foley[0]]}" if foley else ""

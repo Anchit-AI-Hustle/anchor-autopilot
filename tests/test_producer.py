@@ -2,6 +2,7 @@
 that holds, a story, a bounce, and independent parts that can send each other's work back."""
 import itertools
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -147,7 +148,7 @@ def test_the_critic_hears_a_loop_that_never_drops():
 def test_a_refused_groove_is_redrawn_and_the_hook_is_kept():
     seen, answers = [], iter([HEARD | {"repeat": 0.99}, dict(HEARD)])
     s, _, rounds = room.band(songbook.find("starve-the-envy"), bpm=150, key="D minor", seed=3, group="rap",
-                             play=lambda sheet: seen.append(sheet) or {"mix": None}, listen=lambda *_: dict(next(answers)))
+                             play=lambda sheet: seen.append(sheet) or {"mix": None}, listen=lambda *_, **k: dict(next(answers)))
     assert len(rounds) == 2 and rounds[1]["redone"] == {"groove": 1}
     assert seen[0].groove != seen[1].groove and seen[0].hook == seen[1].hook and s is seen[1]
 
@@ -155,7 +156,47 @@ def test_a_refused_groove_is_redrawn_and_the_hook_is_kept():
 def test_a_band_the_critic_never_accepts_is_never_sung_over():
     with pytest.raises(room.NotGoodEnough):
         room.band(songbook.find("starve-the-envy"), bpm=150, key="D minor", seed=3, group="rap",
-                  play=lambda sheet: {"mix": None}, listen=lambda *_: HEARD | {"drops": 0})
+                  play=lambda sheet: {"mix": None}, listen=lambda *_, **k: HEARD | {"drops": 0})
+
+
+def test_our_own_song_is_judged_on_its_exact_grid(short):
+    """A search for the tempo went to the wrong grid in 3 of 12 songs and sent good bands back."""
+    s, r = short
+    h = critic.listen(r["mix"], s.bpm, ours=True)
+    assert h["bpm"] == s.bpm and abs(h["bars"] - s.bars) <= 1
+    assert any(abs(b - s.at("drop").start) <= 1 for b in h["drop_bars"]) and h["pulse_db"] > 1
+
+
+def test_a_song_sent_back_for_its_shape_comes_back_with_another():
+    a, b = write(), write(redo={"sections": 1})
+    assert [(x.name, x.bars) for x in a.sections] != [(x.name, x.bars) for x in b.sections] and a.shape != b.shape
+    assert b.sound["back_db"] > 0 == a.sound["back_db"] and a.hook == b.hook and a.groove == b.groove
+
+
+def test_later_songs_really_get_to_see_the_earlier_ones():
+    """The catalogue dropped the field, so every song was written as if it were the first."""
+    from anchor import catalog
+    drop = {"id": "2026-12-23", "date": "2026-12-23", "title": "x", "room": write().fingerprint() | {"profile": [0.0, 1.0]}}
+    seen = room.past_songs(catalog.history(catalog.upsert({"drops": []}, drop)))
+    assert seen == [drop["room"]]
+    fresh, aware = write(), write(past=seen)
+    assert score.distance(aware.groove["bass"], seen[0]["bass"]) >= 0.34 > score.distance(fresh.groove["bass"], seen[0]["bass"])
+    assert aware.sound["lead"] != seen[0]["lead"]
+
+
+@pytest.mark.parametrize("shape", score.SHAPES)
+@pytest.mark.parametrize("bpm", [88, 94, 108, 128, 174, 190])
+def test_a_slow_song_is_no_longer_than_a_fast_one(shape, bpm):
+    s = write(shape=shape, bpm=bpm)
+    assert 160 <= s.duration_s <= 215 and all(x.bars % 4 == 0 and x.bars >= 4 for x in s.sections)
+    assert s.at("build").bars >= 8 and s.at("build2").bars >= 8
+
+
+def test_every_answer_differs_and_both_bass_lines_pull():
+    for seed in range(300):
+        s = write(seed=seed)
+        assert s.hook["answer"] != s.hook["degrees"]
+        assert 1.0 <= score.pull(s.groove["bass_b"]) <= 2.25
 
 
 # ---------------------------------------------------------------- the singer
@@ -169,8 +210,37 @@ def test_a_take_is_cut_at_its_bars_and_lands_under_the_right_words():
     out = voice.place(s, take)
     for i, p in enumerate(parts):
         assert out[n(p["bar"]) + 6000, 0] == pytest.approx((i + 1) / 20, rel=0.15)
-    shout = next(p for p in parts if p["name"] == "drop")
-    assert out[n(s.at("final").start) + 6000, 0] > 0 and shout["bars"] == 4
+
+
+def test_the_singer_is_never_asked_to_sing_over_a_drop_and_her_own_hook_calls_there():
+    """In every finished rehearsal of 2026-12-22 the drop and the outro came back empty."""
+    s = write()
+    parts = voice.sheet(s)
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                             # noqa: E731
+    assert {p["name"] for p in parts} <= {"intro", "verse", "verse2", "build", "break", "build2"}
+    take = np.zeros((n(sum(p["bars"] for p in parts)), 2), np.float32)
+    build = next(p for p in parts if p["name"] == "build")
+    take[n(build["at"] + 3):n(build["at"] + 5)] = 0.3                               # she sings out in bars four and five
+    assert voice.chop(s, take).mean() == pytest.approx(0.3, rel=0.02)
+    out = voice.place(s, take)
+    level = lambda bar: float(np.abs(out[n(bar) + 5000:n(bar + 1) - 5000]).mean())  # noqa: E731
+    for name in ("drop", "drop2", "final"):
+        assert level(s.at(name).start) > 0.2 and level(s.at(name).start + 4) == 0
+    assert 0 < level(s.at("outro").start) < 0.2
+    assert voice.chop(s, np.zeros_like(take)) is None and not voice.place(s, np.zeros_like(take)).any()
+
+
+def test_a_take_whose_voice_cannot_be_separated_costs_a_take_and_not_the_run(tmp_path, monkeypatch, short):
+    s, played = short
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            return Path(brief["src_audio"]), {}
+    monkeypatch.setattr(room, "band", lambda *a, **k: (s, played, [{"heard": HEARD}]))
+    monkeypatch.setattr("anchor.lyrics.vocal_stem", lambda *a: None)
+    brief = {"id": "2026-12-22", "theme": "starve-the-envy", "bpm": 150, "key": "D minor", "duration_s": 180, "title": "Starve The Envy"}
+    with pytest.raises(room.NotGoodEnough, match="could not be separated"):
+        room.RoomEngine(Singer()).generate(brief, tmp_path)
 
 
 def test_a_missing_turn_is_noticed():
@@ -181,6 +251,24 @@ def test_a_missing_turn_is_noticed():
     a, b = (int(x * s.bar_s * voice.SR) for x in (p["at"], p["at"] + p["bars"]))
     take[a:b] = 0
     assert voice.silent_lines(s, take) == ["nobody sings in the break"]
+
+
+def test_every_take_gets_a_band_of_its_own(tmp_path, monkeypatch, short):
+    """A band the song gate refuses must not be sung over again for the next hour."""
+    s, played = short
+    seeds = []
+    monkeypatch.setattr(room, "band", lambda *a, **k: seeds.append(k["seed"]) or (s, played, [{"heard": HEARD}]))
+    monkeypatch.setattr(room.voice, "alone", lambda *a: (_ for _ in ()).throw(RuntimeError("x")))
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            return Path(brief["src_audio"]), {}
+    eng = room.RoomEngine(Singer())
+    for n in range(3):
+        brief = {"id": "2026-12-22", "theme": "starve-the-envy", "bpm": 150, "key": "D minor", "duration_s": 180, "attempt": n}
+        with pytest.raises(room.NotGoodEnough):
+            eng.generate(brief, tmp_path / str(n))
+    assert len(set(seeds)) == 3
 
 
 def test_the_room_only_sits_round_an_engine_that_can_sing_over_a_band():
@@ -217,6 +305,7 @@ def test_a_take_end_to_end_with_a_stand_in_singer(tmp_path, monkeypatch, short):
     assert wav.exists() and stats["room"] and asked["engine_request"] == {"task_type": "lego", "track": "vocals", "shift": 1.0, "synth_model": "base"}
     assert (tmp_path / "under.mp3").exists() and asked["src_audio"].endswith("under.mp3")
     assert asked["duration_s"] < s.duration_s and "Starve the envy" in brief["lyrics"] and brief["room"]["bass"] == s.groove["bass"]
+    assert "all that is left is" in brief["special"] and brief["sound"]["lead"] == s.sound["lead"] and brief["shape"] == s.shape
     assert json.loads((tmp_path / "room.json").read_text())["sheet"]["title"] == "Starve The Envy"
 
 

@@ -25,11 +25,11 @@ can ask for a break, a gap or a new groove; nothing made it happen, and no check
 | Feel comes from velocity, ghost notes and tone; timing stays within 10 ms | `offset_ms`, `accent` | [Frontiers 2013](https://doi.org/10.3389/fpsyg.2013.00183), [PMC6025871](https://pmc.ncbi.nlm.nih.gov/articles/PMC6025871/) |
 | Swing 50 to 54 percent at 145 BPM and up | `groove["swing"]` | production guides |
 | Everything ducks under the kick that really played, back within a sixteenth or two | `mix.Desk.duck` | iZotope, MusicRadar, EDMProd guides |
-| Sub leaves 4 to 8 bars before a drop, the build sits lower, 2 or 3 beats of near silence, then hook plus kick on the one | `mix.play` | [Solberg and Dibben 2019](https://eprints.whiterose.ac.uk/145911) on peak experiences and drops |
+| Sub leaves 4 to 8 bars before a drop, the build sits lower, the band stops for 2 or 3 beats (only her voice and one story sound may cross them), then hook plus kick on the one | `mix.play` | [Solberg and Dibben 2019](https://eprints.whiterose.ac.uk/145911) on peak experiences and drops |
 | Something changes every 8 bars; every 16 the floor goes away for a moment | `breath`, `lull`, `bass_b`, `second` | same guides |
 | The second drop is not the first again; the last one adds chords and harmony | `sound["drop2"]`, `final` | same guides |
 | A hook repeats a note, leaps once and steps back, and leaves room to breathe | `score.hook_quality` | songwriting research on hooks |
-| One scene, one turn, one hook; under 145 sung words; the breakdown must change something | `story.problems` | Pattison's songwriting teaching; BRECVEMA (Juslin) on how music moves people |
+| One scene, one turn, one hook; under 145 sung words; the breakdown must change something (logged as a warning, not refused) | `story.problems` | Pattison's songwriting teaching; BRECVEMA (Juslin) on how music moves people |
 | Two sounds in each song are of the things it is about (steps, rain, a match, a door) | `story.foley_for`, `synth.foley` | the film, below |
 
 ## "We Are Your Friends" (2015)
@@ -55,9 +55,15 @@ Trials on 2026-12-22 (2B base model, CPU, three songs):
 | the same without the planner | 10, 29, 29 percent |
 | the whole song's backing instead of the sung bars | 22 percent |
 
-Sometimes the voice comes back alone and sometimes with the band in it, so `voice.alone` checks.
+Whole-song rehearsals the same night (guidance 5, shift 3, planner, 12 takes): 3 came back as the voice
+alone, 9 with the band in them (all 6 takes of the 2B SFT model among them), so `voice.alone` checks and
+separates with demucs. In the 3 finished takes 40, 64 and 75 percent of the words were made out, and
+nobody sang in the drop or the outro. So she is not asked to: the drop calls with a two-bar phrase
+sampled from her own build, and the outro remembers it once, quietly (`voice.chop`).
 
 ## What the critic cannot do
 
-It hears bounce, repetition, drops, breath and likeness to older songs. It cannot tell whether a song
+It hears bounce, repetition, drops, breath and likeness to older songs. It does not hear a missing tune or
+a wrong note: measured on bands with the lead taken out, no simple level or tonality figure told them
+apart from real songs, so those are held by how the sheet is written and by tests on it. It cannot tell whether a song
 moves anybody. No number here should be read as that. The story sounds are synthesised, not recorded.
