@@ -134,7 +134,8 @@ class RoomEngine:
         out_dir.mkdir(parents=True, exist_ok=True)
         song = songbook.find(brief.get("theme"))
         if song is None:
-            raise ValueError(f"{brief.get('theme')!r} is not in the songbook")
+            # the book had no song left for this take: the take is lost, not the run (2026-12-23)
+            raise NotGoodEnough([{"part": "story", "why": f"{brief.get('theme')!r} is not in the songbook"}])
         from ..util import seed_from
         # a band of its own for every take: writing one costs under a minute, singing one most of an
         # hour, so a band the song gate would refuse must never be sung over twice
