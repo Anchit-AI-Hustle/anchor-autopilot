@@ -1,0 +1,631 @@
+# Twelve shots a song, in lyric order, for the songs written 2026-12-23. Three carry the hook.
+
+[[boards]]
+id = "throw-me-the-morning"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind sitting on the edge of an unmade bed in blue night light, one side of the mattress still smooth and empty, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Pale streetlight crawling slowly across a cracked bedroom ceiling while a hand lies open and still on a crumpled white pillow in the dark, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind pulling the same worn grey coat from a hook beside a front door, rain shining on the window next to it, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A stranger's hand reaching out through a glowing red doorway in a wet alley, taking hold of a coat sleeve and pulling gently inward, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Hundreds of raised hands in a dark warehouse reaching toward one wide beam of golden light that pours down through the drifting haze, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "A woman seen from behind jumping in the middle of a packed concrete floor, grey coat flying open as white strobes flash around her, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "The first thin line of sunrise sliding under a warehouse shutter and spreading across a dusty floor covered in footprints and paper cups, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A woman seen from behind standing alone in an empty room at dawn, warm orange sunlight climbing slowly up her back and shoulders, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "Dancers seen from behind lifting a huge metal shutter together so that a flood of golden morning light bursts across the whole crowd, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A crowd in silhouette leaping against a blazing sunrise in an open warehouse gate, dust and confetti glowing gold in the air above them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A woman seen from behind walking home along a quiet empty street, long soft shadows and warm early light on the wet pavement, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Morning sun falling on a made bed by an open window, a curtain moving gently and a grey coat hanging still on the chair, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "nobody-carries-me-home"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A single porch lamp glowing beside the door of a small wooden house at night, moths circling the bulb above an empty front step, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A young man seen from behind sitting on the white line of a long empty country road at night, his bag resting beside him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Distant car headlights sweeping across a dark road and passing a small seated figure without slowing, leaving red tail lights in the mist, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A cold puddle on the asphalt reflecting one lonely figure and the moon above, the surface broken by a few slow drops of rain, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young man seen from behind breaking into a run down the middle of a dark road, breath steaming in the cold night air, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Worn sneakers striking wet asphalt at full speed, water exploding outward from every step as white road markings blur past underneath them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A second figure seen from behind sitting hunched on a roadside stone under a bare tree, a thin blanket of fog around their feet, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A hand held out palm up toward a seated figure on a cold roadside, soft blue light breaking slowly over the fields behind them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A young man seen from behind carrying a friend on his back along a country road, both small against a wide glowing dawn sky, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Dozens of runners seen from behind filling the whole width of a dark road, some carrying others, all heading toward a warm light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Two figures seen from behind reaching a small wooden house at sunrise, the porch lamp still burning pale in the golden morning light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Two pairs of muddy sneakers left side by side on a wooden front step in early sun, steam rising softly from the wet boards, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "tell-the-mountain-no"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A huge black mountain standing over a tiny village at dusk, a line of small figures taking the long flat road around its foot, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A man seen from behind lying on a bare floor in a dark room, the shadow of a mountain stretching over his chest, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Heavy grey clouds rolling down a steep rock face at night while a tiny lamp flickers alone in a tent far below, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Bare hands pushing deep into fresh snow on a steep slope, fingers closing around the frozen crust as breath clouds the cold air, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A man seen from behind climbing straight up a white mountain wall in the wind, one arm reaching high for the next hold, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Snow bursting off a ridge in bright moonlight as a small climber leaps across a dark gap and lands hard on the far side, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A quiet mountain summit above a sea of clouds, soft pink light touching the snow while nothing but the wind moves across it, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A man seen from behind sitting on a summit rock with his shoulders loose, slow breath turning gold in the first morning sun, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A man seen from behind standing on a snowy peak with both arms wide open, valleys and tiny lights spread out far below him, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A crowd of dancers seen from behind on an open mountain plateau at sunrise, arms high, snow flying up around their heavy boots, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A handful of snow melting slowly in an open bare palm, clear water running between the fingers in the warm light of morning, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A single line of footprints running straight up a sunlit white slope to the summit, the sky above it clear and completely blue, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "dance-until-i-forgive"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A woman seen from behind walking alone down a dark stairwell toward a red glowing door, one fist closed tight at her side, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A crumpled handwritten letter lying in a wet gutter under a street lamp, the blue ink slowly running into the dark rain water, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind standing still against a concrete pillar while a blurred crowd moves fast around her in deep red light, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "Bare feet stepping out of black shoes onto a dark wooden dance floor, dust rising softly into a single narrow beam of light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman in silhouette spinning with her arms open under one white spotlight, long hair and loose dress circling around her in smoke, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "A dense crowd stamping together on a wooden floor, dust jumping from the boards with every step as amber lights pulse behind them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A nearly empty dance floor in grey early light, a woman seen from behind swaying slowly by herself with her head tilted down, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A fogged old mirror on a club wall slowly clearing, showing only the soft blurred outline of a woman with her hand raised, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A woman seen from behind resting her open palm flat against her own dim reflection in tall dark glass, warm light growing around her, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Dancers in silhouette throwing torn pieces of white paper high into golden light, the scraps falling around them like slow bright snow, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A woman seen from behind pushing open a heavy door into soft morning rain, her face lifted toward the sky and her hands loose, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A pair of black shoes left in the middle of an empty wooden floor, pale sunlight falling across them through a high window, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "give-back-my-fire"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A single candle burning low inside a glass jar on a long dinner table, a dark figure at the far end barely visible, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman's hand slowly turning an old brass lamp down until the flame shrinks to a thin blue line in a dark room, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind sitting on cold steps outside a bright window, warm party light falling just past the edge of her coat, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind walking up a long dark driveway at night toward a big silent house, embers drifting in the wind, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind standing before a heavy wooden door as orange light flares up along its edges and through the keyhole, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "A wall of sparks bursting across a dark industrial yard while dancers in silhouette jump in front of the bright orange glow, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Two empty hands held open in a dim doorway, nothing in the palms but a little grey ash that slowly blows away in the wind, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Glowing coals breathing red under a thin layer of white frost, the ice cracking and melting as the heat grows from below, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A woman seen from behind lifting a blazing torch high over her head on a dark hill, sparks streaming away into the night, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A huge bonfire roaring in an open field with a ring of dancers in silhouette around it, sparks rising up among the stars, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A woman seen from behind walking away from a dark house down an open road, warm orange light glowing softly around her shoulders, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A row of lit windows along a street at dawn, every lamp burning bright as the sky behind the roofs turns to gold, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "walking-out-of-winter"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Two bare hands resting on a frosted window pane in blue light, the breath behind them slowly fogging the cold glass around the fingers, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A young man seen from behind lying under heavy blankets in a grey room, thin snow drifting in through a half open window, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A man seen from behind riding a crowded winter train, everyone in dark coats and frost creeping slowly over the inside of the glass, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A frozen lake at night with a deep red light pulsing under the ice, thin cracks spreading outward across the dark surface, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A young man seen from behind walking out of a snowy forest toward a warm glowing field, the snow ending in a clean line, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "A frozen river breaking apart under bright sun, great plates of ice crashing and spinning as the dark water surges up between them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A young man seen from behind kneeling in the middle of a still crowd, strangers around him turning gently toward him in warm light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A stranger's hands laying a thick wool coat over shaking shoulders on a dark dance floor, soft amber light falling on the cloth, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "Two figures seen from behind walking hand in hand out of falling snow into a wide green meadow filled with low golden sun, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A crowd in silhouette leaping in a field as winter coats fly into the air above them against a wide orange spring sky, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Bare hands opening slowly in warm sunlight, a few clear drops of melted snow shining on the skin and running down the wrists, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Small green shoots pushing up through the last patch of melting snow beside an old wooden fence in bright early morning light, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "hold-the-night-open"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A packed suitcase standing beside a dark bedroom door, a paper plane ticket lying on top in a thin stripe of blue light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A dark coat lying on a wooden floor next to two pairs of shoes, the glow of a clock falling softly across them, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A pen writing slowly on the back of an open hand in dim light, two people sitting so close that their sleeves touch, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind pulling heavy curtains shut against the first grey light, one small bird visible on the rail outside, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A crowd of strangers seen from behind pushing their hands against a huge closing metal gate, a deep starry night sky beyond it, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Two dancers in silhouette turning together at the centre of a packed floor, dark blue light sweeping over raised arms around them, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "Two figures seen from behind standing forehead to forehead in a quiet corridor, music glowing red under the closed door beside them, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A mouth close to an ear in deep shadow, only the curve of a cheek and a loose strand of hair lit by warm light, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A woman seen from behind letting go of a heavy metal gate as pale dawn pours through the widening gap over her open hands, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A whole crowd in silhouette with arms raised as a dark warehouse roof slides open to show the night sky turning slowly pink, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A small plane climbing into a pink morning sky above wet rooftops, a woman seen from behind watching it from an open balcony, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A hand resting on a sunlit window sill with faded ink numbers still on the skin, the empty street below bright and quiet, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "louder-than-that-lie"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A man seen from behind sitting on a bathroom floor under one buzzing light, his long shadow bending up the tiled wall behind him, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A tall crooked shadow leaning over a small figure seen from behind on a narrow stairway, one weak bulb swinging above them both, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A man seen from behind stopping outside a loud glowing club door with his hand on the handle, people laughing in the light inside, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A sea of strangers seen from behind turning together toward one small figure at the back of a dark hall, hands starting to rise, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A vast crowd with arms in the air shouting toward the stage, their breath and steam lit up white by a wall of light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Tall speaker stacks shaking in a dark warehouse as dust leaps from the cones, a huge shadow on the wall breaking into pieces, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A small boy seen from behind sitting alone on the floor of a dark hallway, a thin line of light under a closed door, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A man seen from behind kneeling down to hold a small child in his arms, warm lamp light slowly filling the dark hallway, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A man seen from behind carrying a small boy on his shoulders through a cheering crowd, soft golden light falling on them both, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Hundreds of hands lifting toward a warm golden light in a packed hall, confetti drifting down slowly through the thick glowing haze, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A man and a small boy seen from behind sitting side by side on front steps at sunrise, sharing one large coat between them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "An open door at the end of a long hallway with morning light pouring through it, two pairs of shoes waiting on the mat, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "my-heart-came-running"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "A red paper heart pinned to the outside of a closed door in the rain, its edges curling slowly under the yellow porch light, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind stacking grey bricks into a high wall across a dark room, a small lamp burning on the floor, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A woman seen from behind leaning at the far edge of a crowded club with her arms folded, blue light moving over her back, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A gap opening through a blurred dancing crowd, one still figure in silhouette standing at the far side in a pool of warm light, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "A woman seen from behind running at full speed through a dancing crowd, a red scarf streaming behind her in the bright strobe light, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "A grey brick wall bursting outward in a cloud of red dust as a figure in silhouette leaps straight through the middle of it, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A woman seen from behind sitting on a kerb at night with a red scarf in her lap, neon light shimmering on wet asphalt, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A hand turning over an old torn photograph on a wet table, then sliding it slowly away into the shadow beside a warm lamp, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A woman seen from behind running barefoot down a long bright beach at sunrise, a red scarf flying loose above her open hand, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "Two figures in silhouette running toward each other across an empty dance floor, red light and glowing dust swirling up between them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "Two hands meeting on a metal railing in soft morning light, a red scarf tied loosely around the bar between them both, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A quiet street at dawn with two figures seen from behind walking close together, a red scarf trailing from one coat pocket, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards]]
+id = "bury-the-old-me"
+
+[[boards.shots]]
+part = "Intro"
+hook = false
+prompt = "Rows of people in dark clothes seen from behind in a candlelit warehouse, all facing a plain wooden box under a single hanging lamp, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A man seen from behind in an old brown suit standing alone in light rain, holding an umbrella out over an empty bench, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "A man seen from behind waiting on a railway platform with a small suitcase as the last lit train pulls away into the dark, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Verse"
+hook = false
+prompt = "White flowers dropped one by one onto dark wet earth, a huge drum being rolled slowly past behind them by many strong hands, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook"
+hook = true
+prompt = "Figures in silhouette lowering an empty brown suit into the ground on long ropes, orange torches burning in a circle around them, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = false
+prompt = "Mourners in dark clothes leaping and dancing around an open grave at night, white petals and earth flying up into the torch light, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A man seen from behind in a worn brown suit walking slowly through deep snow, one hand shielding a tiny candle flame from wind, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Breakdown"
+hook = false
+prompt = "A hand smoothing the collar of an old brown suit laid out on a table, one small lit candle standing close beside it, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Hook 2"
+hook = true
+prompt = "A man seen from behind bowing his head beside an open grave at dawn, one white flower held out over the dark earth, steady locked-off frame, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Drop"
+hook = true
+prompt = "A procession of dancers in silhouette throwing dark coats into the air on a hill at sunrise, white petals spinning all around them, slow lateral dolly, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A man seen from behind walking away from a flower covered mound with light steps, the green field ahead shining with morning dew, fast handheld tracking, cinematic, 35mm film, realistic, natural light, shallow depth of field"
+
+[[boards.shots]]
+part = "Outro"
+hook = false
+prompt = "A closed umbrella leaning on a plain wooden marker in a sunny field, white flowers moving gently in the grass around its foot, slow push in, cinematic, 35mm film, realistic, natural light, shallow depth of field"

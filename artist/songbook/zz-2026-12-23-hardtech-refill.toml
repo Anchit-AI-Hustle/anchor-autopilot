@@ -98,7 +98,7 @@ groups = ["hardtech"]
 model = "A"
 family = "defiance"
 voice = "raw male tenor, honest, half a shout in the hook, real breaths between lines"
-about = "everyone told me to go around the thing I was afraid of, and I climbed it with my bare hands"
+about = "I was told to go around the thing I feared most, and I climbed it with my bare hands"
 lyrics = """
 [Intro]
 They said go around, go around
