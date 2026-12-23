@@ -143,7 +143,9 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             bass_on = {"verse": i >= 4 or slow, "verse2": True, "build": i < bars // 2, "outro": i < bars // 4}.get(name, full)
             if kick_on:
                 # a slow rap song nods in halves, the claps between; everything else walks on every beat
-                beats = [0, 8] if s.kind == "rap" and slow else [0, 4, 8, 12]
+                # and a fast one switches to halves for every other eight bars of its first drops
+                halves = s.kind == "rap" and (slow or name in ("drop", "drop2") and eight % 2)
+                beats = [0, 8] if halves else [0, 4, 8, 12]
                 if is_drop and phrase_end and left > 1 and len(beats) == 4:
                     beats = [[0, 4, 8], [0, 4, 8, 11], [0, 3, 6, 12]][(eight + s.seed) % 3]       # the bar that turns the corner
                 for st in beats:
@@ -208,8 +210,9 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
         elif name in ("verse", "verse2"):
             for k in range(6, bars, 8):                                               # it answers the voice, never talks over it
                 hook(b0 + k, k % 16 > 8, 0.25, 0.5, kind="pluck" if snd["lead"] == "pluck" else "stab", only_bars=2)
-            if slow:
-                chords(b0, bars, 400, 1500, 0.6)
+            if slow:                                                                  # a slow verse turns a corner of its own half way
+                chords(b0, bars // 2, 250, 450, 0.4)
+                chords(b0 + bars // 2, bars - bars // 2, 400, 1900, 0.7)
             elif bars > 8:
                 chords(b0 + 8, bars - 8, 400, 1500, 0.6)                              # the second half of the verse opens a door
             if s.kind in ("acid", "psy"):
