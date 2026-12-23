@@ -271,3 +271,25 @@ def test_the_cloud_gpu_stops_at_its_first_good_take(monkeypatch):
     from anchor import config, music
     monkeypatch.delenv("ANCHOR_BEST_OF", raising=False)
     assert music.renderer_settings(config.load_profile().music, "cloud_gpu")["best_of"] == 1
+
+
+def test_a_title_of_everyday_words_has_to_be_heard_whole():
+    lost = lyriccheck.misheard_title
+    assert lost("give back my father give back my father I had my fire", "Give Back My Fire") == ["give back my fire"]
+    assert lost("so give back my fire", "Give Back My Fire") == []
+
+
+def test_a_short_word_is_not_another_word_that_lost_its_g():
+    assert lyriccheck.misheard_title("sin for me sin for me", "Sing For Me") == ["sing"]
+    assert lyriccheck.misheard_title("berry the old me berry the old me", "Bury The Old Me") == []
+
+
+def test_a_repair_never_delivers_a_song_its_checks_refused():
+    import importlib.util
+    from pathlib import Path
+    spec = importlib.util.spec_from_file_location("backfill", Path(__file__).parents[1] / "scripts/backfill_deliveries.py")
+    backfill = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(backfill)
+    small = {"status": "made", "duration_s": 190, "engine": {"name": "acestep_cpp", "model": "acestep-v15-base"}, "qc": {}}
+    assert backfill.held_back({"status": "held"}) and backfill.held_back({"status": "rejected"}) and backfill.held_back(small)
+    assert not backfill.held_back({"status": "published"})

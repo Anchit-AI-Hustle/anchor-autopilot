@@ -21,6 +21,7 @@ sys.path.insert(0, str(ROOT))
 
 from anchor import catalog, dupes, quota, seo
 from anchor.config import CATALOG_PATH, load_profile, env
+from anchor.pipeline import catalog_release_blockers
 from anchor.publish import Buffer, BufferError, verify_media_url
 from anchor.util import iso, read_json, utcnow, write_json
 from anchor.youtube import YouTube, configured as youtube_configured
@@ -111,12 +112,17 @@ def post_state(post: dict) -> tuple[str, str | None, str | None]:
     return status, external, str(error) if error else None
 
 
+def held_back(drop: dict) -> bool:
+    """A song its own checks refused is never delivered by a repair (2026-12-23)."""
+    return drop.get("status") in ("held", "rejected") or drop.get("status") == "made" and bool(catalog_release_blockers(drop))
+
+
 def backfill_shorts(profile, cat: dict, *, maximum: int, buffer: Buffer | None,
                     channel: dict | None, api: YouTube | None, videos: list[dict],
                     now: datetime) -> dict:
     summary = {"checked": 0, "created": 0, "recovered": 0, "pending": 0, "failed": 0}
     candidates = sorted(
-        (d for d in cat.get("drops", []) if d.get("video_url") and not d.get("youtube_short_url")),
+        (d for d in cat.get("drops", []) if d.get("video_url") and not d.get("youtube_short_url") and not held_back(d)),
         key=lambda d: (d.get("date") or "", d.get("id") or ""),
     )
     for drop in candidates:
@@ -247,7 +253,7 @@ def backfill_full(profile, cat: dict, *, maximum: int, api: YouTube | None,
     if maximum <= 0 or api is None:
         return summary
     candidates = sorted(
-        (d for d in cat.get("drops", []) if d.get("full_video_url") and not d.get("youtube_full_url") and
+        (d for d in cat.get("drops", []) if d.get("full_video_url") and not d.get("youtube_full_url") and not held_back(d) and
          not (d.get("video_url") and d.get("youtube_url"))),
         key=lambda d: (d.get("date") or "", d.get("id") or ""),
     )

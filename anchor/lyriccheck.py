@@ -180,13 +180,19 @@ def misheard_title(heard: str, title: str | None, min_ratio: float = 0.8, min_ex
     words = [w for w in _words(title or "") if len(w) >= 4 and w not in EVERYDAY]
     # words the sheet itself sings ("brothers", "window") are lyrics, not a title sung wrong
     written = set(_words(" ".join(sung_lines(sheet)))) if sheet else set()
-    if not words:
-        return []
     seq = _words(heard)
+    if not words:
+        # a title of everyday words ("Give Back My Fire") has no word to judge by itself, so the whole
+        # line has to be heard at least once, or "give back my father" would pass
+        line = _words(title or "")
+        there = any(seq[i:i + len(line)] == line for i in range(len(seq) - len(line) + 1))
+        return [] if there or not any(len(w) >= 4 for w in line) else [" ".join(line)]
     # "leavin' the shoreline" is written "leave in the shoreline": the dropped g is how people sing it
     # (all three rehearsals of 2026-12-23), not another word
-    dropped = {spelt: w for w in words if w.endswith("ing") for stem in [w[:-3]]
+    dropped = {spelt: w for w in words if w.endswith("ing") and len(w) > 5 for stem in [w[:-3]]
                for spelt in ((stem, "in"), (stem + "e", "in"), (stem + "in",), (stem + "in'",))}
+    if "bury" in words:
+        dropped[("berry",)] = "bury"                       # one sound, two spellings
     said, i = [], 0
     while i < len(seq):
         two, one = tuple(seq[i:i + 2]), (seq[i],)

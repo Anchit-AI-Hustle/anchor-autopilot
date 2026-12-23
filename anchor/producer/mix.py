@@ -16,7 +16,7 @@ SR = S.SR
 DROPS = ("drop", "drop2", "final")
 # Nine rehearsals, each mixed six ways on 2026-12-23 and read back by the speech recogniser: these
 # three together lost the fewest words and the fewest titles.
-CARVE_DB = 10.0                 # how far the band steps back under her words, only where words live
+CARVE_DB = 10.0                 # how far the band steps back under her words: this much near 1.4 kHz, 2 to 3 dB at 700 Hz and 3 kHz
 CARVE_HZ = (450, 4500)
 CLOSE = 0.6                     # how much of the voice's own 2 to 5 kHz is added back, for the consonants
 LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80, "acid": 0.50, "pad": 0.72,
