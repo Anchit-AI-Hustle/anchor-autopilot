@@ -371,6 +371,20 @@ def test_a_section_is_judged_on_its_own_words_and_a_wrong_title_costs_it():
     assert lost["break"] == 0 and lost["verse"] == 1.0
 
 
+def test_a_band_too_light_for_the_song_gate_is_rebalanced_before_anyone_sings():
+    """Tell The Mountain No, 2026-12-23: its band weighed 0.45 of 0.62 before an hour of singing."""
+    light = {"low_end_share": 0.45, "melody_share": 0.80}
+    down = room.balance({}, light, hard=True)
+    assert 4 < down <= 7 and room.balance({"over_db": 7.0}, light, hard=True) is None, "and never past seven"
+    assert room.balance({}, light, hard=False) is not None and room.balance({}, light | {"melody_share": 0.85}, hard=False) is None
+    assert room.balance({}, {"low_end_share": 0.70, "melody_share": 0.86}, hard=True) is None
+    weighed, sheets = [light, {"low_end_share": 0.69, "melody_share": 0.82}], []
+    s, _, _ = room.band(songbook.find("tell-the-mountain-no"), bpm=152, key="D minor", seed=3, group="hardtech",
+                        play=lambda s: sheets.append(dict(s.sound)) or {"mix": None}, listen=lambda *a, **k: dict(HEARD),
+                        scales=lambda x: weighed.pop(0))
+    assert len(sheets) == 2 and "over_db" not in sheets[0] and s.sound["over_db"] == sheets[1]["over_db"] == down
+
+
 def test_every_take_gets_a_band_of_its_own(tmp_path, monkeypatch, short):
     """A band the song gate refuses must not be sung over again for the next hour."""
     s, played = short
