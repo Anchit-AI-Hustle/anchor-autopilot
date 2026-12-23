@@ -12,19 +12,19 @@ env:
 jobs:
   sing:
     runs-on: ubuntu-24.04
-    timeout-minutes: 150
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
         song: [envy, sprint, shore]
-        model: [base, sft]
+        model: [base]
         seed: [1, 2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - run: bash scripts/install-ffmpeg.sh
-      - run: pip install -q -r requirements.txt -r requirements-gate.txt soundfile faster-whisper==1.2.1 "av<16"
+      - run: pip install -q -r requirements.txt -r requirements-gate.txt -r requirements-lyrics.txt soundfile faster-whisper==1.2.1 "av<16"
       - run: |
           git clone -q --recurse-submodules "$REPO" /tmp/ace && cd /tmp/ace && git checkout -q "$REF" && git submodule update -q --init --recursive
           cmake -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON >/dev/null && cmake --build build --config Release -j "$(nproc)" --target ace-synth ace-lm | tail -2

@@ -55,7 +55,11 @@ Trials on 2026-12-22 (2B base model, CPU, three songs):
 | the same without the planner | 10, 29, 29 percent |
 | the whole song's backing instead of the sung bars | 22 percent |
 
-Sometimes the voice comes back alone and sometimes with the band in it, so `voice.alone` checks.
+Whole-song rehearsals the same night (guidance 5, shift 3, planner, 12 takes): 3 came back as the voice
+alone, 9 with the band in them (all 6 takes of the 2B SFT model among them), so `voice.alone` checks and
+separates with demucs. In the 3 finished takes 40, 64 and 75 percent of the words were made out, and
+nobody sang in the drop or the outro. So she is not asked to: the drop calls with a two-bar phrase
+sampled from her own build, and the outro remembers it once, quietly (`voice.chop`).
 
 ## What the critic cannot do
 

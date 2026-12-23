@@ -3,8 +3,11 @@
 Only the bars that have words are sent (in order, joined together), so a take costs a third of a
 full song, every line has a known place, and one voice carries the whole story. What comes back is
 cut at the same bars and laid into the arrangement. The model's "lego" task is documented in
-acestep.cpp docs/ARCHITECTURE.md (needs a base DiT); whether it hands back the voice alone or the
-voice with the band is not documented, so ``alone`` checks and separates when it must.
+acestep.cpp docs/ARCHITECTURE.md (needs a base DiT). It hands back the voice alone in some takes and
+the voice with the band in most, so ``alone`` checks and separates when it must.
+
+She is not asked to sing over a drop or the outro: in all three finished rehearsals of 2026-12-22
+nobody sang there. The drop gets what a producer gives it, a phrase sampled from her own build.
 """
 from __future__ import annotations
 
@@ -16,9 +19,10 @@ from . import synth as S
 from .score import Score
 
 SR = S.SR
-TAGS = {"intro": "Intro - spoken", "verse": "Verse", "verse2": "Verse 2", "build": "Pre-Chorus", "drop": "Chorus - shouted",
-        "break": "Bridge - soft", "build2": "Pre-Chorus", "outro": "Outro - spoken"}
-MOST_BARS = {"intro": 4, "drop": 4, "outro": 4}
+TAGS = {"intro": "Intro - spoken", "verse": "Verse", "verse2": "Verse 2", "build": "Pre-Chorus",
+        "break": "Bridge - soft", "build2": "Pre-Chorus"}
+MOST_BARS = {"intro": 4}
+CHOP_BARS = 2
 VOICES = ("young woman, clear close voice, slight rasp", "young man, warm low voice, close to the microphone",
           "woman, low smoky voice, intimate", "man, raw tenor, voice breaking a little")
 
@@ -27,7 +31,7 @@ def sheet(s: Score) -> list[dict]:
     """The sung stretches in order: which bars of the song, and where they sit in the short track."""
     out, at = [], 0
     for sec in s.sections:
-        if not sec.words or sec.name in ("drop2", "final"):                 # later drops reuse the first one's shout
+        if not sec.words or sec.name not in TAGS:
             continue
         bars = min(sec.bars, MOST_BARS.get(sec.name, 16))
         first = sec.start + (sec.bars - bars if sec.name == "intro" else 0)
@@ -59,8 +63,24 @@ def request(s: Score, seed: int = 0) -> dict:
             "engine_request": {"task_type": "lego", "track": "vocals"}}
 
 
+def chop(s: Score, voice: np.ndarray) -> np.ndarray | None:
+    """The hook as a sample: the two bars of a build where she sings out most, or None if she never does."""
+    n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
+    best, most = None, 1e-3
+    for p in sheet(s):
+        if p["name"] not in ("build", "build2"):
+            continue
+        for k in range(p["bars"] - CHOP_BARS + 1):
+            x = voice[n(p["at"] + k):n(p["at"] + k) + n(CHOP_BARS)]
+            loud = min((float(np.sqrt(np.mean(h ** 2))) for h in np.array_split(x, CHOP_BARS) if len(h)), default=0.0)   # both bars sung
+            if loud > most:
+                best, most = x, loud
+    return best
+
+
 def place(s: Score, voice: np.ndarray) -> np.ndarray:
-    """The take cut at its bars and laid back into the song, the shout answered in every later drop."""
+    """The take cut at its bars and laid back into the song; her hook, sampled, calls in every drop
+    and comes back once, quietly, in the outro."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
     out = np.zeros((int((s.duration_s + 3) * SR), 2), np.float32)
 
@@ -71,17 +91,16 @@ def place(s: Score, voice: np.ndarray) -> np.ndarray:
             x[-f:] *= np.linspace(1, 0, f)[:, None]
             out[at:at + len(x)] += x * gain
 
-    shout = None
     for p in sheet(s):
-        x = voice[n(p["at"]):n(p["at"]) + n(p["bars"])]
-        lay(x, n(p["bar"]))
-        if p["name"] == "drop":
-            shout = x
-    if shout is not None:
+        lay(voice[n(p["at"]):n(p["at"]) + n(p["bars"])], n(p["bar"]))
+    phrase = chop(s, voice)
+    if phrase is not None:
         for sec in s.sections:
             if sec.name in ("drop", "drop2", "final"):
-                for k in range(0 if sec.name != "drop" else 16, sec.bars - 3, 16):
-                    lay(shout, n(sec.start + k), 0.9)
+                for k in range(0, sec.bars - CHOP_BARS + 1, 8):
+                    lay(phrase, n(sec.start + k), 0.9 if k % 16 == 0 else 0.6)
+            elif sec.name == "outro":
+                lay(phrase, n(sec.start), 0.45)
     return out
 
 

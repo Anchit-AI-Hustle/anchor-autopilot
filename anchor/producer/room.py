@@ -95,7 +95,10 @@ class RoomEngine:
         sung_brief = brief | {"lyrics": ask["lyrics"], "caption": ask["caption"], "engine_caption": ask["caption"],
                               "duration_s": ask["duration_s"], "src_audio": str(out_dir / "under.mp3"), "engine_request": req}
         take, stats = self.singer.generate(sung_brief, out_dir / "sing")
-        lead, left = voice.alone(decode(take), under, out_dir / "sep")
+        try:
+            lead, left = voice.alone(decode(take), under, out_dir / "sep")
+        except RuntimeError as exc:                                         # one lost take, never a lost run
+            raise NotGoodEnough([{"part": "voice", "why": str(exc)}]) from exc
         final = mix.play(s, voice=voice.place(s, lead))["mix"]
         heard = critic.listen(final, s.bpm)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern

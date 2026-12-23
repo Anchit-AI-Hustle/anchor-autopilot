@@ -2,6 +2,7 @@
 that holds, a story, a bounce, and independent parts that can send each other's work back."""
 import itertools
 import json
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -169,8 +170,37 @@ def test_a_take_is_cut_at_its_bars_and_lands_under_the_right_words():
     out = voice.place(s, take)
     for i, p in enumerate(parts):
         assert out[n(p["bar"]) + 6000, 0] == pytest.approx((i + 1) / 20, rel=0.15)
-    shout = next(p for p in parts if p["name"] == "drop")
-    assert out[n(s.at("final").start) + 6000, 0] > 0 and shout["bars"] == 4
+
+
+def test_the_singer_is_never_asked_to_sing_over_a_drop_and_her_own_hook_calls_there():
+    """In every finished rehearsal of 2026-12-22 the drop and the outro came back empty."""
+    s = write()
+    parts = voice.sheet(s)
+    n = lambda b: int(round(b * s.bar_s * voice.SR))                             # noqa: E731
+    assert {p["name"] for p in parts} <= {"intro", "verse", "verse2", "build", "break", "build2"}
+    take = np.zeros((n(sum(p["bars"] for p in parts)), 2), np.float32)
+    build = next(p for p in parts if p["name"] == "build")
+    take[n(build["at"] + 3):n(build["at"] + 5)] = 0.3                               # she sings out in bars four and five
+    assert voice.chop(s, take).mean() == pytest.approx(0.3, rel=0.02)
+    out = voice.place(s, take)
+    level = lambda bar: float(np.abs(out[n(bar) + 5000:n(bar + 1) - 5000]).mean())  # noqa: E731
+    for name in ("drop", "drop2", "final"):
+        assert level(s.at(name).start) > 0.2 and level(s.at(name).start + 4) == 0
+    assert 0 < level(s.at("outro").start) < 0.2
+    assert voice.chop(s, np.zeros_like(take)) is None and not voice.place(s, np.zeros_like(take)).any()
+
+
+def test_a_take_whose_voice_cannot_be_separated_costs_a_take_and_not_the_run(tmp_path, monkeypatch, short):
+    s, played = short
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            return Path(brief["src_audio"]), {}
+    monkeypatch.setattr(room, "band", lambda *a, **k: (s, played, [{"heard": HEARD}]))
+    monkeypatch.setattr("anchor.lyrics.vocal_stem", lambda *a: None)
+    brief = {"id": "2026-12-22", "theme": "starve-the-envy", "bpm": 150, "key": "D minor", "duration_s": 180, "title": "Starve The Envy"}
+    with pytest.raises(room.NotGoodEnough, match="could not be separated"):
+        room.RoomEngine(Singer()).generate(brief, tmp_path)
 
 
 def test_a_missing_turn_is_noticed():
