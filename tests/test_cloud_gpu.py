@@ -20,7 +20,7 @@ from anchor.cloud_gpu import NoGpuLeft, ProviderDown
 ROOT = Path(__file__).resolve().parent.parent
 WF = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
 WAV = b"RIFF" + bytes(60)
-KEYS = ("ANCHOR_GPU_PROVIDERS", "MODAL_TOKEN_ID", "MODAL_TOKEN_SECRET", "HF_TOKEN", "ANCHOR_HF_SPACE",
+KEYS = ("ANCHOR_GPU_PROVIDERS", "HF_TOKEN", "ANCHOR_HF_SPACE",
         "KAGGLE_USERNAME", "KAGGLE_KEY", "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_TOKEN")
 
 
@@ -54,7 +54,7 @@ def services(monkeypatch):
         return Fake
 
     Services.calls, Services.fails, Services.payloads = [], {}, []
-    names = ("modal", "huggingface", "kaggle")
+    names = ("huggingface", "kaggle", "worker")
     monkeypatch.setattr(cloud_gpu, "ORDER", names)
     monkeypatch.setattr(cloud_gpu, "PROVIDERS", {n: fake(n) for n in names})
     return Services
@@ -74,10 +74,10 @@ def a_brief(lane="hardtech"):
 def test_the_first_service_renders_and_the_release_checks_know_the_engine(services, monkeypatch, tmp_path):
     eng = engine(monkeypatch)
     wav, stats = eng.generate(a_brief(), tmp_path)
-    assert wav.read_bytes() == WAV and services.calls == ["modal"]
+    assert wav.read_bytes() == WAV and services.calls == ["huggingface"]
     # pipeline.release_blockers approves acestep_cpp with an XL model and nothing else
     assert stats["engine"] == "acestep_cpp" and "xl" in stats["model"]
-    assert stats["provider"] == "modal" and "skipped_providers" not in stats
+    assert stats["provider"] == "huggingface" and "skipped_providers" not in stats
     sent = services.payloads[0]
     assert sent["request"]["synth_model"] == "acestep-v15-xl-sft-Q8_0.gguf"
     assert sent["ref_url"].endswith("project-mayhem.mp3"), "the hard tech reference, as an address"
@@ -86,28 +86,28 @@ def test_the_first_service_renders_and_the_release_checks_know_the_engine(servic
 def test_a_service_that_breaks_mid_song_hands_the_take_on_and_is_not_asked_again(services, monkeypatch, tmp_path):
     eng = engine(monkeypatch)
     eng.generate(a_brief(), tmp_path / "1")
-    services.fails["modal"] = "this month's free credit is used"
+    services.fails["huggingface"] = "this month's free credit is used"
     _, second = eng.generate(a_brief(), tmp_path / "2")
     _, third = eng.generate(a_brief(), tmp_path / "3")
-    assert services.calls == ["modal", "modal", "huggingface", "huggingface"]
-    assert second["provider"] == third["provider"] == "huggingface"
-    assert second["skipped_providers"] == {"modal": "this month's free credit is used"}
+    assert services.calls == ["huggingface", "huggingface", "kaggle", "kaggle"]
+    assert second["provider"] == third["provider"] == "kaggle"
+    assert second["skipped_providers"] == {"huggingface": "this month's free credit is used"}
 
 
 def test_when_every_service_is_out_it_says_why_for_each(services, monkeypatch, tmp_path):
-    services.fails.update(modal="check:credit used", huggingface="quota exceeded", kaggle="weekly GPU quota")
+    services.fails.update(huggingface="check:credit used", kaggle="quota exceeded", worker="weekly GPU quota")
     with pytest.raises(NoGpuLeft) as out:
         engine(monkeypatch).generate(a_brief(), tmp_path)
-    assert services.calls == ["huggingface", "kaggle"], "a service that is down before the song is not asked"
-    for why in ("modal: credit used", "huggingface: quota exceeded", "kaggle: weekly GPU quota"):
+    assert services.calls == ["kaggle", "worker"], "a service that is down before the song is not asked"
+    for why in ("huggingface: credit used", "kaggle: quota exceeded", "worker: weekly GPU quota"):
         assert why in str(out.value)
 
 
 def test_a_reply_that_is_not_audio_counts_as_a_failure(services, monkeypatch, tmp_path):
-    monkeypatch.setattr(cloud_gpu.PROVIDERS["modal"], "render",
+    monkeypatch.setattr(cloud_gpu.PROVIDERS["huggingface"], "render",
                         lambda self, payload, out: out.write_bytes(b"<html>") and {})
     _, stats = engine(monkeypatch).generate(a_brief(), tmp_path)
-    assert stats["provider"] == "huggingface" and "WAV" in stats["skipped_providers"]["modal"]
+    assert stats["provider"] == "kaggle" and "WAV" in stats["skipped_providers"]["huggingface"]
 
 
 def test_a_run_can_name_its_service(services, monkeypatch, tmp_path):
@@ -121,8 +121,8 @@ def test_a_run_can_name_its_service(services, monkeypatch, tmp_path):
 
 def test_a_service_without_its_keys_names_them():
     status = cloud_gpu.status()
-    assert list(status) == ["modal", "huggingface", "kaggle", "worker"]
-    assert status["modal"] == "not set up (MODAL_TOKEN_ID, MODAL_TOKEN_SECRET)"
+    assert list(status) == ["huggingface", "kaggle", "worker"]
+    assert status["huggingface"] == "not set up (HF_TOKEN, ANCHOR_HF_SPACE)"
     assert all(why.startswith("not set up") for why in status.values())
 
 
@@ -131,10 +131,10 @@ def test_a_song_with_no_gpu_left_is_held_with_the_reason(monkeypatch, tmp_path):
     from anchor import pipeline
 
     def no_gpu(*a, **k):
-        raise NoGpuLeft("no cloud GPU is free: modal: credit used")
+        raise NoGpuLeft("no cloud GPU is free: huggingface: quota used")
     monkeypatch.setattr(pipeline, "make", no_gpu)
     assert cli.main(["make", "--date", "2026-12-22", "--out", str(tmp_path)]) == 3
-    assert json.loads((tmp_path / "held.json").read_text())["why"] == ["no cloud GPU is free: modal: credit used"]
+    assert json.loads((tmp_path / "held.json").read_text())["why"] == ["no cloud GPU is free: huggingface: quota used"]
 
 
 # ------------------------------------------------------------------ the services
@@ -294,11 +294,11 @@ def where_script() -> str:
 
 
 @pytest.mark.parametrize("want,ready,renderer", [
-    ("auto", "modal,kaggle", "cloud_gpu"), ("auto", "", "cpu"),
-    ("kaggle", "kaggle", "cloud_gpu"), ("kaggle", "", "wait"), ("cpu", "modal", "cpu")])
+    ("auto", "huggingface,kaggle", "cloud_gpu"), ("auto", "", "cpu"),
+    ("kaggle", "kaggle", "cloud_gpu"), ("kaggle", "", "wait"), ("cpu", "huggingface", "cpu")])
 def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, renderer):
     fake = tmp_path / "python"
-    fake.write_text(f'#!/bin/sh\necho "modal: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
+    fake.write_text(f'#!/bin/sh\necho "huggingface: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
     fake.chmod(0o755)
     out = tmp_path / "out"
     env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": want, "GITHUB_OUTPUT": str(out)}
@@ -306,11 +306,11 @@ def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, rendere
                           capture_output=True, text=True).stderr
     assert out.read_text().splitlines() == ['runs_on="ubuntu-24.04"', f"renderer={renderer}"]
     if want != "cpu":
-        assert "modal: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
+        assert "huggingface: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
 
 
 def test_songs_never_render_on_the_mac():
-    assert "options: [auto, modal, huggingface, kaggle, worker, cpu]" in WF
+    assert "options: [auto, huggingface, kaggle, worker, cpu]" in WF
     assert "renderer=mac" not in where_script()
     assert "steps.where.outputs.renderer == 'wait'" in WF
 
@@ -339,9 +339,9 @@ case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
 
 
 def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
-    out = {"why": ["no cloud GPU is free: modal: credit used"], "no_gpu": True}
+    out = {"why": ["no cloud GPU is free: huggingface: quota used"], "no_gpu": True}
     assert run_hold(tmp_path, held=out) == "workflow run daily.yml --ref main -f renderer=cpu\n"
-    assert "held by its own checks" in run_hold(tmp_path, held=out, want="modal"), "a service asked for by name: no CPU"
+    assert "held by its own checks" in run_hold(tmp_path, held=out, want="huggingface"), "a service asked for by name: no CPU"
     assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
 
 
@@ -360,23 +360,6 @@ def test_every_model_a_renderer_asks_for_is_downloaded_there(monkeypatch, worker
         asked = music.renderer_settings(profile, renderer)
         seated = room.seat(Singer(), profile, [])
         assert {f"{m}.gguf" for m in (asked["dit_model"], asked["lm_model"], seated.model)} <= have, renderer
-
-
-def test_a_hung_modal_call_is_cancelled(monkeypatch, tmp_path):
-    cancelled = []
-
-    class Call:
-        def get(self, timeout):
-            raise TimeoutError
-
-        def cancel(self):
-            cancelled.append(1)
-    fake = type("modal", (), {"Function": type("F", (), {
-        "from_name": staticmethod(lambda *a: type("G", (), {"spawn": lambda self, *a: Call()})())})})
-    monkeypatch.setitem(sys.modules, "modal", fake)
-    with pytest.raises(ProviderDown, match="no answer"):
-        cloud_gpu.Modal().render({}, tmp_path / "raw.wav")
-    assert cancelled == [1]
 
 
 def test_a_hung_or_failed_space_hands_the_take_on(monkeypatch, tmp_path):
@@ -408,37 +391,8 @@ def test_kaggle_without_hours_left_is_not_ready(monkeypatch):
         cloud_gpu.Kaggle().check()
 
 
-@pytest.fixture
-def modal_app(monkeypatch, tmp_path, worker):
-    pytest.importorskip("modal")
-    import modal_app
-    monkeypatch.setattr(modal_app, "LEDGER", tmp_path / "spend.json")
-    monkeypatch.setattr(modal_app, "volume", type("V", (), {"reload": lambda s: None, "commit": lambda s: None})())
-    return modal_app
-
-
-def test_the_modal_cap_counts_every_take_and_stops_before_the_credit(modal_app, worker, monkeypatch, tmp_path):
-    wav = tmp_path / "t" / "gen00.wav"
-
-    def take(*a, **k):
-        assert json.loads(modal_app.LEDGER.read_text())[-1][1] == modal_app.MAX_TAKE_USD, "reserved while it runs"
-        wav.parent.mkdir(exist_ok=True)
-        wav.write_bytes(WAV)
-        return wav, {}
-    monkeypatch.setattr(worker, "render", take)
-    render, budget = modal_app.render.local, modal_app.budget_left.local
-    assert render({})[0] == WAV
-    rows = json.loads(modal_app.LEDGER.read_text())
-    assert len(rows) == 1 and 0 < rows[0][1] < modal_app.MAX_TAKE_USD
-    import time
-    modal_app.LEDGER.write_text(json.dumps([[time.time(), modal_app.CAP_USD - modal_app.MAX_TAKE_USD]]))
-    assert budget() <= 0, "not ready as soon as one more take might not fit"
-    with pytest.raises(RuntimeError, match="credit is used"):
-        render({})
-
-
-def test_the_modal_app_and_the_space_are_valid_python():
-    for name in ("modal_app.py", "space/app.py", "deploy_space.py", "worker.py"):
+def test_the_space_and_the_worker_are_valid_python():
+    for name in ("space/app.py", "deploy_space.py", "worker.py"):
         path = ROOT / "tools" / "gpu" / name
         assert subprocess.run([sys.executable, "-m", "py_compile", str(path)]).returncode == 0, name
     assert subprocess.run(["bash", "-n", str(ROOT / "tools" / "cloud-gpu" / "setup_cloud_gpu.sh")]).returncode == 0

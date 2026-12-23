@@ -30,7 +30,7 @@ on:
       renderer:
         description: "auto tries every free cloud GPU service in order, then GitHub's CPU; a name uses that one alone (docs/CLOUD-GPU.md)"
         type: choice
-        options: [auto, modal, huggingface, kaggle, worker, cpu]
+        options: [auto, huggingface, kaggle, worker, cpu]
         default: auto
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
@@ -191,8 +191,6 @@ jobs:
         id: where
         env:
           WANT: ${{ inputs.renderer || 'auto' }}
-          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -500,8 +498,6 @@ jobs:
           DATE: ${{ steps.day.outputs.date }}
           NOQ: ${{ steps.day.outputs.noq }}
           WANT: ${{ inputs.renderer || 'auto' }}
-          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
-          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
@@ -563,14 +559,16 @@ jobs:
           print(f"- Cover: {m['art']['source']}")
           EOF
 
-      - name: Keep song gate diagnostics
+      - name: Keep the held song's takes and the reasons
         if: steps.make.outputs.held == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: held-${{ steps.day.outputs.date }}
           retention-days: 14
           if-no-files-found: error
-          path: build/${{ steps.day.outputs.date }}/held.json
+          path: |
+            build/${{ steps.day.outputs.date }}/held.json
+            build/${{ steps.day.outputs.date }}/held-takes
 
       - name: Send the full video and Short for WhatsApp review from the linked Mac
         if: steps.day.outputs.skip != 'true' && steps.make.outputs.held != 'true' && env.ANCHOR_RENDERER == 'mac' && inputs.dry_run != true
@@ -1022,7 +1020,7 @@ jobs:
           git commit -m "status: record a held drop (${DATE:-today})" || true
           BRANCH="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3; do git pull --rebase -q origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break; sleep 5; done
-          BODY="No song was posted on ${DATE:-the last run}: the drop was held by its own checks.\n\n$(printf '%s' "$WHY")\n\nThe run is here: $RUN_URL\n\nNothing bad went out, but the slot has no song. The reasons are in the held-* artifact of the run. This issue closes by itself on the next run that posts a song."
+          BODY="No song was posted on ${DATE:-the last run}: the drop was held by its own checks.\n\n$(printf '%s' "$WHY")\n\nThe run is here: $RUN_URL\n\nNothing bad went out, but the slot has no song. The reasons, and the takes to listen to, are in the held-* artifact of the run. This issue closes by itself on the next run that posts a song."
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
           else
