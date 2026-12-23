@@ -14,8 +14,11 @@ from .score import Score
 
 SR = S.SR
 DROPS = ("drop", "drop2", "final")
-LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.74, "acid": 0.48, "pad": 0.66,
-         "string": 0.70, "foley": 0.42, "fx": 0.42, "voice": 0.95}
+LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80, "acid": 0.50, "pad": 0.72,
+         "string": 0.76, "foley": 0.42, "fx": 0.42, "voice": 0.95}
+LOW_HEAVY = {"kick": 0.86, "bass": 0.92, "rumble": 0.82, "drums": 0.24, "lead": 0.76, "pad": 0.68}
+LEVEL_OF = {"hard": LOW_HEAVY, "acid": LOW_HEAVY}         # hard techno is carried by its low end
+SLOW = 120                                                                 # BPM under which a bar is long enough to sound empty
 
 
 class Desk:
@@ -56,10 +59,10 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
     """The whole song at 48 kHz stereo: {"mix", "backing", "bus"?}. ``voice`` is the sung track,
     lined up with bar one."""
     d, rs, snd, g = Desk(s), np.random.default_rng(s.seed + 5), s.sound, s.groove
-    bar, step = s.bar_s, s.bar_s / 16
+    bar, step, slow = s.bar_s, s.bar_s / 16, s.bpm < SLOW
     ms = {k: v / 1000 for k, v in g["offset_ms"].items()}
     low_root = 28 + (s.root - 4) % 12                                   # E1 to D#2: the bass
-    kick_root = low_root if low_root <= 35 else low_root - 5            # kept where a kick has weight
+    kick_root = low_root if low_root <= 35 else low_root - 5            # the root, or the fourth below it where the root is too high for a kick
     kick = S.kick(S.hz(kick_root), snd["kick_top"], snd["kick_len"], snd["kick_drive"], rs)
     claps = [S.clap(rs, g["clap"] == "half") for _ in range(4)]
     closed = [S.hat(rs, rs.uniform(0.03, 0.05), rs.uniform(0.97, 1.03)) for _ in range(6)]
@@ -137,10 +140,11 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             kick_on = {"intro": i >= bars // 2 and bars > 4, "verse": True, "verse2": True, "build": i < bars // 2,
                        "break": False, "build2": False, "outro": i < bars // 2}.get(name, True)
             full = is_drop
-            bass_on = {"verse": i >= 4, "verse2": True, "build": i < bars // 2, "outro": i < bars // 4}.get(name, full)
+            bass_on = {"verse": i >= 4 or slow, "verse2": True, "build": i < bars // 2, "outro": i < bars // 4}.get(name, full)
             if kick_on:
-                beats = [0, 4, 8, 12]
-                if is_drop and phrase_end and left > 1:
+                # a slow rap song nods in halves, the claps between; everything else walks on every beat
+                beats = [0, 8] if s.kind == "rap" and slow else [0, 4, 8, 12]
+                if is_drop and phrase_end and left > 1 and len(beats) == 4:
                     beats = [[0, 4, 8], [0, 4, 8, 11], [0, 3, 6, 12]][(eight + s.seed) % 3]       # the bar that turns the corner
                 for st in beats:
                     if b in lulled or b in breath and st >= off:
@@ -156,7 +160,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 for k, st in enumerate(line):
                     if st // 16 != b % 2:
                         continue
-                    if not full and st % 4 != 2 and not (late and st % 4 == 3):
+                    if not (full or slow) and st % 4 != 2 and not (late and st % 4 == 3):
                         continue                                                    # the verse keeps only its bones
                     deg = degs[k] if full else 0
                     f = S.hz(low_root + (12 if deg == 7 else _semi(s, deg)))
@@ -172,7 +176,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                     d.put("drums", claps[(b + st) % 4], when(b, st) + ms["clap"], rs.uniform(0.86, 1.0))
                 if (name == "drop2" and snd["drop2"] == "double" or name == "final") and i % 4 == 3:
                     d.put("drums", claps[b % 4], when(b, 14), 0.55)
-            hats_in = {"verse": i >= 4, "verse2": True, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
+            hats_in = {"verse": i >= 4 or slow, "verse2": True, "build": True, "outro": i < bars // 2, "intro": late}.get(name, full)
             if hats_in and not (is_build and left <= 1):
                 for st in (2, 6, 10, 14):
                     if g["hat"] == "skip" and st == 10 and b % 2:
@@ -204,7 +208,9 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
         elif name in ("verse", "verse2"):
             for k in range(6, bars, 8):                                               # it answers the voice, never talks over it
                 hook(b0 + k, k % 16 > 8, 0.25, 0.5, kind="pluck" if snd["lead"] == "pluck" else "stab", only_bars=2)
-            if bars > 8:
+            if slow:
+                chords(b0, bars, 400, 1500, 0.6)
+            elif bars > 8:
                 chords(b0 + 8, bars - 8, 400, 1500, 0.6)                              # the second half of the verse opens a door
             if s.kind in ("acid", "psy"):
                 _acid_run(s, rs, acid_notes, when, step, b0 + bars // 2, bars // 2, 0.35)
@@ -215,6 +221,8 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 hook(b0 + k, False, 0.2 + 0.5 * k / bars, 0.4, only_bars=1 if k < bars // 2 else 2)
         elif name == "break":
             d.put("foley", S.foley(second, bars * bar, rs), t0, 0.7)
+            if bars >= 16:
+                chords(b0, 4, 200, 350, 0.4)                                          # barely there: the floor of an empty room, not a dropout
             chords(b0 + (4 if bars >= 16 else 0), bars - (4 if bars >= 16 else 0), 350, 1700, 0.75)
             for k in range(0, bars, 4):                                               # the tune at half speed, one string
                 hook(b0 + k, k % 8 == 4, 0.35 + 0.3 * k / bars, 0.75, octave=-1 if k < bars // 2 else 0, kind="pluck", stretch=2, only_bars=4)
@@ -254,7 +262,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
 
         # -------------------------------------------------- the way into a drop
         if is_build:
-            gap = (3 if name == "build2" else 2) * 4 * step
+            gap = (1 if slow else 3 if name == "build2" else 2) * 4 * step          # about a second, whatever the tempo
             d.put("fx", S.riser(bars * bar - gap, rs, S.hz(48 + s.root)), t0, 0.75)
             snare = claps[0]
             for i in range(bars):
@@ -265,8 +273,8 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                         d.put("drums", S.band(snare, 200 + 900 * p), at, (0.18 + 0.5 * p) * rs.uniform(0.85, 1.0))
             j = int((t1 - gap) * SR)
             w = int(0.012 * SR)
-            mute[j:i1] = 0
-            mute[j - w:j] = np.linspace(1, 0, w)
+            mute[j:i1] = 0.004                                                       # a room that holds its breath, not a dropout
+            mute[j - w:j] = np.linspace(1, 0.004, w)
             highpass[i0:j] = np.linspace(0, 1, j - i0) ** 0.7
             highpass[j:i1] = 1
             d.put("foley", hits.get(main_foley, [S.foley("heart", 0.45, rs)])[1], t1 - gap + 2 * step, 0.5)     # one sound alone in the quiet
@@ -332,16 +340,23 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
             B[bus] = y + back * d.duck(5, step * 2.4)[:, None]
     peak = {k: np.percentile(np.abs(v[::7]).max(1)[np.abs(v[::7]).max(1) > 1e-3], 98) if (np.abs(v) > 1e-3).any() else 1.0 for k, v in B.items()}
     for k in B:
-        B[k] *= LEVEL.get(k, 0.5) / peak[k] if k != "impact" else 0.5
+        B[k] *= (LEVEL | LEVEL_OF.get(s.kind, {})).get(k, 0.5) / peak[k] if k != "impact" else 0.5
         if k not in ("foley", "impact"):
             B[k] *= mute[:, None]
+    if s.sound.get("back_db"):                                                  # the critic wanted more of a step into the drop
+        step_back = np.ones(d.n, np.float32)
+        for sec in s.sections:
+            if sec.name not in DROPS:
+                step_back[int(sec.start * s.bar_s * SR):int((sec.start + sec.bars) * s.bar_s * SR)] = 10 ** (-s.sound["back_db"] / 20)
+        for k in B:
+            B[k] *= step_back[:, None]
     # the build thins out from the bottom and steps back, so the drop has somewhere to come from
     for k in ("kick", "bass", "drums", "lead", "acid", "pad", "string", "fx"):
         if k in B:
             B[k] = B[k] * (1 - highpass[:, None]) + S.band(B[k], 230) * highpass[:, None] * 0.72
     for k in ("bass", "rumble", "drums"):
         if k in B:
-            B[k] = B[k] * (1 - thin[:, None]) + S.band(B[k], 300) * thin[:, None] * (0.8 if k == "drums" else 0.0)
+            B[k] = B[k] * (1 - thin[:, None]) + S.band(B[k], 300) * thin[:, None] * {"drums": 0.8, "bass": 0.45}.get(k, 0.0)
     sung = None
     if voice is not None:
         sung = voice_bus(voice, d.n, step, ir)

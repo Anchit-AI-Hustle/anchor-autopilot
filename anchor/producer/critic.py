@@ -36,13 +36,23 @@ def _db(v):
     return 10 * np.log10(np.asarray(v) + 1e-9)
 
 
-def listen(audio: np.ndarray, bpm: float, sr: int = 48000) -> dict:
-    """What can be heard on the bar grid: bounce, repetition, drops, breath and ending."""
+def listen(audio: np.ndarray, bpm: float, sr: int = 48000, ours: bool = False) -> dict:
+    """What can be heard on the bar grid: bounce, repetition, drops, breath and ending. ``ours`` is a
+    song this room just played: its tempo is exact and bar one is the first sample. Searching for
+    either there found a wrong grid in 3 of 12 songs (kick and off-beat hat cancel out) and sent
+    good bands back."""
     x = audio.mean(1) if audio.ndim == 2 else audio
     x = resample_poly(x.astype(np.float64), SR // np.gcd(SR, sr), sr // np.gcd(SR, sr))
     low, mid, high = _env(x, 30, 150), _env(x, 200, 2000), _env(x, 3000, 10000)
     t = np.arange(len(low)) / FPS
     flux = np.maximum(0, np.diff(np.log(low + 1e-7), prepend=0)) + np.maximum(0, np.diff(np.log(high + 1e-7), prepend=0))
+    if ours:
+        beat = 60 / bpm
+        n = int(len(low) / FPS / (4 * beat))
+        if n < 24:
+            raise ValueError("shorter than 24 bars")
+        best, b = _grid(t, (low, mid, high), 0.0, beat, n), bpm
+        return _ending(best, x, low + mid + high, b)
     # the real tempo near the asked one, and where the beat falls
     tries = np.arange(bpm - 3, bpm + 3, 0.02)
     z = [(flux * np.exp(-2j * np.pi * t * b / 60)).sum() for b in tries]
@@ -58,9 +68,13 @@ def listen(audio: np.ndarray, bpm: float, sr: int = 48000) -> dict:
         g = _grid(t, (low, mid, high), start + shift * beat, beat, int((t[-1] - start - shift * beat) / (4 * beat)))
         if best is None or g["land"] > best["land"] + 0.5:
             best = g
+    return _ending(best, x, low + mid + high, b)
+
+
+def _ending(best: dict, x: np.ndarray, level: np.ndarray, b: float) -> dict:
     tail = _db([np.mean(x[max(0, int((len(x) / SR - s) * SR)):int((len(x) / SR - s + 1) * SR)] ** 2) for s in (2.5, 4.5)])
     best.pop("land")
-    return best | {"bpm": round(b, 2), "ring_out_db": round(float(tail.min() - _db(np.percentile(low + mid + high, 90))), 1)}
+    return best | {"bpm": round(b, 2), "ring_out_db": round(float(tail.min() - _db(np.percentile(level, 90))), 1)}
 
 
 def _grid(t, bands, start: float, beat: float, n: int) -> dict:

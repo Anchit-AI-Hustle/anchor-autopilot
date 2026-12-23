@@ -82,9 +82,10 @@ def balance(src: Path, dst: Path, target: float = 0.80, max_cut_db: float = 2.5)
     y, sr = _read(src)
     before = share(y.mean(axis=1), sr)
     total, now, z = 0.0, before, y
-    for _ in range(2):
+    for _ in range(3):
         step = min(cut_for(now, target), max_cut_db - total)
-        if step < 0.25:
+        # small steps count: skipping cuts under 0.25 dB left songs 0.002 under the gate
+        if step < 0.05:
             break
         z = _remix(z, sr, step)
         total += step

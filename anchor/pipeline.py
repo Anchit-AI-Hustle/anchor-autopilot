@@ -472,6 +472,7 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
         except room.NotGoodEnough as exc:
             log(f"make: take {attempt + 1} not sung: {exc}")
             attempts_log.append({"attempt": attempt, "title": brief["title"], "ok": False, "fail": [str(exc)]})
+            take_s.append(time.monotonic() - started)
             continue
         except out_of_gpus:
             if not passing:
@@ -481,7 +482,8 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
             best_of = len(passing)
             break
         stats_audio = analyze(decode(raw))
-        raw, stats_audio = to_tempo(raw, stats_audio, brief, stats.get("engine"))
+        if not stats.get("room"):                    # our own room plays the asked tempo exactly
+            raw, stats_audio = to_tempo(raw, stats_audio, brief, stats.get("engine"))
         # a dropout no longer than a bar is mended with the bar before it (anchor/gapfill.py):
         # 2026-11-21, every take of a rap song held for 0.3 to 0.8 s holes, nothing posted
         mended = []
@@ -631,14 +633,15 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
     # the model treats BPM as guidance; publish the tempo the track actually has
     est = stats_audio.get("bpm_est")
     est = same_octave(est, brief["bpm"]) if est else est
-    if est and abs(est - brief["bpm"]) > 1.0:
+    ours = bool(stats.get("room"))                   # written, not guessed: tempo and key are what the sheet says
+    if est and not ours and abs(est - brief["bpm"]) > 1.0:
         log(f"tempo landed at {est} BPM (asked {brief['bpm']}); metadata follows the audio")
         brief["bpm_requested"] = brief["bpm"]
         brief["bpm"] = int(round(est))
         brief.update(describe(profile, brief))
 
     # same for the key: the model takes it as a hint, so publish what it actually played
-    heard = estimate_key(decode(raw).mean(axis=1))
+    heard = None if ours else estimate_key(decode(raw).mean(axis=1))
     if heard:
         key, confidence = heard
         brief["key_confidence"] = confidence
