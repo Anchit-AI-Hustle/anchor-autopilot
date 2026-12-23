@@ -1,15 +1,15 @@
 {
   "last_run": {
     "result": "failed",
-    "stage": "make",
-    "error": "The make stage failed. Open the run log for details.",
-    "finished_at": "2026-12-23T00:33:20Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51208500422"
+    "stage": "publish",
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-23T14:57:30Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51361618216"
   },
-  "next_post_at": "2026-12-17T23:45:00Z",
+  "next_post_at": "2026-12-23T19:30:00Z",
   "streak": 3,
   "totals": {
-    "drops": 157
+    "drops": 158
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -20,16 +20,28 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-23T00:33:20Z",
+  "updated_at": "2026-12-23T14:57:30Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
-    "model": "acestep-v15-sft-Q8_0.gguf",
+    "model": "acestep-v15-base-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 106074,
-    "dit_ms": 4420492,
-    "vae_ms": 401932,
-    "total_s": 4942.9
+    "lm_ms": 44750,
+    "dit_ms": 2338766,
+    "vae_ms": 174323,
+    "total_s": 3962.5,
+    "room": true,
+    "critic": [],
+    "rounds": 1,
+    "band_left_in_voice": 0.088,
+    "words_by_section": {
+      "intro": 0.75,
+      "verse": 0.75,
+      "build": 1.0,
+      "verse2": 0.78,
+      "break": 0.86,
+      "build2": 0.33
+    }
   }
 }
