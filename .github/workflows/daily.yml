@@ -41,7 +41,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
-  actions: write   # the Mac watch cancels stale waits; automatic CPU fallback is disabled
+  actions: write   # the Mac watch cancels stale waits; with no cloud GPU the songs render on GitHub's CPU
   issues: write    # the Mac-offline alert: one open issue (GitHub emails the owner) while the Mac is away
 
 concurrency:
@@ -59,10 +59,14 @@ env:
   # (guidance 1.0 produced generic/glitchy takes).
   MODEL_FILES: >-
     acestep-v15-sft-Q8_0.gguf:2549527936
+    acestep-v15-base-Q8_0.gguf:2549527936
     acestep-5Hz-lm-0.6B-Q8_0.gguf:709846656
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
-  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-v1
+    acestep-v15-xl-base-Q8_0.gguf:5305828704
+  # 2026-12-23: the producer sings over its own backing with the "lego" task, which only the base DiT
+  # has ([music.producer] sing_model); without it every CPU take failed in 0 s
+  MODELS_CACHE_KEY: acestep15-gguf-q8-sft-lm06-xlbase-v2
   # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT and the 4B
   # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
   MAC_MODEL_FILES: >-
@@ -178,8 +182,9 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      # Songs render on free cloud GPUs only, never on the Mac or a CPU. With no service free the
-      # run plans nothing: the slot stays empty and the next hourly run asks again.
+      # Songs render on free cloud GPUs. With none ready GitHub's own CPU does it, slower (Anchit,
+      # 2026-12-22: "ensure continuous song generation one after the other - laptop being on must not
+      # be a blocker"). The Mac is never used. Only a service asked for by name can make a run wait.
       - run: pip install -q -r requirements-gpu.txt
 
       - name: Pick where the songs render
@@ -196,52 +201,18 @@ jobs:
           ANCHOR_CLOUD_GPU_TOKEN: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN }}
         run: |
           echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-          if [ "$WANT" = cpu ]; then
-            echo "renderer=cpu" >> "$GITHUB_OUTPUT"
-            echo "why=asked for GitHub's CPU" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
+          if [ "$WANT" = cpu ]; then echo "renderer=cpu" >> "$GITHUB_OUTPUT"; exit 0; fi
           [ "$WANT" = auto ] || export ANCHOR_GPU_PROVIDERS="$WANT"
-          READY="$(python -m anchor gpu-status 2>gpu.txt)" || true
-          cat gpu.txt
-          { echo "why<<GPU"; cat gpu.txt; echo "GPU"; } >> "$GITHUB_OUTPUT"
+          READY="$(python -m anchor gpu-status)" || true      # why a service is out goes to the log
           if [ -n "$READY" ]; then
             echo "renderer=cloud_gpu" >> "$GITHUB_OUTPUT"
             echo "::notice::Rendering on: $READY"
-          else
-            # No cloud GPU is free (2026-12-17 to 12-22: five days without a song while every run
-            # waited). Anchit, 2026-12-22: "ensure continuous song generation one after the other -
-            # laptop being on must not be a blocker". GitHub's own runner renders it: slower and the
-            # smaller model, never the Mac. The waiting issue below still says which GPU was out.
+          elif [ "$WANT" = auto ]; then
             echo "renderer=cpu" >> "$GITHUB_OUTPUT"
-            echo "::warning::No cloud GPU is free; rendering on GitHub's CPU so the song is still made"
-          fi
-
-      # From 2026-12-19 to 12-22 every run was green and made nothing: the alert that should have said
-      # so stayed quiet while the Mac was online. One open issue now follows the waiting itself.
-      - name: Tell Anchit when songs are waiting for a GPU
-        if: ${{ !cancelled() && inputs.dry_run != true && steps.plan.outputs.count != '0' && steps.plan.outputs.from_run == '' }}
-        continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          RENDERER: ${{ steps.where.outputs.renderer }}
-          WHY: ${{ steps.where.outputs.why }}
-          DROPS: ${{ steps.plan.outputs.drops }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          TITLE="Songs are waiting: no cloud GPU is free"
-          OPEN="$(gh issue list --state open --limit 100 --json number,title,updatedAt --jq "[.[] | select(.title == \"$TITLE\")][0] // empty | \"\(.number) \(.updatedAt)\"")"
-          NUM="${OPEN%% *}"
-          # hold-alert closes it when a song is made: a service can look ready and still be out
-          if [ "$RENDERER" = cloud_gpu ]; then exit 0; fi
-          LEAD="Nothing was rendered for"
-          if [ "$RENDERER" = cpu ]; then LEAD="No cloud GPU was free, so GitHub's CPU (slower, smaller model) is making"; fi
-          BODY="$(printf "$LEAD"' %s. Each service said:\n\n```\n%s\n```\n\nThe songs stay queued and every hourly run tries again. Setup and limits: docs/CLOUD-GPU.md. Run: %s\n\nThis issue closes by itself when a song is made.' "$DROPS" "$WHY" "$RUN_URL")"
-          if [ -z "$NUM" ]; then
-            gh issue create --title "$TITLE" --body "$BODY"
-          elif [ $(( $(date +%s) - $(date -d "${OPEN#* }" +%s) )) -gt 79200 ]; then
-            gh issue comment "$NUM" --body "$BODY"
+            echo "::warning::No cloud GPU is ready; rendering on GitHub's CPU"
+          else
+            echo "renderer=wait" >> "$GITHUB_OUTPUT"
+            echo "::warning::$WANT is not ready; nothing is rendered"
           fi
 
   # A Mac run whose Mac never picks up the work (asleep, lid closed) would hold later runs behind
@@ -528,7 +499,6 @@ jobs:
         env:
           DATE: ${{ steps.day.outputs.date }}
           NOQ: ${{ steps.day.outputs.noq }}
-          GH_TOKEN: ${{ github.token }}
           WANT: ${{ inputs.renderer || 'auto' }}
           MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
           MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
@@ -565,12 +535,6 @@ jobs:
             caffeinate -i taskpolicy -b nice -n 19 python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
           else
             python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
-          fi
-          if [ "$RC" = 3 ] && grep -qs '"no_gpu": true' "build/$DATE/held.json" && [ "${{ inputs.dry_run || false }}" != true ]; then
-            # every cloud GPU ran out during this song: GitHub's CPU makes it instead of leaving the
-            # slot empty until a GPU frees up
-            echo "::warning::$DATE: no cloud GPU left mid-song; handing it to GitHub's CPU"
-            gh workflow run daily.yml --ref "${{ github.ref_name }}" -f renderer=cpu -f date="$DATE" || true
           fi
           if [ "$RC" = 3 ]; then
             # the hard song gate: no take was good enough, so this song is held, not posted
@@ -1019,12 +983,12 @@ jobs:
           PAGES_RESULT: ${{ needs.pages.result }}
           WANT: ${{ inputs.renderer || 'auto' }}
         run: |
-          WAITING="Songs are waiting: no cloud GPU is free"      # the plan job opens the same issue
-          TITLE="No song posted: the drop was held by its own checks"
-          CAUSE="the drop was held by its own checks"
-          if grep -qs '"no_gpu": true' held/*/held.json; then
-            TITLE="$WAITING"; CAUSE="every cloud GPU was used up or down (docs/CLOUD-GPU.md)"
+          # the GPUs looked ready and ran out part-way: the same slot goes to GitHub's CPU at once
+          if [ "$WANT" = auto ] && grep -qs '"no_gpu": true' held/*/held.json; then
+            echo "::warning::Every cloud GPU ran out; starting a run on GitHub's CPU"
+            gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu && exit 0
           fi
+          TITLE="No song posted: the drop was held by its own checks"
           OPEN="$(gh issue list --state open --limit 100 --json number,title,updatedAt --jq "[.[] | select(.title == \"$TITLE\")][0] // empty | \"\(.number) \(.updatedAt)\"" 2>/dev/null || true)"
           NUM="${OPEN%% *}"
           # a failed or cancelled stage is report-failure's business, not a hold
@@ -1034,10 +998,7 @@ jobs:
           if [ "$PLAN_RESULT" = "failure" ] || [ "$PLAN_RESULT" = "cancelled" ]; then exit 0; fi
           # a song went out: the run is a normal one, so clear an alert left open by an earlier day
           if [ -n "${MADE:-}" ]; then
-            for N in $(gh issue list --state open --limit 100 --json number,title --jq ".[] | select(.title == \"$WAITING\") | .number"); do
-              gh issue close "$N" --comment "A song was made: $RUN_URL" || true
-            done
-            [ -n "$NUM" ] && [ "$TITLE" != "$WAITING" ] && gh issue close "$NUM" --comment "A song posted on the next run ($(date -u +%Y-%m-%d)): the alert is clear." || true
+            [ -n "$NUM" ] && gh issue close "$NUM" --comment "A song posted on the next run ($(date -u +%Y-%m-%d)): the alert is clear." || true
             exit 0
           fi
           WHY="$(python - <<'PY'
@@ -1061,7 +1022,7 @@ jobs:
           git commit -m "status: record a held drop (${DATE:-today})" || true
           BRANCH="${GITHUB_REF_NAME:-main}"
           for i in 1 2 3; do git pull --rebase -q origin "$BRANCH" && git push origin "HEAD:$BRANCH" && break; sleep 5; done
-          BODY="No song was posted on ${DATE:-the last run}: $CAUSE.\n\n$(printf '%s' "$WHY")\n\nThe run is here: $RUN_URL\n\nNothing bad went out, but the slot has no song. The reasons are in the held-* artifact of the run. This issue closes by itself on the next run that posts a song."
+          BODY="No song was posted on ${DATE:-the last run}: the drop was held by its own checks.\n\n$(printf '%s' "$WHY")\n\nThe run is here: $RUN_URL\n\nNothing bad went out, but the slot has no song. The reasons are in the held-* artifact of the run. This issue closes by itself on the next run that posts a song."
           if [ -z "$NUM" ]; then
             gh issue create --title "$TITLE" --body "$BODY"
           else

@@ -120,6 +120,7 @@ def test_buffer_failure_still_releases_on_site(fast_profile, site_dir, tmp_path,
     # an approved song whose upload fails
     monkeypatch.setattr(pl, "release_blockers", lambda meta: [])
     cat_path, status_path = site_dir / "data" / "catalog.json", site_dir / "data" / "status.json"
+    monkeypatch.setattr(pl, "CATALOG_PATH", cat_path)       # not the real catalogue, whose songs share the songbook's words
     fast_profile.music["duration_s"] = 180  # release QC correctly rejects a 36-second fixture as a full track
     d = tmp_path / "d"
     pipeline.make(fast_profile, "2026-09-21", d, engine_name="fixture", art_mode="procedural", catalog_path=cat_path)
