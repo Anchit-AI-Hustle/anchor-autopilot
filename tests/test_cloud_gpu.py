@@ -8,8 +8,10 @@ import subprocess
 import sys
 import textwrap
 import threading
+import wave
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from anchor import brief, cloud_gpu, config, music
@@ -230,6 +232,23 @@ def test_the_worker_runs_the_engine_on_cuda_only(worker, tmp_path):
     (engine_dir / "ace-synth").write_text("#!/bin/sh\necho GGML_BACKEND=CUDA0 not found\nexit 1\n")
     with pytest.raises(RuntimeError, match="CUDA0 not found"):
         worker.render({"request": {}}, tmp_path)
+
+
+def test_several_takes_of_one_gpu_pass_come_back_as_one_file(worker, tmp_path):
+    engine_dir = worker.engine_dir(tmp_path)
+    engine_dir.mkdir()
+    for n in range(2):
+        music.write_wav(tmp_path / f"{n}.wav", np.full((4800, 2), 0.25 * (n + 1), np.float32))
+    (engine_dir / "ace-synth").write_text(f'#!/bin/sh\ncp {tmp_path}/0.wav gen0.wav\ncp {tmp_path}/1.wav gen1.wav\n')
+    (engine_dir / "ace-synth").chmod(0o755)
+    wav, stats = worker.render({"request": {"synth_batch_size": 2}}, tmp_path)
+    with wave.open(str(wav)) as f:
+        x = np.frombuffer(f.readframes(9600), "<i2").reshape(-1, 2)
+    assert stats["batch"] == 2 and len(x) == 9600 and x[0, 0] == 8191 and x[4800, 0] == 16383
+    shutil.rmtree(wav.parent)
+    wav, stats = worker.render({"request": {}}, tmp_path)
+    assert wav.name == "gen0.wav" and stats["batch"] is None, "an ordinary take is the first file, as before"
+    shutil.rmtree(wav.parent)
 
 
 def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker, monkeypatch, tmp_path):

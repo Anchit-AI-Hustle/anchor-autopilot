@@ -138,7 +138,7 @@ enabled = true
 sing_model = "acestep-v15-xl-base-Q8_0"
 # 11 trials, 2026-12-22: at guidance 1 (the acestep.cpp example) 10 to 29 percent of the words could
 # be made out; at 5 with shift 3, 57 to 74 percent
-sampler = { guidance_scale = 5.0, shift = 3.0 }
+sampler = { guidance_scale = 5.0, shift = 3.0, inference_steps = 32 }
 
 [music.renderers.mac]
 # 4B XL SFT DiT with real classifier-free guidance + the 4B planner. Turbo was retired because
@@ -162,6 +162,8 @@ guidance = 5.2
 shift = 3.0
 takes = 6
 best_of = 3
+sing_batch = 2      # passes she sings in one GPU call; the clearest of each part is kept (2026-12-23)
+sing_passes = 2     # calls: the whole song, then once more only what is still unclear
 
 [music.renderers.cpu]
 # GitHub's own runner, when no cloud GPU is ready (docs/CLOUD-GPU.md).

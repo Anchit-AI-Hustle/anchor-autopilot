@@ -24,6 +24,7 @@ import tarfile
 import tempfile
 import time
 import urllib.request
+import wave
 from pathlib import Path
 
 # built by .github/workflows/gpu-engine.yml from acestep.cpp c9045e2 with CUDA 12.8
@@ -109,6 +110,20 @@ def _ms(text: str, pattern: str) -> int | None:
     return round(float(found[-1])) if found else None
 
 
+def join(wavs: list[Path], out: Path) -> Path:
+    """Takes of one length, one after the other in one file: the services hand back a single WAV."""
+    with wave.open(str(out), "wb") as to:
+        for i, path in enumerate(wavs):
+            with wave.open(str(path), "rb") as src:
+                if i == 0:
+                    to.setparams(src.getparams())
+                    n = src.getnframes()
+                elif src.getnframes() != n:
+                    raise RuntimeError(f"{path.name} is not as long as {wavs[0].name}")
+                to.writeframes(src.readframes(n))
+    return out
+
+
 def gpu_name() -> str:
     try:
         return subprocess.check_output(["nvidia-smi", "--query-gpu=name,memory.total",
@@ -150,8 +165,12 @@ def render(payload: dict, root: Path, timeout: float = 1500) -> tuple[Path, dict
         wavs = sorted(work.glob("gen*.wav"))
         if not wavs:
             raise RuntimeError(f"ace-synth wrote no WAV: {out[-400:]}")
+        # synth_batch_size takes, sung in one pass of the GPU: joined, and "batch" says how many
+        batch = len(wavs) if int(request.get("synth_batch_size") or 1) > 1 else 1
+        wav = join(wavs, work / "takes.wav") if batch > 1 else wavs[0]
+        stats["batch"] = batch if batch > 1 else None
         stats["gpu_s"] = round(time.monotonic() - started, 1)
-        return wavs[0], stats
+        return wav, stats
     except BaseException:
         shutil.rmtree(work, ignore_errors=True)
         raise

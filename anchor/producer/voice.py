@@ -158,8 +158,8 @@ def made_out(s: Score, voice: np.ndarray, heard: list[tuple[str, float, float]] 
     return out
 
 
-def patch(s: Score, voice: np.ndarray, again: np.ndarray, sung: set[str], take: set[str]) -> np.ndarray:
-    """``voice`` with the sections in ``take`` cut in from ``again``, a take of only the ``sung`` ones."""
+def patch(s: Score, voice: np.ndarray, again: np.ndarray, sung: set[str] | None, take: set[str]) -> np.ndarray:
+    """``voice`` with the sections in ``take`` cut in from ``again``, a take of only the ``sung`` ones (None: of all)."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
     out, where = voice.copy(), {p["name"]: p["at"] for p in sheet(s)}
     size = lambda x: float(np.percentile(np.abs(x), 99)) if len(x) else 0.0         # noqa: E731

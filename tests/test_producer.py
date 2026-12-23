@@ -280,6 +280,50 @@ def test_only_the_part_she_missed_is_sung_again_and_the_rest_is_kept(tmp_path, m
     assert {p["name"]: round(int(pitch(p)), -1) for p in voice.sheet(s)} == {p["name"]: 440 if p["name"] == "break" else 330 for p in voice.sheet(s)}
 
 
+def test_several_passes_from_one_gpu_call_give_the_clearest_of_each_part(tmp_path, monkeypatch, short):
+    """The free GPU gives a few calls a day (2026-12-23), so one call sings several passes."""
+    s, played = short
+    asked, hz = [], (300, 400, 500)
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            asked.append(brief)
+            out_dir.mkdir(parents=True)
+            t = np.arange(int(brief["duration_s"] * 48000)) / 48000
+            x = np.concatenate([0.3 * np.sin(2 * np.pi * f * t) for f in hz])           # joined end to end, as the worker does
+            room.write_wav(out_dir / "take.wav", np.stack([x, x], 1))
+            return out_dir / "take.wav", {"total_s": 40, "batch": 3}
+    names = [p["name"] for p in voice.sheet(s)]
+    # pass 2 is clearest overall and keeps every part it sings well; only its lost breakdown comes from another
+    says = {300: dict.fromkeys(names, 0.4) | {"break": 0.7}, 400: dict.fromkeys(names, 0.8) | {"break": 0.1},
+            500: dict.fromkeys(names, 0.5) | {"build": 0.9, "break": 0.6}}
+
+    def made_out(_s, x, _heard):
+        return dict(says[round(int(np.argmax(np.abs(np.fft.rfft(x[:48000, 0])))), -2)])
+    monkeypatch.setattr(voice, "made_out", made_out)
+    monkeypatch.setattr(room.RoomEngine, "can_hear", staticmethod(lambda: False))
+    lead, _, stats, clear = room.RoomEngine(Singer(), sing_batch=3, passes=1).sing(s, played["backing"], {"seed": 5}, tmp_path)
+    assert len(asked) == 1 and asked[0]["engine_request"]["synth_batch_size"] == 3
+    assert clear == dict.fromkeys(names, 0.8) | {"break": 0.7} and len(lead) == len(voice.backing_for(s, played["backing"]))
+    at = {p["name"]: int(p["at"] * s.bar_s * 48000) for p in voice.sheet(s)}
+    pitch = {k: round(int(np.argmax(np.abs(np.fft.rfft(lead[a + 4000:a + 52000, 0])))), -1) for k, a in at.items()}
+    assert pitch == dict.fromkeys(names, 400) | {"break": 300}
+
+
+def test_an_engine_that_sings_once_is_asked_once_and_read_as_one(tmp_path, monkeypatch, short):
+    s, played = short
+
+    class Singer:
+        def generate(self, brief, out_dir):
+            assert "synth_batch_size" not in brief["engine_request"]
+            return Path(brief["src_audio"]), {"total_s": 1}
+    monkeypatch.setattr(voice, "alone", lambda x, *_: (x, 0.0))
+    monkeypatch.setattr(voice, "made_out", lambda *a: {"verse": 1.0})
+    monkeypatch.setattr(room.RoomEngine, "can_hear", staticmethod(lambda: False))
+    lead, *_ = room.RoomEngine(Singer()).sing(s, played["backing"], {"seed": 5}, tmp_path)
+    assert abs(np.abs(lead).max() - np.abs(voice.backing_for(s, played["backing"])).max()) < 0.1
+
+
 def test_a_section_is_judged_on_its_own_words_and_a_wrong_title_costs_it():
     s = write()
     x = np.random.default_rng(0).normal(0, 0.1, (int(voice.request(s)["duration_s"] * voice.SR), 2)).astype(np.float32)
