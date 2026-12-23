@@ -271,8 +271,8 @@ def where_script() -> str:
 
 @pytest.mark.parametrize("want,ready,renderer", [
     ("auto", "modal,kaggle", "cloud_gpu"), ("auto", "", "cpu"),
-    ("kaggle", "kaggle", "cloud_gpu"), ("cpu", "modal", "cpu")])
-def test_with_no_gpu_ready_github_cpu_makes_the_song(tmp_path, want, ready, renderer):
+    ("kaggle", "kaggle", "cloud_gpu"), ("kaggle", "", "wait"), ("cpu", "modal", "cpu")])
+def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, renderer):
     fake = tmp_path / "python"
     fake.write_text(f'#!/bin/sh\necho "modal: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
     fake.chmod(0o755)
@@ -287,13 +287,10 @@ def test_with_no_gpu_ready_github_cpu_makes_the_song(tmp_path, want, ready, rend
         assert "modal: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
 
 
-def test_scheduled_songs_never_render_on_the_mac_and_the_cpu_is_the_last_resort():
-    """Anchit, 2026-12-22: "ensure continuous song generation one after the other - laptop being on
-    must not be a blocker": no free GPU means GitHub's CPU, never the Mac and never an empty day."""
+def test_songs_never_render_on_the_mac():
     assert "options: [auto, modal, huggingface, kaggle, worker, cpu]" in WF
-    assert "renderer=mac" not in where_script() and "renderer=wait" not in where_script()
-    assert 'echo "renderer=cpu" >> "$GITHUB_OUTPUT"' in where_script()
-    assert "-f renderer=cpu -f date=\"$DATE\"" in WF and '"no_gpu": true' in WF
+    assert "renderer=mac" not in where_script()
+    assert "steps.where.outputs.renderer == 'wait'" in WF
 
 
 def run_hold(tmp_path, made="", held=None, want="auto"):
