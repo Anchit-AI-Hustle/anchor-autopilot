@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-24",
-    "title": "Louder Than That Lie",
-    "finished_at": "2026-12-24T11:37:21Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51550552249",
-    "error": null
+    "result": "failed",
+    "stage": "publish",
+    "error": "The publish stage failed. Open the run log for details.",
+    "finished_at": "2026-12-24T11:37:53Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51550552249"
   },
   "next_post_at": "2026-12-24T19:30:00Z",
   "streak": 3,
@@ -22,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-24T11:37:21Z",
+  "updated_at": "2026-12-24T11:37:53Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
