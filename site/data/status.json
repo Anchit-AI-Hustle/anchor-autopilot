@@ -2,11 +2,11 @@
   "last_run": {
     "result": "held",
     "stage": "song gate",
-    "drop_id": "2026-12-23-2",
+    "drop_id": "2026-12-24",
     "title": null,
-    "error": "no real drops or quiet parts (loud_quiet_range_db 6.33 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 6.44 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 6.63 dB, limit 6.76)",
-    "finished_at": "2026-12-23T22:45:35Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51434101651"
+    "error": "sounds like released drop 2026-12-23 (envelope 0.62, spectral sequence 0.22); sounds like released drop 2026-12-23 (envelope 0.63, spectral sequence 0.21); sounds like released drop 2026-12-23 (envelope 0.63, spectral sequence 0.22); title sung wrong, not standard English: running",
+    "finished_at": "2026-12-24T05:56:04Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51486884697"
   },
   "next_post_at": "2026-12-23T19:30:00Z",
   "streak": 3,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-23T22:45:35Z",
+  "updated_at": "2026-12-24T05:56:04Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
