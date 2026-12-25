@@ -56,6 +56,8 @@ A song that is held keeps its sung takes as MP3s in the run's `held-<date>` arti
 
 - `anchor/cloud_gpu.py` picks the service. `python -m anchor gpu-status` prints what is ready.
 - `tools/gpu/worker.py` is the one renderer every service runs. It never uses a CPU.
+- `tools/gpu/space/app.py` downloads and reads everything a take needs before it asks for the GPU, because only
+  GPU time counts against the free minutes. A take's log line shows both: `ready_s` and `gpu_s`.
 - `gpu-engine.yml` builds the CUDA engine; `worker.py` pins its sha256.
 
 ## Services that were checked and left out (2026-12-23)

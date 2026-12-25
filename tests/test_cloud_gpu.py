@@ -254,6 +254,36 @@ def test_several_takes_of_one_gpu_pass_come_back_as_one_file(worker, tmp_path):
     shutil.rmtree(wav.parent)
 
 
+def test_a_render_is_made_ready_before_the_gpu_starts(worker, monkeypatch, tmp_path):
+    """Downloads and the first read of the models happen in ready(): GPU seconds are the ones that run out."""
+    (tmp_path / "models").mkdir()
+    read = []
+    for name in worker.MODELS:
+        (tmp_path / "models" / name).write_bytes(b"x")
+    real = open
+    monkeypatch.setattr("builtins.open", lambda f, *a, **k: (read.append(Path(f).name), real(f, *a, **k))[1])
+    monkeypatch.setattr(worker, "fetch", lambda url, dest: dest.write_bytes(b"the voice"))
+    sent = {"request": {"synth_model": "acestep-v15-xl-base-Q8_0", "lm_model": "acestep-5Hz-lm-4B-Q8_0.gguf"},
+            "ref_url": "https://example.com/voice.wav?x=1"}
+    payload = worker.ready(sent, tmp_path, tmp_path)
+    assert {n for n in read if n.endswith(".gguf")} == set(worker.MODELS) - {"acestep-v15-xl-sft-Q8_0.gguf"}
+    assert payload["ref_path"] == str(tmp_path / "ref.wav") and not payload["ref_url"]
+    monkeypatch.undo()
+    engine_dir = worker.engine_dir(tmp_path)
+    engine_dir.mkdir()
+    (engine_dir / "ace-lm").write_text("#!/bin/sh\ncp gen.json gen0.json\n")
+    (engine_dir / "ace-synth").write_text('#!/bin/sh\nfor a; do last=$a; done\n[ "$(cat "$last")" = "the voice" ] '
+                                          '|| exit 9\nprintf RIFFsung > gen00.wav\n')
+    for name in ("ace-lm", "ace-synth"):
+        (engine_dir / name).chmod(0o755)
+    monkeypatch.setattr(worker, "fetch", lambda *a: pytest.fail("downloaded while the GPU was running"))
+    wav, _ = worker.render(payload, tmp_path)
+    assert wav.read_bytes() == b"RIFFsung"
+    shutil.rmtree(wav.parent)
+    with pytest.raises(ValueError, match="https"):
+        worker.ready({"request": {}, "ref_url": "file:///etc/passwd"}, tmp_path, tmp_path)
+
+
 def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker, monkeypatch, tmp_path):
     backing = tmp_path / "backing.mp3"
     backing.write_bytes(b"ID3 the beat")

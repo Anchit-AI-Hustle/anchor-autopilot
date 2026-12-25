@@ -2,6 +2,8 @@
 import json
 import os
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 import gradio as gr
@@ -22,7 +24,12 @@ def on_gpu(payload: dict):
 
 def render(payload_json: str):
     try:
-        wav, stats = on_gpu(json.loads(payload_json))
+        with tempfile.TemporaryDirectory() as folder:
+            started = time.monotonic()
+            payload = worker.ready(json.loads(payload_json), ROOT, Path(folder))
+            ready_s = round(time.monotonic() - started, 1)
+            wav, stats = on_gpu(payload)
+            stats["ready_s"] = ready_s
     except (RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         raise gr.Error(str(exc)[-600:]) from exc
     return wav, json.dumps(stats)

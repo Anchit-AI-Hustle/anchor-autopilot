@@ -399,7 +399,7 @@ class CloudGpuEngine(AceStepCpp):
             if ref:
                 stats["ref_audio"] = ref.rsplit("/", 1)[-1]
             log(f"cloud gpu: {name} ({stats.get('gpu')}) rendered the take in {stats['total_s']}s"
-                + "".join(f", {k} {stats[k]}" for k in ("lm_ms", "dit_ms", "vae_ms", "gpu_s") if stats.get(k)))
+                + "".join(f", {k} {stats[k]}" for k in ("ready_s", "lm_ms", "dit_ms", "vae_ms", "gpu_s") if stats.get(k)))
             return raw, stats
         self.check()
         raise AssertionError("unreachable: check() raises when every service is down")
