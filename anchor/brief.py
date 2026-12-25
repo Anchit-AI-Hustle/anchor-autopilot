@@ -744,9 +744,7 @@ def apply_overrides(out: dict, ov: dict) -> dict:
 
 
 def _storyless(profile: Profile) -> frozenset[str]:
-    """Songs whose club words hold no person or no change, when our own producer makes the song."""
-    if not (profile.music.get("producer") or {}).get("enabled"):
-        return frozenset()
+    """Songs whose club words hold no person or no change wait until story-rich songs are used."""
     from .producer import story                       # the producer reads the songbook, which the brief loads first
     return frozenset(s.id for s in songbook.load() if story.problems(story.words_for(s), s.title))
 
