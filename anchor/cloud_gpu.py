@@ -116,18 +116,45 @@ class Kaggle:
         if left < 0.5:
             raise ProviderDown("this week's GPU hours are used")
 
+    def _upload_backing(self, user: str, src_name: str, src_b64: str, seed: int) -> tuple[str, str]:
+        """Upload the producer's backing track to a single rolling private Kaggle dataset so the
+        notebook can read it from /kaggle/input/ without exceeding script size limits."""
+        slug = "anchor-backing"
+        ds_id = f"{user}/{slug}"
+        fname = Path(src_name or "backing.mp3").name
+        with tempfile.TemporaryDirectory() as ds_tmp:
+            ds_dir = Path(ds_tmp)
+            (ds_dir / fname).write_bytes(base64.b64decode(src_b64))
+            (ds_dir / "dataset-metadata.json").write_text(json.dumps({
+                "title": slug, "id": ds_id, "licenses": [{"name": "other"}],
+            }))
+            try:
+                self._cli("datasets", "version", "-p", str(ds_dir), "-m", f"take-{seed}", "--dir-mode", "zip")
+            except ProviderDown:
+                self._cli("datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip")
+        return ds_id, f"/kaggle/input/{slug}/{fname}"
+
     def render(self, payload: dict, out: Path) -> dict:
-        if payload.get("src_b64"):
-            raise ProviderDown("a notebook cannot be sent a backing track")   # its source is the upload
-        kernel = f"{env('KAGGLE_USERNAME')}/anchor-take-{payload['request']['seed']}"
+        user = env("KAGGLE_USERNAME")
+        seed = payload["request"]["seed"]
+        kernel = f"{user}/anchor-take-{seed}"
+        kernel_payload = dict(payload)
+        dataset_sources: list[str] = []
+        if kernel_payload.get("src_b64"):
+            ds_id, src_path = self._upload_backing(
+                user, kernel_payload.get("src_name") or "backing.mp3", kernel_payload.pop("src_b64"), seed
+            )
+            kernel_payload["src_path"] = src_path
+            dataset_sources.append(ds_id)
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
-            (folder / "kernel.py").write_text(kernel_source(payload))
+            (folder / "kernel.py").write_text(kernel_source(kernel_payload))
             (folder / "kernel-metadata.json").write_text(json.dumps({
                 "id": kernel, "title": kernel.split("/")[1], "code_file": "kernel.py",
                 "language": "python", "kernel_type": "script", "is_private": True,
                 "enable_gpu": True, "enable_internet": True,
-                "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": [],
+                "dataset_sources": dataset_sources, "competition_sources": [],
+                "kernel_sources": [], "model_sources": [],
             }))
             pushed = self._cli("kernels", "push", "-p", tmp, "--accelerator", "NvidiaTeslaT4",
                                "-t", str(self.timeout_s))
@@ -172,36 +199,103 @@ if __name__ == "__main__":
 '''
 
 
+def worker_endpoints() -> list[tuple[str, str]]:
+    """Configured worker GPU endpoints as (base_url, token) pairs, primary first then backups.
+
+    Reads ANCHOR_CLOUD_GPU_URLS (comma- or newline-separated) plus ANCHOR_CLOUD_GPU_URL and
+    optional indexed backups ANCHOR_CLOUD_GPU_URL_2.._4 (with optional _TOKEN_2.._4).
+    """
+    default_tok = env("ANCHOR_CLOUD_GPU_TOKEN", "")
+    pairs: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def add(raw_url: str, token: str) -> None:
+        url = raw_url.strip().rstrip("/")
+        if url and url not in seen:
+            seen.add(url)
+            pairs.append((url, token))
+
+    for part in env("ANCHOR_CLOUD_GPU_URLS", "").replace("\n", ",").split(","):
+        add(part, default_tok)
+    add(env("ANCHOR_CLOUD_GPU_URL", ""), default_tok)
+    for idx in (2, 3, 4):
+        add(env(f"ANCHOR_CLOUD_GPU_URL_{idx}", ""), env(f"ANCHOR_CLOUD_GPU_TOKEN_{idx}", "") or default_tok)
+    return pairs
+
+
 class Worker:
-    """Any GPU machine that runs tools/cloud-gpu/server.py behind an https address."""
+    """One or more GPU machines running tools/cloud-gpu/server.py behind https addresses.
+
+    When backup URLs are configured, check() succeeds if any endpoint is healthy and render()
+    fails over across endpoints automatically.
+    """
 
     name = "worker"
     needs = ("ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_TOKEN")
+    token_vars = ("ANCHOR_CLOUD_GPU_TOKEN", "ANCHOR_CLOUD_GPU_TOKEN_2",
+                  "ANCHOR_CLOUD_GPU_TOKEN_3", "ANCHOR_CLOUD_GPU_TOKEN_4")
     poll_s = 10
     timeout_s = 2400
 
-    def _open(self, path: str, body: bytes | None = None):
-        req = urllib.request.Request(env("ANCHOR_CLOUD_GPU_URL").strip().rstrip("/") + path, data=body, headers={
-            "Content-Type": "application/json", "Authorization": f"Bearer {env('ANCHOR_CLOUD_GPU_TOKEN')}"})
+    def _open_url(self, base_url: str, token: str, path: str, body: bytes | None = None):
+        req = urllib.request.Request(base_url.strip().rstrip("/") + path, data=body, headers={
+            "Content-Type": "application/json", "Authorization": f"Bearer {token}"})
         return urllib.request.urlopen(req, timeout=120)
 
-    def check(self) -> None:
-        with self._open("/health") as resp:
-            if not json.loads(resp.read()).get("ok"):
-                raise ProviderDown("the machine is not ready")
+    def _endpoints(self) -> list[tuple[str, str]]:
+        eps = worker_endpoints()
+        if not eps:
+            raise ProviderDown("no worker GPU URL configured")
+        return eps
 
-    def render(self, payload: dict, out: Path) -> dict:
+    def check(self) -> None:
+        eps = self._endpoints()
+        if len(eps) == 1:
+            base, tok = eps[0]
+            with self._open_url(base, tok, "/health") as resp:
+                if not json.loads(resp.read()).get("ok"):
+                    raise ProviderDown("the machine is not ready")
+            return
+        errors = []
+        for base, tok in eps:
+            try:
+                with self._open_url(base, tok, "/health") as resp:
+                    if json.loads(resp.read()).get("ok"):
+                        return
+                errors.append(f"{base}: not ready")
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{base}: {str(exc)[:120]}")
+        raise ProviderDown("; ".join(errors))
+
+    def _render_one(self, base: str, tok: str, payload: dict, out: Path) -> dict:
         # a job and short polls: a tunnel closes a request that says nothing for minutes
-        with self._open("/render", json.dumps(payload).encode()) as resp:
+        with self._open_url(base, tok, "/render", json.dumps(payload).encode()) as resp:
             job = json.loads(resp.read())["job"]
         deadline = time.monotonic() + self.timeout_s
         while time.monotonic() < deadline:
-            with self._open(f"/take/{job}") as resp:
+            with self._open_url(base, tok, f"/take/{job}") as resp:
                 if resp.status == 200:
                     out.write_bytes(resp.read())
                     return json.loads(resp.headers["X-Anchor-Stats"])
             time.sleep(self.poll_s)
         raise ProviderDown(f"no take in {self.timeout_s}s")
+
+    def render(self, payload: dict, out: Path) -> dict:
+        eps = self._endpoints()
+        if len(eps) == 1:
+            return self._render_one(eps[0][0], eps[0][1], payload, out)
+        errors = []
+        for idx, (base, tok) in enumerate(eps):
+            try:
+                stats = self._render_one(base, tok, payload, out)
+                if idx > 0:
+                    stats["failover"] = True
+                stats["endpoint"] = base
+                return stats
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{base}: {str(exc)[:120]}")
+                log(f"cloud gpu worker: {base} failed, trying backup endpoint: {exc}")
+        raise ProviderDown("; ".join(errors))
 
 
 PROVIDERS = {p.name: p for p in (HuggingFace, Kaggle, Worker)}
@@ -219,10 +313,21 @@ def order() -> list[str]:
 def why(provider, exc: BaseException) -> str:
     """The reason in one line. It ends up in public issues and artifacts, where GitHub masks nothing."""
     text = (str(exc) or type(exc).__name__)[-300:]
-    for name in provider.needs:
+    for name in (*provider.needs, *getattr(provider, "token_vars", ())):
         if env(name, ""):
             text = text.replace(env(name), "***")
     return text
+
+
+def _missing_keys(provider) -> list[str]:
+    if isinstance(provider, Worker):
+        missing = []
+        if not worker_endpoints():
+            missing.append("ANCHOR_CLOUD_GPU_URL")
+        if not any(env(v, "") for v in provider.token_vars):
+            missing.append("ANCHOR_CLOUD_GPU_TOKEN")
+        return missing
+    return [n for n in provider.needs if not env(n, "")]
 
 
 def status() -> dict[str, str]:
@@ -230,7 +335,7 @@ def status() -> dict[str, str]:
     out = {}
     for name in order():
         provider = PROVIDERS[name]()
-        missing = [n for n in provider.needs if not env(n, "")]
+        missing = _missing_keys(provider)
         if missing:
             out[name] = "not set up (" + ", ".join(missing) + ")"
             continue

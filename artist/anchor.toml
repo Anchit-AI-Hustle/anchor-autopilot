@@ -150,7 +150,9 @@ steps = 50
 guidance = 5.2
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
-best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
+best_of = 1         # one take that passes every check posts by itself (same as cloud_gpu and cpu)
+sing_batch = 2      # passes she sings in one Metal GPU call; the clearest of each part is kept
+sing_passes = 2     # one full pass plus one targeted re-sing for any unclear section
 
 [music.renderers.cloud_gpu]
 # Every scheduled song renders here: the same models as the Mac, a take at a time, on whichever free

@@ -37,24 +37,23 @@ def pick(tmp_path, *, age, event, hour, want="auto"):
     return dict(line.split("=", 1) for line in out.read_text().splitlines())["renderer"]
 
 
-def test_auto_never_requires_an_awake_mac(tmp_path):
-    # Even a fresh Mac heartbeat cannot make an automatic run depend on the laptop.
-    assert pick(tmp_path, age=60, event="schedule", hour=8) == "cpu"
+def test_auto_uses_fresh_mac_when_no_cloud_gpu_is_ready(tmp_path):
+    # With no cloud GPU configured and a fresh Mac heartbeat, auto uses the Mac GPU.
+    assert pick(tmp_path, age=60, event="schedule", hour=8) == "mac"
 
 
-def test_with_no_cloud_gpu_the_day_still_gets_a_song(tmp_path):
-    """Anchit, 2026-12-22: "ensure continuous song generation one after the other - laptop being on
-    must not be a blocker". 12-17 to 12-22 posted nothing: every run waited for a cloud GPU."""
+def test_with_no_cloud_gpu_and_offline_mac_the_day_still_gets_a_song(tmp_path):
+    """An offline or stale Mac never blocks continuous generation: auto falls through to CPU."""
     for hour in (8, 13, 16, 19):
         assert pick(tmp_path, age=3 * 3600, event="schedule", hour=hour) == "cpu"
     assert pick(tmp_path, age=61 * 60, event="workflow_dispatch", hour=10) == "cpu"
 
 
-def test_the_mac_is_never_used_and_cpu_can_be_asked_for(tmp_path):
-    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="mac") == "wait"
-    assert pick(tmp_path, age=60, event="schedule", hour=9, want="mac") == "wait"
+def test_explicit_renderers_are_honoured(tmp_path):
+    assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="mac") == "mac"
+    assert pick(tmp_path, age=3 * 3600, event="workflow_dispatch", hour=9, want="mac") == "wait"
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
-    assert "options: [auto, huggingface, kaggle, worker, cpu]" in WF.read_text()
+    assert "options: [auto, huggingface, kaggle, worker, mac, cpu]" in WF.read_text()
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "wait", "no Kaggle keys here"
 
 
