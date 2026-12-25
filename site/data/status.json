@@ -1,10 +1,12 @@
 {
   "last_run": {
-    "result": "failed",
-    "stage": "publish",
-    "error": "The publish stage failed. Open the run log for details.",
-    "finished_at": "2026-12-24T20:01:58Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51625695541"
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-24-3",
+    "title": null,
+    "error": "critic: nobody sings in the intro; sounds like released drop 2026-12-23 (envelope 0.60, spectral sequence 0.28); sounds like released drop 2026-12-23 (envelope 0.61, spectral sequence 0.29); title sung wrong, not standard English: outpace",
+    "finished_at": "2026-12-25T01:28:02Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51674751524"
   },
   "next_post_at": "2026-12-24T21:30:00Z",
   "streak": 3,
@@ -20,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-24T20:01:58Z",
+  "updated_at": "2026-12-25T01:28:02Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
