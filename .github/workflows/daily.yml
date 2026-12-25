@@ -28,9 +28,9 @@ on:
         type: boolean
         default: false
       renderer:
-        description: "auto tries every free cloud GPU service in order, then GitHub's CPU; a name uses that one alone (docs/CLOUD-GPU.md)"
+        description: "auto tries free cloud GPUs, then an awake Mac GPU, then GitHub's optimised CPU; a name uses that one alone (docs/CLOUD-GPU.md)"
         type: choice
-        options: [auto, huggingface, kaggle, worker, cpu]
+        options: [auto, huggingface, kaggle, worker, mac, cpu]
         default: auto
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
@@ -67,10 +67,11 @@ env:
   # has; here that is the 2B one ([music.renderers.cpu] sing_model). All files stay under GitHub's
   # 10 GB cache limit
   MODELS_CACHE_KEY: acestep15-gguf-q8-sft-base-lm06-v2
-  # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT and the 4B
-  # planner, kept on the Mac in ~/anchor-gpu/models between runs (tools/mac-runner-setup.sh)
+  # the Mac renderer's models (Anchit, 2026-10-29: "use the Mac GPU"): the 4B XL SFT DiT, the 4B XL
+  # base DiT (required by the producer's lego vocal task), and the 4B planner, kept in ~/anchor-gpu/models
   MAC_MODEL_FILES: >-
     acestep-v15-xl-sft-Q8_0.gguf:5305828704
+    acestep-v15-xl-base-Q8_0.gguf:5305828704
     acestep-5Hz-lm-4B-Q8_0.gguf:4457323648
     Qwen3-Embedding-0.6B-Q8_0.gguf:784144960
     vae-BF16.gguf:337420928
@@ -182,40 +183,71 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
-      # Songs render on free cloud GPUs. With none ready GitHub's own CPU does it, slower (Anchit,
-      # 2026-12-22: "ensure continuous song generation one after the other - laptop being on must not
-      # be a blocker"). The Mac is never used. Only a service asked for by name can make a run wait.
+      # Songs render on free cloud GPUs first, then an awake Mac GPU if its heartbeat is fresh,
+      # then GitHub's optimised CPU so continuous song generation never stalls when the laptop is off.
       - run: pip install -q -r requirements-gpu.txt
 
       - name: Pick where the songs render
         id: where
         env:
           WANT: ${{ inputs.renderer || 'auto' }}
+          SEEN: ${{ vars.ANCHOR_MAC_SEEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           ANCHOR_CLOUD_GPU_URL: ${{ vars.ANCHOR_CLOUD_GPU_URL }}
+          ANCHOR_CLOUD_GPU_URLS: ${{ vars.ANCHOR_CLOUD_GPU_URLS }}
+          ANCHOR_CLOUD_GPU_URL_2: ${{ vars.ANCHOR_CLOUD_GPU_URL_2 }}
+          ANCHOR_CLOUD_GPU_URL_3: ${{ vars.ANCHOR_CLOUD_GPU_URL_3 }}
           ANCHOR_CLOUD_GPU_TOKEN: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN }}
+          ANCHOR_CLOUD_GPU_TOKEN_2: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN_2 }}
+          ANCHOR_CLOUD_GPU_TOKEN_3: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN_3 }}
         run: |
-          echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
-          if [ "$WANT" = cpu ]; then echo "renderer=cpu" >> "$GITHUB_OUTPUT"; exit 0; fi
+          MAC_FRESH=0
+          if [[ "${SEEN:-}" =~ ^[0-9]+$ ]]; then
+            MAC_AGE=$(( $(date +%s) - SEEN ))
+            [ "$MAC_AGE" -ge 0 ] && [ "$MAC_AGE" -le 1200 ] && MAC_FRESH=1
+          fi
+          if [ "$WANT" = cpu ]; then
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+            echo "renderer=cpu" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [ "$WANT" = mac ]; then
+            if [ "$MAC_FRESH" = 1 ]; then
+              echo 'runs_on=["self-hosted","macOS","ARM64","anchor-gpu"]' >> "$GITHUB_OUTPUT"
+              echo "renderer=mac" >> "$GITHUB_OUTPUT"
+              echo "::notice::Rendering on Mac GPU (heartbeat ${MAC_AGE}s ago)"
+            else
+              echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+              echo "renderer=wait" >> "$GITHUB_OUTPUT"
+              echo "::warning::Mac GPU is offline or stale; nothing is rendered"
+            fi
+            exit 0
+          fi
           [ "$WANT" = auto ] || export ANCHOR_GPU_PROVIDERS="$WANT"
           READY="$(python -m anchor gpu-status)" || true      # why a service is out goes to the log
           if [ -n "$READY" ]; then
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
             echo "renderer=cloud_gpu" >> "$GITHUB_OUTPUT"
             echo "::notice::Rendering on: $READY"
+          elif [ "$WANT" = auto ] && [ "$MAC_FRESH" = 1 ]; then
+            echo 'runs_on=["self-hosted","macOS","ARM64","anchor-gpu"]' >> "$GITHUB_OUTPUT"
+            echo "renderer=mac" >> "$GITHUB_OUTPUT"
+            echo "::notice::No cloud GPU is ready; Mac GPU heartbeat is fresh (${MAC_AGE}s ago), rendering on Mac GPU"
           elif [ "$WANT" = auto ]; then
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
             echo "renderer=cpu" >> "$GITHUB_OUTPUT"
-            echo "::warning::No cloud GPU is ready; rendering on GitHub's CPU"
+            echo "::warning::No cloud GPU or Mac GPU is ready; rendering on GitHub's optimised CPU"
           else
+            echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
             echo "renderer=wait" >> "$GITHUB_OUTPUT"
             echo "::warning::$WANT is not ready; nothing is rendered"
           fi
 
   # A Mac run whose Mac never picks up the work (asleep, lid closed) would hold later runs behind
-  # it. After 20 minutes without a song starting, cancel the run; the next hourly schedule retries
-  # the unfinished drops on the Mac when it is available. No automatic CPU replacement is made.
+  # it. After 20 minutes without a song starting, cancel the run; for auto runs, hand off to CPU.
   mac-watch:
     needs: plan
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.renderer == 'mac' && needs.plan.outputs.from_run == ''
@@ -227,6 +259,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          WANT: ${{ inputs.renderer || 'auto' }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force || false }}
           DRY: ${{ inputs.dry_run || false }}
@@ -239,11 +272,19 @@ jobs:
             [ "${STARTED:-0}" -gt 0 ] && { echo "The Mac started rendering."; exit 0; }
             sleep 30
           done
-          echo "::error::The Mac did not pick up the songs in 20 min. CPU fallback is disabled to prevent lower-quality releases."
+          if [ "${WANT:-mac}" = "auto" ]; then
+            echo "::warning::The Mac did not pick up the songs in 20 min; handing off to GitHub's optimised CPU."
+            ARGS=(--ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu -f dry_run="$DRY" -f force="$FORCE" -f publish_now="$NOW_" -f ignore_queue="$IGNQ")
+            [ -n "$DATE" ] && ARGS+=(-f date="$DATE")
+            gh workflow run daily.yml "${ARGS[@]}" || true
+          else
+            echo "::error::The Mac did not pick up the songs in 20 min. CPU fallback is disabled to prevent lower-quality releases."
+          fi
           gh run cancel "$RUN_ID"
           exit 1
 
-  # Watchdog for explicit manual Mac renders only. Scheduled production drops are cloud-only.
+  # Watchdog for Mac renders: if the Mac sleeps mid-song, cancel the stalled run (and hand off to
+  # optimised CPU on auto runs so the song still ships).
   mac-alive:
     needs: plan
     if: needs.plan.outputs.count != '0' && needs.plan.outputs.renderer == 'mac' && needs.plan.outputs.from_run == ''
@@ -255,6 +296,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
+          WANT: ${{ inputs.renderer || 'auto' }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force || false }}
           # a render-only batch handed to the CPU stays render-only (2026-11-30: tomorrow's songs,
@@ -270,12 +312,15 @@ jobs:
             LEFT="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
               -q '[.jobs[] | select(.name | startswith("make")) | select(.status != "completed")] | length' || echo 1)"
             if [ "${LEFT:-1}" = 0 ]; then
-              # A failed Mac job is not treated as a rendered song. Its date remains unfilled and
-              # the next scheduled run retries it on the Mac; no CPU replacement is dispatched.
               LOST="$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/jobs?per_page=50" \
                 -q '[.jobs[] | select(.name | startswith("make")) | select(.conclusion != "success" and .conclusion != "skipped") | .name | capture("\\((?<d>[^)]+)\\)").d] | join(",")' || true)"
               if [ -n "$LOST" ] && [ "${AGE:-0}" -gt 600 ]; then
-                echo "::error::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST). No CPU replacement will be published."
+                if [ "${WANT:-mac}" = "auto" ]; then
+                  echo "::warning::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST); handing off to GitHub's optimised CPU."
+                  gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu -f date="$LOST" -f dry_run="$DRY" -f force="$FORCE" -f ignore_queue="$IGNQ" || true
+                else
+                  echo "::error::The Mac went away mid-song (heartbeat ${AGE}s ago, not finished: $LOST). No CPU replacement will be published."
+                fi
               else
                 echo "Every song is rendered."
               fi
@@ -285,9 +330,14 @@ jobs:
               if [ "$AGE" -gt 900 ]; then stale=$((stale + 1)); else stale=0; fi
               echo "Mac heartbeat ${AGE}s ago (stale checks: $stale)"
               if [ "$stale" -ge 2 ]; then
-                # The run is cancelled without a CPU replacement; the hourly schedule retries
-                # when the Mac heartbeat is healthy again.
-                echo "::error::The Mac fell asleep mid-song (heartbeat ${AGE}s ago). CPU fallback is disabled; rerun when the Mac is online."
+                if [ "${WANT:-mac}" = "auto" ]; then
+                  echo "::warning::The Mac fell asleep mid-song (heartbeat ${AGE}s ago); handing off to GitHub's optimised CPU."
+                  ARGS=(--ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu -f dry_run="$DRY" -f force="$FORCE" -f ignore_queue="$IGNQ")
+                  [ -n "$DATE" ] && ARGS+=(-f date="$DATE")
+                  gh workflow run daily.yml "${ARGS[@]}" || true
+                else
+                  echo "::error::The Mac fell asleep mid-song (heartbeat ${AGE}s ago). CPU fallback is disabled; rerun when the Mac is online."
+                fi
                 gh run cancel "$RUN_ID"
                 exit 1
               fi
@@ -458,6 +508,18 @@ jobs:
           path: vendor/models
           key: ${{ env.MODELS_CACHE_KEY }}
 
+      - name: Download timbre reference songs (CPU)
+        if: steps.day.outputs.skip != 'true' && env.ANCHOR_RENDERER == 'cpu'
+        run: |
+          mkdir -p vendor/refs
+          python - <<'PY' | while read -r url; do f="vendor/refs/$(basename "${url%%\?*}")"; [ -s "$f" ] || curl -fsSL --retry 3 -o "$f" "$url"; done
+          import tomllib
+          for u in tomllib.load(open("artist/anchor.toml", "rb"))["music"].get("reference_songs", []):
+              print(u)
+          PY
+          ls vendor/refs
+          echo "ANCHOR_REF_DIR=$GITHUB_WORKSPACE/vendor/refs" >> "$GITHUB_ENV"
+
       - name: The Mac's engine and models (Metal build, 4B XL DiT, 4B planner)
         if: steps.day.outputs.skip != 'true' && env.ANCHOR_RENDERER == 'mac'
         run: |
@@ -503,7 +565,12 @@ jobs:
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
           ANCHOR_CLOUD_GPU_URL: ${{ vars.ANCHOR_CLOUD_GPU_URL }}
+          ANCHOR_CLOUD_GPU_URLS: ${{ vars.ANCHOR_CLOUD_GPU_URLS }}
+          ANCHOR_CLOUD_GPU_URL_2: ${{ vars.ANCHOR_CLOUD_GPU_URL_2 }}
+          ANCHOR_CLOUD_GPU_URL_3: ${{ vars.ANCHOR_CLOUD_GPU_URL_3 }}
           ANCHOR_CLOUD_GPU_TOKEN: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN }}
+          ANCHOR_CLOUD_GPU_TOKEN_2: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN_2 }}
+          ANCHOR_CLOUD_GPU_TOKEN_3: ${{ secrets.ANCHOR_CLOUD_GPU_TOKEN_3 }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANCHOR_VAE_CHUNK: "1024"
           # a slot the song gate held in an earlier run gets new seeds in this one
@@ -522,13 +589,25 @@ jobs:
           LIMIT_MIN=$([ "$ANCHOR_RENDERER" = "mac" ] && echo 420 || echo 340)
           export ANCHOR_MAKE_DEADLINE=$(( $(date +%s) + LIMIT_MIN * 60 ))
           RC=0
-          [ "$WANT" = auto ] || export ANCHOR_GPU_PROVIDERS="$WANT"
+          [ "$ANCHOR_RENDERER" = "cloud_gpu" ] && [ "$WANT" != "auto" ] && export ANCHOR_GPU_PROVIDERS="$WANT"
           if [ "$ANCHOR_RENDERER" = "mac" ]; then
             # the Mac stays awake while it renders (a closed lid still sleeps it)
             # background priority, never paused (tools/mac-yield.sh):
             # a song keeps rendering and never slows the laptop (2026-11-21)
-            ANCHOR_PREFLIGHT_MAX_WAIT=300 ANCHOR_PREFLIGHT_STEP=30 bash tools/mac-preflight.sh
-            caffeinate -i taskpolicy -b nice -n 19 python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
+            if [ "$WANT" = "auto" ]; then
+              PRE_RC=0
+              ANCHOR_PREFLIGHT_MAX_WAIT=300 ANCHOR_PREFLIGHT_STEP=30 bash tools/mac-preflight.sh || PRE_RC=$?
+              if [ "$PRE_RC" != 0 ]; then
+                mkdir -p "build/$DATE"
+                printf '{"why": ["Mac preflight deferred (exit %s); handing off to CPU"], "no_gpu": true}\n' "$PRE_RC" > "build/$DATE/held.json"
+                RC=3
+              fi
+            else
+              ANCHOR_PREFLIGHT_MAX_WAIT=300 ANCHOR_PREFLIGHT_STEP=30 bash tools/mac-preflight.sh
+            fi
+            if [ "$RC" = 0 ]; then
+              caffeinate -i taskpolicy -b nice -n 19 python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
+            fi
           else
             python -m anchor make --date "$DATE" --out "build/$DATE" ${{ steps.day.outputs.noq }} || RC=$?
           fi

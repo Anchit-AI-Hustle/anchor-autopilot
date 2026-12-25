@@ -21,7 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 WF = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
 WAV = b"RIFF" + bytes(60)
 KEYS = ("ANCHOR_GPU_PROVIDERS", "HF_TOKEN", "ANCHOR_HF_SPACE",
-        "KAGGLE_USERNAME", "KAGGLE_KEY", "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_TOKEN")
+        "KAGGLE_USERNAME", "KAGGLE_KEY", "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_URLS",
+        "ANCHOR_CLOUD_GPU_URL_2", "ANCHOR_CLOUD_GPU_URL_3", "ANCHOR_CLOUD_GPU_URL_4",
+        "ANCHOR_CLOUD_GPU_TOKEN", "ANCHOR_CLOUD_GPU_TOKEN_2",
+        "ANCHOR_CLOUD_GPU_TOKEN_3", "ANCHOR_CLOUD_GPU_TOKEN_4")
 
 
 @pytest.fixture(autouse=True)
@@ -271,8 +274,88 @@ def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker
     wav, _ = worker.render(payload, tmp_path)
     assert wav.read_bytes() == b"RIFFsung"
     shutil.rmtree(wav.parent)
-    with pytest.raises(ProviderDown, match="backing track"):
-        cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav")
+
+    # worker also accepts src_path directly (used by Kaggle private dataset input)
+    wav2, _ = worker.render({"request": payload["request"], "src_path": str(backing)}, tmp_path)
+    assert wav2.read_bytes() == b"RIFFsung"
+    shutil.rmtree(wav2.parent)
+
+    # Kaggle uploads the backing track to a private dataset and passes src_path instead of src_b64
+    monkeypatch.setenv("KAGGLE_USERNAME", "someone")
+    said = []
+
+    def cli(self, *args, timeout=600):
+        said.append(args)
+        if args[0] == "datasets" and args[1] == "version":
+            raise ProviderDown("404 not found")
+        if args[0] == "kernels" and args[1] == "push":
+            meta = json.loads((Path(args[3]) / "kernel-metadata.json").read_text())
+            assert meta["dataset_sources"] == ["someone/anchor-backing"]
+            src = (Path(args[3]) / "kernel.py").read_text()
+            sent = json.loads(eval(re.search(r"render\(json\.loads\((.*)\), ROOT\)", src).group(1)))  # noqa: S307
+            assert "src_b64" not in sent and sent["src_path"] == "/kaggle/input/anchor-backing/backing.mp3"
+        if args[0] == "kernels" and args[1] == "status":
+            return 'has status "KernelWorkerStatus.COMPLETE"'
+        if args[0] == "kernels" and args[1] == "output":
+            folder = Path(args[4])
+            folder.mkdir()
+            (folder / "take.wav").write_bytes(WAV)
+            (folder / "stats.json").write_text('{"gpu": "Tesla T4"}')
+        return ""
+
+    monkeypatch.setattr(cloud_gpu.Kaggle, "_cli", cli)
+    monkeypatch.setattr(cloud_gpu.Kaggle, "poll_s", 0)
+    assert cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav") == {"gpu": "Tesla T4"}
+    assert ("datasets", "create") in [(a[0], a[1]) for a in said]
+
+
+def test_worker_pool_fails_over_across_backup_endpoints(worker, monkeypatch, tmp_path):
+    monkeypatch.syspath_prepend(str(ROOT / "tools" / "cloud-gpu"))
+    import server
+    monkeypatch.setattr(server, "TOKEN", "tok")
+
+    def make_handler(fail: bool):
+        class H(server.Handler):
+            def do_GET(self):
+                if fail and self.path == "/health":
+                    self.send_response(503)
+                    self.end_headers()
+                    return
+                super().do_GET()
+
+            def do_POST(self):
+                if fail and self.path == "/render":
+                    self.send_response(500)
+                    self.end_headers()
+                    return
+                super().do_POST()
+        return H
+
+    def take(payload, root):
+        folder = tmp_path / "pool-take"
+        folder.mkdir(exist_ok=True)
+        (folder / "gen00.wav").write_bytes(WAV)
+        return folder / "gen00.wav", {"gpu": "Backup T4"}
+
+    monkeypatch.setattr(server.worker, "render", take)
+    bad = server.ThreadingHTTPServer(("127.0.0.1", 0), make_handler(fail=True))
+    good = server.ThreadingHTTPServer(("127.0.0.1", 0), make_handler(fail=False))
+    threading.Thread(target=bad.serve_forever, daemon=True).start()
+    threading.Thread(target=good.serve_forever, daemon=True).start()
+    try:
+        u1 = f"http://127.0.0.1:{bad.server_address[1]}"
+        u2 = f"http://127.0.0.1:{good.server_address[1]}"
+        monkeypatch.setenv("ANCHOR_CLOUD_GPU_URLS", f"{u1}, {u2}")
+        monkeypatch.setenv("ANCHOR_CLOUD_GPU_TOKEN", "tok")
+        machine = cloud_gpu.Worker()
+        machine.poll_s = 0.05
+        machine.check()
+        stats = machine.render({"request": {"seed": 9}}, tmp_path / "raw.wav")
+        assert stats["gpu"] == "Backup T4" and stats["failover"] is True and stats["endpoint"] == u2
+        assert (tmp_path / "raw.wav").read_bytes() == WAV
+    finally:
+        bad.shutdown()
+        good.shutdown()
 
 
 def test_the_worker_downloads_the_models_the_profile_asks_for(worker):
@@ -293,25 +376,35 @@ def where_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-@pytest.mark.parametrize("want,ready,renderer", [
-    ("auto", "huggingface,kaggle", "cloud_gpu"), ("auto", "", "cpu"),
-    ("kaggle", "kaggle", "cloud_gpu"), ("kaggle", "", "wait"), ("cpu", "huggingface", "cpu")])
-def test_a_cloud_gpu_comes_first_then_githubs_cpu(tmp_path, want, ready, renderer):
+@pytest.mark.parametrize("want,ready,seen_age,renderer,expected_runs_on", [
+    ("auto", "huggingface,kaggle", 60, "cloud_gpu", '"ubuntu-24.04"'),
+    ("auto", "", 60, "mac", '["self-hosted","macOS","ARM64","anchor-gpu"]'),
+    ("auto", "", 3600, "cpu", '"ubuntu-24.04"'),
+    ("auto", "", None, "cpu", '"ubuntu-24.04"'),
+    ("kaggle", "kaggle", None, "cloud_gpu", '"ubuntu-24.04"'),
+    ("kaggle", "", None, "wait", '"ubuntu-24.04"'),
+    ("mac", "", 60, "mac", '["self-hosted","macOS","ARM64","anchor-gpu"]'),
+    ("mac", "", 3600, "wait", '"ubuntu-24.04"'),
+    ("cpu", "huggingface", 60, "cpu", '"ubuntu-24.04"'),
+])
+def test_a_cloud_gpu_comes_first_then_mac_then_githubs_cpu(tmp_path, want, ready, seen_age, renderer, expected_runs_on):
+    import time
     fake = tmp_path / "python"
     fake.write_text(f'#!/bin/sh\necho "huggingface: said why" >&2\necho "only=$ANCHOR_GPU_PROVIDERS" >&2\necho "{ready}"\n')
     fake.chmod(0o755)
     out = tmp_path / "out"
     env = {"PATH": f"{tmp_path}:{os.environ['PATH']}", "WANT": want, "GITHUB_OUTPUT": str(out)}
+    if seen_age is not None:
+        env["SEEN"] = str(int(time.time()) - seen_age)
     said = subprocess.run(["bash", "-e", "-c", where_script()], env=env, cwd=tmp_path, check=True,
                           capture_output=True, text=True).stderr
-    assert out.read_text().splitlines() == ['runs_on="ubuntu-24.04"', f"renderer={renderer}"]
-    if want != "cpu":
+    assert out.read_text().splitlines() == [f"runs_on={expected_runs_on}", f"renderer={renderer}"]
+    if want not in ("cpu", "mac"):
         assert "huggingface: said why" in said and f"only={'' if want == 'auto' else want}\n" in said
 
 
-def test_songs_never_render_on_the_mac():
-    assert "options: [auto, huggingface, kaggle, worker, cpu]" in WF
-    assert "renderer=mac" not in where_script()
+def test_renderer_options_include_cloud_mac_and_cpu():
+    assert "options: [auto, huggingface, kaggle, worker, mac, cpu]" in WF
     assert "steps.where.outputs.renderer == 'wait'" in WF
 
 
@@ -347,10 +440,15 @@ def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
 
 def test_every_model_a_renderer_asks_for_is_downloaded_there(monkeypatch, worker):
     """2026-12-23: the producer asked the CPU for the XL base model, which only the GPUs have, and
-    every song of the day crashed."""
+    every song of the day crashed. Check cpu, mac and cloud_gpu alike."""
     from anchor.producer import room
-    listed = re.search(r"^  MODEL_FILES: >-\n((?:    .+\n)+)", WF, re.M).group(1)
-    files = {"cpu": {e.split(":")[0] for e in listed.split()}, "cloud_gpu": set(worker.MODELS)}
+    listed_cpu = re.search(r"^  MODEL_FILES: >-\n((?:    .+\n)+)", WF, re.M).group(1)
+    listed_mac = re.search(r"^  MAC_MODEL_FILES: >-\n((?:    .+\n)+)", WF, re.M).group(1)
+    files = {
+        "cpu": {e.split(":")[0] for e in listed_cpu.split()},
+        "mac": {e.split(":")[0] for e in listed_mac.split()},
+        "cloud_gpu": set(worker.MODELS),
+    }
 
     class Singer:
         sings_over = True
@@ -358,7 +456,8 @@ def test_every_model_a_renderer_asks_for_is_downloaded_there(monkeypatch, worker
         monkeypatch.setenv("ANCHOR_RENDERER", renderer)
         profile = config.load_profile().music
         asked = music.renderer_settings(profile, renderer)
-        seated = room.seat(Singer(), profile, [])
+        with_producer = profile | {"producer": {**(profile.get("producer") or {}), "enabled": True}}
+        seated = room.seat(Singer(), with_producer, [])
         assert {f"{m}.gguf" for m in (asked["dit_model"], asked["lm_model"], seated.model)} <= have, renderer
 
 

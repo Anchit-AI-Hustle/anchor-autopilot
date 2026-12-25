@@ -1,14 +1,18 @@
-# Cloud GPUs
+# Cloud GPUs, Mac GPU and Optimised CPU
 
-Songs render on cloud GPUs. Each take goes to the first service that can take it; when one is out of quota
-or broken, the take moves to the next and that service is left alone for the rest of the run.
-With none left, GitHub's CPU renders.
+Songs render automatically in priority order so continuous generation never stalls:
+
+1. **Free Cloud GPUs** (`huggingface` → `kaggle` → `worker` pool). Each take goes to the first healthy service; if one runs out of quota or errors mid-render, the take fails over to the next.
+2. **Mac GPU** (when `ANCHOR_MAC_SEEN` heartbeat is fresh, ≤ 20 min). Runs the 4B XL SFT + 4B XL base + 4B LM models on Metal. If the Mac is on battery/hot or goes to sleep mid-song on an `auto` run, it hands off cleanly to GitHub's optimised CPU.
+3. **Optimised GitHub CPU** (`-DGGML_NATIVE=ON`, 2B SFT + 2B base + 0.6B LM). Always-on fallback when no cloud GPU or awake Mac is available.
 
 | Order | Service | GPU | Free allowance | Needs |
 |---|---|---|---|---|
-| 1 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 3 takes | a free account |
-| 2 | Kaggle | T4, 16 GB | about 30 GPU hours a week | **personal, non-commercial use only** |
-| 3 | Your own machine | any CUDA GPU of 16 GB or more | | `tools/cloud-gpu/README.md` |
+| 1 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 3 takes | `HF_TOKEN`, `ANCHOR_HF_SPACE` |
+| 2 | Kaggle | T4, 16 GB | about 30 GPU hours a week | `KAGGLE_USERNAME`, `KAGGLE_KEY` (**personal, non-commercial use only**) |
+| 3 | Worker pool (your own / backup GPUs) | any CUDA GPU of 16 GB+ | unlimited | `ANCHOR_CLOUD_GPU_URL` or `ANCHOR_CLOUD_GPU_URLS` (+ `_2`, `_3`), `ANCHOR_CLOUD_GPU_TOKEN` |
+| 4 | Mac GPU (self-hosted runner) | Apple Silicon Metal | local | fresh `ANCHOR_MAC_SEEN` heartbeat |
+| 5 | GitHub optimised CPU | GitHub runner CPU | built-in | nothing (always ready) |
 
 Allowances checked on 2026-12-23:
 [ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu), [Kaggle](https://www.kaggle.com/docs/notebooks).
@@ -29,17 +33,22 @@ The free minutes cover about three takes, and a test uses the same minutes as th
 
 **Kaggle.** Its [terms](https://www.kaggle.com/terms) allow only "personal, non-commercial use", so leave it out
 if ANCHOR earns money. Otherwise create a key at https://www.kaggle.com/settings and add the secrets
-`KAGGLE_USERNAME` and `KAGGLE_KEY`. It cannot sing over a backing track yet, which every song now needs, so for now
-it passes each take on. Sending the backing as a private Kaggle dataset would solve that.
+`KAGGLE_USERNAME` and `KAGGLE_KEY`. Producer backing tracks are uploaded automatically to a private
+`<user>/anchor-backing` dataset and mounted into the notebook at `/kaggle/input/anchor-backing/`.
+
+**Worker GPU Pool (primary + backups).** Run `tools/cloud-gpu/server.py` on one or more CUDA GPU hosts
+and set `ANCHOR_CLOUD_GPU_URLS` (comma-separated) or `ANCHOR_CLOUD_GPU_URL`, `ANCHOR_CLOUD_GPU_URL_2`,
+`ANCHOR_CLOUD_GPU_URL_3` along with `ANCHOR_CLOUD_GPU_TOKEN` (and optional `_TOKEN_2`, `_TOKEN_3`).
+Health checks pass if any endpoint is healthy, and mid-render failures automatically fail over to the next URL.
 
 Then run [Set up and test a cloud GPU](https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/workflows/gpu-setup.yml)
 for Hugging Face or Kaggle. It installs the worker and renders one take, which is attached to the run.
 
-## When every service is out
+## When every GPU is out
 
-GitHub's own CPU renders instead, slowly and with a smaller model (`[music.renderers.cpu]`). That also happens
-when the GPUs run out part-way through a song: the next run takes the same slot on the CPU. The Mac is never used.
-A run started by hand for one service does not switch: it waits.
+GitHub's optimised CPU renders instead (`[music.renderers.cpu]`). That also happens automatically on `auto`
+runs if cloud GPUs run out part-way through a song, or if the Mac is on battery/hot or falls asleep mid-song.
+A run started by hand for one specific service (`huggingface`, `kaggle`, `worker`, `mac`) does not switch: it waits.
 
 A song that is held keeps its sung takes as MP3s in the run's `held-<date>` artifact for 14 days.
 

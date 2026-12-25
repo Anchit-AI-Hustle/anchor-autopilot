@@ -22,7 +22,7 @@ def watchdog_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-def run_watchdog(tmp_path, *, alive_age_s, left="1", lost="", expect_rc=0):
+def run_watchdog(tmp_path, *, alive_age_s, left="1", lost="", expect_rc=0, want="mac"):
     """The watchdog against a fake gh: songs still rendering, the Mac's stamp alive_age_s old."""
     bindir = tmp_path / "bin"
     bindir.mkdir(exist_ok=True)
@@ -42,7 +42,7 @@ esac
     (bindir / "sleep").chmod(0o755)
     script = watchdog_script().replace("seq 1 240", "seq 1 5")
     env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "GH_REPO": "o/r", "RUN_ID": "42", "GH_TOKEN": "x",
-           "GITHUB_REF_NAME": "main", "DATE": "", "FORCE": "false", "DRY": "true", "IGNQ": "true"}
+           "GITHUB_REF_NAME": "main", "WANT": want, "DATE": "", "FORCE": "false", "DRY": "true", "IGNQ": "true"}
     r = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
     assert r.returncode == expect_rc, (r.returncode, r.stderr, r.stdout)
     return log.read_text() if log.exists() else "", r.stdout
@@ -51,9 +51,15 @@ esac
 def test_a_mac_asleep_mid_song_stops_the_run(tmp_path):
     calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, expect_rc=1)
     assert "run cancel 42" in calls and "fell asleep" in out
-    # 2026-12-17: automatic CPU fallback is disabled to prevent lower-quality releases
+    # Explicit Mac run: automatic CPU fallback is disabled
     assert "CPU fallback is disabled" in out
     assert "workflow run daily.yml" not in calls and "renderer=cpu" not in calls
+
+
+def test_auto_mac_asleep_hands_off_to_cpu(tmp_path):
+    calls, out = run_watchdog(tmp_path, alive_age_s=40 * 60, expect_rc=1, want="auto")
+    assert "run cancel 42" in calls and "handing off to GitHub's optimised CPU" in out
+    assert "workflow run daily.yml --ref main -f renderer=cpu" in calls
 
 
 def test_an_awake_mac_is_left_to_finish(tmp_path):

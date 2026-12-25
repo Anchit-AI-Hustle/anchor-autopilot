@@ -159,6 +159,11 @@ def render(payload: dict, root: Path, timeout: float = 1500) -> tuple[Path, dict
             src = work / ("src-" + Path(payload["src_name"]).name)
             src.write_bytes(base64.b64decode(payload["src_b64"]))
             cmd += ["--src-audio", src]
+        elif payload.get("src_path"):
+            src = Path(payload["src_path"])
+            if not src.exists():
+                raise FileNotFoundError(f"src_path not found: {src}")
+            cmd += ["--src-audio", src]
         out = _run(cmd, work, root, timeout)
         stats["dit_ms"] = _ms(out, r"\[DiT-Generate\] Total: ([\d.]+) ms")
         stats["vae_ms"] = _ms(out, r"Decode: ([\d.]+) ms")

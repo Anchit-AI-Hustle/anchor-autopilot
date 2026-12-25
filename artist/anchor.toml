@@ -134,7 +134,10 @@ reference_songs = [
 # story, score, player, critic) and the engine only sings over it. It needs an engine that takes a
 # backing (sings_over) and a base DiT, the only kind that has the "lego" task.
 [music.producer]
-enabled = true
+# Disabled for production: full neural ACE-Step 1.5 (4B XL SFT on Cloud/Mac GPU, 2B SFT on CPU)
+# with Anchit's Suno timbre references (--ref-audio) delivers vastly richer drums, bass, synths
+# and vocal blend than the pure-numpy synth backing. anchor/producer/critic.py still scores takes.
+enabled = false
 sing_model = "acestep-v15-xl-base-Q8_0"
 # 11 trials, 2026-12-22: at guidance 1 (the acestep.cpp example) 10 to 29 percent of the words could
 # be made out; at 5 with shift 3, 57 to 74 percent
@@ -150,7 +153,9 @@ steps = 50
 guidance = 5.2
 shift = 3.0
 takes = 6           # 2026-10-31 first Mac run: 1 of 4 takes reached the gate, so six
-best_of = 3         # Compare three passing Mac-GPU takes and ship the strongest by measured song-gate score.
+best_of = 1         # one take that passes every check posts by itself (same as cloud_gpu and cpu)
+sing_batch = 2      # passes she sings in one Metal GPU call; the clearest of each part is kept
+sing_passes = 2     # one full pass plus one targeted re-sing for any unclear section
 
 [music.renderers.cloud_gpu]
 # Every scheduled song renders here: the same models as the Mac, a take at a time, on whichever free
