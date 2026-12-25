@@ -508,6 +508,18 @@ jobs:
           path: vendor/models
           key: ${{ env.MODELS_CACHE_KEY }}
 
+      - name: Download timbre reference songs (CPU)
+        if: steps.day.outputs.skip != 'true' && env.ANCHOR_RENDERER == 'cpu'
+        run: |
+          mkdir -p vendor/refs
+          python - <<'PY' | while read -r url; do f="vendor/refs/$(basename "${url%%\?*}")"; [ -s "$f" ] || curl -fsSL --retry 3 -o "$f" "$url"; done
+          import tomllib
+          for u in tomllib.load(open("artist/anchor.toml", "rb"))["music"].get("reference_songs", []):
+              print(u)
+          PY
+          ls vendor/refs
+          echo "ANCHOR_REF_DIR=$GITHUB_WORKSPACE/vendor/refs" >> "$GITHUB_ENV"
+
       - name: The Mac's engine and models (Metal build, 4B XL DiT, 4B planner)
         if: steps.day.outputs.skip != 'true' && env.ANCHOR_RENDERER == 'mac'
         run: |

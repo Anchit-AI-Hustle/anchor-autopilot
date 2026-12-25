@@ -456,7 +456,8 @@ def test_every_model_a_renderer_asks_for_is_downloaded_there(monkeypatch, worker
         monkeypatch.setenv("ANCHOR_RENDERER", renderer)
         profile = config.load_profile().music
         asked = music.renderer_settings(profile, renderer)
-        seated = room.seat(Singer(), profile, [])
+        with_producer = profile | {"producer": {**(profile.get("producer") or {}), "enabled": True}}
+        seated = room.seat(Singer(), with_producer, [])
         assert {f"{m}.gguf" for m in (asked["dit_model"], asked["lm_model"], seated.model)} <= have, renderer
 
 
