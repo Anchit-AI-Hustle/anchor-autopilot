@@ -256,8 +256,10 @@ def _record(model="acestep-v15-xl-base-Q8_0.gguf", **qc):
 def test_one_take_that_passes_every_check_posts_by_itself():
     """Anchit, 2026-12-23, asked how many takes must pass: "One good take, post by itself"."""
     assert _record() == ([], [])
+    assert _record(model="acestep-v15-base-Q8_0.gguf") == ([], []), "optimised CPU 2B base producer model is approved"
+    assert _record(model="acestep-v15-sft-Q8_0.gguf") == ([], []), "optimised CPU 2B SFT model is approved"
     assert all(_record(passing_takes=1, required_passing_takes=3)), "a renderer set to compare three still has to"
-    assert all(_record(model="acestep-v15-base-Q8_0.gguf")), "the smaller model on GitHub's CPU is still held"
+    assert all(_record(model="acestep-v15-turbo-Q8_0.gguf")), "distilled turbo model (guidance 1.0) stays held"
 
 
 def test_a_take_that_failed_never_posts():

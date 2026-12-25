@@ -1009,6 +1009,14 @@ NEEDS_YT_NOTE = ("Buffer publishes YouTube Shorts only; full-length videos go up
 
 
 
+def _approved_acestep_model(model: str) -> bool:
+    """Production approves the 4B XL GPU models and the 2B real-CFG CPU SFT/base models, never turbo."""
+    m = (model or "").lower()
+    if not m or "turbo" in m:
+        return False
+    return any(tag in m for tag in ("xl", "acestep-v15-sft", "acestep-v15-base"))
+
+
 def release_blockers(meta: dict) -> list[str]:
     """Hard publication checks; a rendered artifact is not automatically a releasable record."""
     blockers = []
@@ -1017,8 +1025,8 @@ def release_blockers(meta: dict) -> list[str]:
     engine_name = engine.get("engine") if isinstance(engine, dict) else str(engine)
     model = str(engine.get("model") or "").lower() if isinstance(engine, dict) else ""
     if engine_name == "acestep_cpp":
-        if "xl" not in model:
-            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires the Mac XL DiT")
+        if not _approved_acestep_model(model):
+            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires an approved real-CFG DiT")
     elif engine_name != "queue":
         blockers.append(f"unapproved production engine {engine_name or 'unknown'}")
     if float(brief.get("duration_s") or 0) < 120:
@@ -1065,8 +1073,8 @@ def catalog_release_blockers(drop: dict) -> list[str]:
     name = engine.get("name") or engine.get("engine") or ""
     model = str(engine.get("model") or "").lower()
     if name == "acestep_cpp":
-        if "xl" not in model:
-            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires the Mac XL DiT")
+        if not _approved_acestep_model(model):
+            blockers.append(f"unapproved renderer model {model or 'unknown'}; production requires an approved real-CFG DiT")
     elif name != "queue":
         blockers.append(f"unapproved production engine {name or 'unknown'}")
     if float(drop.get("duration_s") or 0) < 120:
