@@ -102,14 +102,17 @@ def _ref_name(url: str) -> str:
 
 
 def ready(payload: dict, root: Path, folder: Path) -> dict:
-    """The payload with its reference already downloaded to folder, and the models it names read
-    once so the engine loads them from memory. Neither needs a GPU, and GPU seconds are what runs
+    """The payload with its reference already downloaded to folder, and the engine and the models it
+    names read once, so they load from memory. Neither needs a GPU, and GPU seconds are what runs
     out: on 2026-12-25 one take held the GPU for 122 s and the models worked for 15 of them."""
     request = payload["request"]
     names = {f"{str(request[k]).removesuffix('.gguf')}.gguf" for k in ("lm_model", "synth_model") if request.get(k)}
-    for name in sorted(names | {"Qwen3-Embedding-0.6B-Q8_0.gguf", "vae-BF16.gguf"}):
-        path = Path(root) / "models" / name
-        if path.exists():
+    names |= {"Qwen3-Embedding-0.6B-Q8_0.gguf", "vae-BF16.gguf"}
+    root = Path(root)
+    files = [root / "models" / name for name in sorted(names)]
+    files += [p for part in (engine_dir(root), root / "libs") for p in part.rglob("*")]
+    for path in files:
+        if path.is_file():
             with open(path, "rb", buffering=0) as f:
                 while f.read(16 << 20):
                     pass

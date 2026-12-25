@@ -30,7 +30,7 @@ def render(payload_json: str):
             ready_s = round(time.monotonic() - started, 1)
             wav, stats = on_gpu(payload)
             stats["ready_s"] = ready_s
-    except (RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         raise gr.Error(str(exc)[-600:]) from exc
     return wav, json.dumps(stats)
 
