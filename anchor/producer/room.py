@@ -85,7 +85,7 @@ def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", s
     rounds, kept = [], None
     for turn in range(ROUNDS):
         s = score.write(song.title, bpm=bpm, key=key, seed=seed, group=group, lane=lane, shape=shape, words=words,
-                        foley=story.foley_for(song), past=list(past), want_s=want_s, redo=redo, story=song.about)
+                        past=list(past), want_s=want_s, redo=redo, story=song.about, singer=song.voice)
         s.sound.update(faders)
         played, gate = play(s), {}
         for again in range(3 if scales else 0):
@@ -216,7 +216,7 @@ class RoomEngine:
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
         write_wav(out_dir / "lead.wav", lead)
-        final = mix.play(s, voice=voice.place(s, lead, self.hearing(out_dir)))["mix"]
+        final = mix.play(s, voice=voice.place(s, lead))["mix"]
         heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)
@@ -224,7 +224,7 @@ class RoomEngine:
         write_wav(wav, final)
         # what is written about the song is what is in it, not the old engine's prompt
         brief.update(lyrics=ask["lyrics"], duration_s=round(len(final) / SR, 1), arrangement="club", shape=s.shape,
-                     textures=[story.SOUND_OF[f] for f in s.foley], special=story.moment(s.foley),
+                     textures=[], special="",
                      sound={"lead": s.sound["lead"], "bass": s.sound["bass"], "drums": s.sound["perc"]},
                      room=s.fingerprint() | {"profile": rounds[-1]["heard"]["profile"]})
         (out_dir / "room.json").write_text(json.dumps({"sheet": s.as_dict(), "rounds": rounds, "band_left_in_voice": round(left, 3),

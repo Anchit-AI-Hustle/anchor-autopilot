@@ -1,0 +1,108 @@
+# Anchit, 2026-12-26, on Hold The Night Open: "too AI generated and machine, it doesn't relate with
+# human emotions. Humanize it like I write", and "better names and better lyrics". Written the way
+# Where It Begins and Crossing The Threshold are: one true thing, said plainly, in the order it
+# happened, no tidy rhymes. Two writers wrote three songs each; a third, who wrote none, chose these.
+
+[[songs]]
+id = "i-came-alone"
+title = "I Came Alone"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "truth"
+voice = "woman, close plain voice, almost talking in the verse, opening up in the hook"
+about = "I went out by myself, hid it all night, and then told a stranger who had done the same"
+lyrics = """
+[Intro]
+I said my friends were inside
+
+[Verse]
+I went straight to the bar
+I kept looking at my phone
+like someone was coming
+No one was coming
+I'd asked them all on Monday
+They all said maybe
+I almost went home twice
+
+[Hook]
+I came alone
+I didn't want you to know
+I came alone
+and I've been hiding it all night
+
+[Drop]
+Please don't ask me
+
+[Breakdown]
+This guy next to me yelled in my ear
+He wanted to know who I was with
+I had the lie all ready
+I looked at him and said no one
+He said yeah, me too
+and he gave me some of his water
+
+[Hook 2]
+I came alone
+I said it out loud
+I came alone
+and I don't want to go home
+
+[Drop]
+Okay, one more
+
+[Outro]
+My ears rang the whole way back
+"""
+
+[[songs]]
+id = "i-did-okay"
+title = "I Did Okay"
+form = "vibe"
+groups = ["hardtech"]
+model = "A"
+family = "devotion"
+voice = "man, warm low voice, close to the microphone, voice breaking a little"
+about = "good news, a parked car, and nobody who knows what it took, so I say it to myself"
+lyrics = """
+[Intro]
+I haven't started the car
+
+[Verse]
+They called me and they said yes
+I said thank you about ten times
+Now I'm sitting here with my phone out
+going up and down the names
+They'd all be nice about it
+but I'd have to explain it first
+and I don't know where I'd start
+
+[Hook]
+I did okay
+I did okay
+I want to tell someone who knows
+I did okay
+
+[Drop]
+I did okay
+
+[Breakdown]
+Last year I couldn't get out of bed
+I told everyone I was busy
+So nobody knows what this is
+I do though
+I was there every single day
+God, I'm crying in the car
+
+[Hook 2]
+I did okay
+Come on, you did okay
+I'm saying it to myself now
+You did okay
+
+[Drop]
+You did okay
+
+[Outro]
+I'm going to call someone now
+"""
