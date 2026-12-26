@@ -44,8 +44,16 @@ CHECKS = {
     # weight in a distorted kick and sub (30 to 150 Hz); the engine songs he called soft do not
     # (Bleed Beside Me 0.23, Doors Blown Open 0.54, Sunrise at the Fence 0.58) or have a clean,
     # unsaturated low end (Sweat The Ghost Out crest 3.41, Bleed Beside Me 4.42)
+    # Anchit, 2026-12-23, on three songs that passed every check above: "songs sound too distorted and
+    # not as per my taste". Their peaks were squared off by our own mixing desk. Measured 2026-12-25 on
+    # the loud half seconds: the nine songs made that way 0.42 to 1.16 percent of samples within 1 dB of
+    # the peak and 7.0 to 8.0 dB of punch; twelve songs of his own 0.07 to 0.25 percent and 8.1 to 9.7 dB
+    "squared_peaks_pct": ("max", 0.33, "too distorted: the peaks are cut off flat", " %"),
+    "punch_db": ("min", 8.05, "too squashed: the hits do not stand out from the rest", " dB"),
     "low_end_share": ("min", 0.62, "not hard tech: the kick and bass are too light", ""),
-    "low_end_crest": ("max", 2.72, "not hard tech: the kick and bass are clean, not distorted", ""),
+    # up to 2026-12-25 this stood at 2.72 and asked for a "distorted" low end, which is how the desk got its
+    # clipper. Songs of his own reach 2.76 (Outrun Your Shadow); the ones he called soft start at 3.41
+    "low_end_crest": ("max", 3.2, "not hard tech: the kick and bass are thin, with nothing between the hits", ""),
 }
 REFERENCE = {  # the nine Suno songs: weakest and strongest value
     "noise_score": (0.0156, 0.0434),
@@ -57,10 +65,12 @@ REFERENCE = {  # the nine Suno songs: weakest and strongest value
     "silent_tail_s": (0.0, 2.2),
     "silence_holes": (0, 0),
     "breaks": (0, 4),
+    "squared_peaks_pct": (0.07, 0.25),       # his twelve songs on record, 2026-12-25
+    "punch_db": (8.14, 9.72),
     # measured 2026-11-10 on the original masters of eight of the nine (Let's F*cking Go! is not on
     # the releases); the limits are the weakest value loosened by 10 percent of the spread
     "low_end_share": (0.637, 0.811),
-    "low_end_crest": (2.2, 2.67),
+    "low_end_crest": (2.2, 2.76),
 }
 
 
@@ -130,6 +140,24 @@ def low_end(y, sr):
     return round(share, 3), round(float(np.median(crest)) if crest else 99.0, 2)
 
 
+def openness(y, sr):
+    """(squared_peaks_pct, punch_db) from 20 s in, over at most 150 s, on the louder 40 percent only.
+    A clipper leaves many samples right at the top of the wave and hits that hardly rise above it."""
+    a = y[int(20 * sr):int(170 * sr)] if len(y) > 60 * sr else y
+
+    def loud(seconds):
+        k = int(seconds * sr)
+        z = np.abs(a[:len(a) // k * k]).reshape(-1, k)
+        rms = np.sqrt((z ** 2).mean(axis=1))
+        keep = rms > np.percentile(rms, 60)
+        keep = keep if keep.any() else rms >= rms.max()
+        return z[keep], rms[keep]
+    z, _ = loud(0.5)
+    squared = 100 * float((z > 0.891 * z.max(axis=1, keepdims=True)).mean())
+    z, rms = loud(0.25)
+    return round(squared, 3), round(float(np.median(20 * np.log10(z.max(axis=1) / (rms + 1e-9) + 1e-9))), 2)
+
+
 def measure(path):
     import librosa
     import scipy.signal as ss
@@ -186,6 +214,7 @@ def measure(path):
 
     m["silence_holes"], m["breaks"] = holes_and_breaks(y, sr)
     m["low_end_share"], m["low_end_crest"] = low_end(y, sr)
+    m["squared_peaks_pct"], m["punch_db"] = openness(y, sr)
 
     # dead air at the end
     fr = 20 * np.log10(librosa.feature.rms(y=y, frame_length=2048, hop_length=hop)[0] + 1e-9)
