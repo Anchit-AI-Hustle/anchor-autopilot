@@ -8,7 +8,7 @@ Songs render automatically in priority order so continuous generation never stal
 
 | Order | Service | GPU | Free allowance | Needs |
 |---|---|---|---|---|
-| 1 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 3 takes | `HF_TOKEN`, `ANCHOR_HF_SPACE` |
+| 1 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 5 takes | `HF_TOKEN`, `ANCHOR_HF_SPACE` |
 | 2 | Kaggle | T4, 16 GB | about 30 GPU hours a week | `KAGGLE_USERNAME`, `KAGGLE_KEY` (**personal, non-commercial use only**) |
 | 3 | Worker pool (your own / backup GPUs) | any CUDA GPU of 16 GB+ | unlimited | `ANCHOR_CLOUD_GPU_URL` or `ANCHOR_CLOUD_GPU_URLS` (+ `_2`, `_3`), `ANCHOR_CLOUD_GPU_TOKEN` |
 | 4 | Mac GPU (self-hosted runner) | Apple Silicon Metal | local | fresh `ANCHOR_MAC_SEEN` heartbeat |
@@ -29,7 +29,7 @@ Never paste them into a chat, an issue or a file.
 1. Create a token with write access: https://huggingface.co/settings/tokens
 2. Add the secret `HF_TOKEN`, and `ANCHOR_HF_SPACE` with `<user>/anchor-gpu` (a variable or a secret).
 
-The free minutes cover about three takes, and a test uses the same minutes as the daily song.
+The free minutes cover about five takes, and a test uses the same minutes as the daily song.
 
 **Kaggle.** Its [terms](https://www.kaggle.com/terms) allow only "personal, non-commercial use", so leave it out
 if ANCHOR earns money. Otherwise create a key at https://www.kaggle.com/settings and add the secrets

@@ -11,8 +11,9 @@ import spaces
 import worker
 
 ROOT = Path(os.environ.get("ANCHOR_GPU_ROOT", "/tmp/anchor-gpu"))
-# a 212 s song took 52 s (2026-12-22); the day's free minutes must cover this whole figure to start a take
-SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "90"))
+# takes used 44 to 48 GPU seconds (2026-12-26). Hugging Face starts a take only when 1.5 times this figure is
+# left of the day's 300 s, so a lower one fits another take: 70 allows five a day, 90 allowed four
+SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "70"))
 worker.ensure(ROOT)
 
 
