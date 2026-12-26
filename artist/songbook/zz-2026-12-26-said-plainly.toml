@@ -7,6 +7,7 @@
 id = "i-came-alone"
 title = "I Came Alone"
 form = "vibe"
+whole = true
 groups = ["hardtech"]
 model = "A"
 family = "truth"
@@ -59,6 +60,7 @@ My ears rang the whole way back
 id = "i-did-okay"
 title = "I Did Okay"
 form = "vibe"
+whole = true
 groups = ["hardtech"]
 model = "A"
 family = "devotion"
