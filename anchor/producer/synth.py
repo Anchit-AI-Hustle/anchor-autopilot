@@ -8,7 +8,7 @@ from __future__ import annotations
 import numpy as np
 from numba import njit
 from scipy.ndimage import minimum_filter1d, uniform_filter1d
-from scipy.signal import butter, fftconvolve, sosfilt
+from scipy.signal import butter, fftconvolve, sosfilt, sosfiltfilt
 
 SR = 48_000
 
@@ -104,6 +104,16 @@ def limit(x: np.ndarray, ceiling: float = 0.92, look_s: float = 0.004, release_s
     g = _release(g.astype(np.float64), 1 - np.exp(-1 / (release_s * SR)))
     g = np.minimum(uniform_filter1d(g, w), need)
     return (x * g[:, None]).astype(np.float32)
+
+
+def hold(x: np.ndarray, amount: float) -> np.ndarray:
+    """The low end held together between the kicks: its level over a sixteenth is ridden towards its
+    level over two seconds, so the tail fills the gap and nothing is driven. A quiet part stays quiet."""
+    low = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), x, axis=0).astype(np.float32)
+    power = (low ** 2).mean(1)
+    now, around = (uniform_filter1d(power, int(s * SR), mode="nearest") for s in (0.06, 2.0))
+    gain = np.where(around > 1e-7, np.clip(((around + 1e-9) / (now + 1e-9)) ** (amount / 2), 0.6, 2.0), 1.0)
+    return (x + low * (uniform_filter1d(gain, int(0.01 * SR)) - 1)[:, None]).astype(np.float32)
 
 
 # ------------------------------------------------------------------- drums

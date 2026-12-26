@@ -27,6 +27,7 @@ LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80
 LOW_HEAVY = {"kick": 0.84, "bass": 0.98, "rumble": 0.95, "drums": 0.24, "lead": 0.76, "pad": 0.68}
 LEVEL_OF = {"hard": LOW_HEAVY, "acid": LOW_HEAVY}         # hard techno is carried by its low end
 HEADROOM = 0.92                 # the loudest thousandth just under the limiter, which then only catches strays
+HOLD = 0.5                      # how much of the way the tail behind a kick is brought up to the kick (0 to 1)
 RIDE = 0.72                     # how far under its own peak the low end is held
 VOICE_OVER = 0.75               # her level against a band that is no longer squashed flat
 SLOW = 120                                                                 # BPM under which a bar is long enough to sound empty
@@ -95,17 +96,21 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
     sa = S.hz(60 + s.root)
     here = {"sitar": 0.0, "bansuri": 0.0, "shehnai": 0.0}                     # the pitch each player's hand is on
 
-    def played(kind: str, midi: int, at: float, length: float, vel: float, pan: float = 0.0, held: bool = False) -> None:
-        """One note by a real player: long ones are slid into or swung, short ones touched from above."""
-        lo, hi = {"sitar": (48, 81), "bansuri": (65, 84), "shehnai": (62, 84)}[kind]
-        while midi < lo:
-            midi += 12
-        while midi > hi:
-            midi -= 12
+    reach = {"sitar": (48, 81), "bansuri": (65, 84), "shehnai": (62, 84)}
+
+    def in_reach(kind: str, tune: list[int]) -> int:
+        """How far a whole phrase moves to lie under the player's hand. It moves in one piece: folding
+        single notes turned a step down into a leap up."""
+        lo, hi = reach[kind]
+        return min((-24, -12, 0, 12, 24), key=lambda o: (sum(max(0, lo - m - o, m + o - hi) for m in tune), abs(o)))
+
+    def played(kind: str, midi: int, above: int, at: float, length: float, vel: float, pan: float = 0.0, held: bool = False) -> None:
+        """One note by a real player: long ones are slid into or swung, short ones touched from the
+        raga's next note, ``above``."""
         hz, last = S.hz(midi), here[kind]
         near = last and 0 < abs(12 * np.log2(hz / last)) <= 5
         slide = last if near and (held or length > 1.6 * step) and rs.random() < (0.85 if kind != "sitar" else 0.55) else None
-        grace = S.hz(midi + 1 + (midi + 1 - 48 - s.root) % 12 % 2) if not slide and length > step and rs.random() < 0.3 else None
+        grace = S.hz(above) if not slide and length > step and rs.random() < 0.3 else None
         x = india.note(kind, hz, length, rs, start_hz=slide, glide=min(0.16, 0.4 * length), grace_hz=grace,
                        shake=0.35 if held and length > 0.7 else 0.0, soft=kind != "sitar")
         d.put("sitar" if kind == "sitar" else "wind", x, at + rs.normal(0, 0.004), vel * rs.uniform(0.86, 1.0), pan)
@@ -115,12 +120,13 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
         """The hook as a sitar plays it: the gaps between its notes filled with strokes on the open Sa."""
         degs, taken = s.hook["answer"] if answer else s.hook["degrees"], set()
         steps = s.hook["steps"]
+        move = in_reach(kind, [s.pitch(dg, 1 + octave) for st, dg in zip(steps, degs) if st * stretch < 16 * only_bars])
         for k, (st, dg) in enumerate(zip(steps, degs)):
             if st * stretch >= 16 * only_bars:
                 break
             nxt = steps[k + 1] if k + 1 < len(steps) else 32
             at = when(b0, st) if stretch == 1 else b0 * bar + st * stretch * step
-            played(kind, s.pitch(dg, 1 + octave), at, min(nxt - st, 6) * stretch * step * 0.98, gain * (1.0 if st % 4 == 0 else 0.88), held=stretch > 1)
+            played(kind, s.pitch(dg, 1 + octave) + move, s.pitch(dg + 1, 1 + octave) + move, at, min(nxt - st, 6) * stretch * step * 0.98, gain * (1.0 if st % 4 == 0 else 0.88), held=stretch > 1)
             taken |= {st, st + 1}
         for st in range(2, 32, 2) if stroke else ():
             if st not in taken and rs.random() < 0.7:                              # chikari: the high open strings
@@ -128,9 +134,10 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
 
     def taan(b0: int, gain: float) -> None:
         """The bar that runs down the raga in sixteenths and lands on the next bar's first beat."""
+        move = in_reach("sitar", [s.pitch(dg, 1) for dg in [0, *ind["taan"]]])
         for k, dg in enumerate(ind["taan"]):
-            played("sitar", s.pitch(dg, 1), when(b0, 4 + k), step * 0.95, gain * (1.0 if k % 4 == 0 else 0.8))
-        played("sitar", s.pitch(0, 1), (b0 + 1) * bar, 3 * step, gain)
+            played("sitar", s.pitch(dg, 1) + move, s.pitch(dg + 1, 1) + move, when(b0, 4 + k), step * 0.95, gain * (1.0 if k % 4 == 0 else 0.8))
+        played("sitar", s.pitch(0, 1) + move, s.pitch(1, 1) + move, (b0 + 1) * bar, 3 * step, gain)
 
     def theka(b: int, gain: float, other: bool) -> None:
         for st, bol in ind["tabla_b" if other else "tabla"]:
@@ -293,11 +300,13 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             d.put("foley", S.foley(second, 2 * bar, rs), t0 + 4 * bar, 0.35)
         elif is_build:
             chords(b0, bars, 300, 2600 if name == "build" else 4200, 0.5)
+            jhala = in_reach("sitar", [s.pitch(dg, 1) for dg in s.hook["degrees"]]) if ind else 0
             for k in range(0, bars - 2, 2):
                 if ind:                                                            # jhala: the tune's note, then three strokes on the high strings
                     for j in range(8):
                         u_ = (k + j / 4) / bars
-                        played("sitar", s.pitch(s.hook["degrees"][j % len(s.hook["degrees"])], 1), when(b0 + k + j // 4, 4 * (j % 4)), step * 1.5, 0.35 + 0.5 * u_)
+                        dg = s.hook["degrees"][j % len(s.hook["degrees"])]
+                        played("sitar", s.pitch(dg, 1) + jhala, s.pitch(dg + 1, 1) + jhala, when(b0 + k + j // 4, 4 * (j % 4)), step * 1.5, 0.35 + 0.5 * u_)
                         for m_ in (1, 2, 3) if u_ > 0.35 else (2,):
                             d.put("sitar", india.note("sitar", sa * 2, step * 1.2, rs), when(b0 + k + j // 4, 4 * (j % 4) + m_), (0.12 + 0.25 * u_) * rs.uniform(0.75, 1), 0.25)
                     continue
@@ -483,6 +492,7 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     # what holds the low end together is gain riding, not a pedal: the kick's first punch comes down a
     # little and the bass and rumble fill in behind it
     under = S.limit(under, float(np.percentile(np.abs(under[::5]).max(1), 99.5)) * RIDE, 0.004, 0.05)
+    under = S.hold(under, s.sound.get("hold", HOLD))
     backing = under + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
     if s.sound.get("over_db"):                                                  # the scales found the low end too light (room.balance)
         floor = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), backing, axis=0).astype(np.float32)

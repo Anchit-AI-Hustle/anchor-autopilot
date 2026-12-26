@@ -145,7 +145,7 @@ def openness(y, sr):
     a = y[int(20 * sr):int(170 * sr)] if len(y) > 60 * sr else y
 
     def loud(seconds):
-        k = int(seconds * sr)
+        k = max(1, min(int(seconds * sr), len(a)))
         z = np.abs(a[:len(a) // k * k]).reshape(-1, k)
         rms = np.sqrt((z ** 2).mean(axis=1))
         keep = rms > np.percentile(rms, 60)
@@ -235,7 +235,7 @@ def judge(m, hard: bool = True):
         v = m.get(name)
         if v is None:                 # measured before this check existed
             continue
-        bad = v < limit if direction == "min" else v > limit
+        bad = not np.isfinite(v) or (v < limit if direction == "min" else v > limit)
         if bad:
             lo, hi = REFERENCE[name]
             fails.append({"check": name, "value": v, "limit": limit, "why": words,

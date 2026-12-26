@@ -432,3 +432,9 @@ def test_a_clipper_is_heard_and_turning_the_volume_down_does_not_hide_it():
     (a, b), (c, d) = songgate.openness(open_, sr), songgate.openness(clipped, sr)
     assert a <= 0.33 and b >= 8.05, (a, b)
     assert c > 0.33 and d < 8.05, (c, d)
+
+
+def test_a_number_that_is_not_a_number_never_passes():
+    fails = [f["check"] for f in songgate.judge({"squared_peaks_pct": float("nan"), "punch_db": float("nan")})]
+    assert fails == ["squared_peaks_pct", "punch_db"]
+    assert len(songgate.openness(np.random.default_rng(0).normal(size=4000), 22050)) == 2

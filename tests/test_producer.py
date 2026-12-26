@@ -2,6 +2,7 @@
 that holds, a story, a bounce, and independent parts that can send each other's work back."""
 import itertools
 import json
+import random
 from pathlib import Path
 
 import numpy as np
@@ -517,12 +518,13 @@ def test_the_sitar_carries_the_drop_the_wind_sings_the_break_and_the_tabla_answe
     assert loud("wind", "break") > kick - 14 and loud("drone", "break") > -45
 
 
-@pytest.mark.parametrize("gap", (8, 12))
+@pytest.mark.parametrize("gap", (8, 12, 16))
 def test_a_tihai_is_one_phrase_three_times_and_lands_on_the_one(gap):
     t = india.tihai(gap)
     dha = [st for st, b in t if b == "dha"]
     assert len(dha) == 3 and dha[-1] == gap and dha[1] - dha[0] == dha[2] - dha[1]
-    phrases = [[(st - d, b) for st, b in t if d - 4 < st <= d and (st == d or b != "dha")][-3:] for d in dha]
+    cut = [0] + [t.index((d, "dha")) + 1 for d in dha]
+    phrases = [[(st - d, b) for st, b in t[a:z]] for a, z, d in zip(cut, cut[1:], dha)]
     assert phrases[0] == phrases[1] == phrases[2] and min(st for st, _ in t) >= 0
 
 
@@ -538,6 +540,44 @@ def test_every_player_is_in_tune(kind, midi):
     p, q, r = ac[k - 1:k + 2]
     got = mix.SR / (k + 0.5 * (p - r) / (p - 2 * q + r))
     assert abs(1200 * np.log2(got / hz)) < 25
+
+
+@pytest.mark.parametrize("name", ("na_o", "tun1", "tun2", "tun3"))
+@pytest.mark.parametrize("sa", (262, 294, 330, 370, 415, 466))
+def test_the_ringing_tabla_strokes_are_tuned_to_sa_or_a_fifth_from_it(name, sa, monkeypatch):
+    bol = name[:3].rstrip("_")
+    bol = "na" if bol.startswith("na") else "tun"
+    monkeypatch.setitem(india.BOLS, bol, (name,))
+    x = india.stroke(bol, np.random.default_rng(2), sa).mean(1)[mix.SR // 50:]
+    spec = np.abs(np.fft.rfft(x * np.hanning(len(x)), 1 << 19))
+    f = np.fft.rfftfreq(1 << 19, 1 / mix.SR)
+    on = (f > 170) & (f < 480)
+    semis = 12 * np.log2(f[on][spec[on].argmax()] / sa) % 12
+    assert min(abs(semis - k) for k in (0, 5, 7, 12)) < 0.25
+
+
+def test_the_run_keeps_the_ragas_way_up():
+    for i in range(300):
+        w = india.write("hard", True, random.Random(i))
+        t, skip = w["taan"], india.RAGAS[w["raga"]]["skip_up"]
+        assert not any(b > a and b % 7 in skip for a, b in zip(t, t[1:])), (w["raga"], t)
+
+
+def test_holding_the_low_end_fills_the_gap_and_keeps_a_quiet_part_quiet():
+    t = np.arange(8 * mix.SR) / mix.SR
+    x = np.sin(2 * np.pi * 55 * t) * np.exp(-(t % 0.4) * 9) * np.where(t < 4, 0.05, 0.8)
+    y = mix.S.hold(np.stack([x, x], 1).astype(np.float32), 0.5).mean(1)
+    rms = lambda z, a, b: np.sqrt(np.mean(z[(t % 0.4 >= a) & (t % 0.4 < b) & (t > 5)] ** 2))      # noqa: E731
+    assert rms(y, 0.2, 0.35) / rms(y, 0, 0.1) > 1.3 * rms(x, 0.2, 0.35) / rms(x, 0, 0.1)
+    assert np.sqrt(np.mean(y[:3 * mix.SR] ** 2)) < 1.5 * np.sqrt(np.mean(x[:3 * mix.SR] ** 2))
+
+
+def test_a_band_the_song_gate_would_refuse_goes_back_before_anyone_sings():
+    from anchor.producer import room
+    good = {"low_end_crest": 2.5, "section_changes": 9, "squared_peaks_pct": 0.1, "punch_db": 10.0}
+    assert room.refused(good, True) == []
+    assert [n["part"] for n in room.refused(good | {"low_end_crest": 3.0, "section_changes": 7}, True)] == ["sections", "groove"]
+    assert room.refused(good | {"low_end_crest": 3.0}, False) == []
 
 
 def test_every_recording_has_a_licence_line():

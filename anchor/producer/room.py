@@ -65,6 +65,14 @@ def balance(sound: dict, m: dict, hard: bool) -> float | None:
     return new if new > now else None
 
 
+def refused(m: dict, hard: bool) -> list[dict]:
+    """What the song gate would refuse whatever she sings: how the kick and bass hold together, how often
+    the song turns, and any squared-off peaks. The band is written again now, not after an hour of singing."""
+    part = {"low_end_crest": "groove", "section_changes": "sections", "squared_peaks_pct": "sound", "punch_db": "sound"}
+    return [{"part": part[f["check"]], "check": f["check"], "value": f["value"], "limit": f["limit"], "why": f["why"]}
+            for f in songgate.judge(m, hard) if f["check"] in part]
+
+
 def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", shape: str = "classic", past: list[dict] = (),
          want_s: float = 185.0, play=mix.play, listen=critic.listen, scales=None) -> tuple[score.Score, dict, list[dict]]:
     """(sheet, the played band, what each round of listening said)."""
@@ -79,17 +87,23 @@ def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", s
         s = score.write(song.title, bpm=bpm, key=key, seed=seed, group=group, lane=lane, shape=shape, words=words,
                         foley=story.foley_for(song), past=list(past), want_s=want_s, redo=redo, story=song.about)
         s.sound.update(faders)
-        played = play(s)
-        for _ in range(2 if scales else 0):
-            over = balance(s.sound, scales(played["mix"]), group == "hardtech")
-            if over is None:
+        played, gate = play(s), {}
+        for again in range(3 if scales else 0):
+            gate = scales(played["mix"])
+            over = balance(s.sound, gate, group == "hardtech")
+            thin = group == "hardtech" and "hold" not in s.sound and float(gate.get("low_end_crest") or 0) > songgate.CHECKS["low_end_crest"][1] - 0.04
+            if again == 2 or (over is None and not thin):
                 break
-            log(f"room: the low end is too light, so the rest comes down {over} dB")
-            faders["over_db"] = s.sound["over_db"] = over
+            if over is not None:
+                log(f"room: the low end is too light, so the rest comes down {over} dB")
+                faders["over_db"] = s.sound["over_db"] = over
+            if thin:
+                log("room: nothing between the kicks, so the bass and rumble are held up behind them")
+                faders["hold"] = s.sound["hold"] = 0.8
             played = play(s)
         heard = listen(played["mix"], bpm, ours=True)
         heard["alike"] = critic.alike(heard["profile"], [p["profile"] for p in past if p.get("profile")])
-        notes = critic.judge(heard)
+        notes = critic.judge(heard) + refused(gate, group == "hardtech")
         rounds.append({"round": turn + 1, "heard": heard, "notes": notes, "redone": dict(redo)})
         log(f"room: round {turn + 1}: " + ("the critic lets it through" if not notes else "; ".join(f"{n['part']} back: {n['why']}" for n in notes)))
         kept = (s, played)

@@ -37,6 +37,9 @@ WINDS = ("bansuri", "shehnai")
 BEATS = (("na", "-", "te", "te"), ("na", "-", "ge", "na"), ("-", "te", "ge", "-"), ("na", "ke", "te", "re"),
          ("-", "-", "tun", "te"), ("na", "te", "-", "ge"), ("tun", "-", "na", "te"), ("-", "ge", "na", "-"))
 FILL = ("te", "re", "ke", "te")
+# what the right drum's strokes ring at as recorded (measured; na and na_s sound on the third
+# harmonic of a note they hardly play, as a rim stroke does)
+RINGS = {"na": 279.4, "na_s": 284.5, "na_o": 311.6, "tun1": 314.5, "tun2": 315.4, "tun3": 315.6}
 BOLS = {"na": ("na", "na_s", "na_o"), "te": ("te1", "te2", "te_ne", "te_m"), "re": ("re", "te_ne"), "ke": ("ke1", "ke2", "ke3"),
         "ge": ("ghe2", "ghe3", "ghe4", "ghe5"), "tun": ("tun1", "tun2", "tun3")}
 
@@ -98,13 +101,13 @@ def write(kind: str, minor: bool, r, past: list[dict] = ()) -> dict:
         taan.append(d)
         d += r.choices((-1, -2, 1), (6, 1, 2))[0]
         d = min(9, max(1, d))
-    return {"raga": raga, "wind": wind, "tabla": says[0], "tabla_b": says[1], "taan": taan, "turn": r.choice(RAGAS[raga]["turns"])}
+    return {"raga": raga, "wind": wind, "tabla": says[0], "tabla_b": says[1], "taan": obey(taan, raga), "turn": r.choice(RAGAS[raga]["turns"])}
 
 
 def tihai(gap: int) -> list[tuple[int, str]]:
     """One phrase three times inside ``gap`` sixteenths, its third "dha" falling on step ``gap``: the
     first beat of the drop."""
-    period = 3 if gap <= 8 else 5
+    period = 3 if gap < 11 else 4 if gap < 13 else 5                          # the longest that still fits whole
     lead = ("te", "ke") if period == 3 else ("te", "re", "ke")
     out = []
     for k in (2, 1, 0):
@@ -154,20 +157,22 @@ def stroke(bol: str, rs, sa_hz: float) -> np.ndarray:
         out[:len(a)] += a
         out[:len(b)] += b * 0.8
         return out * 0.8
-    src = sample("tabla_" + str(rs.choice(BOLS[bol])))
+    name = str(rs.choice(BOLS[bol]))
+    src = sample("tabla_" + name)
     ratio = 1.0
-    if bol in ("na", "tun"):                                                 # rings at about C#4 as recorded
-        ratio = 2 ** ((((12 * np.log2(sa_hz / 285)) + 6) % 12 - 6) / 12)
+    if name in RINGS:
+        ratio = 2 ** ((((12 * np.log2(sa_hz / RINGS[name])) + 6) % 12 - 6) / 12)
         ratio = ratio if 0.75 < ratio < 1.34 else ratio * (0.7492 if ratio > 1 else 1.3348)      # a fifth away rather than out of shape
+    ratio *= rs.uniform(0.995, 1.005)
     n = int(min(len(src) / ratio, (0.55 if bol == "ge" else 0.3) * SR)) - 4
-    x = np.stack([np.interp(np.arange(n) * ratio * rs.uniform(0.995, 1.005), np.arange(len(src)), src[:, c]) for c in (0, 1)], 1)
+    x = np.stack([np.interp(np.arange(n) * ratio, np.arange(len(src)), src[:, c]) for c in (0, 1)], 1)
     x[-n // 4:] *= np.linspace(1, 0, len(x[-n // 4:]))[:, None]
     return x.astype(np.float32)
 
 
 # --------------------------------------------- for the engine that makes the whole song itself
-CAPTION = ("sitar riff in raga {raga}, tabla between the kicks", "bansuri breakdown, sitar and tabla in the drop",
-           "sitar playing the drop melody, tabla rolls", "tabla and sitar call and response in the drop")
+CAPTION = ("sitar riff in raga {raga}, tabla between kicks", "bansuri breakdown, sitar and tabla drop",
+           "sitar drop melody, tabla rolls", "tabla and sitar trade the drop")
 
 
 def caption(r, minor: bool = True) -> str:
