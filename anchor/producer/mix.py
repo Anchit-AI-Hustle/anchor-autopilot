@@ -113,10 +113,16 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
         d.put("sitar" if kind == "sitar" else "wind", x, at + rs.normal(0, 0.004), vel * rs.uniform(0.86, 1.0), pan)
         here[kind] = hz
 
-    def gat(b0: int, answer: bool, gain: float, kind: str = "sitar", octave: int = 0, stretch: int = 1, only_bars: int = 2, stroke: bool = False) -> None:
+    def tune(answer: bool, turned: bool) -> list[tuple[int, int, float]]:
+        """(step, degree, length) of the two bars. ``turned``: the reply first and the call after it, the
+        way a player goes on with a tune once the floor knows it. The same notes, so it is still that tune."""
+        phrase = list(zip(s.hook["steps"], s.hook["answer"] if answer else s.hook["degrees"], s.hook["lengths"]))
+        return sorted(((st + 16) % 32, dg, ln) for st, dg, ln in phrase) if turned else phrase
+
+    def gat(b0: int, answer: bool, gain: float, kind: str = "sitar", octave: int = 0, stretch: int = 1, only_bars: int = 2, stroke: bool = False, turned: bool = False) -> None:
         """The hook as a sitar plays it: the gaps between its notes filled with strokes on the open Sa."""
-        degs, taken = s.hook["answer"] if answer else s.hook["degrees"], set()
-        steps = s.hook["steps"]
+        phrase, taken = tune(answer, turned), set()
+        steps, degs = [x[0] for x in phrase], [x[1] for x in phrase]
         move = in_reach(kind, [s.pitch(dg, 1 + octave) for st, dg in zip(steps, degs) if st * stretch < 16 * only_bars])
         for k, (st, dg) in enumerate(zip(steps, degs)):
             if st * stretch >= 16 * only_bars:
@@ -148,17 +154,11 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 d.put("drone", india.note("harmonium", sa * 2 ** (semi / 12), min(2 * bar + 0.2, 5.0), rs, soft=True), (b0 + k) * bar, gain * v)
 
     def hook(b0: int, answer: bool, bright: float, gain: float, octave: int = 0, kind: str | None = None, harmony: bool = False,
-             stretch: int = 1, only_bars: int = 2, grown: bool = False) -> None:
-        """The tune. ``grown``: with the notes that lead it round into its next phrase, which come in
-        once a listener knows the plain one."""
+             stretch: int = 1, only_bars: int = 2, turned: bool = False) -> None:
         kind = kind or snd["lead"]
         if ind and kind == "pluck":                                                # the string of these songs is a sitar
             return gat(b0, answer, gain, "sitar", octave, stretch, only_bars)
-        degs = s.hook["answer"] if answer else s.hook["degrees"]
-        notes = list(zip(s.hook["steps"], degs, s.hook["lengths"]))
-        if grown:
-            notes += [(st, degs[-1] + up, 1.4) for st, up in ((28, 1), (30, 2), (31, 1)) if st > notes[-1][0] + 1]
-        for st, dg, ln in notes:
+        for st, dg, ln in tune(answer, turned):
             if st * stretch >= 16 * only_bars:
                 break
             at = when(b0, st) if stretch == 1 else b0 * bar + st * stretch * step
@@ -254,7 +254,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 if full and (eight or name == "final") or name == "verse2":
                     for st in range(16):
                         if st % 4 != 2 and rs.random() < (0.95 if g["hat"] == "ride" else 0.8) * (0.55 + 0.45 * i / bars):
-                            vel = (0.30, 0.13, 0.0, 0.2)[st % 4] * rs.uniform(0.75, 1.15)
+                            vel = (0.30, 0.13, 0.0, 0.2)[st % 4] * rs.uniform(0.75, 1.15) * (1.7 if full and eight % 2 else 1.0)
                             d.put("drums", closed[rs.integers(6)], when(b, st) + ms["hat"], vel, -0.2)
             perc_in = {"verse": i >= 8, "verse2": True}.get(name, full and (i >= 8 or name != "drop"))
             if perc_in:
@@ -325,15 +325,15 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
                 bright = min(1.0, 0.65 + 0.35 * k / bars + (0 if ind else 0.2 * lift))
                 if not ind:
                     up = 1 if name == "drop2" and snd["drop2"] == "octave" and k >= bars // 2 else 0
-                    hook(b0 + k, k % 4 == 2, bright, 0.95, octave=up, harmony=joined, grown=k % 16 >= 8 or lift)
+                    hook(b0 + k, k % 4 == 2, bright, 0.95, octave=up, harmony=joined, turned=k % 16 >= 8)
                     continue
                 if k % 16 == 14:                                                      # the run that leads into the next sixteen
                     gat(b0 + k, True, 0.95, only_bars=1)
                     taan(b0 + k + 1, 0.95)
                 else:
-                    gat(b0 + k, k % 4 == 2, 0.95, stroke=True)
+                    gat(b0 + k, k % 4 == 2, 0.95, stroke=True, turned=k % 16 >= 8)
                 if joined:
-                    hook(b0 + k, k % 4 == 2, bright, 0.5, grown=k % 16 >= 8 or lift)
+                    hook(b0 + k, k % 4 == 2, bright, 0.5, turned=k % 16 >= 8)
                 if lift and k % 4 == 0:
                     gat(b0 + k, k % 8 == 4, 0.6, ind["wind"], stretch=2, only_bars=4)
             chords(b0, bars, 1500 if lift else 700, 5200 if lift else 2200, 0.55 if lift else 0.4)
