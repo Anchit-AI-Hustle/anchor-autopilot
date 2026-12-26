@@ -2,6 +2,8 @@
 import json
 import os
 import subprocess
+import tempfile
+import time
 from pathlib import Path
 
 import gradio as gr
@@ -9,8 +11,9 @@ import spaces
 import worker
 
 ROOT = Path(os.environ.get("ANCHOR_GPU_ROOT", "/tmp/anchor-gpu"))
-# a 212 s song took 52 s (2026-12-22); the day's free minutes must cover this whole figure to start a take
-SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "90"))
+# takes used 44 to 48 GPU seconds (2026-12-26). Hugging Face starts a take only when 1.5 times this figure is
+# left of the day's 300 s, so a lower one fits another take: 70 allows five a day, 90 allowed four
+SECONDS = int(os.environ.get("ANCHOR_TAKE_SECONDS", "70"))
 worker.ensure(ROOT)
 
 
@@ -22,8 +25,13 @@ def on_gpu(payload: dict):
 
 def render(payload_json: str):
     try:
-        wav, stats = on_gpu(json.loads(payload_json))
-    except (RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
+        with tempfile.TemporaryDirectory() as folder:
+            started = time.monotonic()
+            payload = worker.ready(json.loads(payload_json), ROOT, Path(folder))
+            ready_s = round(time.monotonic() - started, 1)
+            wav, stats = on_gpu(payload)
+            stats["ready_s"] = ready_s
+    except (OSError, RuntimeError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         raise gr.Error(str(exc)[-600:]) from exc
     return wav, json.dumps(stats)
 
