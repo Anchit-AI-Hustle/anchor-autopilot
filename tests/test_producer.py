@@ -9,14 +9,14 @@ import pytest
 
 pytest.importorskip("numba")
 from anchor import songbook                                                       # noqa: E402
-from anchor.producer import critic, mix, room, score, story, voice                # noqa: E402
+from anchor.producer import critic, india, mix, room, score, story, voice                # noqa: E402
 
 BOOK = songbook.load()
 
 
 def write(song_id="starve-the-envy", seed=33, **k):
     song = songbook.find(song_id)
-    k = {"bpm": 150, "key": "D minor", "group": "rap", "shape": "twice"} | k
+    k = {"bpm": 150, "key": "D minor", "group": "hiphop", "shape": "twice"} | k
     return score.write(song.title, seed=seed, words=story.words_for(song), foley=story.foley_for(song), **k)
 
 
@@ -139,7 +139,7 @@ def test_the_band_steps_back_under_her_words_and_a_kick_cannot_flatten_them(shor
     x, own = sung["mix"], sung["bus"]["voice"]
     assert np.isfinite(x).all() and np.abs(x).max() <= 0.97                    # she goes on last, and it still cannot clip
     words = lambda y: 10 * np.log10(np.mean(mix.S.band(y[a:b], 800, 4500) ** 2))      # noqa: E731
-    over = words(bare) - words(x - own * 0.86)
+    over = words(bare) - words(x - own * 0.86 * mix.VOICE_OVER)
     assert over > 4, f"where words live the band steps back, not {over:.1f} dB"
     c = int((s.at("drop").start + 4) * s.bar_s * mix.SR)
     drop = lambda y: 10 * np.log10(np.mean(y[c:c + 8 * mix.SR] ** 2))                 # noqa: E731
@@ -445,3 +445,103 @@ def test_a_theme_without_a_song_costs_a_take_and_not_the_run(tmp_path):
     """2026-12-23: the third take had no song left in the book, and the ValueError ended the run."""
     with pytest.raises(room.NotGoodEnough, match="not in the songbook"):
         room.RoomEngine(None).generate({"id": "2026-12-26", "theme": "last-song"}, tmp_path / "take")
+
+
+# ------------------------------------------- open sound, and Indian instruments (Anchit, 2026-12-23)
+@pytest.fixture(scope="module")
+def raga():
+    """A short hard techno song with its players, parts kept apart."""
+    s = write(seed=11, group="hardtech", shape="classic", want_s=60)
+    keep, at, secs = {"verse": 8, "build": 8, "drop": 16, "break": 8, "build2": 4, "final": 8, "outro": 4}, 0, []
+    for sec in s.sections:
+        if sec.name in keep:
+            sec.bars, sec.start = keep.pop(sec.name), at
+            at += sec.bars
+            secs.append(sec)
+    s.sections = secs
+    return s, mix.play(s, stems=True)
+
+
+@pytest.mark.parametrize("which", ("short", "raga"))
+def test_the_desk_no_longer_squares_off_the_peaks(which, request):
+    songgate = pytest.importorskip("anchor.songgate")
+    s, r = request.getfixturevalue(which)
+    d = s.at("drop")
+    a, b = (int(x * s.bar_s * mix.SR) for x in (d.start, d.start + d.bars))
+    squared, punch = songgate.openness(r["mix"][a:b].mean(1)[::2], mix.SR // 2)
+    assert squared <= 0.33 and punch >= 8.05, (squared, punch)
+
+
+def test_the_limiter_turns_down_and_does_not_cut():
+    t = np.arange(mix.SR) / mix.SR
+    x = np.stack([2.0 * np.sin(2 * np.pi * 60 * t)] * 2, 1).astype(np.float32)
+    y = mix.S.limit(x)
+    assert np.abs(y).max() <= 0.921
+    y = y[mix.SR // 2:, 0]
+    spec = np.abs(np.fft.rfft(y * np.hanning(len(y))))
+    assert spec[90 // 2 + 45:].max() < 0.03 * spec.max()                         # under 3 percent of overtones; tanh gives 25
+
+
+@pytest.mark.parametrize("group,lane,has", (("hardtech", "", True), ("hardtech", "acidtechno", True), ("psy", "", True), ("rap", "", True), ("hiphop", "", False)))
+def test_hard_acid_and_psy_are_written_in_a_raga(group, lane, has):
+    for seed in range(8):
+        s = write(seed=seed, group=group, lane=lane)
+        assert bool(s.india) == has
+        if has:
+            r = india.RAGAS[s.india["raga"]]
+            assert score.SCALES[s.scale] == r["scale"] and r["minor"]
+            up = [b for a, b in zip(s.hook["degrees"], s.hook["degrees"][1:]) if b > a]
+            assert not [d for d in up if d % 7 in r["skip_up"]]
+            for line in (s.india["tabla"], s.india["tabla_b"]):
+                assert not [1 for st, bol in line if bol == "ge" and st % 4 == 0]   # the left hand never sits on a kick
+                assert [1 for _, bol in line if bol == "ge"]
+
+
+def test_a_new_song_does_not_take_the_last_ones_raga_or_wind():
+    past = []
+    for i in range(12):
+        s = write(seed=i, group="hardtech", past=past)
+        assert not past or s.india["raga"] != past[0]["raga"] and s.india["wind"] != past[0]["wind"]
+        past.insert(0, s.fingerprint())
+
+
+def test_the_sitar_carries_the_drop_the_wind_sings_the_break_and_the_tabla_answers(raga):
+    s, r = raga
+    def loud(bus, name):
+        sec = s.at(name)
+        x = r["bus"][bus][int(sec.start * s.bar_s * mix.SR):int((sec.start + sec.bars) * s.bar_s * mix.SR)]
+        return 10 * np.log10(np.mean(x ** 2) + 1e-12)
+    kick = loud("kick", "drop")
+    assert kick - 8 < loud("sitar", "drop") < kick                               # heard, and not over the kick
+    assert loud("tabla", "drop") > kick - 12
+    assert loud("wind", "break") > kick - 14 and loud("drone", "break") > -45
+
+
+@pytest.mark.parametrize("gap", (8, 12))
+def test_a_tihai_is_one_phrase_three_times_and_lands_on_the_one(gap):
+    t = india.tihai(gap)
+    dha = [st for st, b in t if b == "dha"]
+    assert len(dha) == 3 and dha[-1] == gap and dha[1] - dha[0] == dha[2] - dha[1]
+    phrases = [[(st - d, b) for st, b in t if d - 4 < st <= d and (st == d or b != "dha")][-3:] for d in dha]
+    assert phrases[0] == phrases[1] == phrases[2] and min(st for st, _ in t) >= 0
+
+
+@pytest.mark.parametrize("kind,midi", [("sitar", m) for m in (50, 61, 67, 75, 81)] + [("bansuri", m) for m in (65, 71, 76, 84)]
+                         + [("shehnai", m) for m in (62, 70, 78, 84)] + [("harmonium", m) for m in (48, 55, 61)])
+def test_every_player_is_in_tune(kind, midi):
+    hz = 440 * 2 ** ((midi - 69) / 12)
+    x = india.note(kind, hz, 1.2, np.random.default_rng(1)).mean(1)[mix.SR // 4:]
+    n = len(x)
+    ac = np.fft.irfft(np.abs(np.fft.rfft(x * np.hanning(n), 2 * n)) ** 2)
+    a, b = int(mix.SR / hz * 0.94), int(mix.SR / hz * 1.06) + 2
+    k = a + int(np.argmax(ac[a:b]))
+    p, q, r = ac[k - 1:k + 2]
+    got = mix.SR / (k + 0.5 * (p - r) / (p - 2 * q + r))
+    assert abs(1200 * np.log2(got / hz)) < 25
+
+
+def test_every_recording_has_a_licence_line():
+    folder = Path(india.__file__).with_name("samples")
+    text = (folder / "LICENSES.md").read_text()
+    for f in folder.glob("*.flac"):
+        assert f"`{f.stem.split('_')[0]}_*`" in text, f.name

@@ -51,9 +51,8 @@ CHECKS = {
     "squared_peaks_pct": ("max", 0.33, "too distorted: the peaks are cut off flat", " %"),
     "punch_db": ("min", 8.05, "too squashed: the hits do not stand out from the rest", " dB"),
     "low_end_share": ("min", 0.62, "not hard tech: the kick and bass are too light", ""),
-    # up to 2026-12-25 this stood at 2.72 and asked for a "distorted" low end, which is how the desk got its
-    # clipper. Songs of his own reach 2.76 (Outrun Your Shadow); the ones he called soft start at 3.41
-    "low_end_crest": ("max", 3.2, "not hard tech: the kick and bass are thin, with nothing between the hits", ""),
+    # "distorted" is how this line used to put it, and how the desk got its clipper: sustained is enough
+    "low_end_crest": ("max", 2.72, "not hard tech: the kick and bass are thin, with nothing between the hits", ""),
 }
 REFERENCE = {  # the nine Suno songs: weakest and strongest value
     "noise_score": (0.0156, 0.0434),
@@ -70,7 +69,7 @@ REFERENCE = {  # the nine Suno songs: weakest and strongest value
     # measured 2026-11-10 on the original masters of eight of the nine (Let's F*cking Go! is not on
     # the releases); the limits are the weakest value loosened by 10 percent of the spread
     "low_end_share": (0.637, 0.811),
-    "low_end_crest": (2.2, 2.76),
+    "low_end_crest": (2.2, 2.67),
 }
 
 

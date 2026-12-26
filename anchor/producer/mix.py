@@ -27,6 +27,7 @@ LEVEL = {"kick": 0.76, "drums": 0.28, "bass": 0.66, "rumble": 0.54, "lead": 0.80
 LOW_HEAVY = {"kick": 0.84, "bass": 0.98, "rumble": 0.95, "drums": 0.24, "lead": 0.76, "pad": 0.68}
 LEVEL_OF = {"hard": LOW_HEAVY, "acid": LOW_HEAVY}         # hard techno is carried by its low end
 HEADROOM = 0.92                 # the loudest thousandth just under the limiter, which then only catches strays
+RIDE = 0.72                     # how far under its own peak the low end is held
 VOICE_OVER = 0.75               # her level against a band that is no longer squashed flat
 SLOW = 120                                                                 # BPM under which a bar is long enough to sound empty
 
@@ -381,7 +382,7 @@ def play(s: Score, voice: np.ndarray | None = None, stems: bool = False) -> dict
             mute[j - w:j] = np.linspace(1, 0.004, w)
             highpass[i0:j] = np.linspace(0, 1, j - i0) ** 0.7
             highpass[j:i1] = 1
-            d.put("foley", hits.get(main_foley, [S.foley("heart", 0.45, rs)])[1], t1 - gap + 2 * step, 0.5)     # one sound alone in the quiet
+            d.put("foley", hits.get(main_foley, [S.foley("heart", 0.45, rs)])[1], t1 - gap + 2 * step, 0.35)     # one sound alone in the quiet
             d.put("impact", S.impact(rs, S.hz(low_root)), t1, 0.55)
             for st, bol in india.tihai(round(gap / step)) if ind and not slow else ():  # three times, and the third lands on the one
                 d.put("tihai", india.stroke(bol, rs, sa), t1 - gap + st * step, 1.0 if bol == "dha" else 0.6)
@@ -478,7 +479,11 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
                 B[b] *= room_for[:, None].astype(np.float32)
     # nothing is driven here: until 2026-12-25 the low end went through one overdriven amp and the whole
     # band through a second, 2.6 times over full scale, which squared off the peaks ("too distorted")
-    backing = sum(B.values())
+    under = sum(B[k] for k in ("kick", "bass", "rumble") if k in B)
+    # what holds the low end together is gain riding, not a pedal: the kick's first punch comes down a
+    # little and the bass and rumble fill in behind it
+    under = S.limit(under, float(np.percentile(np.abs(under[::5]).max(1), 99.5)) * RIDE, 0.004, 0.05)
+    backing = under + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
     if s.sound.get("over_db"):                                                  # the scales found the low end too light (room.balance)
         floor = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), backing, axis=0).astype(np.float32)
         backing = floor + (backing - floor) * 10 ** (-s.sound["over_db"] / 20)

@@ -263,7 +263,7 @@ def write(title: str, *, bpm: float, key: str, seed: int, group: str = "hardtech
     scale = r.choices(("minor", "phrygian", "dorian"), {"psy": (3, 3, 2), "acid": (3, 3, 1)}.get(kind, (6, 1, 2)))[0] if minor else "major"
     s = Score(title=title, bpm=float(bpm), key=key, root=root, scale=scale, seed=seed, kind=kind,
               turn=r.choice(TURNS["major" if scale == "major" else "minor"]), foley=list(foley), story=story)
-    if kind in india.KINDS:
+    if india.belongs(group, bpm):
         s.india = india.write(kind, minor, draw("india"), list(past))
         s.scale, s.turn = s.india["raga"], s.india["turn"]
     s.groove = write_groove(kind, bpm, draw("groove"), list(past))

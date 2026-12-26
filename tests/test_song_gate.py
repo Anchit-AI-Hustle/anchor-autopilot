@@ -16,7 +16,8 @@ from anchor.music import FixtureEngine, renderer_settings, synth_techno, write_w
 # inside them passes every check
 SUNO_LIKE = {"duration_s": 210.0, "noise_score": 0.03, "melody_share": 0.85, "sound_movement": 0.2,
              "loud_quiet_range_db": 9.0, "most_different_parts": -0.4, "section_changes": 10, "silent_tail_s": 0.5,
-             "silence_holes": 0, "breaks": 1, "low_end_share": 0.72, "low_end_crest": 2.4}
+             "silence_holes": 0, "breaks": 1, "low_end_share": 0.72, "low_end_crest": 2.4,
+             "squared_peaks_pct": 0.12, "punch_db": 8.8}
 
 
 def test_the_limits_are_the_publish_checks_own():
@@ -27,7 +28,9 @@ def test_the_limits_are_the_publish_checks_own():
         "loud_quiet_range_db": ("min", 6.76), "most_different_parts": ("max", -0.2545),
         "section_changes": ("min", 7.1), "silent_tail_s": ("max", 3.0),
         "silence_holes": ("max", 0), "breaks": ("max", 4),
-        "low_end_share": ("min", 0.62), "low_end_crest": ("max", 2.72)}
+        "low_end_share": ("min", 0.62), "low_end_crest": ("max", 2.72),
+        # Anchit, 2026-12-23, "too distorted": ours alone, stricter than the publish check and never looser
+        "squared_peaks_pct": ("max", 0.33), "punch_db": ("min", 8.05)}
 
 
 def test_a_song_like_take_passes_and_each_miss_is_named():
@@ -402,3 +405,30 @@ def test_the_hard_tech_kick_and_bass_checks_judge_hard_tech_songs_only():
     light = {**SUNO_LIKE, "low_end_share": 0.5, "low_end_crest": 3.4}
     assert {f["check"] for f in songgate.judge(light)} == {"low_end_share", "low_end_crest"}
     assert songgate.judge(light, hard=False) == []
+
+
+# the nine songs of our own desk that Anchit called "too distorted" or that were made the same way, and
+# the twelve he made and chose himself: (squared_peaks_pct, punch_db) as measured on 2026-12-25
+DISTORTED = ((0.554, 7.72), (0.41, 7.98), (1.033, 7.33), (1.122, 7.03), (0.438, 7.63), (0.438, 7.54), (0.508, 7.47), (0.64, 7.16), (0.681, 7.64))
+HIS_OWN = ((0.117, 8.47), (0.129, 8.99), (0.079, 8.5), (0.14, 9.54), (0.115, 9.71), (0.085, 9.48), (0.09, 8.25), (0.249, 8.13), (0.228, 8.52),
+           (0.065, 9.7), (0.234, 9.64), (0.107, 8.48))
+
+
+@pytest.mark.parametrize("hard", (True, False))
+def test_songs_as_distorted_as_the_ones_he_disliked_are_refused_in_every_genre(hard):
+    for squared, punch in DISTORTED:
+        fails = {f["check"] for f in songgate.judge({**SUNO_LIKE, "squared_peaks_pct": squared, "punch_db": punch}, hard)}
+        assert fails == {"squared_peaks_pct", "punch_db"}
+    for squared, punch in HIS_OWN:
+        assert songgate.judge({**SUNO_LIKE, "squared_peaks_pct": squared, "punch_db": punch}, hard) == []
+
+
+def test_a_clipper_is_heard_and_turning_the_volume_down_does_not_hide_it():
+    sr = 22050
+    t = np.arange(sr * 70) / sr
+    ph = t % 0.4
+    open_ = np.sin(2 * np.pi * 55 * ph) * np.exp(-ph * 9) + 0.12 * np.random.default_rng(1).normal(0, 1, len(t))
+    clipped = np.tanh(open_ * 5) * 0.3
+    (a, b), (c, d) = songgate.openness(open_, sr), songgate.openness(clipped, sr)
+    assert a <= 0.33 and b >= 8.05, (a, b)
+    assert c > 0.33 and d < 8.05, (c, d)

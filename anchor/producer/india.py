@@ -16,11 +16,9 @@ from functools import lru_cache
 from pathlib import Path
 
 import numpy as np
-from numba import njit
 
 SR = 48000
 HERE = Path(__file__).with_name("samples")
-KINDS = ("hard", "acid", "psy")                    # the genres that carry them; slow rap keeps its own band
 
 # scale in semitones; vadi = the degree the raga leans on; skip_up = degrees left out on the way up;
 # turns = two-bar chords that keep the drone's root in them, so the harmony never leaves the raga
@@ -57,17 +55,17 @@ def sample(name: str) -> np.ndarray:
     return x
 
 
-@njit(cache=True)
-def _read(src, at):
+def _read(src: np.ndarray, at: np.ndarray) -> np.ndarray:
     """``src`` at fractional positions, on a smooth curve through four samples."""
-    out = np.zeros((len(at), 2), np.float32)
-    for k in range(len(at)):
-        i = max(1, int(at[k]))
-        f = at[k] - i
-        for c in range(2):
-            a, b, d, e = src[i - 1, c], src[i, c], src[i + 1, c], src[i + 2, c]
-            out[k, c] = b + 0.5 * f * (d - a + f * (2 * a - 5 * b + 4 * d - e + f * (3 * (b - d) + e - a)))
-    return out
+    i = np.maximum(1, at.astype(np.int64))
+    f = (at - i)[:, None].astype(np.float32)
+    a, b, d, e = src[i - 1], src[i], src[i + 1], src[i + 2]
+    return (b + 0.5 * f * (d - a + f * (2 * a - 5 * b + 4 * d - e + f * (3 * (b - d) + e - a)))).astype(np.float32)
+
+
+def belongs(group: str, bpm: float) -> bool:
+    """Every techno and psy song, sung or rapped. Hip hop and slow rap keep their own band."""
+    return group != "hiphop" and bpm >= 120
 
 
 # ------------------------------------------------------------------ writing
