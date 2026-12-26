@@ -82,7 +82,8 @@ the whole band through a second, 2.6 times over full scale. Now nothing is drive
 kick and bass, headroom, and a limiter that turns a peak down and never cuts it (`synth.limit`). The song
 gate refuses more than 0.33 percent squared or less than 8.05 dB of punch, in every genre and from either
 engine. The lanes' words "distorted", "screaming" and "clipped" no longer reach the model
-(`brief.undistorted`).
+(`brief.undistorted`). The gap behind each kick is filled by riding the level of the low end (`synth.hold`), and
+a band the gate would refuse is written again before anyone sings (`room.refused`).
 
 ## Indian classical instruments (Anchit, the same day)
 

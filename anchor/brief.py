@@ -645,7 +645,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
          f"over {sound['chords']}; {t0} intro, {t1} build, {t2} breakdown"
          if sound else
          f"Instruments: punchy kick and bouncing bass carry it; {t0} sits under the intro, "
-         f"{t1} arrives with the build, {t2} owns the breakdown") + (f"; {players}, real players" if players else ""),      # 5 instruments + entry
+         f"{t1} arrives with the build, {t2} owns the breakdown") + (f"; {players}" if players else ""),      # 5 instruments + entry
         vocals or (lane.vocals or ((music.get("lyric_styles") or {}).get(lane.group or "") or {}).get("vocals")
                    or music["vocals"]).format(singer=singer, rapper=rapper),   # 6 vocals: a person
         # a rap is mastered for the voice: the words loud and clear over the drums
@@ -654,6 +654,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         f"Arrangement: {songbook.short(arc(duration_s, textures, shape, energy_type), 190)}",  # 8 arrangement arc
         f"Special moment: {songbook.short(special, 100)}",              # 9 special moment
     ]
+    layers = [undistorted(x) for x in layers]                           # before it is measured: the cleaner words are shorter
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
     # the caption's budget (1700): preserve the arrangement arc and sound; drop the optional
     # special moment and mood before sacrificing any core production layer.
@@ -731,7 +732,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             voice_short=voice_short, sound=sound, textures=textures, mood=mood,
             story=story, special=special, energy_type=energy_type, shape=shape,
             mix_short=mix_short, players=players)
-    caption, engine_caption = undistorted(caption), songbook.short(undistorted(engine_caption), ENGINE_CAPTION_MAX)
+    engine_caption = songbook.short(undistorted(engine_caption), ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
             "textures": [undistorted(t) for t in textures], "mood": undistorted(mood), "special": undistorted(special), "groove_variant": groove_variant}
 
