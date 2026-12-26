@@ -492,11 +492,12 @@ def _desk(s: Score, d: Desk, voice, mute, highpass, thin, stems: bool) -> dict:
     # what holds the low end together is gain riding, not a pedal: the kick's first punch comes down a
     # little and the bass and rumble fill in behind it
     under = S.limit(under, float(np.percentile(np.abs(under[::5]).max(1), 99.5)) * RIDE, 0.004, 0.05)
-    under = S.hold(under, s.sound.get("hold", HOLD))
     backing = under + sum(v for k, v in B.items() if k not in ("kick", "bass", "rumble"))
     if s.sound.get("over_db"):                                                  # the scales found the low end too light (room.balance)
         floor = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), backing, axis=0).astype(np.float32)
         backing = floor + (backing - floor) * 10 ** (-s.sound["over_db"] / 20)
+    if s.kind in LEVEL_OF:                                                      # hard and acid: no hole behind the kick, whoever plays there
+        backing = S.hold(backing, HOLD)
     if sung is not None:                                                        # the kick keeps its weight and the words their place
         carve = (1 - 10 ** (-CARVE_DB / 20)) * np.clip(e / 0.10, 0, 1)[:, None].astype(np.float32)
         backing = backing - S.band(backing, *CARVE_HZ) * carve

@@ -107,11 +107,11 @@ def limit(x: np.ndarray, ceiling: float = 0.92, look_s: float = 0.004, release_s
 
 
 def hold(x: np.ndarray, amount: float) -> np.ndarray:
-    """The low end held together between the kicks: its level over a sixteenth is ridden towards its
+    """The low end held together between the kicks: its level from moment to moment is ridden towards its
     level over two seconds, so the tail fills the gap and nothing is driven. A quiet part stays quiet."""
     low = sosfiltfilt(butter(2, 150, fs=SR, output="sos"), x, axis=0).astype(np.float32)
     power = (low ** 2).mean(1)
-    now, around = (uniform_filter1d(power, int(s * SR), mode="nearest") for s in (0.06, 2.0))
+    now, around = (uniform_filter1d(power, int(s * SR), mode="nearest") for s in (0.03, 2.0))
     gain = np.where(around > 1e-7, np.clip(((around + 1e-9) / (now + 1e-9)) ** (amount / 2), 0.6, 2.0), 1.0)
     return (x + low * (uniform_filter1d(gain, int(0.01 * SR)) - 1)[:, None]).astype(np.float32)
 

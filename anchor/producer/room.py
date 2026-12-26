@@ -91,15 +91,10 @@ def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", s
         for again in range(3 if scales else 0):
             gate = scales(played["mix"])
             over = balance(s.sound, gate, group == "hardtech")
-            thin = group == "hardtech" and "hold" not in s.sound and float(gate.get("low_end_crest") or 0) > songgate.CHECKS["low_end_crest"][1] - 0.04
-            if again == 2 or (over is None and not thin):
+            if again == 2 or over is None:
                 break
-            if over is not None:
-                log(f"room: the low end is too light, so the rest comes down {over} dB")
-                faders["over_db"] = s.sound["over_db"] = over
-            if thin:
-                log("room: nothing between the kicks, so the bass and rumble are held up behind them")
-                faders["hold"] = s.sound["hold"] = 0.8
+            log(f"room: the low end is too light, so the rest comes down {over} dB")
+            faders["over_db"] = s.sound["over_db"] = over
             played = play(s)
         heard = listen(played["mix"], bpm, ours=True)
         heard["alike"] = critic.alike(heard["profile"], [p["profile"] for p in past if p.get("profile")])
