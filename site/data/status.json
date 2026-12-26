@@ -4,9 +4,9 @@
     "stage": "song gate",
     "drop_id": "2026-12-26",
     "title": null,
-    "error": "too many dropouts mended (6, max 2)",
-    "finished_at": "2026-12-26T05:58:54Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51887780190"
+    "error": "no part sounds different from the rest (one loop start to finish) (most_different_parts -0.2, limit -0.2545); not hard tech: the kick and bass are clean, not distorted (low_end_crest 3.06, limit 2.72); sounds like noise more than notes (noise_score 0.0488, limit 0.0462)",
+    "finished_at": "2026-12-26T14:03:52Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/51932730292"
   },
   "next_post_at": "2026-12-25T19:30:00Z",
   "streak": 3,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-26T05:58:54Z",
+  "updated_at": "2026-12-26T14:03:52Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
