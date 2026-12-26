@@ -377,8 +377,10 @@ def preflight(profile: Profile, brief: dict) -> list[str]:
         club_words = songbook_club.sung_words(sheet)
         if club_words < 18:
             out.append(f"a club lyric has only {club_words} sung words (at least 18)")
-        if club_words > 95:
-            out.append(f"a techno song is a few lines and a hook ({club_words} sung words, at most 95)")
+        told = songbook.find(str(brief.get("theme") or ""))
+        most = songbook_club.WHOLE_MAX_WORDS if told and told.whole else songbook_club.CLUB_MAX_WORDS
+        if club_words > most:
+            out.append(f"a techno song is a few lines and a hook ({club_words} sung words, at most {most})")
     elif brief.get("arrangement") == "song" and songbook_club.sung_words(sheet) < 80:
         out.append(f"a full song has only {songbook_club.sung_words(sheet)} sung words (at least 80)")
     elif brief.get("arrangement") == "song" and lane.voice == "rap" and bars:

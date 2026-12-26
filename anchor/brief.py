@@ -6,6 +6,8 @@ brief (handy for retries), while the catalog history keeps consecutive days dist
 from __future__ import annotations
 
 import os
+import random
+import re
 from datetime import date as Date, datetime, timezone
 
 from . import genres, music as musiclib
@@ -160,7 +162,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     energy_type = musiclib.pick_energy(lane.group or "", r, [d.get("energy_type") for d in past[:2] if d.get("energy_type")])
     r_state = r.getstate()
     style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s, shape=shape,
-                          story=theme_line(song.about) if song else theme.idea, sound=sound,
+                          story=theme_line(song.about) if song else theme.idea, sound=sound, key=key,
                           groove_variant=groove_variant, energy_type=energy_type,
                           vocals=("Vocals: none, instrumental" if instrumental else
                                   (songbook_club.club_vocals_line(song) if club else
@@ -171,7 +173,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
         # the caption's budget (1560): the club vocals line gives up words of the voice first
         r.setstate(r_state)
         style = compose_style(profile, lane, r, bpm=bpm, duration_s=duration_s,
-                              shape=shape, story=theme_line(song.about), sound=sound,
+                              shape=shape, story=theme_line(song.about), sound=sound, key=key,
                               groove_variant=groove_variant, energy_type=energy_type,
                               vocals=songbook_club.club_vocals_line(song, room=max(8, 44 - (len(style["caption"]) - 1555))))
     used_titles = [d.get("title", "") for d in history] + list(profile.artist["existing_titles"])
@@ -521,11 +523,30 @@ def _join_engine_caption(parts: list[str], optional: tuple[str, ...] = ()) -> st
     return songbook.short(caption, ENGINE_CAPTION_MAX)
 
 
+# Anchit, 2026-12-23: "songs sound too distorted". The lanes' own words asked the model for it, some of
+# them three times in one caption, so what it is told is the same drive without the dirt.
+_CLEANER = tuple((re.compile(a, re.I), b) for a, b in (
+    (r"-distorted\b", ""), (r"\bdistorted clipped\b", "distorted"), (r"\bscreaming distorted 303\b", "squelching resonant 303"),
+    (r"\bdistorted and screaming\b", "liquid and resonant"), (r"\bscreams back\b", "sings back"), (r"\bscream back\b", "sing back"),
+    (r"\bscreaming\b", "soaring"), (r"\bscreams\b", "swells"), (r"\bscream\b", "swell"),
+    (r"\bscreeching\b", "soaring"), (r"\bscreech(?= lead)", "stab"), (r"\bscreech\w*\b", "stab"),
+    (r"\bclipped\b", "tight"), (r"\boverdriven\b", "warm"), (r"\b(loud|blown-out) and saturated\b", r"\1 and clear"), (r"\bblown-out\b", "big"),
+    (r"\bsaturation\b", "warmth"), (r"\bsaturat\w*\b", "warm"), (r"\bdistortion\b", "power"),
+    (r"\bdistorted (?=(?:[\w-]+ ){0,3}(?:kick|rumble|bass|bassline|808|303)\b)", "deep "), (r"\bdistorted\b", "clean"), (r"\bdistort\w*\b", "bend"),
+    (r"\bnoisy\b", "crisp"), (r"\b(deep|clean|warm|tight) (?:\1 )+", r"\1 "), (r"\bdeep deep\b", "deep")))
+
+
+def undistorted(text: str) -> str:
+    for a, b in _CLEANER:
+        text = a.sub(b, text)
+    return text
+
+
 def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
                            voice_short: str, sound: dict | None,
                            textures: tuple[str, ...], mood: str, story: str,
                            special: str, energy_type: str, shape: str,
-                           mix_short: str) -> str:
+                           mix_short: str, players: str = "") -> str:
     """Write the caption ACE-Step actually reads, natively for 512 characters.
 
     Priority order is deliberate: genre and groove first, then the hook, the
@@ -563,19 +584,22 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
         f"{bpm} BPM",
         timing or songbook.short(groove, 48 if rap else 54),
         hook,
+        players,
         songbook.short(voice_short, 84),
         f"Mood: {songbook.short(mood, 40)}" if mood else "",
         f"Energy arc: {energy}, {shape_cue}",
         f"Special moment: {songbook.short(special, 50 if rap else 54)}" if special else "",
     ]
     story_clause = f"Story: {songbook.short(story, 44)}" if story else ""
-    return _join_engine_caption(parts, optional=(*palette, story_clause, mix_short))
+    # with the Indian players named there is less room, and what the song is about goes before the kit
+    optional = (story_clause, *palette, mix_short) if players else (*palette, story_clause, mix_short)
+    return _join_engine_caption(parts, optional=optional)
 
 
 
 def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int, shape: str = "classic",
                   story: str = "", sound: dict | None = None, vocals: str | None = None,
-                  groove_variant: str | None = None, energy_type: str = "rave") -> dict:
+                  groove_variant: str | None = None, energy_type: str = "rave", key: str = "") -> dict:
     """The producer's brief, written the way a strong Suno/ACE-Step prompt is written.
 
     Nine layers, in this order, then compressed into prose: genre -> era/aesthetic -> mood
@@ -605,6 +629,11 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
     groove = fusion.groove(ids, bpm) if len(ids) >= 2 and fusion.knows(ids) else lane.groove
     if groove_variant:
         groove = f"{groove}; {groove_variant}"
+    # the raga and its players, drawn on their own so a day's other picks stay what they were
+    players = ""
+    from .producer import india
+    if india.belongs(lane.group or "", bpm):
+        players = india.caption(random.Random(f"india:{lane.id}:{bpm}:{mood}:{special}"), "major" not in key.lower())
     layers = [
         lane.caption,                                                   # 1 genre + core sound
         lane.era,                                                       # 2 era / sonic world
@@ -616,7 +645,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
          f"over {sound['chords']}; {t0} intro, {t1} build, {t2} breakdown"
          if sound else
          f"Instruments: punchy kick and bouncing bass carry it; {t0} sits under the intro, "
-         f"{t1} arrives with the build, {t2} owns the breakdown"),      # 5 instruments + entry
+         f"{t1} arrives with the build, {t2} owns the breakdown") + (f"; {players}" if players else ""),      # 5 instruments + entry
         vocals or (lane.vocals or ((music.get("lyric_styles") or {}).get(lane.group or "") or {}).get("vocals")
                    or music["vocals"]).format(singer=singer, rapper=rapper),   # 6 vocals: a person
         # a rap is mastered for the voice: the words loud and clear over the drums
@@ -625,6 +654,7 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         f"Arrangement: {songbook.short(arc(duration_s, textures, shape, energy_type), 190)}",  # 8 arrangement arc
         f"Special moment: {songbook.short(special, 100)}",              # 9 special moment
     ]
+    layers = [undistorted(x) for x in layers]                           # before it is measured: the cleaner words are shorter
     caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
     # the caption's budget (1700): preserve the arrangement arc and sound; drop the optional
     # special moment and mood before sacrificing any core production layer.
@@ -701,9 +731,10 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             genre=genre, bpm=bpm, groove=groove_variant or groove, timing=timing,
             voice_short=voice_short, sound=sound, textures=textures, mood=mood,
             story=story, special=special, energy_type=energy_type, shape=shape,
-            mix_short=mix_short)
+            mix_short=mix_short, players=players)
+    engine_caption = songbook.short(undistorted(engine_caption), ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
-            "textures": list(textures), "mood": mood, "special": special, "groove_variant": groove_variant}
+            "textures": [undistorted(t) for t in textures], "mood": undistorted(mood), "special": undistorted(special), "groove_variant": groove_variant}
 
 
 def describe(profile: Profile, brief: dict, platform: str = "youtube") -> dict:

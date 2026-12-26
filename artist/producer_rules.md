@@ -66,6 +66,34 @@ nobody sang the breakdown. So a take is now built as a studio builds one: after 
 sections whose words cannot be made out are sung again (up to twice), and each section keeps its
 clearest pass (`RoomEngine.sing`, `voice.made_out`).
 
+## Clean, not distorted (Anchit, 2026-12-23: "songs sound too distorted and not as per my taste")
+
+Measured 2026-12-25 on the loud parts. "Squared" is the share of samples within 1 dB of the wave's peak,
+"punch" is how far the peak stands over the average.
+
+| | squared | punch |
+|---|---|---|
+| nine songs of our own desk, the three he disliked among them | 0.41 to 1.12 % | 7.0 to 8.0 dB |
+| twelve songs he made and chose himself | 0.07 to 0.25 % | 8.1 to 9.7 dB |
+| the same three songs with the same voice after the rebuild | 0.16 to 0.18 % | 9.8 to 10.1 dB |
+
+The cause was the last step of the mix: the kick, bass and rumble went through one overdriven amp and then
+the whole band through a second, 2.6 times over full scale. Now nothing is driven there: more room between
+kick and bass, headroom, and a limiter that turns a peak down and never cuts it (`synth.limit`). The song
+gate refuses more than 0.33 percent squared or less than 8.05 dB of punch, in every genre and from either
+engine. The lanes' words "distorted", "screaming" and "clipped" no longer reach the model
+(`brief.undistorted`). The gap behind each kick is filled by riding the level of the low end (`synth.hold`), and
+a band the gate would refuse is written again before anyone sings (`room.refused`).
+
+## Indian classical instruments (Anchit, the same day)
+
+Every techno and psy song is written in a raga (`india.py`): four minor or two major ones, each with its
+own way up. The sitar plays the hook in the drop with slides and grace notes and closes every eight bars
+with a run onto Sa; synth and sitar trade the drop; the tabla speaks where the kick is silent and keeps its
+left hand off the kick; a tihai lands on the first beat of the drop; bansuri or shehnai sings the breakdown
+over a harmonium drone. The notes are CC0 recordings (`anchor/producer/samples/LICENSES.md`). They are
+single notes, so slides are made by bending one recording, not by a player's hand.
+
 ## What the critic cannot do
 
 It hears bounce, repetition, drops, breath and likeness to older songs. It does not hear a missing tune or

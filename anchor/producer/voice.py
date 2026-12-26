@@ -7,7 +7,7 @@ acestep.cpp docs/ARCHITECTURE.md (needs a base DiT). It hands back the voice alo
 the voice with the band in most, so ``alone`` checks and separates when it must.
 
 She is not asked to sing over a drop or the outro: in all three finished rehearsals of 2026-12-22
-nobody sang there. The drop gets what a producer gives it, a phrase sampled from her own build.
+nobody sang there. The drop belongs to the band.
 """
 from __future__ import annotations
 
@@ -26,7 +26,6 @@ Hear = Callable[[np.ndarray], str]                                              
 TAGS = {"intro": "Intro - spoken", "verse": "Verse", "verse2": "Verse 2", "build": "Pre-Chorus",
         "break": "Bridge - soft", "build2": "Pre-Chorus"}
 MOST_BARS = {"intro": 4}
-CHOP_BARS = 2
 HAS_LOW = 0.2                   # below this share a backing (a breakdown) has no low end to recognise the band by
 VOICES = ("young woman, clear close voice, slight rasp", "young man, warm low voice, close to the microphone",
           "woman, low smoky voice, intimate", "man, raw tenor, voice breaking a little")
@@ -50,8 +49,8 @@ def backing_for(s: Score, backing: np.ndarray, only: set[str] | None = None) -> 
     """The band under the sung bars only, joined on the bar line."""
     n, f = lambda b: int(round(b * s.bar_s * SR)), int(0.006 * SR)                    # noqa: E731
     parts = []
-    for p in sheet(s, only):
-        x = backing[n(p["bar"]):n(p["bar"]) + n(p["bars"])].copy()
+    for _, bar, bars in runs(s, only):
+        x = backing[n(bar):n(bar) + n(bars)].copy()
         x[:f] *= np.linspace(0, 1, f)[:, None]
         x[-f:] *= np.linspace(1, 0, f)[:, None]
         parts.append(x)
@@ -60,7 +59,7 @@ def backing_for(s: Score, backing: np.ndarray, only: set[str] | None = None) -> 
 
 def request(s: Score, only: set[str] | None = None) -> dict:
     """What the engine is asked for: words, one singer, and the task. Nothing about drums or drops."""
-    who = VOICES[s.seed % len(VOICES)]                                   # one singer a song, also when a part is sung again
+    who = s.singer or VOICES[s.seed % len(VOICES)]                                   # one singer a song, also when a part is sung again
     style = {"rap": "rhythmic half-spoken rap verses, sung hook"}.get(s.kind, "sung close and quiet in the verse, open and pleading in the hook")
     p = sheet(s, only)
     return {"caption": f"solo lead vocal, {who}, {style}, honest, human, breaths left in, dry recording, English, {s.bpm:g} BPM, {s.key}",
@@ -69,56 +68,36 @@ def request(s: Score, only: set[str] | None = None) -> dict:
             "engine_request": {"task_type": "lego", "track": "vocals"}}
 
 
-def chop(s: Score, voice: np.ndarray, hear: Hear | None = None) -> np.ndarray | None:
-    """The hook as a sample: the two bars of a build where the title is clearest, then loudest, or
-    None if there is no such place. Every drop repeats it, so a mumbled one would be the song's
-    most heard line. ``hear`` tells what a clip says; without it the loudest is the best guess."""
-    n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
-    title = lyriccheck._words(s.title)
-    best, most = None, (0.0, 1e-3)
-    for p in sheet(s):
-        if p["name"] not in ("build", "build2"):
-            continue
-        for k in range(p["bars"] - CHOP_BARS + 1):
-            x = voice[n(p["at"] + k):n(p["at"] + k) + n(CHOP_BARS)]
-            loud = min((float(np.sqrt(np.mean(h ** 2))) for h in np.array_split(x, CHOP_BARS) if len(h)), default=0.0)   # both bars sung
-            if loud <= 1e-3:
-                continue
-            clear = _share(title, hear(x)) if hear else 1.0
-            if clear >= 0.5 and (clear, loud) > most:
-                best, most = x, (clear, loud)
-    return best
-
-
 def _share(want: list[str], said: str) -> float:
     """How much of ``want`` is in ``said``, in order (0 to 1)."""
     got = lyriccheck._words(said)
     return sum(m.size for m in SequenceMatcher(None, want, got, autojunk=False).get_matching_blocks()) / max(1, len(want))
 
 
-def place(s: Score, voice: np.ndarray, hear: Hear | None = None) -> np.ndarray:
-    """The take cut at its bars and laid back into the song; her hook, sampled, calls in every drop
-    and comes back once, quietly, in the outro."""
+def runs(s: Score, only: set[str] | None = None) -> list[tuple[int, int, int]]:
+    """(bar in the take, bar in the song, bars) of every stretch she sings without a stop. Sections
+    that follow each other in the song are one stretch: cutting there took the breath out of a line."""
+    out: list[list[int]] = []
+    for p in sheet(s, only):
+        if out and p["bar"] == out[-1][1] + out[-1][2]:
+            out[-1][2] += p["bars"]
+        else:
+            out.append([p["at"], p["bar"], p["bars"]])
+    return [tuple(x) for x in out]
+
+
+def place(s: Score, voice: np.ndarray) -> np.ndarray:
+    """The take laid into the song, one unbroken stretch at a time. Nothing of it is sampled or
+    repeated: her hook pasted into the drops every eight bars was heard as a wrong cut (2026-12-26)."""
     n = lambda b: int(round(b * s.bar_s * SR))                                     # noqa: E731
     out = np.zeros((int((s.duration_s + 3) * SR), 2), np.float32)
-
-    def lay(x: np.ndarray, at: int, gain: float = 1.0) -> None:
-        x, f = x[: max(0, len(out) - at)].copy(), min(len(x) // 2, int(0.02 * SR))
+    for at, bar, bars in runs(s):
+        x = voice[n(at):n(at) + n(bars)]
+        x, f = x[: max(0, len(out) - n(bar))].copy(), min(len(x) // 2, int(0.02 * SR))
         if f:
             x[:f] *= np.linspace(0, 1, f)[:, None]
             x[-f:] *= np.linspace(1, 0, f)[:, None]
-            out[at:at + len(x)] += x * gain
-
-    for p in sheet(s):
-        lay(voice[n(p["at"]):n(p["at"]) + n(p["bars"])], n(p["bar"]))
-    phrase = chop(s, voice, hear)
-    if phrase is not None:
-        for sec in s.sections:
-            if sec.name in ("drop", "drop2", "final"):
-                for k in range(0, sec.bars - CHOP_BARS + 1, 8):
-                    lay(phrase, n(sec.start + k), 0.9 if k % 16 == 0 else 0.6)
-            elif sec.name == "outro":
-                lay(phrase, n(sec.start), 0.45)
+            out[n(bar):n(bar) + len(x)] += x
     return out
 
 
