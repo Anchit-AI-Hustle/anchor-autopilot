@@ -28,21 +28,6 @@ CLICHES = ("neon", "echoes", "ignite", "embrace the", "rise above", "chasing dre
            "lose control", "into the void", "unleash", "electric dreams", "digital", "in the shadows", "feel the beat",
            "let the music", "heart of the night", "symphony of")
 
-# word in the lyrics -> the sound of that thing (synth.foley). Order is priority.
-FOLEY = {
-    "steps": ("run", "ran", "running", "sprint", "steps", "step", "walk", "walked", "boots", "boot", "shoes", "sneakers",
-              "feet", "gravel", "stairs", "chase", "laces"),
-    "waves": ("sea", "ocean", "wave", "waves", "tide", "shore", "shoreline", "swim", "river", "foam", "water"),
-    "rain": ("rain", "storm", "thunder", "monsoon", "flood", "drip", "wet"),
-    "match": ("match", "fire", "flame", "burn", "burning", "spark", "sparks", "ember", "smoke", "ashes", "lantern", "lanterns"),
-    "glass": ("glass", "mirror", "window", "shatter", "bottle", "cracked", "crack"),
-    "door": ("door", "doors", "gate", "gates", "lock", "key", "wall", "brick", "cage", "hinges"),
-    "train": ("train", "track", "tracks", "rails", "platform", "engine", "station", "metal", "steel", "rust", "iron"),
-    "breath": ("breath", "breathe", "lungs", "whisper", "chest", "sleep"),
-    "heart": ("heart", "heartbeat", "pulse", "blood", "ribs", "alive"),
-    "clock": ("clock", "clocks", "hour", "hours", "midnight", "tick", "ticking"),
-}
-
 
 def _kind(tag: str) -> str:
     return tag.split(":")[0].strip().lower()
@@ -70,6 +55,12 @@ def _closing(lines: list[str], most: int) -> list[str]:
     return out
 
 
+def _hook(song: Song, lines: list[str]) -> list[str]:
+    """The whole hook when it is short: half of it is half a thought. Only the title's lines of a long one."""
+    whole = len(lines) <= 4 and sum(len(ln.split()) for ln in lines) <= 26
+    return _hook_of(song, lines, 4 if whole else 2)
+
+
 def words_for(song: Song) -> dict[str, list[str]]:
     """The words each kind of section sings, from the song's own lyrics, story kept in order."""
     secs = [(_kind(t), ls) for t, ls in sections(song.lyrics) if ls]
@@ -84,10 +75,10 @@ def words_for(song: Song) -> dict[str, list[str]]:
     return {
         "intro": _short(first[:1], 4),
         "verse": _short(verses[0], 8) if verses else [],
-        "build": _bars(_hook_of(song, hooks[0] if hooks else [], 2)),
+        "build": _bars(_hook(song, hooks[0] if hooks else [])),
         "drop": [crowd or f"{song.title}!"],
         "break": turn,
-        "build2": _bars(_hook_of(song, hooks[-1] if hooks else [], 2)),
+        "build2": _bars(_hook(song, hooks[-1] if hooks else [])),
         "outro": [outro[0][-1]] if outro else [song.title],
     }
 
@@ -101,7 +92,8 @@ def problems(words: dict[str, list[str]], title: str) -> list[str]:
         out.append(f"{n} words, more than the {MAX_WORDS} a club song has room for")
     if n < MIN_WORDS:
         out.append(f"only {n} words: no story")
-    if not re.search(r"\b(i|i'm|i've|i'll|my|me|we|we're|our|you|you're|your)\b", text):
+    scene = " ".join(ln for part, ls in words.items() if part not in ("drop", "outro") for ln in (ls[:2] if part.startswith("build") else ls))
+    if not re.search(r"\b(i|i'm|i've|i'll|my|me|we|we're|our|you|you're|your)\b", scene.lower()):
         out.append("nobody is in it: no I, you or we")
     if not words.get("verse"):
         out.append("no scene in the verse")
@@ -119,22 +111,3 @@ def problems(words: dict[str, list[str]], title: str) -> list[str]:
     if long:
         out.append(f"too long to sing in a bar: {long[0]!r}")
     return out
-
-
-def foley_for(song: Song, n: int = 2) -> list[str]:
-    """The sounds of the things the song talks about, most mentioned first."""
-    ws = re.findall(r"[a-z']+", (song.title + " " + song.about + " " + song.lyrics).lower())
-    title = set(re.findall(r"[a-z']+", (song.title + " " + song.about).lower()))
-    order = list(FOLEY)
-    count = {k: sum(ws.count(w) + 3 * (w in title) for w in v) for k, v in FOLEY.items()}
-    best = sorted((k for k in order if count[k]), key=lambda k: (-count[k], order.index(k)))[:n]
-    return (best + [k for k in ("breath", "heart") if k not in best])[:n]
-
-
-SOUND_OF = {"steps": "footsteps", "waves": "waves breaking", "rain": "rain", "match": "a match being struck", "glass": "breaking glass",
-            "door": "a door closing", "train": "a train on its rails", "breath": "a breath", "heart": "a heartbeat", "clock": "a clock ticking"}
-
-
-def moment(foley: list[str]) -> str:
-    """The one detail worth a line under the song: the sound left alone in the quiet."""
-    return f"for a second everything stops and all that is left is {SOUND_OF[foley[0]]}" if foley else ""

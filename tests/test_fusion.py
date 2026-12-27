@@ -7,7 +7,7 @@ import itertools
 import numpy as np
 
 from anchor import craft, fusion, genres, songbook
-from anchor.brief import make_brief
+from anchor.brief import undistorted, make_brief
 from anchor.config import load_profile
 
 SIX = ("hard_techno", "industrial_techno", "warehouse_techno", "acid_techno", "psychedelic_techno", "techno_rap")
@@ -72,7 +72,7 @@ def test_the_multi_genre_lanes_reach_the_prompt_with_every_genre_in_it():
             b = make_brief(p, "2026-11-30", [], 0, lane_id=lid, song=s)
             cap = b["caption"]
             assert len(cap) < 1700, (lid, s.id, len(cap))
-            assert fusion.groove(ids, b["bpm"]) in cap
+            assert undistorted(fusion.groove(ids, b["bpm"])) in cap
             for word in ("303", "rolling", "kick on every beat", "two and four", "room"):
                 assert word in cap, (lid, word)
             assert ("rap's backbeat" in cap) == (lid == "allgenresrap")

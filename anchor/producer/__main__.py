@@ -18,7 +18,7 @@ from . import mix, score, story, voice
 def sheet_of(a) -> score.Score:
     song = songbook.find(a.song)
     return score.write(song.title, bpm=a.bpm, key=a.key, seed=a.seed, group=a.group, lane=a.lane, shape=a.shape,
-                       words=story.words_for(song), foley=story.foley_for(song), want_s=a.length)
+                       words=story.words_for(song), want_s=a.length)
 
 
 def main() -> None:

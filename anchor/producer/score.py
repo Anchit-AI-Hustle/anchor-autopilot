@@ -12,11 +12,13 @@ import random
 import re
 from dataclasses import asdict, dataclass, field
 
+from . import india
+
 STEPS = 16
 NOTES = {"c": 0, "c#": 1, "db": 1, "d": 2, "d#": 3, "eb": 3, "e": 4, "f": 5, "f#": 6, "gb": 6, "g": 7, "g#": 8,
          "ab": 8, "a": 9, "a#": 10, "bb": 10, "b": 11}
 SCALES = {"minor": (0, 2, 3, 5, 7, 8, 10), "phrygian": (0, 1, 3, 5, 7, 8, 10), "dorian": (0, 2, 3, 5, 7, 9, 10),
-          "major": (0, 2, 4, 5, 7, 9, 11)}
+          "major": (0, 2, 4, 5, 7, 9, 11)} | {k: v["scale"] for k, v in india.RAGAS.items()}
 # four-chord turns as scale degrees (0 = the tonic): two bars each, eight bars a turn
 TURNS = {"minor": ((0, 5, 2, 6), (0, 3, 5, 6), (0, 6, 5, 6), (5, 6, 0, 0), (0, 2, 6, 5), (0, 5, 3, 4)),
          "major": ((0, 4, 5, 3), (5, 3, 0, 4), (0, 2, 3, 4), (3, 4, 5, 0))}
@@ -43,10 +45,11 @@ class Score:
     hook: dict = field(default_factory=dict)
     turn: tuple = (0, 5, 2, 6)
     sections: list[Section] = field(default_factory=list)
-    foley: list[str] = field(default_factory=list)
     sound: dict = field(default_factory=dict)
     story: str = ""
+    singer: str = ""          # who sings it, from the songbook
     shape: str = "classic"
+    india: dict = field(default_factory=dict)      # raga, wind, tabla, run: empty where the genre has none
 
     @property
     def bar_s(self) -> float:
@@ -77,7 +80,7 @@ class Score:
         """What makes this song itself: kept in the catalogue so later songs stay clear of it."""
         return {"bass": self.groove["bass"], "perc": self.groove["perc"], "hook_steps": self.hook["steps"],
                 "hook_degrees": self.hook["degrees"], "clap": self.groove["clap"],
-                "lead": self.sound["lead"], "bass_sound": self.sound["bass"]}
+                "lead": self.sound["lead"], "bass_sound": self.sound["bass"]} | {k: self.india[k] for k in ("raga", "wind") if self.india}
 
     def as_dict(self) -> dict:
         return asdict(self) | {"duration_s": round(self.duration_s, 2)}
@@ -138,9 +141,9 @@ def write_groove(kind: str, bpm: float, r: random.Random, past: list[dict] = ())
             best = {"bass": steps, "degrees": degs, "perc": perc, "far": round(far, 2)}
             if far >= 0.34:
                 break
-    # the same bass with one beat a bar rewritten: every other eight bars of a drop plays this one
+    # the same bass with half its beats rewritten: every other eight bars of a drop plays this one
     for _ in range(50):
-        swap = {b: r.choice([c for c in CELLS[:6] if [4 * b + x for x in c] != [s for s in best["bass"] if s // 4 == b]]) for b in (2, 5)}
+        swap = {b: r.choice([c for c in CELLS[:6] if [4 * b + x for x in c] != [s for s in best["bass"] if s // 4 == b]]) for b in (1, 2, 5, 6)}
         other = sorted([(s, d) for s, d in zip(best["bass"], best["degrees"]) if s // 4 not in swap]
                        + [(4 * b + x, r.choice((0, 0, 7, 4))) for b, c in swap.items() for x in c])
         if 1.0 <= pull([s for s, _ in other]) <= 2.25:
@@ -248,8 +251,8 @@ KIND_OF = {"hardtech": "hard", "psy": "psy", "rap": "rap", "hiphop": "rap"}
 
 
 def write(title: str, *, bpm: float, key: str, seed: int, group: str = "hardtech", lane: str = "", shape: str = "classic",
-          words: dict | None = None, foley: list[str] = (), past: list[dict] = (), want_s: float = 185.0,
-          redo: dict | None = None, story: str = "") -> Score:
+          words: dict | None = None, past: list[dict] = (), want_s: float = 185.0,
+          redo: dict | None = None, story: str = "", singer: str = "") -> Score:
     """One song's sheet. ``redo`` counts how often the critic sent a part back, which redraws that
     part alone: a weak groove never costs a good hook."""
     redo = redo or {}
@@ -259,24 +262,31 @@ def write(title: str, *, bpm: float, key: str, seed: int, group: str = "hardtech
     r = draw("harmony")
     scale = r.choices(("minor", "phrygian", "dorian"), {"psy": (3, 3, 2), "acid": (3, 3, 1)}.get(kind, (6, 1, 2)))[0] if minor else "major"
     s = Score(title=title, bpm=float(bpm), key=key, root=root, scale=scale, seed=seed, kind=kind,
-              turn=r.choice(TURNS["major" if scale == "major" else "minor"]), foley=list(foley), story=story)
+              turn=r.choice(TURNS["major" if scale == "major" else "minor"]), story=story, singer=singer)
+    if india.belongs(group, bpm):
+        s.india = india.write(kind, minor, draw("india"), list(past))
+        s.scale, s.turn = s.india["raga"], s.india["turn"]
     s.groove = write_groove(kind, bpm, draw("groove"), list(past))
     s.hook = write_hook(kind, draw("hook"), list(past))
+    if s.india:
+        s.hook |= {k: india.obey(s.hook[k], s.india["raga"]) for k in ("degrees", "answer")}
     # sent back for its shape: another bar map, and what leads to the drop steps further back
     again, maps = redo.get("sections", 0), list(SHAPES)
-    if bpm < 120 and shape in ("classic", "peak"):
-        shape = "twice"                                                   # fewer bars, so more turns in them
-    s.shape = maps[(maps.index(shape if shape in SHAPES else "classic") + again) % len(maps)]
+    if bpm < 120:
+        shape, maps = "twice", ["twice"]                                  # fewer bars, so more turns in them
+    else:
+        maps.remove("twice")                                              # a drop between two halves of a verse cuts its story in two
+    s.shape = maps[(maps.index(shape if shape in maps else "classic") + again) % len(maps)]
     s.sections = write_sections(s.shape, bpm, words or {}, want_s)
     q = draw("sound")
-    s.sound = {"second": "", "kick_drive": round(q.uniform(2.5, 6.0) if kind in ("hard", "acid") else q.uniform(1.8, 3.2), 2),
+    s.sound = {"second": "", "kick_drive": round(q.uniform(1.4, 2.2) if kind in ("hard", "acid") else q.uniform(1.2, 1.8), 2),
                "kick_len": round(q.uniform(0.20, 0.29), 3), "kick_top": round(q.uniform(190, 420)),
                "lead": q.choice([x for x in {"hard": ("hoover", "stab", "saw"), "acid": ("acid", "stab", "acid"), "psy": ("acid", "fm", "pluck"),
                                              "rap": ("pluck", "stab", "fm")}[kind] if not past or x != past[0].get("lead")]),
                "back_db": 1.5 * again,
-               "bass": q.choice(("saw", "square", "reese")), "drive": round(q.uniform(1.5, 3.5), 2),
+               "bass": q.choice(("saw", "square", "reese")), "drive": round(q.uniform(0.7, 1.3), 2),
                "detune": round(q.uniform(6, 22), 1), "cut": round(q.uniform(900, 2600)), "res": round(q.uniform(0.25, 0.7), 2),
                "perc": q.choice(("tom", "conga", "rim", "metal")), "room": round(q.uniform(0.8, 2.2), 2),
-               "turn": q.choice(("stop", "half", "roll")), "drop2": q.choice(("strip", "octave", "double"))}
+               "turn": q.choice(("stop", "half", "roll")), "drop2": q.choice(("octave", "double"))}
     s.sound["second"] = q.choice([x for x in ("hoover", "stab", "saw", "fm", "pluck") if x != s.sound["lead"]])
     return s

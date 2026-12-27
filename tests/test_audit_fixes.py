@@ -48,7 +48,8 @@ def test_club_cut_keeps_outro_and_respects_word_budget_and_vocals_room():
         if not (set(s.groups) & {"hardtech", "psy"}):
             continue
         cut = songbook_club.club_cut(s, s.groups[0])
-        assert 20 <= songbook_club.sung_words(cut) <= songbook_club.CLUB_MAX_WORDS, s.id
+        most = songbook_club.WHOLE_MAX_WORDS if s.whole else songbook_club.CLUB_MAX_WORDS
+        assert 20 <= songbook_club.sung_words(cut) <= most, s.id
         if "[outro]" in s.lyrics.lower():
             outro_part = cut.split("[Outro]")[-1].strip()
             assert outro_part, f"empty [Outro] in club_cut({s.id})"

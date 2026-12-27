@@ -3,7 +3,7 @@ from datetime import date, timedelta
 import pytest
 from pathlib import Path
 
-from anchor.brief import make_brief
+from anchor.brief import undistorted, make_brief
 from anchor import themes
 from anchor.config import load_profile, validate
 from anchor.titles import make_title
@@ -77,7 +77,7 @@ def test_style_prompt_carries_all_nine_layers():
     for layer in (lane.caption, era, "Mood: " + b["mood"], f"{b['bpm']} BPM", groove,
                   "Instruments:", vocals, "natural", "Production: " + lane.production,
                   "Arrangement:", ("Special moment: " + b["special"]) if ("Special moment" in cap or len(cap) < 1600) else ""):
-        assert layer in cap, f"layer missing from style prompt: {layer[:40]}"
+        assert undistorted(layer) in cap, f"layer missing from style prompt: {layer[:40]}"
     for t in b["textures"]:
         assert t in cap and t not in b["lyrics"], "textures go to the arranger (caption), never into the sung sheet"
     first = b["lyrics"].splitlines()[0]
@@ -122,10 +122,10 @@ def test_songs_are_briefed_bouncy_and_fun():
     for i in range(30):
         b = make_brief(p, (start + timedelta(days=i)).isoformat(), [])
         lane_feel = p.lane(b["lane"]).feel or feel
-        assert f"Feel: {lane_feel}" in b["caption"], b["date"]
+        assert f"Feel: {undistorted(lane_feel)}" in b["caption"], b["date"]
         # a songbook song's words are a person's and may be dark (a revolt, a confession, 2026-11-07);
         # the sound the model is told to make never is
-        said = b["caption"].replace(lane_feel, "").lower()
+        said = b["caption"].replace(undistorted(lane_feel), "").lower()
         assert not [w for w in DARK if w in said], b["date"]
         assert "bouncing" in b["caption"] and " bass" in b["caption"]
 

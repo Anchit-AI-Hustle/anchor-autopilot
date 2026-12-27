@@ -58,3 +58,39 @@ def test_the_intro_and_the_end_are_never_touched():
     y[int(2 * SR):int(2.5 * SR)] = 0.0
     y[-int(3 * SR):-int(2.5 * SR)] = 0.0
     assert gapfill.mend(y, SR, BPM)[1] == []
+
+
+def stops(*at, seconds=100.0, level=0.03, length=0.5):
+    y = loop(seconds)
+    for a in at:
+        y[int(a * SR):int((a + length) * SR)] *= level
+    return y
+
+
+def test_four_stops_are_the_song_and_stay_as_played():
+    """Anchit's own 2026-11-01 stops three times, 30 dB down with the room still ringing."""
+    y = stops(20, 40, 60, 80)
+    fixed, done = gapfill.mend(y, SR, BPM, keep=4)
+    assert done == [] and np.array_equal(fixed, y)
+    assert songgate.holes_and_breaks(y.mean(axis=1), SR)[1] <= songgate.CHECKS["breaks"][1]
+
+
+def test_past_four_the_shortest_are_filled_until_the_gate_has_no_objection():
+    y = stops(20, 40, 60, 80)
+    for a in (30, 50):
+        y[int(a * SR):int((a + 0.3) * SR)] *= 0.03
+    fixed, done = gapfill.mend(y, SR, BPM, keep=4)
+    assert sorted(round(a) for a, _ in done) == [30, 50]
+    assert songgate.holes_and_breaks(fixed.mean(axis=1), SR) == (0, 4)
+
+
+def test_dead_air_is_filled_however_few_there_are():
+    fixed, done = gapfill.mend(stops(40, level=0.0), SR, BPM, keep=4)
+    assert len(done) == 1 and songgate.holes_and_breaks(fixed.mean(axis=1), SR) == (0, 0)
+
+
+def test_a_file_is_mended_by_the_gates_own_limit(tmp_path):
+    import soundfile as sf
+    for n, want in ((4, 0), (6, 2), (8, 4)):
+        sf.write(tmp_path / "t.wav", stops(*(15 + 9 * k for k in range(n))), SR, subtype="PCM_16")
+        assert len(gapfill.mend_file(tmp_path / "t.wav", BPM)[1]) == want

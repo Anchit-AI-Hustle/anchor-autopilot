@@ -66,8 +66,8 @@ def test_every_club_cut_tells_the_songs_story_in_its_own_lines():
     the title five times and one loose phrase under a description that promised a story. Every
     line is now the writer's, whole, in the order the story runs: scene, hook, turn, last hook."""
     for song in songbook.load():
-        if not set(song.groups) & {"hardtech", "psy"}:
-            continue
+        if song.whole or not set(song.groups) & {"hardtech", "psy"}:
+            continue                        # a whole song is sung as written: the test below
         sheet = songbook_club.club_cut(song, "hardtech")
         whole = _flat(song.lyrics + " " + song.title)
         secs = dict()
@@ -87,6 +87,24 @@ def test_every_club_cut_tells_the_songs_story_in_its_own_lines():
         voice = songbook_club.club_vocals_line(song)
         assert voice.startswith(("Vocals: male voice, natural English,", "Vocals: female voice, natural English,"))
         assert "a chanted hook" in voice and "every word clear" in voice
+
+
+def test_a_song_written_as_a_short_story_reaches_the_singer_whole():
+    """Anchit, 2026-12-26: "it doesn't relate with human emotions". I Came Alone was cut from 136
+    words to 18 on its way to the singer, and the stranger with the water was never sung."""
+    from anchor.pipeline import preflight
+    told = [s for s in songbook.load() if s.whole]
+    assert {"i-came-alone", "i-did-okay"} <= {s.id for s in told}
+    for song in told:
+        for shape in ("classic", "early", "peak", "twice"):
+            assert _sung(songbook_club.club_cut(song, "hardtech", shape)) == _sung(song.lyrics), (song.id, shape)
+        assert songbook_club.sung_words(song.lyrics) <= songbook_club.WHOLE_MAX_WORDS, song.id
+        drops = re.findall(r"\[Drop\]\n([^\[]*)", song.lyrics)
+        assert len(drops) == 2 and all(1 <= len(d.split()) <= 6 for d in drops), song.id
+        brief = make_brief(P, "2026-12-27", [], 0, song=song, lane_id=next(x.id for x in P.lanes if x.group == "hardtech"))
+        assert brief["theme"] == song.id and brief["arrangement"] == "club"
+        assert "a chanted hook" not in brief["caption"] and "tells it like it happened" in brief["caption"]
+        assert not [w for w in preflight(P, brief) if "sung words" in w or "prompt" in w]
 
 
 def test_the_last_hook_is_the_one_where_the_words_have_changed():
@@ -124,7 +142,7 @@ def test_chant_lanes_get_the_club_cut_and_rap_keeps_its_verses():
         if b["arrangement"] in ("club", "song"):
             seen.setdefault(b["genre_group"], set()).add(b["arrangement"])
             if b["arrangement"] == "club":
-                assert "a chanted hook" in b["caption"] and "drops instrumental" in b["caption"]
+                assert ("tells it like it happened" if songbook.find(b["theme"]).whole else "a chanted hook") in b["caption"] and "drops instrumental" in b["caption"]
                 assert len(b["caption"]) < 1700
     for g in ("hardtech", "psy"):
         if g in seen:

@@ -24,9 +24,10 @@ from __future__ import annotations
 
 import re
 
-from .songbook import Song, bare_tags, sections
+from .songbook import Song, bare_tags, sections, short
 
 CLUB_MAX_WORDS = 95
+WHOLE_MAX_WORDS = 145          # a song marked ``whole``: about a minute and a half of singing
 
 
 def _kind(tag: str) -> str:
@@ -133,7 +134,12 @@ def _bars(lines: list[str]) -> list[str]:
 
 
 def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
-    """A concise, story-led club edit with a shape-specific hook/drop sequence."""
+    """A concise, story-led club edit with a shape-specific hook/drop sequence.
+
+    A song marked ``whole`` is already short, with its drops left to the music, so it is sung as
+    written: cut to one line a section, I Came Alone lost everything that happens in it."""
+    if song.whole:
+        return song.lyrics.strip()
     secs = sections(song.lyrics)
     verses = [lines for tag, lines in secs if _kind(tag).startswith("verse") and lines]
     hooks = [lines for tag, lines in secs if _kind(tag).startswith(("chorus", "hook", "final")) and lines]
@@ -190,6 +196,9 @@ def club_vocals_line(song: Song, room: int = 44) -> str:
     """The caption's vocal layer for a club cut. Only who shouts (a man or a woman): the songbook's
     singer ("big female soul belter with a festival ...") was written for a sung song and was cut
     mid-phrase to fit, which sent broken words and the wrong kind of voice to the model."""
+    if song.whole:
+        return ("Vocals: " + short(song.voice, max(40, room + 40)) + ", natural English, every word clear, "
+                "tells it like it happened, drops instrumental")
     who = "female" if re.search(r"\b(female|woman|women|girl|soprano|alto|contralto)\b", song.voice.lower()) else "male"
     if room < 36:
         return f"Vocals: {who} voice, natural English, every word clear, a chanted hook, drops instrumental"

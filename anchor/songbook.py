@@ -60,6 +60,7 @@ class Song:
     lyrics: str
     model: str = "A"
     family: str = ""
+    whole: bool = False     # a short story written for the floor: sung as written, never cut to one-liners
 
     def sung_lines(self) -> list[str]:
         return [ln.strip() for ln in self.lyrics.splitlines() if ln.strip() and not ln.strip().startswith("[")]
@@ -74,7 +75,8 @@ def load(directory: Path | str = SONGBOOK_DIR) -> tuple[Song, ...]:
         for s in raw.get("songs", []):
             songs.append(Song(id=s["id"], title=s["title"], form=s["form"], groups=tuple(s["groups"]),
                               voice=s["voice"], about=s["about"], lyrics=bare_tags(s["lyrics"]),
-                              model=str(s.get("model", "A")).upper(), family=str(s.get("family", ""))))
+                              model=str(s.get("model", "A")).upper(), family=str(s.get("family", "")),
+                              whole=bool(s.get("whole", False))))
     return tuple(songs)
 
 

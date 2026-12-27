@@ -65,6 +65,14 @@ def balance(sound: dict, m: dict, hard: bool) -> float | None:
     return new if new > now else None
 
 
+def refused(m: dict, hard: bool) -> list[dict]:
+    """What the song gate would refuse whatever she sings: how the kick and bass hold together, how often
+    the song turns, and any squared-off peaks. The band is written again now, not after an hour of singing."""
+    part = {"low_end_crest": "groove", "section_changes": "sections", "squared_peaks_pct": "sound", "punch_db": "sound"}
+    return [{"part": part[f["check"]], "check": f["check"], "value": f["value"], "limit": f["limit"], "why": f["why"]}
+            for f in songgate.judge(m, hard) if f["check"] in part]
+
+
 def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", shape: str = "classic", past: list[dict] = (),
          want_s: float = 185.0, play=mix.play, listen=critic.listen, scales=None) -> tuple[score.Score, dict, list[dict]]:
     """(sheet, the played band, what each round of listening said)."""
@@ -77,19 +85,20 @@ def band(song, *, bpm: float, key: str, seed: int, group: str, lane: str = "", s
     rounds, kept = [], None
     for turn in range(ROUNDS):
         s = score.write(song.title, bpm=bpm, key=key, seed=seed, group=group, lane=lane, shape=shape, words=words,
-                        foley=story.foley_for(song), past=list(past), want_s=want_s, redo=redo, story=song.about)
+                        past=list(past), want_s=want_s, redo=redo, story=song.about, singer=song.voice)
         s.sound.update(faders)
-        played = play(s)
-        for _ in range(2 if scales else 0):
-            over = balance(s.sound, scales(played["mix"]), group == "hardtech")
-            if over is None:
+        played, gate = play(s), {}
+        for again in range(3 if scales else 0):
+            gate = scales(played["mix"])
+            over = balance(s.sound, gate, group == "hardtech")
+            if again == 2 or over is None:
                 break
             log(f"room: the low end is too light, so the rest comes down {over} dB")
             faders["over_db"] = s.sound["over_db"] = over
             played = play(s)
         heard = listen(played["mix"], bpm, ours=True)
         heard["alike"] = critic.alike(heard["profile"], [p["profile"] for p in past if p.get("profile")])
-        notes = critic.judge(heard)
+        notes = critic.judge(heard) + refused(gate, group == "hardtech")
         rounds.append({"round": turn + 1, "heard": heard, "notes": notes, "redone": dict(redo)})
         log(f"room: round {turn + 1}: " + ("the critic lets it through" if not notes else "; ".join(f"{n['part']} back: {n['why']}" for n in notes)))
         kept = (s, played)
@@ -207,7 +216,7 @@ class RoomEngine:
         ask = voice.request(s)
         lead, left, stats, clear = self.sing(s, played["backing"], brief, out_dir)
         write_wav(out_dir / "lead.wav", lead)
-        final = mix.play(s, voice=voice.place(s, lead, self.hearing(out_dir)))["mix"]
+        final = mix.play(s, voice=voice.place(s, lead))["mix"]
         heard = critic.listen(final, s.bpm, ours=True)
         # the band's likeness to older songs was judged on the band; the voice cannot change its pattern
         notes = [n["why"] for n in critic.judge(heard)] + voice.silent_lines(s, lead)
@@ -215,7 +224,7 @@ class RoomEngine:
         write_wav(wav, final)
         # what is written about the song is what is in it, not the old engine's prompt
         brief.update(lyrics=ask["lyrics"], duration_s=round(len(final) / SR, 1), arrangement="club", shape=s.shape,
-                     textures=[story.SOUND_OF[f] for f in s.foley], special=story.moment(s.foley),
+                     textures=[], special="",
                      sound={"lead": s.sound["lead"], "bass": s.sound["bass"], "drums": s.sound["perc"]},
                      room=s.fingerprint() | {"profile": rounds[-1]["heard"]["profile"]})
         (out_dir / "room.json").write_text(json.dumps({"sheet": s.as_dict(), "rounds": rounds, "band_left_in_voice": round(left, 3),
