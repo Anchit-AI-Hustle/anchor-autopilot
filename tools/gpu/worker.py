@@ -5,6 +5,7 @@ Every provider runs this same file: the Hugging Face Space (space/app.py)
 and Kaggle (sent as the kernel), so a take is the same take wherever it renders.
 
   ensure(root)            the engine, the CUDA runtime and the 4B models, downloaded once and verified
+  ready(payload, root)    what a render needs, fetched and in memory before the GPU's clock starts
   render(payload, root)   payload {"request": {...}, "ref_url": "https://...", "src_name": "backing.mp3",
                           "src_b64": "..."} -> (wav path, stats); only the request is required
 
@@ -94,6 +95,34 @@ def ensure(root: Path) -> None:
                 raise RuntimeError(f"{name} is {path.stat().st_size} bytes, expected {size}")
 
 
+def _ref_name(url: str) -> str:
+    if not url.startswith("https://"):
+        raise ValueError("ref_url must be https")
+    return "ref" + (Path(url.split("?")[0]).suffix or ".mp3")
+
+
+def ready(payload: dict, root: Path, folder: Path) -> dict:
+    """The payload with its reference already downloaded to folder, and the engine and the models it
+    names read once, so they load from memory. Neither needs a GPU, and GPU seconds are what runs
+    out: on 2026-12-25 one take held the GPU for 122 s and the models worked for 15 of them."""
+    request = payload["request"]
+    names = {f"{str(request[k]).removesuffix('.gguf')}.gguf" for k in ("lm_model", "synth_model") if request.get(k)}
+    names |= {"Qwen3-Embedding-0.6B-Q8_0.gguf", "vae-BF16.gguf"}
+    root = Path(root)
+    files = [root / "models" / name for name in sorted(names)]
+    files += [p for part in (engine_dir(root), root / "libs") for p in part.rglob("*")]
+    for path in files:
+        if path.is_file():
+            with open(path, "rb", buffering=0) as f:
+                while f.read(16 << 20):
+                    pass
+    if not payload.get("ref_url"):
+        return payload
+    ref = Path(folder) / _ref_name(payload["ref_url"])
+    fetch(payload["ref_url"], ref)
+    return {**payload, "ref_url": None, "ref_path": str(ref)}
+
+
 def _run(cmd: list, cwd: Path, root: Path, timeout: float) -> str:
     libs = sorted(str(p) for p in (root / "libs" / "nvidia").glob("*/lib"))
     env = {**os.environ, "GGML_BACKEND": "CUDA0",
@@ -150,11 +179,11 @@ def render(payload: dict, root: Path, timeout: float = 1500) -> tuple[Path, dict
         cmd = [engine / "ace-synth", "--models", models, "--request", synth_input,
                "--vae-chunk", str(payload.get("vae_chunk") or 1024), "--vae-overlap", "64"]
         if payload.get("ref_url"):
-            if not payload["ref_url"].startswith("https://"):
-                raise ValueError("ref_url must be https")
-            ref = work / ("ref" + (Path(payload["ref_url"].split("?")[0]).suffix or ".mp3"))
+            ref = work / _ref_name(payload["ref_url"])
             fetch(payload["ref_url"], ref)
             cmd += ["--ref-audio", ref]
+        elif payload.get("ref_path"):
+            cmd += ["--ref-audio", payload["ref_path"]]
         if payload.get("src_b64"):
             src = work / ("src-" + Path(payload["src_name"]).name)
             src.write_bytes(base64.b64decode(payload["src_b64"]))
