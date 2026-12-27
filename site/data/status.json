@@ -1,12 +1,12 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-27",
-    "title": "Throw Me The Morning",
-    "finished_at": "2026-12-27T07:49:27Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52073453106",
-    "error": null
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-27-2",
+    "title": null,
+    "error": "title sung wrong, not standard English: mutiny; too many dropouts mended (3, max 2)",
+    "finished_at": "2026-12-27T12:26:20Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52079332347"
   },
   "next_post_at": "2026-12-27T19:30:00Z",
   "streak": 3,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-27T07:49:27Z",
+  "updated_at": "2026-12-27T12:26:20Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
