@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "held",
-    "stage": "song gate",
-    "drop_id": "2026-12-27-2",
-    "title": null,
-    "error": "sounds like noise more than notes (noise_score 0.0517, limit 0.0462); too few section changes (section_changes 6, limit 7.1); too many dropouts mended (3, max 2)",
-    "finished_at": "2026-12-27T18:29:44Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52124240754"
+    "result": "cancelled",
+    "stage": "make",
+    "error": "The make stage was cancelled. Open the run log for details.",
+    "finished_at": "2026-12-27T18:52:22Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52152854482"
   },
   "next_post_at": "2026-12-27T19:30:00Z",
   "streak": 3,
@@ -22,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-27T18:29:44Z",
+  "updated_at": "2026-12-27T18:52:22Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
