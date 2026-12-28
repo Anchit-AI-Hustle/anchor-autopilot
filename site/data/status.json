@@ -1,17 +1,17 @@
 {
   "last_run": {
-    "result": "held",
-    "stage": "song gate",
-    "drop_id": "2026-12-27-2",
-    "title": null,
-    "error": "sounds like released drop 2026-10-30-4 (envelope 0.19, spectral sequence 0.65); the words cannot be made out: 52 percent of the written words are heard; 55 percent required; title sung wrong, not standard English: mutiny; title sung wrong, not standard English: sail, thermals; too many dropouts mended (13, max 2)",
-    "finished_at": "2026-12-27T23:54:10Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52162089181"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-28",
+    "title": "Tell The Mountain No",
+    "finished_at": "2026-12-28T10:53:44Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52240192234",
+    "error": null
   },
-  "next_post_at": "2026-12-27T19:30:00Z",
-  "streak": 3,
+  "next_post_at": "2026-12-28T19:30:00Z",
+  "streak": 1,
   "totals": {
-    "drops": 162
+    "drops": 163
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,24 +22,17 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-27T23:54:10Z",
+  "updated_at": "2026-12-28T10:53:44Z",
   "engine": {
     "engine": "acestep_cpp",
-    "model": "acestep-v15-xl-sft-Q8_0.gguf",
-    "steps": 50,
-    "guidance": 5.2,
-    "provider": "huggingface",
-    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, [Insufficient Permissions]",
-    "lm_ms": 9240,
-    "dit_ms": 26251,
-    "vae_ms": 2111,
-    "gpu_s": 47.3,
-    "ready_s": 2.3,
-    "total_s": 52.2,
-    "skipped_providers": {
-      "kaggle": "not set up (KAGGLE_USERNAME, KAGGLE_KEY)",
-      "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)"
-    },
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3"
+    "threads": 4,
+    "steps": 32,
+    "model": "acestep-v15-sft-Q8_0.gguf",
+    "guidance": 5.0,
+    "lm_ms": 109669,
+    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
+    "dit_ms": 5715600,
+    "vae_ms": 333522,
+    "total_s": 6666.6
   }
 }
