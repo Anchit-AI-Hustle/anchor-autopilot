@@ -1,12 +1,12 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-28",
-    "title": "Tell The Mountain No",
-    "finished_at": "2026-12-28T10:53:44Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52240192234",
-    "error": null
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-28-2",
+    "title": null,
+    "error": "the music cuts to silence in the middle (silence_holes 2, limit 0); too distorted: the peaks are cut off flat (squared_peaks_pct 0.703 %, limit 0.33); too few section changes (section_changes 3, limit 7.1); too many dropouts mended (4, max 2)",
+    "finished_at": "2026-12-28T16:09:18Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52282897697"
   },
   "next_post_at": "2026-12-28T19:30:00Z",
   "streak": 1,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-28T10:53:44Z",
+  "updated_at": "2026-12-28T16:09:18Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
