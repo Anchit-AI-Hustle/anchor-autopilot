@@ -1,17 +1,17 @@
 {
   "last_run": {
-    "result": "held",
-    "stage": "song gate",
-    "drop_id": "2026-12-28-2",
-    "title": null,
-    "error": "title sung wrong, not standard English: outpace; too many dropouts mended (19, max 2)",
-    "finished_at": "2026-12-28T22:35:47Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52351783445"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-29",
+    "title": "Nobody Carries Me Home",
+    "finished_at": "2026-12-29T04:24:55Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52429280038",
+    "error": null
   },
-  "next_post_at": "2026-12-28T19:30:00Z",
-  "streak": 1,
+  "next_post_at": "2026-12-29T19:30:00Z",
+  "streak": 2,
   "totals": {
-    "drops": 163
+    "drops": 164
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,17 +22,17 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-28T22:35:47Z",
+  "updated_at": "2026-12-29T04:24:55Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
     "steps": 32,
     "model": "acestep-v15-sft-Q8_0.gguf",
     "guidance": 5.0,
-    "lm_ms": 109669,
+    "lm_ms": 114931,
     "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
-    "dit_ms": 5715600,
-    "vae_ms": 333522,
-    "total_s": 6666.6
+    "dit_ms": 5608875,
+    "vae_ms": 591887,
+    "total_s": 7125.8
   }
 }
