@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-29",
-    "title": "Nobody Carries Me Home",
-    "finished_at": "2026-12-29T04:24:55Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52429280038",
-    "error": null
+    "result": "failed",
+    "stage": "make",
+    "error": "The make stage failed. Open the run log for details.",
+    "finished_at": "2026-12-29T12:32:39Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52492800211"
   },
   "next_post_at": "2026-12-29T19:30:00Z",
   "streak": 2,
@@ -22,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-29T04:24:55Z",
+  "updated_at": "2026-12-29T12:32:39Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
