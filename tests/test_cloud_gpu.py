@@ -438,8 +438,9 @@ def test_renderer_options_include_cloud_mac_and_cpu():
     assert "steps.where.outputs.renderer == 'wait'" in WF
 
 
-def run_hold(tmp_path, made="", held=None, want="auto"):
+def run_hold(tmp_path, made="", held=None, want="auto", seen_age=None, renderer="cloud_gpu"):
     """The hold-alert step with a fake gh, git and python -m anchor."""
+    import time
     block = WF.split("      - name: Tell Anchit when a drop was held", 1)[1].split("        run: |\n", 1)[1]
     block = block.split("\n  report-failure:", 1)[0]
     work = tmp_path / f"hold{len(list(tmp_path.iterdir()))}"
@@ -456,7 +457,10 @@ case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
     for name in ("gh", "git", "python"):
         (work / name).chmod(0o755)
     env = {"PATH": f"{work}:{os.environ['PATH']}", "MADE": made, "DROPS": '["2026-12-22"]', "PLAN_RESULT": "success",
-           "WANT": want, "MAKE_RESULT": "success", "PAGES_RESULT": "success", "RUN_URL": "u", "ROBOT_NAME": "r", "ROBOT_EMAIL": "e"}
+           "WANT": want, "RENDERER": renderer, "MAKE_RESULT": "success", "PAGES_RESULT": "success",
+           "RUN_URL": "u", "ROBOT_NAME": "r", "ROBOT_EMAIL": "e"}
+    if seen_age is not None:
+        env["SEEN"] = str(int(time.time()) - seen_age)
     subprocess.run(["bash", "-e", "-c", textwrap.dedent(block)], env=env, cwd=work, check=True, capture_output=True)
     return calls.read_text()
 
@@ -464,6 +468,9 @@ case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
 def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
     out = {"why": ["no cloud GPU is free: huggingface: quota used"], "no_gpu": True}
     assert run_hold(tmp_path, held=out) == "workflow run daily.yml --ref main -f renderer=cpu\n"
+    assert run_hold(tmp_path, held=out, seen_age=60, renderer="cloud_gpu") == "workflow run daily.yml --ref main -f renderer=mac\n"
+    assert run_hold(tmp_path, held=out, seen_age=60, renderer="mac") == "workflow run daily.yml --ref main -f renderer=cpu\n"
+    assert run_hold(tmp_path, held=out, seen_age=3600, renderer="cloud_gpu") == "workflow run daily.yml --ref main -f renderer=cpu\n"
     assert "held by its own checks" in run_hold(tmp_path, held=out, want="huggingface"), "a service asked for by name: no CPU"
     assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
 

@@ -583,6 +583,7 @@ jobs:
           if [ "$ANCHOR_RENDERER" = "cpu" ]; then
             export ACESTEP_BIN="$GITHUB_WORKSPACE/vendor/acestep.cpp/build" ACESTEP_MODELS="$GITHUB_WORKSPACE/vendor/models"
             export ACE_THREADS="$(nproc)"
+            export ANCHOR_ENGINE_TIMEOUT=14400
           fi
           # no new take starts that would run past the job's limit (take times are measured)
           # the Mac renders at background priority, so it gets more wall time for its takes
@@ -1059,9 +1060,20 @@ jobs:
           MAKE_RESULT: ${{ needs.make.result }}
           PAGES_RESULT: ${{ needs.pages.result }}
           WANT: ${{ inputs.renderer || 'auto' }}
+          RENDERER: ${{ needs.plan.outputs.renderer }}
+          SEEN: ${{ vars.ANCHOR_MAC_SEEN }}
         run: |
-          # the GPUs looked ready and ran out part-way: the same slot goes to GitHub's CPU at once
+          # the GPUs looked ready and ran out part-way: hand off to an awake Mac GPU first, else GitHub's CPU
           if [ "$WANT" = auto ] && grep -qs '"no_gpu": true' held/*/held.json; then
+            MAC_FRESH=0
+            if [ "${RENDERER:-cloud_gpu}" != "mac" ] && [[ "${SEEN:-}" =~ ^[0-9]+$ ]]; then
+              MAC_AGE=$(( $(date +%s) - SEEN ))
+              [ "$MAC_AGE" -ge 0 ] && [ "$MAC_AGE" -le 1200 ] && MAC_FRESH=1
+            fi
+            if [ "$MAC_FRESH" = 1 ]; then
+              echo "::warning::Every cloud GPU ran out; Mac GPU heartbeat is fresh (${MAC_AGE}s ago), handing off to Mac GPU"
+              gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=mac && exit 0
+            fi
             echo "::warning::Every cloud GPU ran out; starting a run on GitHub's CPU"
             gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu && exit 0
           fi
