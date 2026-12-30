@@ -527,6 +527,21 @@ def test_kaggle_without_hours_left_is_not_ready(monkeypatch):
         cloud_gpu.Kaggle().check()
 
 
+def test_kaggle_cli_forwards_key_to_api_token(monkeypatch):
+    seen = {}
+
+    def fake_run(cmd, *, env=None, **kwargs):
+        seen["cmd"] = cmd
+        seen["token"] = (env or {}).get("KAGGLE_API_TOKEN")
+        return subprocess.CompletedProcess(cmd, 0, "ok", "")
+
+    monkeypatch.delenv("KAGGLE_API_TOKEN", raising=False)
+    monkeypatch.setenv("KAGGLE_KEY", "KGAT_secret_token")
+    monkeypatch.setattr(cloud_gpu.subprocess, "run", fake_run)
+    assert cloud_gpu.Kaggle()._cli("quota", "--format", "json") == "ok"
+    assert seen == {"cmd": ["kaggle", "quota", "--format", "json"], "token": "KGAT_secret_token"}
+
+
 def test_the_space_and_the_worker_are_valid_python():
     for name in ("space/app.py", "deploy_space.py", "worker.py"):
         path = ROOT / "tools" / "gpu" / name

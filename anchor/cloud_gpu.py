@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -100,11 +101,16 @@ class Kaggle:
 
     name = "kaggle"
     needs = ("KAGGLE_USERNAME", "KAGGLE_KEY")
+    token_vars = ("KAGGLE_API_TOKEN",)
     poll_s = 30
     timeout_s = 3600
 
     def _cli(self, *args: str, timeout: int = 600) -> str:
-        done = subprocess.run(["kaggle", *args], capture_output=True, text=True, timeout=timeout)
+        run_env = os.environ.copy()
+        token = env("KAGGLE_API_TOKEN", "") or env("KAGGLE_KEY", "")
+        if token and not run_env.get("KAGGLE_API_TOKEN"):
+            run_env["KAGGLE_API_TOKEN"] = token
+        done = subprocess.run(["kaggle", *args], env=run_env, capture_output=True, text=True, timeout=timeout)
         text = (done.stdout + done.stderr).strip()
         if done.returncode != 0:
             raise ProviderDown(text[-300:] or f"kaggle {args[0]} failed")
