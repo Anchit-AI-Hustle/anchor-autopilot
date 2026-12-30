@@ -1,10 +1,12 @@
 {
   "last_run": {
-    "result": "cancelled",
-    "stage": "make",
-    "error": "The make stage was cancelled. Open the run log for details.",
-    "finished_at": "2026-12-30T21:07:51Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52837104940"
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-30",
+    "title": null,
+    "error": "no part sounds different from the rest (one loop start to finish) (most_different_parts -0.099, limit -0.2545); no part sounds different from the rest (one loop start to finish) (most_different_parts -0.242, limit -0.2545); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 2.78, limit 2.72); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 2.82, limit 2.72); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 2.97, limit 2.72)",
+    "finished_at": "2026-12-30T22:08:58Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52842528659"
   },
   "next_post_at": "2026-12-29T19:30:00Z",
   "streak": 2,
@@ -20,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-30T21:07:51Z",
+  "updated_at": "2026-12-30T22:08:58Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
