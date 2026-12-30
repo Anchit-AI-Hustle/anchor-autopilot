@@ -1,10 +1,12 @@
 {
   "last_run": {
-    "result": "cancelled",
-    "stage": "make",
-    "error": "The make stage was cancelled. Open the run log for details.",
-    "finished_at": "2026-12-30T13:53:25Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52760478561"
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-30",
+    "title": null,
+    "error": "dropout of 2.5s inside the track; no part sounds different from the rest (one loop start to finish) (most_different_parts -0.183, limit -0.2545); the music cuts to silence in the middle (silence_holes 1, limit 0)",
+    "finished_at": "2026-12-30T20:09:55Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52789070404"
   },
   "next_post_at": "2026-12-29T19:30:00Z",
   "streak": 2,
@@ -20,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-30T13:53:25Z",
+  "updated_at": "2026-12-30T20:09:55Z",
   "engine": {
     "engine": "acestep_cpp",
     "threads": 4,
