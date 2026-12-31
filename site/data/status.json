@@ -2,16 +2,16 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2026-12-31",
-    "title": "I Did Okay",
-    "finished_at": "2026-12-31T06:22:24Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52903969532",
+    "drop_id": "2026-12-31-2",
+    "title": "Moonlight Mutiny",
+    "finished_at": "2026-12-31T06:55:39Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52915288073",
     "error": null
   },
-  "next_post_at": "2026-12-31T19:30:00Z",
-  "streak": 3,
+  "next_post_at": "2026-12-31T21:30:00Z",
+  "streak": 1,
   "totals": {
-    "drops": 165
+    "drops": 166
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T06:22:24Z",
+  "updated_at": "2026-12-31T06:55:39Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
@@ -30,15 +30,14 @@
     "guidance": 5.2,
     "provider": "kaggle",
     "gpu": "Tesla T4, 15360 MiB",
-    "lm_ms": 23679,
-    "dit_ms": 219279,
-    "vae_ms": 9773,
-    "gpu_s": 275.4,
-    "total_s": 429.8,
+    "lm_ms": 22911,
+    "dit_ms": 202632,
+    "vae_ms": 8913,
+    "gpu_s": 244.3,
+    "total_s": 399.2,
     "skipped_providers": {
       "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)",
-      "huggingface": "gradio_client.exceptions.AppError: You have exceeded your free ZeroGPU quota (105s requested vs. 105s left). Try again in 16:32:31. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU"
-    },
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3"
+      "huggingface": "gradio_client.exceptions.AppError: You have exceeded your free ZeroGPU quota (105s requested vs. 105s left). Try again in 15:01:46. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU"
+    }
   }
 }
