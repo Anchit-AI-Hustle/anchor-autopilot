@@ -1,17 +1,17 @@
 {
   "last_run": {
-    "result": "held",
-    "stage": "song gate",
-    "drop_id": "2026-12-31-3",
-    "title": null,
-    "error": "no part sounds different from the rest (one loop start to finish) (most_different_parts -0.19, limit -0.2545); no part sounds different from the rest (one loop start to finish) (most_different_parts 0.14, limit -0.2545); no real drops or quiet parts (loud_quiet_range_db 3.22 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 5.22 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 5.56 dB, limit 6.76)",
-    "finished_at": "2026-12-31T22:27:01Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53040508983"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-31-4",
+    "title": "Party Hats On Everyone",
+    "finished_at": "2026-12-31T23:37:19Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53051041988",
+    "error": null
   },
-  "next_post_at": "2026-12-31T21:30:00Z",
+  "next_post_at": "2026-12-31T23:45:00Z",
   "streak": 1,
   "totals": {
-    "drops": 166
+    "drops": 167
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,22 +22,22 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T22:27:01Z",
+  "updated_at": "2026-12-31T23:37:19Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
     "steps": 50,
-    "guidance": 5.2,
-    "provider": "kaggle",
-    "gpu": "Tesla T4, 15360 MiB",
-    "lm_ms": 22911,
-    "dit_ms": 202632,
-    "vae_ms": 8913,
-    "gpu_s": 244.3,
-    "total_s": 399.2,
+    "guidance": 4.6,
+    "provider": "huggingface",
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, [Insufficient Permissions]",
+    "lm_ms": 10228,
+    "dit_ms": 26808,
+    "vae_ms": 2099,
+    "gpu_s": 44.3,
+    "ready_s": 1.9,
+    "total_s": 50.0,
     "skipped_providers": {
-      "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)",
-      "huggingface": "gradio_client.exceptions.AppError: You have exceeded your free ZeroGPU quota (105s requested vs. 105s left). Try again in 15:01:46. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU"
+      "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)"
     }
   }
 }
