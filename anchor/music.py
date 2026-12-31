@@ -204,7 +204,7 @@ class AceStepCpp:
             # nine-layer one stays in the brief for the ledger and the planner's negative list
             "caption": brief.get("engine_caption") or brief["caption"],
             "lyrics": brief.get("lyrics") or structure(float(brief["duration_s"])),
-            "bpm": int(brief["bpm"]),
+            "bpm": max(140, min(300, int(brief["bpm"]))),
             "duration": float(brief["duration_s"]),
             "keyscale": brief["key"],
             "timesignature": "4",

@@ -193,9 +193,17 @@ jobs:
           WANT: ${{ inputs.renderer || 'auto' }}
           SEEN: ${{ vars.ANCHOR_MAC_SEEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
+          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
           ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
+          ANCHOR_HF_SPACE_2: ${{ vars.ANCHOR_HF_SPACE_2 || secrets.ANCHOR_HF_SPACE_2 }}
+          ANCHOR_HF_SPACE_3: ${{ vars.ANCHOR_HF_SPACE_3 || secrets.ANCHOR_HF_SPACE_3 }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_USERNAME_2: ${{ secrets.KAGGLE_USERNAME_2 }}
+          KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
+          KAGGLE_USERNAME_3: ${{ secrets.KAGGLE_USERNAME_3 }}
+          KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
           ANCHOR_CLOUD_GPU_URL: ${{ vars.ANCHOR_CLOUD_GPU_URL }}
           ANCHOR_CLOUD_GPU_URLS: ${{ vars.ANCHOR_CLOUD_GPU_URLS }}
           ANCHOR_CLOUD_GPU_URL_2: ${{ vars.ANCHOR_CLOUD_GPU_URL_2 }}
@@ -561,9 +569,17 @@ jobs:
           NOQ: ${{ steps.day.outputs.noq }}
           WANT: ${{ inputs.renderer || 'auto' }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
+          HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
           ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
+          ANCHOR_HF_SPACE_2: ${{ vars.ANCHOR_HF_SPACE_2 || secrets.ANCHOR_HF_SPACE_2 }}
+          ANCHOR_HF_SPACE_3: ${{ vars.ANCHOR_HF_SPACE_3 || secrets.ANCHOR_HF_SPACE_3 }}
           KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
           KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+          KAGGLE_USERNAME_2: ${{ secrets.KAGGLE_USERNAME_2 }}
+          KAGGLE_KEY_2: ${{ secrets.KAGGLE_KEY_2 }}
+          KAGGLE_USERNAME_3: ${{ secrets.KAGGLE_USERNAME_3 }}
+          KAGGLE_KEY_3: ${{ secrets.KAGGLE_KEY_3 }}
           ANCHOR_CLOUD_GPU_URL: ${{ vars.ANCHOR_CLOUD_GPU_URL }}
           ANCHOR_CLOUD_GPU_URLS: ${{ vars.ANCHOR_CLOUD_GPU_URLS }}
           ANCHOR_CLOUD_GPU_URL_2: ${{ vars.ANCHOR_CLOUD_GPU_URL_2 }}

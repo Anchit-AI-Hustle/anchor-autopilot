@@ -181,11 +181,12 @@ def test_brief_description_and_bounds():
 def test_every_song_is_briefed_in_its_own_genre_and_tempo():
     p = load_profile()
     for lane in p.active_lanes:
+        assert 140 <= lane.bpm[0] <= lane.bpm[1] <= 300, (lane.id, lane.bpm)
         if lane.id in {"rap", "hiphop"}:
-            assert 80 <= lane.bpm[0] <= lane.bpm[1] <= 115, (lane.id, lane.bpm)
+            assert 140 <= lane.bpm[0] <= lane.bpm[1] <= 165, (lane.id, lane.bpm)
             assert any(w in (lane.caption + " " + lane.genre_line).lower() for w in ("rap", "hip hop", "boom-bap"))
         else:
-            assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
+            assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 300, (lane.id, lane.bpm)
             style = (lane.caption + " " + lane.genre_line).lower()
             assert any(w in style for w in ("hard techno", "acid", "psychedelic", "industrial techno", "warehouse techno")), lane.id
     lanes = " ".join(l.genre_line.lower() for l in p.active_lanes)
@@ -195,10 +196,11 @@ def test_every_song_is_briefed_in_its_own_genre_and_tempo():
         for slot in range(1, 6):
             day = (start + timedelta(days=i)).isoformat()
             b = make_brief(p, day if slot == 1 else f"{day}-{slot}", [])
+            assert 140 <= b["bpm"] <= 300, (b["lane"], b["bpm"])
             if b["lane"] in {"rap", "hiphop"}:
-                assert 80 <= b["bpm"] <= 115, (b["lane"], b["bpm"])
+                assert 140 <= b["bpm"] <= 165, (b["lane"], b["bpm"])
             else:
-                assert 160 <= b["bpm"] <= 280, (b["lane"], b["bpm"])
+                assert 160 <= b["bpm"] <= 300, (b["lane"], b["bpm"])
             seen.add(b["lane"])
     assert seen == {l.id for l in p.active_lanes}
 

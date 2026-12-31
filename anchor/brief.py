@@ -145,6 +145,7 @@ def make_brief(profile: Profile, day: str, history: list[dict], attempt: int = 0
     # defiant song sits at the top of the lane, a tender one at the bottom
     if song is not None and not bpm_wanted:
         bpm = themed_bpm(lane, song, bpm)
+    bpm = max(BPM_MIN, min(BPM_MAX, int(bpm)))
     theme = None
     # the chant lanes (hard tech, psy) sing the club cut: a few lines, instrumental drops
     # (Anchit, 2026-11-15: "all songs dont need to have constant lyrics throughout the song")
@@ -395,6 +396,8 @@ def lane_negative(profile: Profile, lane: Lane) -> str:
 
 CAPTION_BUDGET = 1700
 ENGINE_CAPTION_MAX = 512       # ACE-Step 1.5 inference docs: caption, max 512 characters
+BPM_MIN = 140                  # Anchit, 2026-12-31: all songs strictly between 140 and 300 BPM
+BPM_MAX = 300
 RAP_MASTERING = "club master, rap loud and clear over a tight low end, not boomy"
 # the lanes of artist/lanes.toml: the channel's "lead and chords loud over the drums" argued with
 # "kick up front" in the same sentence, and the songs came out 66 to 90 percent low end (2026-11-29)
@@ -546,20 +549,19 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
                            voice_short: str, sound: dict | None,
                            textures: tuple[str, ...], mood: str, story: str,
                            special: str, energy_type: str, shape: str,
-                           mix_short: str, players: str = "") -> str:
+                           mix_short: str, players: str = "",
+                           subgenre: str = "", key: str = "") -> str:
     """Write the caption ACE-Step actually reads, natively for 512 characters.
 
-    Priority order is deliberate: genre and groove first, then the hook, the
-    voice, mood/story, the arrangement trajectory and one special moment.
-    Palette fragments (drums/bass/chords) and the mix note are optional extras
-    that only enter when they fit whole; they no longer crowd out the hook,
-    the story or the moment a listener would replay for.
+    Packs genre, subgenre/style, BPM & key, beat/groove, hook & sounds, audio elements,
+    vocals, mood, energy arc, special moment, story, and studio mix cleanly inside 512 chars.
     """
     rap = bool(timing)
+    tempo_key = f"{bpm} BPM, {key}" if key else f"{bpm} BPM"
     if sound:
         hook = (f"Hook: {songbook.short(sound.get('lead') or '', 28)} playing "
                 f"{songbook.short(sound.get('melody') or '', 42)}")
-        # Separate optional clauses: drums can fit even when the whole palette cannot.
+        # Separate optional clauses: drums, bass, chords, subgenre style and audio elements fit when room allows.
         palette = tuple(part for part in (
             songbook.short(sound.get("drums") or "", 32),
             songbook.short(sound.get("bass") or "", 32),
@@ -568,6 +570,8 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
     else:
         hook = f"Hook: {songbook.short(', '.join(textures[:2]), 64)}"
         palette = ()
+    style_clause = f"Style: {songbook.short(subgenre, 28)}" if subgenre else ""
+    elements = f"Elements: {songbook.short(', '.join(textures[:2]), 32)}" if textures else ""
     energy = {
         "rave": "intimate intro, explosive drop, breathing breakdown",
         "peak": "rising build, peak drop, breakdown, massive finale",
@@ -581,18 +585,18 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
     }.get(shape, "second drop")
     parts = [
         genre,
-        f"{bpm} BPM",
-        timing or songbook.short(groove, 48 if rap else 54),
+        tempo_key,
+        timing or songbook.short(groove, 42 if rap else 46),
         hook,
         players,
         songbook.short(voice_short, 84),
-        f"Mood: {songbook.short(mood, 40)}" if mood else "",
+        f"Mood: {songbook.short(mood, 38)}" if mood else "",
         f"Energy arc: {energy}, {shape_cue}",
-        f"Special moment: {songbook.short(special, 50 if rap else 54)}" if special else "",
+        f"Special moment: {songbook.short(special, 44 if rap else 48)}" if special else "",
     ]
     story_clause = f"Story: {songbook.short(story, 44)}" if story else ""
     # with the Indian players named there is less room, and what the song is about goes before the kit
-    optional = (story_clause, *palette, mix_short) if players else (*palette, story_clause, mix_short)
+    optional = (story_clause, *palette, style_clause, elements, mix_short) if players else (*palette, story_clause, style_clause, elements, mix_short)
     return _join_engine_caption(parts, optional=optional)
 
 
@@ -640,12 +644,12 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         f"Mood: {mood}{f', the story: {story}' if story else ''}. Feel: {lane.feel or music['feel']}",   # 3 mood + what it is about
         # a rap at mashup speed rides the half-time pocket (artist/lanes.toml flow, 2026-11-21:
         # "there is no sync in the music and the lyrics")
-        f"{bpm} BPM, {groove}" + (f", {lane.flow.format(half=round(bpm / 2), span=rap_span(bpm))}" if lane.flow else ""),   # 4 tempo / rhythm
+        f"{bpm} BPM{f', {key}' if key else ''}, {groove}" + (f", {lane.flow.format(half=round(bpm / 2), span=rap_span(bpm))}" if lane.flow else ""),   # 4 tempo / rhythm
         (f"Instruments: {sound['drums']}, {sound['bass']}, {sound['lead']} playing {sound['melody']} "
-         f"over {sound['chords']}; {t0} intro, {t1} build, {t2} breakdown"
+         f"over {sound['chords']}; Elements: {t0} intro, {t1} build, {t2} breakdown"
          if sound else
-         f"Instruments: punchy kick and bouncing bass carry it; {t0} sits under the intro, "
-         f"{t1} arrives with the build, {t2} owns the breakdown") + (f"; {players}" if players else ""),      # 5 instruments + entry
+         f"Instruments: punchy kick and bouncing bass carry it; Elements: {t0} sits under the intro, "
+         f"{t1} arrives with the build, {t2} owns the breakdown") + (f"; {players}" if players else ""),      # 5 instruments + elements + entry
         vocals or (lane.vocals or ((music.get("lyric_styles") or {}).get(lane.group or "") or {}).get("vocals")
                    or music["vocals"]).format(singer=singer, rapper=rapper),   # 6 vocals: a person
         # a rap is mastered for the voice: the words loud and clear over the drums
@@ -663,6 +667,8 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             break
         layers[drop] = ""
         caption = ". ".join(part.rstrip(".") for part in layers if part) + "."
+    if len(caption) >= CAPTION_BUDGET:
+        caption = songbook.short(caption, CAPTION_BUDGET - 1)
     # what the engine reads: ACE-Step 1.5 takes a caption of at most 512 characters (its inference
     # docs) and was trained on short ones; the nine layers above ran to 1,700 and the voice, the
     # production and the arrangement sat past where it listens. The same facts, shortest first.
@@ -727,11 +733,14 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
             engine_caption += f" {mix_short}"
         engine_caption = songbook.short(engine_caption, ENGINE_CAPTION_MAX)
     else:
+        sub_parts = [p.strip() for p in (*lane.genre_line.split(",")[1:], *(lane.style_line or "").split(","))
+                     if p.strip() and p.strip().lower() != genre.lower()]
+        subgenre = ", ".join(list(dict.fromkeys(sub_parts))[:2])
         engine_caption = _native_engine_caption(
             genre=genre, bpm=bpm, groove=groove_variant or groove, timing=timing,
             voice_short=voice_short, sound=sound, textures=textures, mood=mood,
             story=story, special=special, energy_type=energy_type, shape=shape,
-            mix_short=mix_short, players=players)
+            mix_short=mix_short, players=players, subgenre=subgenre, key=key)
     engine_caption = songbook.short(undistorted(engine_caption), ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
             "textures": [undistorted(t) for t in textures], "mood": undistorted(mood), "special": undistorted(special), "groove_variant": groove_variant}
