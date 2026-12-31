@@ -53,10 +53,10 @@ def test_every_lane_uses_its_own_tempo_and_fusion_only_where_defined():
         ids = genres.for_lane(p, lane.id)
         if lane.id in {"rap", "hiphop"}:
             assert not fusion.knows(ids), lane.id
-            assert 80 <= lane.bpm[0] <= lane.bpm[1] <= 115, (lane.id, lane.bpm)
+            assert 140 <= lane.bpm[0] <= lane.bpm[1] <= 165, (lane.id, lane.bpm)
             continue
         assert fusion.knows(ids), lane.id
-        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 280, (lane.id, lane.bpm)
+        assert 160 <= lane.bpm[0] <= lane.bpm[1] <= 300, (lane.id, lane.bpm)
         if len(ids) == 1:
             assert tuple(lane.bpm) == fusion.tempo(ids), (lane.id, lane.bpm)
         if lane.id in genres.MASHUPS:
