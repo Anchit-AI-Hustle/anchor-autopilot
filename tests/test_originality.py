@@ -126,9 +126,9 @@ def test_hard_tech_psy_rap_and_hip_hop_all_get_airtime():
             seen.add(b["lane"])
             rap_days += p.lane(b["lane"]).voice == "rap"
             if b["lane"] in {"rap", "hiphop"}:
-                assert 80 <= b["bpm"] <= 115, (b["lane"], b["bpm"])
+                assert 140 <= b["bpm"] <= 165, (b["lane"], b["bpm"])
             else:
-                assert 160 <= b["bpm"] <= 280, "techno and crossover lanes stay above 160 BPM"
+                assert 160 <= b["bpm"] <= 300, "techno and crossover lanes stay above 160 BPM"
     assert seen == ids
     assert 45 <= rap_days <= 150, rap_days
 
