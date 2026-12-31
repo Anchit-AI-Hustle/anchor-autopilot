@@ -599,16 +599,30 @@ def make(profile: Profile, day: str, out_dir: Path, *, engine_name: str | None =
                         "quiet_share": cm.get("quiet_share"),
                         "notes": [n["why"] for n in cnotes],
                     }
-                    # Reward takes with real bounce, clear drops, and low repetition
-                    bonus = 0.0
-                    if cm.get("drops", 0) >= 1 and (cm.get("drop_jump_db") or 0) >= 3.5:
-                        bonus += 2.0
-                    if 1.0 <= (cm.get("pulse_db") or 0) <= 21.0:
-                        bonus += 1.5
-                    if (cm.get("repeat") or 1.0) < 0.90:
-                        bonus += 1.5
-                    bonus -= 1.0 * len(cnotes)
-                    gate_score = round(gate_score + bonus, 2)
+                    # Hard musicality gate: reject flat, robotic, zero-drop, or 8-bar-loop takes
+                    hard_critic = []
+                    if (cm.get("drops") or 0) < 1:
+                        hard_critic.append("critic: no drop — nothing arrives")
+                    elif (cm.get("drop_jump_db") or 0) < 3.0:
+                        hard_critic.append(f"critic: weak drop impact ({cm.get('drop_jump_db')} dB, min 3.0 dB)")
+                    if (cm.get("repeat") or 0) > 0.95:
+                        hard_critic.append(f"critic: repetitive loop ({cm.get('repeat')}, max 0.95)")
+                    if (cm.get("pulse_db") or 0) < 1.0:
+                        hard_critic.append(f"critic: stiff groove with no bounce ({cm.get('pulse_db')} dB, min 1.0 dB)")
+                    if hard_critic:
+                        ok = entry["ok"] = False
+                        fails = entry["fail"] = [*fails, *hard_critic]
+                    else:
+                        # Reward takes with strong bounce, clear drops, and evolving sections
+                        bonus = 0.0
+                        if cm.get("drops", 0) >= 1 and (cm.get("drop_jump_db") or 0) >= 3.5:
+                            bonus += 2.0
+                        if 1.0 <= (cm.get("pulse_db") or 0) <= 21.0:
+                            bonus += 1.5
+                        if (cm.get("repeat") or 1.0) < 0.90:
+                            bonus += 1.5
+                        bonus -= 1.0 * len(cnotes)
+                        gate_score = round(gate_score + bonus, 2)
                 except Exception as exc:  # noqa: BLE001 - optional critic scoring never blocks a good take
                     log(f"critic score skipped: {exc}")
         take_s.append(time.monotonic() - started)

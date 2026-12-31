@@ -237,7 +237,7 @@ def vocals_line(song: Song) -> str:
     return f"Vocals: {short(song.voice, 110)}, natural English"
 
 
-_DANGLING = frozenset({"a", "an", "the", "with", "of", "in", "on", "to", "for", "and", "or", "by", "from", "at", "into", "that"})
+_DANGLING = frozenset({"a", "an", "the", "with", "of", "in", "on", "to", "for", "and", "or", "by", "from", "at", "into", "that", "every"})
 
 
 def short(text: str, n: int) -> str:

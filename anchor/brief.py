@@ -676,9 +676,9 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         voice_short = voice_line.replace("Vocals: ", "").split(",")[0] + ", natural rhythmic rap flow on the beat, the title chanted as the hook"
     else:
         voice_short = songbook.short(voice_line.replace("Vocals: ", ""), 90)
-    mix_short = ("rap loud and clear, tight low end, not boomy"
+    mix_short = ("rap loud and clear, warm analog master, organic groove"
                  if lane.voice == "rap" and "instrumental" not in voice_short
-                 else "tight low end, clear mids and highs, not boomy")
+                 else "warm analog studio master, organic groove, crisp punch")
     shape_cues = {
         "classic": "memorable evolving motif, contrasting drops, breakdown",
         "early": "early first drop, two drops and a breakdown",
