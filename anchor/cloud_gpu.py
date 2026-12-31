@@ -140,12 +140,29 @@ class Kaggle:
                 self._cli("datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip")
         return ds_id, f"/kaggle/input/{slug}/{fname}"
 
+    def _model_dataset(self, user: str) -> str | None:
+        """Mount the private cached model dataset (<user>/anchor-models) when it exists so Kaggle
+        notebooks skip the ~34-min Hugging Face download."""
+        if hasattr(self, "_cached_model_ds"):
+            return self._cached_model_ds
+        ds_id = env("KAGGLE_MODEL_DATASET", "").strip() or f"{user}/anchor-models"
+        try:
+            st = self._cli("datasets", "status", ds_id, timeout=30).lower()
+            found = ds_id if ("ready" in st or st == "ready") else None
+        except (ProviderDown, subprocess.SubprocessError):
+            found = None
+        self._cached_model_ds = found
+        return found
+
     def render(self, payload: dict, out: Path) -> dict:
         user = env("KAGGLE_USERNAME")
         seed = payload["request"]["seed"]
         kernel = f"{user}/anchor-take-{seed}"
         kernel_payload = dict(payload)
         dataset_sources: list[str] = []
+        model_ds = self._model_dataset(user)
+        if model_ds:
+            dataset_sources.append(model_ds)
         if kernel_payload.get("src_b64"):
             ds_id, src_path = self._upload_backing(
                 user, kernel_payload.get("src_name") or "backing.mp3", kernel_payload.pop("src_b64"), seed
@@ -198,8 +215,9 @@ def kernel_source(payload: dict) -> str:
 
 if __name__ == "__main__":
     ROOT = Path("/tmp/anchor-gpu")
-    ensure(ROOT)
-    wav, stats = render(json.loads({json.dumps(json.dumps(payload))}), ROOT)
+    _payload = json.loads({json.dumps(json.dumps(payload))})
+    ensure(ROOT, need=needed_models(_payload.get("request")))
+    wav, stats = render(_payload, ROOT)
     shutil.copyfile(wav, "/kaggle/working/take.wav")
     Path("/kaggle/working/stats.json").write_text(json.dumps(stats))
 '''

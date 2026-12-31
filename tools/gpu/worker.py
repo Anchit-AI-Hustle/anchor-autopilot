@@ -66,12 +66,39 @@ def engine_dir(root: Path) -> Path:
     return Path(root) / f"engine-{ENGINE_SHA256[:12]}"      # a new build never reuses an old one
 
 
-def ensure(root: Path) -> None:
+def needed_models(request: dict | None = None) -> list[str]:
+    """Only the GGUF models this request actually uses (skips unused 5.3 GB xl-base on full renders)."""
+    if not request:
+        return list(MODELS)
+    names = {f"{str(request[k]).removesuffix('.gguf')}.gguf" for k in ("lm_model", "synth_model") if request.get(k)}
+    names |= {"Qwen3-Embedding-0.6B-Q8_0.gguf", "vae-BF16.gguf"}
+    return [m for m in MODELS if m in names]
+
+
+def _find_cached(name: str, size: int | None, dirs: list[Path]) -> Path | None:
+    for d in dirs:
+        candidate = d / name
+        if candidate.is_file() and (size is None or candidate.stat().st_size == size):
+            return candidate
+    return None
+
+
+def _default_cache_dirs() -> list[Path]:
+    kaggle_in = Path("/kaggle/input")
+    if kaggle_in.is_dir():
+        return sorted(p for p in kaggle_in.iterdir() if p.is_dir())
+    return []
+
+
+def ensure(root: Path, need: list[str] | None = None, model_dirs: list[Path] | None = None) -> None:
     root = Path(root)
+    cache_dirs = list(model_dirs) if model_dirs is not None else _default_cache_dirs()
     engine = engine_dir(root)
     if not engine.exists():
-        archive = root / "ace-cuda.tar.gz"
-        fetch(ENGINE_URL, archive)
+        cached_archive = _find_cached("ace-cuda.tar.gz", None, cache_dirs)
+        archive = cached_archive or (root / "ace-cuda.tar.gz")
+        if not cached_archive:
+            fetch(ENGINE_URL, archive)
         got = hashlib.sha256(archive.read_bytes()).hexdigest()
         if got != ENGINE_SHA256:
             raise RuntimeError(f"the engine download is not the pinned build (sha256 {got})")
@@ -82,17 +109,29 @@ def ensure(root: Path) -> None:
         for name in ("ace-lm", "ace-synth"):
             (part / name).chmod(0o755)
         part.rename(engine)
-        archive.unlink()
+        if not cached_archive:
+            archive.unlink()
     if not (root / "libs" / "nvidia").is_dir():
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--no-deps", "--target",
                         str(root / "libs"), *CUDA_LIBS], check=True)
-    for name, size in MODELS.items():
+    want = list(MODELS) if need is None else [m for m in need if m in MODELS]
+    (root / "models").mkdir(parents=True, exist_ok=True)
+    for name in want:
+        size = MODELS[name]
         path = root / "models" / name
-        if not path.exists() or path.stat().st_size != size:
-            log(f"downloading {name}")
-            fetch(MODELS_URL + name, path)
-            if path.stat().st_size != size:
-                raise RuntimeError(f"{name} is {path.stat().st_size} bytes, expected {size}")
+        if path.exists() and path.stat().st_size == size:
+            continue
+        cached = _find_cached(name, size, cache_dirs)
+        if cached is not None:
+            if path.exists() or path.is_symlink():
+                path.unlink()
+            path.symlink_to(cached)
+            log(f"using cached {name} from {cached.parent.name}")
+            continue
+        log(f"downloading {name}")
+        fetch(MODELS_URL + name, path)
+        if path.stat().st_size != size:
+            raise RuntimeError(f"{name} is {path.stat().st_size} bytes, expected {size}")
 
 
 def _ref_name(url: str) -> str:
