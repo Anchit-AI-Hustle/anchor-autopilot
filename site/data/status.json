@@ -4,9 +4,9 @@
     "stage": "song gate",
     "drop_id": "2026-12-31-3",
     "title": null,
-    "error": "no part sounds different from the rest (one loop start to finish) (most_different_parts -0.126, limit -0.2545); no part sounds different from the rest (one loop start to finish) (most_different_parts -0.243, limit -0.2545); no real drops or quiet parts (loud_quiet_range_db 3.75 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 4.69 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 4.7 dB, limit 6.76)",
-    "finished_at": "2026-12-31T19:30:23Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53015657056"
+    "error": "dropout of 2.5s inside the track; dropout of 8.0s inside the track; sounds like released drop 2026-11-24 (envelope 0.65, spectral sequence 0.38); title sung wrong, not standard English: glowing; title sung wrong, not standard English: outpace",
+    "finished_at": "2026-12-31T20:29:40Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53019200887"
   },
   "next_post_at": "2026-12-31T21:30:00Z",
   "streak": 1,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T19:30:23Z",
+  "updated_at": "2026-12-31T20:29:40Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
