@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-31T23:37:19Z",
+  "updated_at": "2026-12-31T23:37:44Z",
   "drops": [
     {
       "id": "2026-12-31-4",
@@ -28,7 +28,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-31-4/ANCHOR-2026-12-31-party-hats-on-everyone-short.mp4",
       "youtube_url": "https://youtu.be/XBpFVdMQV2g",
       "buffer_post_id": "XBpFVdMQV2g",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-31T23:37:07Z",
       "qc": {
         "bpm_est": 172.0,
@@ -67,7 +67,7 @@
       "youtube_via": "youtube_api",
       "youtube_short_url": "https://youtu.be/Jct6mzDzWeA",
       "buffer_short_post_id": "Jct6mzDzWeA",
-      "short_status": "public",
+      "short_status": "sent",
       "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "birthday-chaos",
@@ -1519,7 +1519,7 @@
       "buffer_short_post_id": "6b2324bdb6be098f594097b6",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "monsoon",
       "sound": {
         "lead": "clanking machine sequence",
@@ -1529,7 +1529,9 @@
         "chords": "no chords, only noise and stabs"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:44Z"
     },
     {
       "id": "2026-12-16-2",
@@ -1586,7 +1588,7 @@
       "buffer_short_post_id": "6b22463924731906dc71d432",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "room-in-the-ribcage",
       "sound": {
         "lead": "hypnotic filtered stab",
@@ -1596,7 +1598,9 @@
         "chords": "one raw minor chord"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:44Z"
     },
     {
       "id": "2026-12-16",
@@ -1863,7 +1867,7 @@
       "buffer_short_post_id": "6b1de77d4e5641fbcc90db12",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "dancing-your-half",
       "sound": {
         "lead": "hard industrial stab",
@@ -1873,7 +1877,9 @@
         "chords": "open fifths"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:44Z"
     },
     {
       "id": "2026-12-13-2",
@@ -2349,7 +2355,7 @@
       "buffer_short_post_id": "6b18be6eee4647a4ea4c4e89",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "take-back-the-floor",
       "sound": {
         "lead": "flanged alien zap lead",
@@ -2359,7 +2365,9 @@
         "chords": "hypnotic minor drone"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:44Z"
     },
     {
       "id": "2026-12-08-5",
@@ -3473,7 +3481,7 @@
       "buffer_short_post_id": "6b0d538d95ad2e7da9b5af15",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "revenge-tastes-like-rust",
       "sound": {
         "lead": "metallic FM stab",
@@ -3483,7 +3491,9 @@
         "chords": "no chords, only noise, acid and stabs"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:44Z"
     },
     {
       "id": "2026-11-29-3",
@@ -3544,7 +3554,7 @@
       "buffer_short_post_id": "6b0d36c415035160ec17170a",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "hinges-give-way",
       "sound": {
         "lead": "phased resonant sweep lead",
@@ -3554,7 +3564,9 @@
         "chords": "hypnotic minor drone"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-29-2",
@@ -3962,7 +3974,7 @@
       "buffer_short_post_id": "6b0d6f53dd175526b444eaf1",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "saddle-the-beast",
       "sound": {
         "lead": "distorted organ stab",
@@ -3972,7 +3984,9 @@
         "chords": "one raw minor chord"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-26",
@@ -4172,7 +4186,7 @@
       "buffer_short_post_id": "6b0c7d1f29c771e720ce43cb",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "jump-the-last-train",
       "sound": {
         "lead": "squelching TB-303 acid lead",
@@ -4182,7 +4196,9 @@
         "chords": "one raw minor stab"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-23",
@@ -4243,7 +4259,7 @@
       "buffer_short_post_id": "6b0d62cc93c27e513df85174",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "talk-is-smoke",
       "sound": {
         "lead": "screaming distorted 303 lead",
@@ -4253,7 +4269,9 @@
         "chords": "no chords, only acid, stabs and noise"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-22-2",
@@ -4456,7 +4474,7 @@
       "buffer_short_post_id": "6b025241c72676f5e9f8d20e",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "stop-the-rewind",
       "sound": {
         "lead": "acid arpeggio lead",
@@ -4466,7 +4484,9 @@
         "chords": "open fifths"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-21",
@@ -4526,7 +4546,7 @@
       "buffer_short_post_id": "6b020faf0247969092037d8f",
       "short_status": "error",
       "short_via": "buffer",
-      "short_buffer_failed": false,
+      "short_buffer_failed": true,
       "theme": "fingerprints-on-the-lightning",
       "sound": {
         "lead": "grinding resonant stab",
@@ -4536,7 +4556,9 @@
         "chords": "no chords, only noise, acid and stabs"
       },
       "instagram_status": "not connected",
-      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead."
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
+      "short_checked_at": "2026-12-31T23:37:43Z"
     },
     {
       "id": "2026-11-20-2",

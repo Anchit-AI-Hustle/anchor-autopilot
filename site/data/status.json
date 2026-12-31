@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T23:37:19Z",
+  "updated_at": "2026-12-31T23:37:44Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
@@ -39,5 +39,24 @@
     "skipped_providers": {
       "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)"
     }
+  },
+  "last_delivery_backfill": {
+    "finished_at": "2026-12-31T23:37:44Z",
+    "shorts": {
+      "checked": 43,
+      "created": 0,
+      "recovered": 0,
+      "pending": 0,
+      "failed": 43
+    },
+    "full": {
+      "checked": 0,
+      "uploaded": 0,
+      "recovered": 0,
+      "failed": 0,
+      "skipped_quota": 0
+    },
+    "buffer_available": true,
+    "youtube_api_available": false
   }
 }

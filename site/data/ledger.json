@@ -162,7 +162,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2026-12-31-party-hats-on-everyone-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/XBpFVdMQV2g",
           "post_id": "XBpFVdMQV2g",
           "due_at": null,
@@ -171,7 +171,7 @@
         {
           "target": "youtube_short",
           "file": "ANCHOR-2026-12-31-party-hats-on-everyone-short.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/Jct6mzDzWeA",
           "post_id": "Jct6mzDzWeA",
           "due_at": null,
@@ -58454,5 +58454,5 @@
       "note": null
     }
   ],
-  "updated_at": "2026-12-31T23:37:19Z"
+  "updated_at": "2026-12-31T23:37:42Z"
 }
