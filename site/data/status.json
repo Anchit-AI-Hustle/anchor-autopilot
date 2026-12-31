@@ -1,15 +1,17 @@
 {
   "last_run": {
-    "result": "cancelled",
-    "stage": "make",
-    "error": "The make stage was cancelled. Open the run log for details.",
-    "finished_at": "2026-12-31T04:49:24Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52893573251"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2026-12-31",
+    "title": "I Did Okay",
+    "finished_at": "2026-12-31T06:22:24Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52903969532",
+    "error": null
   },
-  "next_post_at": "2026-12-29T19:30:00Z",
-  "streak": 2,
+  "next_post_at": "2026-12-31T19:30:00Z",
+  "streak": 3,
   "totals": {
-    "drops": 164
+    "drops": 165
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -20,17 +22,23 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T04:49:24Z",
+  "updated_at": "2026-12-31T06:22:24Z",
   "engine": {
     "engine": "acestep_cpp",
-    "threads": 4,
-    "steps": 32,
-    "model": "acestep-v15-sft-Q8_0.gguf",
-    "guidance": 5.0,
-    "lm_ms": 114931,
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3",
-    "dit_ms": 5608875,
-    "vae_ms": 591887,
-    "total_s": 7125.8
+    "model": "acestep-v15-xl-sft-Q8_0.gguf",
+    "steps": 50,
+    "guidance": 5.2,
+    "provider": "kaggle",
+    "gpu": "Tesla T4, 15360 MiB",
+    "lm_ms": 23679,
+    "dit_ms": 219279,
+    "vae_ms": 9773,
+    "gpu_s": 275.4,
+    "total_s": 429.8,
+    "skipped_providers": {
+      "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)",
+      "huggingface": "gradio_client.exceptions.AppError: You have exceeded your free ZeroGPU quota (105s requested vs. 105s left). Try again in 16:32:31. Subscribe to Hugging Face PRO to get 40 min of ZeroGPU quota a day - https://huggingface.co/subscribe/pro?from=ZeroGPU"
+    },
+    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3"
   }
 }

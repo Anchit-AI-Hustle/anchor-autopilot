@@ -7,8 +7,91 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2026-12-29T04:24:54Z",
+  "updated_at": "2026-12-31T06:22:24Z",
   "drops": [
+    {
+      "id": "2026-12-31",
+      "date": "2026-12-31",
+      "title": "I Did Okay",
+      "lane": "hardtech",
+      "lane_name": "Hard Techno",
+      "bpm": 166,
+      "key": "F# minor",
+      "family": "rust",
+      "family_name": "Rust",
+      "duration_s": 198,
+      "short_s": 45,
+      "cover": "covers/2026-12-31.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-31/ANCHOR-2026-12-31-i-did-okay.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2026-12-31",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2026-12-31-i-did-okay-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-31/ANCHOR-2026-12-31-i-did-okay-short.mp4",
+      "youtube_url": "https://youtu.be/vxNAx_M-yeI",
+      "buffer_post_id": "vxNAx_M-yeI",
+      "status": "public",
+      "post_at": "2026-12-31T06:22:12Z",
+      "qc": {
+        "bpm_est": 166.0,
+        "lufs": -14.06,
+        "warnings": [
+          "key is not clearly audible; kept the requested one"
+        ],
+        "passing_takes": 1,
+        "required_passing_takes": 1,
+        "lyric_coverage": 0.94,
+        "lyric_checked": true,
+        "attempt_count": 5
+      },
+      "art_source": "sound",
+      "created_at": "2026-12-31T06:20:02Z",
+      "genre_line": "Hard Techno",
+      "style_line": "Hard Techno, Peak Time Techno, Industrial Techno, Driving Techno",
+      "error": null,
+      "accent": "#d8742f",
+      "caption": "hard techno, peak time techno, heavy deep kick with a rumbling tail dominant, deep rumble bass bouncing on the off-beat, sharp off-beat hats, hard industrial stabs, dissonant acid line. Mid-2020s hard techno, straight and relentless, built for the peak hour. Mood: relentless from bar one, every drop harder, then one last big lift, the story: good news, a parked car, and nobody who knows what it took. Feel: hard, driving and euphoric, straight and relentless, never dark. 168 BPM, straight four-on-the-floor with no swing, a deep rumble bass bouncing on every off-beat, sharp off-beat hats, something new every 8 bars; industrial shuffle with triplet tom fills, deep kick, gated noise sweeps and long tension arcs. Instruments: tight kick with rumble, offbeat open hats, snare rolls into drops, warm acid 303 bass in sixteenths, deep acid 303 lead playing a dissonant acid riff that slowly opens its filter over open fifths; noise risers intro, deep kick rumble build, clanking metal hits breakdown; bansuri breakdown, sitar and tabla drop. Vocals: man, warm low voice, close to the microphone, natural English, every word clear, tells it like it happened, drops instrumental. Production: Loud and clear, deep kick up front, mono sub, stabs and acid wide; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: Arrangement: intro -> build -> drop -> breakdown -> drop -> build -> drop -> outro; energy curve 30% -> 55% -> 100% -> 60% -> 100% -> 78% -> 100% -> 35%. Special moment: the stabs double up for the last eight bars.",
+      "seed": 1215279745,
+      "visual_world": "neon wire",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 50,
+        "render_s": 429.8,
+        "threads": null,
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "guidance": 5.2,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-31/ANCHOR-2026-12-31-i-did-okay-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-31/ANCHOR-2026-12-31-i-did-okay-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nI haven't started the car\n\n[Verse]\nThey called me and they said yes\nI said thank you about ten times\nNow I'm sitting here with my phone out\ngoing up and down the names\nThey'd all be nice about it\nbut I'd have to explain it first\nand I don't know where I'd start\n\n[Hook]\nI did okay\nI did okay\nI want to tell someone who knows\nI did okay\n\n[Drop]\nI did okay\n\n[Breakdown]\nLast year I couldn't get out of bed\nI told everyone I was busy\nSo nobody knows what this is\nI do though\nI was there every single day\nGod, I'm crying in the car\n\n[Hook 2]\nI did okay\nCome on, you did okay\nI'm saying it to myself now\nYou did okay\n\n[Drop]\nYou did okay\n\n[Outro]\nI'm going to call someone now",
+      "youtube_full_url": "https://youtu.be/vxNAx_M-yeI",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://youtu.be/cYT2KgFmPUM",
+      "buffer_short_post_id": "cYT2KgFmPUM",
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "theme": "i-did-okay",
+      "sound": {
+        "lead": "distorted acid 303 lead",
+        "bass": "overdriven acid 303 bass in sixteenths",
+        "drums": "clipped kick with rumble, offbeat open hats, snare rolls into drops",
+        "melody": "a dissonant acid riff that slowly opens its filter",
+        "chords": "open fifths"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "theme_name": "I Did Okay",
+      "theme_idea": "good news, a parked car, and nobody who knows what it took, so I say it to myself",
+      "form": "vibe",
+      "shape": "twice",
+      "groove_variant": "industrial shuffle with triplet tom fills, distorted kick, gated noise sweeps and long tension arcs",
+      "arrangement": "club",
+      "instrumental": false,
+      "room": null,
+      "best_of_required": 1
+    },
     {
       "id": "2026-12-29",
       "date": "2026-12-29",
@@ -28,7 +111,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-12-29/ANCHOR-2026-12-29-nobody-carries-me-home-short.mp4",
       "youtube_url": "https://youtu.be/RI8ev2mTj90",
       "buffer_post_id": "RI8ev2mTj90",
-      "status": "public",
+      "status": "sent",
       "post_at": "2026-12-29T04:24:39Z",
       "qc": {
         "bpm_est": 188.0,
@@ -67,7 +150,7 @@
       "youtube_via": "youtube_api",
       "youtube_short_url": "https://youtu.be/qfu6BuQGpvM",
       "buffer_short_post_id": "qfu6BuQGpvM",
-      "short_status": "public",
+      "short_status": "sent",
       "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "nobody-carries-me-home",
@@ -10873,7 +10956,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-30T10:58:03Z",
+    "checked_at": "2026-12-31T06:22:26Z",
     "total": 38,
     "postable": 25,
     "families": 15,
@@ -10884,7 +10967,7 @@
     "next_up": {
       "title": "DANCING WITH DEMONS",
       "id": "a38f8226-68ba-4c6a-9ef6-3d602f66bfbb",
-      "rating": 6.5,
+      "rating": 6.8,
       "source": "catalogue",
       "why": "nothing is queued - this is the best take not yet released",
       "waiting": 0
@@ -13299,6 +13382,100 @@
         }
       },
       {
+        "id": "a38f8226-68ba-4c6a-9ef6-3d602f66bfbb",
+        "title": "DANCING WITH DEMONS",
+        "duration_s": 276.3,
+        "tags": "Fast-paced cinematic chopper rap fused with peak-time hard acid techno and organic psytrance; wide-ranging aggressive rap climbs into high notes, breathless multisyllabic flow, dry and upfront, stacked hook harmonies. 150 BPM relentless drive; Extended Club Mix with two 32-bar instrumental drops, eerie breakdown, rising snare builds, dark orchestral strings and brass. Relentless industrial 909 kicks, squelchy 303 lead, bouncy psytrance triplet bass, haunting female whispers, throat chants, euphoric stutter-house vocal chops; dark urgency turning euphoric.",
+        "lyrics": "[Tempo: 150 BPM]\n[Duration: 03:30]\n\n[Intro: 0:00 - 0:25]\n[Dark cinematic orchestral strings, distant thunderous rumble, eerie stereo-panned whispers]\n(Whispered, cold and hypnotic)\nLocked inside the mind... \nCan you outrun your own shadow? \n(Low ancient throat chant)\nOmm... Vera... Sanguis...\n[Rising acid 303 synth filter sweep, pounding 909 kick drum fades in]\n\n[Verse 1: 0:25 - 0:55]\n[Fast-paced aggressive double-time rap, dark orchestral stabs, rolling psytrance triplet bassline]\n(Breathless chopper flow, intense emotional delivery)\nFoot on the gas, I been running from ghosts in the back of my head, I don't know how to brake,\nEvery decision I made in the dark is a permanent scar that I'm forced to awake,\nLooking for peace in the middle of war, got my back to the wall and my hands on the flame,\nNobody gave me a map to the top, I was buried alive and came out of the grave!\nVenom inside of the ink when I write, I been sharpening blades in the dead of the night,\nCut through the noise and the fake and the lies, you can see the vendetta reflect in my eyes,\nHeart beating fast at a hundred and fifty, the blood in my veins is beginning to boil,\nEverything built from the dirt and the pain, I been watering roots in the venomous soil!\n\n[Pre-Chorus: 0:55 - 1:10]\n[Melodic urgent rap transitioning into rhythmic stuttered vocal chops, accelerating snare roll]\nNowhere to hide when the curtains are drawn,\nWe dancing with demons till quarter to dawn!\n(Whispered, close to mic)\nCan you feel the madness rising?\nLet it out.\n\n[Drop 1: 1:10 - 1:45]\n[Extended 32-Bar Instrumental Drop: Peak-time Hard Acid Techno, relentless distorted 909 kicks, screaming squelchy 303 acid lines, glitchy vocal stutters]\n(Echoed chant over the bass)\nRun. Faster. Deeper.\n\n[Verse 2: 1:45 - 2:15]\n[Manic high-speed rap flow returns, interwoven with bouncy psychedelic acid synths and heavy orchestral brass hits]\n(Rapid-fire delivery, switching cadences mid-bar)\nPacing the floor in a cage of my making, the paranoia got me wide awake shaking,\nThey wanted me broken, they wanted me quiet, I walked in the room and I started a riot!\nNo ceilings, no limits, no holding me back, when I snap on the beat it's a panic attack,\nEvery syllable hitting like hail on the glass, I'm erasing the memories stuck in the past,\nLook at the hunger, look at the drive, takes a little insanity just to survive,\nOut of the ashes I'm taking the throne, I been fighting these shadows entirely alone,\nNow the bass is erupting, the ceiling is caving, the chaos is the only thing keeping me sane,\nWash all the doubt and the guilt in the acid and drown every drop of the rage in the rain!\n\n[Bridge / Breakdown: 2:15 - 2:40]\n[Sudden beat cut, eerie silence, haunting strings, dark ritualistic chants and stereo whispers]\n(Whispering, echoing in the dark)\nLook in the mirror... who are you running from?\nThere is no escape.\n(Tribal Chant)\nKalima... Ignis... Libera...\n[Massive psy-trance snare build-up, extreme acid resonance peaking]\n\n[Drop 2 / Climax: 2:40 - 3:15]\n[Maximum Energy Climax: 32-Bar Psy-Techno & Rap Fusion, bouncy triplet bass, relentless fast kicks, chopped rap vocal samples, pure rave euphoria]\n(Whispered)\nLose your mind.\n\n[Outro: 3:15 - 3:30]\n[Stripped-back industrial kick, fading orchestral violin, lingering cold breath]\n(Whispered)\nThe silence is loud.\n[End]",
+        "instrumental": false,
+        "style": "Fast-paced cinematic chopper rap fused with peak-time hard acid techno and organic psytrance; wide-ranging aggressive rap climbs into high notes, breathless multisyllabic flow, dry and upfront, stacked hook harmonies. 150 BPM relentless drive; Extended Club Mix with two 32-bar instrumental drops, eerie breakdown, rising snare builds, dark orchestral strings and brass. Relentless industrial 909 kicks, squelchy 303 lead, bouncy psytrance triplet bass, haunting female whispers, throat chants, euphoric stutter-house vocal chops; dark urgency turning euphoric.",
+        "model": "v6",
+        "plays": 14,
+        "upvotes": 1,
+        "created_at": "2026-10-25T01:24:52.017Z",
+        "image": "https://cdn2.suno.ai/image_large_a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.jpeg",
+        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.m4a",
+        "video_url": "https://cdn1.suno.ai/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.mp4",
+        "url": "https://suno.com/song/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb",
+        "rating": 6.8,
+        "postable": true,
+        "slot": "full release",
+        "verdict": "on format (techno, industrial, acid), 4:36",
+        "factors": [
+          {
+            "name": "Prompt-tag fit",
+            "score": 2.2,
+            "max": 4.0,
+            "note": "techno, industrial, acid, but also rap, house - the off-format tags cost it 1.8 (metadata only; audio is checked at release)"
+          },
+          {
+            "name": "Length",
+            "score": 2.5,
+            "max": 2.5,
+            "note": "4:36 - full release length"
+          },
+          {
+            "name": "Model",
+            "score": 1.5,
+            "max": 1.5,
+            "note": "made on Suno v6 - current generation, cleanest master"
+          },
+          {
+            "name": "Traction",
+            "score": 0.6,
+            "max": 1.5,
+            "note": "14 plays and 1 upvote on Suno"
+          }
+        ],
+        "checks": [
+          {
+            "ok": true,
+            "label": "Prompt tags fit the channel format",
+            "detail": "the prompt names techno, industrial, acid, peak-time"
+          },
+          {
+            "ok": true,
+            "label": "Not a personal track",
+            "detail": "nothing personal in the title"
+          },
+          {
+            "ok": true,
+            "label": "Long enough for a full release",
+            "detail": "4:36 against a 2:00 floor - full release"
+          },
+          {
+            "ok": true,
+            "label": "Genre score clears the bar",
+            "detail": "2.2 against a 2.0 floor, pulled down by rap, house"
+          }
+        ],
+        "summary": "Metadata fit 6.8/10. Audio quality and genre remain unverified until release QC. Queue-eligible: techno, industrial, acid, but also rap, house - the off-format tags cost it 1.8. 4:36 - full release length. made on Suno v6 - current generation, cleanest master.",
+        "similar": [
+          {
+            "id": "58dce5fb-24ac-45af-bd22-e16ae41150d9",
+            "title": "DANCING WITH DEMONS",
+            "score": 0.624
+          }
+        ],
+        "group": "58dce5fb-24ac-45af-bd22-e16ae41150d9",
+        "group_size": 2,
+        "group_pick": true,
+        "idea_posted": true,
+        "decision": {
+          "verdict": "held",
+          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
+        },
+        "post": {
+          "lane": "psyrap",
+          "lane_name": "Psychedelic Hard Rap",
+          "bpm": 150,
+          "youtube_title": "DANCING WITH DEMONS | ANCHOR",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
+          "hashtags": "#rap #rapmusic #hiphop",
+          "style": "motion"
+        }
+      },
+      {
         "id": "2826d0d4-3c00-46f3-8c08-2e8a1ff9c022",
         "title": "First Contact",
         "duration_s": 109.2,
@@ -13388,100 +13565,6 @@
           "youtube_title": "First Contact | ANCHOR",
           "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nFirst Contact. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
           "hashtags": "#hardtechno #industrialtechno #acidtechno",
-          "style": "motion"
-        }
-      },
-      {
-        "id": "a38f8226-68ba-4c6a-9ef6-3d602f66bfbb",
-        "title": "DANCING WITH DEMONS",
-        "duration_s": 276.3,
-        "tags": "Fast-paced cinematic chopper rap fused with peak-time hard acid techno and organic psytrance; wide-ranging aggressive rap climbs into high notes, breathless multisyllabic flow, dry and upfront, stacked hook harmonies. 150 BPM relentless drive; Extended Club Mix with two 32-bar instrumental drops, eerie breakdown, rising snare builds, dark orchestral strings and brass. Relentless industrial 909 kicks, squelchy 303 lead, bouncy psytrance triplet bass, haunting female whispers, throat chants, euphoric stutter-house vocal chops; dark urgency turning euphoric.",
-        "lyrics": "[Tempo: 150 BPM]\n[Duration: 03:30]\n\n[Intro: 0:00 - 0:25]\n[Dark cinematic orchestral strings, distant thunderous rumble, eerie stereo-panned whispers]\n(Whispered, cold and hypnotic)\nLocked inside the mind... \nCan you outrun your own shadow? \n(Low ancient throat chant)\nOmm... Vera... Sanguis...\n[Rising acid 303 synth filter sweep, pounding 909 kick drum fades in]\n\n[Verse 1: 0:25 - 0:55]\n[Fast-paced aggressive double-time rap, dark orchestral stabs, rolling psytrance triplet bassline]\n(Breathless chopper flow, intense emotional delivery)\nFoot on the gas, I been running from ghosts in the back of my head, I don't know how to brake,\nEvery decision I made in the dark is a permanent scar that I'm forced to awake,\nLooking for peace in the middle of war, got my back to the wall and my hands on the flame,\nNobody gave me a map to the top, I was buried alive and came out of the grave!\nVenom inside of the ink when I write, I been sharpening blades in the dead of the night,\nCut through the noise and the fake and the lies, you can see the vendetta reflect in my eyes,\nHeart beating fast at a hundred and fifty, the blood in my veins is beginning to boil,\nEverything built from the dirt and the pain, I been watering roots in the venomous soil!\n\n[Pre-Chorus: 0:55 - 1:10]\n[Melodic urgent rap transitioning into rhythmic stuttered vocal chops, accelerating snare roll]\nNowhere to hide when the curtains are drawn,\nWe dancing with demons till quarter to dawn!\n(Whispered, close to mic)\nCan you feel the madness rising?\nLet it out.\n\n[Drop 1: 1:10 - 1:45]\n[Extended 32-Bar Instrumental Drop: Peak-time Hard Acid Techno, relentless distorted 909 kicks, screaming squelchy 303 acid lines, glitchy vocal stutters]\n(Echoed chant over the bass)\nRun. Faster. Deeper.\n\n[Verse 2: 1:45 - 2:15]\n[Manic high-speed rap flow returns, interwoven with bouncy psychedelic acid synths and heavy orchestral brass hits]\n(Rapid-fire delivery, switching cadences mid-bar)\nPacing the floor in a cage of my making, the paranoia got me wide awake shaking,\nThey wanted me broken, they wanted me quiet, I walked in the room and I started a riot!\nNo ceilings, no limits, no holding me back, when I snap on the beat it's a panic attack,\nEvery syllable hitting like hail on the glass, I'm erasing the memories stuck in the past,\nLook at the hunger, look at the drive, takes a little insanity just to survive,\nOut of the ashes I'm taking the throne, I been fighting these shadows entirely alone,\nNow the bass is erupting, the ceiling is caving, the chaos is the only thing keeping me sane,\nWash all the doubt and the guilt in the acid and drown every drop of the rage in the rain!\n\n[Bridge / Breakdown: 2:15 - 2:40]\n[Sudden beat cut, eerie silence, haunting strings, dark ritualistic chants and stereo whispers]\n(Whispering, echoing in the dark)\nLook in the mirror... who are you running from?\nThere is no escape.\n(Tribal Chant)\nKalima... Ignis... Libera...\n[Massive psy-trance snare build-up, extreme acid resonance peaking]\n\n[Drop 2 / Climax: 2:40 - 3:15]\n[Maximum Energy Climax: 32-Bar Psy-Techno & Rap Fusion, bouncy triplet bass, relentless fast kicks, chopped rap vocal samples, pure rave euphoria]\n(Whispered)\nLose your mind.\n\n[Outro: 3:15 - 3:30]\n[Stripped-back industrial kick, fading orchestral violin, lingering cold breath]\n(Whispered)\nThe silence is loud.\n[End]",
-        "instrumental": false,
-        "style": "Fast-paced cinematic chopper rap fused with peak-time hard acid techno and organic psytrance; wide-ranging aggressive rap climbs into high notes, breathless multisyllabic flow, dry and upfront, stacked hook harmonies. 150 BPM relentless drive; Extended Club Mix with two 32-bar instrumental drops, eerie breakdown, rising snare builds, dark orchestral strings and brass. Relentless industrial 909 kicks, squelchy 303 lead, bouncy psytrance triplet bass, haunting female whispers, throat chants, euphoric stutter-house vocal chops; dark urgency turning euphoric.",
-        "model": "v6",
-        "plays": 12,
-        "upvotes": 0,
-        "created_at": "2026-10-25T01:24:52.017Z",
-        "image": "https://cdn2.suno.ai/image_large_a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.jpeg",
-        "audio_url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.m4a",
-        "video_url": "https://cdn1.suno.ai/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb.mp4",
-        "url": "https://suno.com/song/a38f8226-68ba-4c6a-9ef6-3d602f66bfbb",
-        "rating": 6.5,
-        "postable": true,
-        "slot": "full release",
-        "verdict": "on format (techno, industrial, acid), 4:36",
-        "factors": [
-          {
-            "name": "Prompt-tag fit",
-            "score": 2.2,
-            "max": 4.0,
-            "note": "techno, industrial, acid, but also rap, house - the off-format tags cost it 1.8 (metadata only; audio is checked at release)"
-          },
-          {
-            "name": "Length",
-            "score": 2.5,
-            "max": 2.5,
-            "note": "4:36 - full release length"
-          },
-          {
-            "name": "Model",
-            "score": 1.5,
-            "max": 1.5,
-            "note": "made on Suno v6 - current generation, cleanest master"
-          },
-          {
-            "name": "Traction",
-            "score": 0.3,
-            "max": 1.5,
-            "note": "12 plays and 0 upvotes on Suno"
-          }
-        ],
-        "checks": [
-          {
-            "ok": true,
-            "label": "Prompt tags fit the channel format",
-            "detail": "the prompt names techno, industrial, acid, peak-time"
-          },
-          {
-            "ok": true,
-            "label": "Not a personal track",
-            "detail": "nothing personal in the title"
-          },
-          {
-            "ok": true,
-            "label": "Long enough for a full release",
-            "detail": "4:36 against a 2:00 floor - full release"
-          },
-          {
-            "ok": true,
-            "label": "Genre score clears the bar",
-            "detail": "2.2 against a 2.0 floor, pulled down by rap, house"
-          }
-        ],
-        "summary": "Metadata fit 6.5/10. Audio quality and genre remain unverified until release QC. Queue-eligible: techno, industrial, acid, but also rap, house - the off-format tags cost it 1.8. 4:36 - full release length. made on Suno v6 - current generation, cleanest master.",
-        "similar": [
-          {
-            "id": "58dce5fb-24ac-45af-bd22-e16ae41150d9",
-            "title": "DANCING WITH DEMONS",
-            "score": 0.624
-          }
-        ],
-        "group": "58dce5fb-24ac-45af-bd22-e16ae41150d9",
-        "group_size": 2,
-        "group_pick": true,
-        "idea_posted": true,
-        "decision": {
-          "verdict": "held",
-          "reason": "another take of a song already on the channel (same title idea); queue-add --force to release it anyway"
-        },
-        "post": {
-          "lane": "psyrap",
-          "lane_name": "Psychedelic Hard Rap",
-          "bpm": 150,
-          "youtube_title": "DANCING WITH DEMONS | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
           "style": "motion"
         }
       },
