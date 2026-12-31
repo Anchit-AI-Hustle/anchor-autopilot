@@ -84,6 +84,7 @@ def test_the_first_service_renders_and_the_release_checks_know_the_engine(servic
     sent = services.payloads[0]
     assert sent["request"]["synth_model"] == "acestep-v15-xl-sft-Q8_0.gguf"
     assert sent["ref_url"].endswith("project-mayhem.mp3"), "the hard tech reference, as an address"
+    assert eng.reference_url({**a_brief(), "attempt": 1}) is None, "odd attempts render unconditioned for fresh beats"
 
 
 def test_a_service_that_breaks_mid_song_hands_the_take_on_and_is_not_asked_again(services, monkeypatch, tmp_path):

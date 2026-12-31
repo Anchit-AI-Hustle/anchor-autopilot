@@ -236,7 +236,10 @@ class AceStepCpp:
 
     def reference(self, brief: dict) -> Path | None:
         """The reference song for this take: one of the files in ``ref_dir``, picked by the
-        take's seed, so each take of a song may lean on a different one of Anchit's songs."""
+        take's seed. Odd attempts render unconditioned so the model generates fresh original beats
+        instead of cloning the same reference groove on every take."""
+        if int(brief.get("attempt") or 0) % 2 == 1:
+            return None
         if not self.ref_dir or not self.ref_dir.is_dir():
             return None
         refs = sorted(p for p in self.ref_dir.iterdir() if p.suffix.lower() in (".mp3", ".wav", ".flac"))

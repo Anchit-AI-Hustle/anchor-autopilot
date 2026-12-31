@@ -429,7 +429,10 @@ class CloudGpuEngine(AceStepCpp):
         raise AssertionError("unreachable: check() raises when every service is down")
 
     def reference_url(self, brief: dict) -> str | None:
-        """The same choice as AceStepCpp.reference(), as an address the GPU machine downloads."""
+        """The same choice as AceStepCpp.reference(), as an address the GPU machine downloads.
+        Odd attempts render unconditioned for fresh original beats."""
+        if int(brief.get("attempt") or 0) % 2 == 1:
+            return None
         names = sorted(self.ref_urls)
         if self.ref_groups is not None:
             keys = self.ref_groups.get(brief.get("genre_group") or "", ())
