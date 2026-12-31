@@ -146,7 +146,7 @@ def test_the_kaggle_notebook_is_the_worker_and_one_take(monkeypatch, tmp_path):
     payload = {"request": {"seed": 7, "lyrics": "it's \"quoted\"\\n{}\n'''"}}
     source = cloud_gpu.kernel_source(payload)
     compile(source, "kernel.py", "exec")
-    sent = re.search(r"render\(json\.loads\((.*)\), ROOT\)", source).group(1)
+    sent = re.search(r"_payload = json\.loads\((.*)\)", source).group(1)
     assert json.loads(eval(sent)) == payload  # noqa: S307 - our own literal
 
     monkeypatch.setenv("KAGGLE_USERNAME", "someone")
@@ -154,14 +154,17 @@ def test_the_kaggle_notebook_is_the_worker_and_one_take(monkeypatch, tmp_path):
 
     def cli(self, *args, timeout=600):
         said.append(args)
-        if args[1] == "push":
+        if args[0] == "datasets" and args[1] == "status":
+            return "ready"
+        if args[0] == "kernels" and args[1] == "push":
             meta = json.loads((Path(args[3]) / "kernel-metadata.json").read_text())
             assert meta["is_private"] and meta["enable_gpu"] and meta["id"] == "someone/anchor-take-7"
-        if args[1] == "status":
-            if sum(a[1] == "status" for a in said) == 1:
+            assert meta["dataset_sources"] == ["someone/anchor-models"]
+        if args[0] == "kernels" and args[1] == "status":
+            if sum(a[0] == "kernels" and a[1] == "status" for a in said) == 1:
                 raise ProviderDown("502")           # one bad poll does not abandon the notebook
             return 'has status "KernelWorkerStatus.COMPLETE"'
-        if args[1] == "output":
+        if args[0] == "kernels" and args[1] == "output":
             folder = Path(args[4])
             folder.mkdir()
             (folder / "take.wav").write_bytes(WAV)
@@ -171,7 +174,7 @@ def test_the_kaggle_notebook_is_the_worker_and_one_take(monkeypatch, tmp_path):
     monkeypatch.setattr(cloud_gpu.Kaggle, "poll_s", 0)
     assert cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav") == {"gpu": "Tesla T4"}
     assert (tmp_path / "raw.wav").read_bytes() == WAV
-    assert [a[1] for a in said] == ["push", "status", "status", "output", "delete"]
+    assert [a[1] for a in said if a[0] == "kernels"] == ["push", "status", "status", "output", "delete"]
 
 
 def test_a_gpu_machine_of_your_own_renders_over_http(worker, monkeypatch, tmp_path):
@@ -322,7 +325,7 @@ def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker
             meta = json.loads((Path(args[3]) / "kernel-metadata.json").read_text())
             assert meta["dataset_sources"] == ["someone/anchor-backing"]
             src = (Path(args[3]) / "kernel.py").read_text()
-            sent = json.loads(eval(re.search(r"render\(json\.loads\((.*)\), ROOT\)", src).group(1)))  # noqa: S307
+            sent = json.loads(eval(re.search(r"_payload = json\.loads\((.*)\)", src).group(1)))  # noqa: S307
             assert "src_b64" not in sent and sent["src_path"] == "/kaggle/input/anchor-backing/backing.mp3"
         if args[0] == "kernels" and args[1] == "status":
             return 'has status "KernelWorkerStatus.COMPLETE"'
@@ -337,6 +340,38 @@ def test_a_backing_track_reaches_the_engine_as_the_source_audio(services, worker
     monkeypatch.setattr(cloud_gpu.Kaggle, "poll_s", 0)
     assert cloud_gpu.Kaggle().render(payload, tmp_path / "raw.wav") == {"gpu": "Tesla T4"}
     assert ("datasets", "create") in [(a[0], a[1]) for a in said]
+
+
+def test_worker_skips_unused_models_and_reuses_kaggle_cache(worker, monkeypatch, tmp_path):
+    req = {"synth_model": "acestep-v15-xl-sft-Q8_0.gguf", "lm_model": "acestep-5Hz-lm-4B-Q8_0.gguf"}
+    need = worker.needed_models(req)
+    assert "acestep-v15-xl-base-Q8_0.gguf" not in need
+    assert set(need) == {
+        "acestep-v15-xl-sft-Q8_0.gguf",
+        "acestep-5Hz-lm-4B-Q8_0.gguf",
+        "Qwen3-Embedding-0.6B-Q8_0.gguf",
+        "vae-BF16.gguf",
+    }
+
+    # Pre-cached models in a mounted dataset dir are symlinked with zero downloads
+    root = tmp_path / "root"
+    worker.engine_dir(root).mkdir(parents=True)
+    (root / "libs" / "nvidia").mkdir(parents=True)
+    cache = tmp_path / "kaggle-models"
+    cache.mkdir()
+    monkeypatch.setattr(worker, "MODELS", {"a.gguf": 4, "b.gguf": 4, "unused.gguf": 4})
+    (cache / "a.gguf").write_bytes(b"1234")
+    fetched = []
+
+    def fake_fetch(url, dest):
+        fetched.append(dest.name)
+        dest.write_bytes(b"5678")
+
+    monkeypatch.setattr(worker, "fetch", fake_fetch)
+    worker.ensure(root, need=["a.gguf", "b.gguf"], model_dirs=[cache])
+    assert (root / "models" / "a.gguf").is_symlink()
+    assert fetched == ["b.gguf"]
+    assert not (root / "models" / "unused.gguf").exists()
 
 
 def test_worker_pool_fails_over_across_backup_endpoints(worker, monkeypatch, tmp_path):

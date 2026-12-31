@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       service:
-        description: "Service to set up and test"
+        description: "Service to set up and test (kaggle-cache uploads the 4B models once to a private Kaggle dataset for ~5 min/take renders)"
         type: choice
-        options: [huggingface, kaggle]
+        options: [huggingface, kaggle, kaggle-cache]
         default: huggingface
 
 permissions:
@@ -25,6 +25,7 @@ jobs:
       ANCHOR_HF_SPACE: ${{ vars.ANCHOR_HF_SPACE || secrets.ANCHOR_HF_SPACE }}
       KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
       KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,13 +38,55 @@ jobs:
         run: |
           python tools/gpu/deploy_space.py "$ANCHOR_HF_SPACE"
           sleep 60          # the take below waits for the build, once the Space says it is building
+      - name: Cache 4B models in private Kaggle dataset (<user>/anchor-models)
+        if: inputs.service == 'kaggle-cache'
+        run: |
+          # Free disk space on runner for 10.8 GB of 4B GGUF models + CUDA engine
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools/gpu")
+          import worker
+
+          user = os.environ["KAGGLE_USERNAME"]
+          ds_dir = Path("/tmp/anchor-models")
+          ds_dir.mkdir(parents=True, exist_ok=True)
+          want = [
+              "acestep-v15-xl-sft-Q8_0.gguf",
+              "acestep-5Hz-lm-4B-Q8_0.gguf",
+              "Qwen3-Embedding-0.6B-Q8_0.gguf",
+              "vae-BF16.gguf",
+          ]
+          for name in want:
+              size = worker.MODELS[name]
+              dest = ds_dir / name
+              if not dest.exists() or dest.stat().st_size != size:
+                  worker.log(f"downloading {name}")
+                  worker.fetch(worker.MODELS_URL + name, dest)
+                  assert dest.stat().st_size == size, f"{name} size mismatch"
+          archive = ds_dir / "ace-cuda.tar.gz"
+          worker.fetch(worker.ENGINE_URL, archive)
+          (ds_dir / "dataset-metadata.json").write_text(json.dumps({
+              "title": "anchor-models",
+              "id": f"{user}/anchor-models",
+              "licenses": [{"name": "other"}],
+          }))
+          r = subprocess.run(["kaggle", "datasets", "version", "-p", str(ds_dir), "-m", "refresh 4B models", "--dir-mode", "zip"],
+                             capture_output=True, text=True)
+          if r.returncode != 0:
+              subprocess.run(["kaggle", "datasets", "create", "-p", str(ds_dir), "--dir-mode", "zip"], check=True)
+          PY
       - name: Render one take
+        if: inputs.service != 'kaggle-cache'
         env:
           ANCHOR_GPU_PROVIDERS: ${{ inputs.service }}
         run: |
           python -m anchor gpu-status || true
           python -m anchor gpu-take --out build/gpu-take
       - uses: actions/upload-artifact@v4
+        if: inputs.service != 'kaggle-cache'
         with:
           name: take-${{ inputs.service }}
           path: build/gpu-take
