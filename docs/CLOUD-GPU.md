@@ -8,8 +8,8 @@ Songs render automatically in priority order so continuous generation never stal
 
 | Order | Service | GPU | Free allowance | Needs |
 |---|---|---|---|---|
-| 1 | Hugging Face ZeroGPU | RTX Pro 6000 share, 48 GB | 5 GPU minutes a day, about 5 takes | `HF_TOKEN`, `ANCHOR_HF_SPACE` |
-| 2 | Kaggle | T4, 16 GB | about 30 GPU hours a week | `KAGGLE_USERNAME`, `KAGGLE_KEY` (**personal, non-commercial use only**) |
+| 1 | Hugging Face ZeroGPU (primary + backups) | RTX Pro 6000 share, 48 GB | 5 GPU minutes/day per account | `HF_TOKEN`, `ANCHOR_HF_SPACE` (+ optional `_2`, `_3`) |
+| 2 | Kaggle (primary + backups) | T4, 16 GB | ~30 GPU hours/week per account | `KAGGLE_USERNAME`, `KAGGLE_KEY` (+ optional `_2`, `_3`; **personal, non-commercial use only**) |
 | 3 | Worker pool (your own / backup GPUs) | any CUDA GPU of 16 GB+ | unlimited | `ANCHOR_CLOUD_GPU_URL` or `ANCHOR_CLOUD_GPU_URLS` (+ `_2`, `_3`), `ANCHOR_CLOUD_GPU_TOKEN` |
 | 4 | Mac GPU (self-hosted runner) | Apple Silicon Metal | local | fresh `ANCHOR_MAC_SEEN` heartbeat |
 | 5 | GitHub optimised CPU | GitHub runner CPU | built-in | nothing (always ready) |
@@ -25,16 +25,19 @@ Secrets and variables go in
 [Settings → Secrets and variables → Actions](https://github.com/Anchit-AI-Hustle/anchor-autopilot/settings/secrets/actions).
 Never paste them into a chat, an issue or a file.
 
-**Hugging Face.**
+**Hugging Face (primary + backups).**
 1. Create a token with write access: https://huggingface.co/settings/tokens
 2. Add the secret `HF_TOKEN`, and `ANCHOR_HF_SPACE` with `<user>/anchor-gpu` (a variable or a secret).
+3. Optional backups: add `ANCHOR_HF_SPACE_2`, `HF_TOKEN_2` (and `_3`). When the primary Space hits its daily ZeroGPU quota, rendering automatically fails over to the backup Spaces before moving on to Kaggle.
 
-The free minutes cover about five takes, and a test uses the same minutes as the daily song.
+The free minutes cover about five takes per account, and a test uses the same minutes as the daily song.
 
-**Kaggle.** Its [terms](https://www.kaggle.com/terms) allow only "personal, non-commercial use", so leave it out
+**Kaggle (primary + backups).** Its [terms](https://www.kaggle.com/terms) allow only "personal, non-commercial use", so leave it out
 if ANCHOR earns money. Otherwise create a key at https://www.kaggle.com/settings and add the secrets
-`KAGGLE_USERNAME` and `KAGGLE_KEY`. Producer backing tracks are uploaded automatically to a private
-`<user>/anchor-backing` dataset and mounted into the notebook at `/kaggle/input/anchor-backing/`.
+`KAGGLE_USERNAME` and `KAGGLE_KEY`. Optional backups: add `KAGGLE_USERNAME_2`, `KAGGLE_KEY_2` (and `_3`) so
+weekly quota exhaustion on one account automatically fails over to the next before falling back to Worker/Mac/CPU.
+Producer backing tracks are uploaded automatically to a private `<user>/anchor-backing` dataset and mounted into
+the notebook at `/kaggle/input/anchor-backing/`.
 
 **Worker GPU Pool (primary + backups).** Run `tools/cloud-gpu/server.py` on one or more CUDA GPU hosts
 and set `ANCHOR_CLOUD_GPU_URLS` (comma-separated) or `ANCHOR_CLOUD_GPU_URL`, `ANCHOR_CLOUD_GPU_URL_2`,

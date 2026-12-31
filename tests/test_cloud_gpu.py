@@ -20,8 +20,11 @@ from anchor.cloud_gpu import NoGpuLeft, ProviderDown
 ROOT = Path(__file__).resolve().parent.parent
 WF = (ROOT / ".github" / "workflows" / "daily.yml").read_text()
 WAV = b"RIFF" + bytes(60)
-KEYS = ("ANCHOR_GPU_PROVIDERS", "HF_TOKEN", "ANCHOR_HF_SPACE",
-        "KAGGLE_USERNAME", "KAGGLE_KEY", "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_URLS",
+KEYS = ("ANCHOR_GPU_PROVIDERS", "HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3",
+        "ANCHOR_HF_SPACE", "ANCHOR_HF_SPACE_2", "ANCHOR_HF_SPACE_3",
+        "KAGGLE_USERNAME", "KAGGLE_KEY", "KAGGLE_API_TOKEN",
+        "KAGGLE_USERNAME_2", "KAGGLE_KEY_2", "KAGGLE_USERNAME_3", "KAGGLE_KEY_3",
+        "ANCHOR_CLOUD_GPU_URL", "ANCHOR_CLOUD_GPU_URLS",
         "ANCHOR_CLOUD_GPU_URL_2", "ANCHOR_CLOUD_GPU_URL_3", "ANCHOR_CLOUD_GPU_URL_4",
         "ANCHOR_CLOUD_GPU_TOKEN", "ANCHOR_CLOUD_GPU_TOKEN_2",
         "ANCHOR_CLOUD_GPU_TOKEN_3", "ANCHOR_CLOUD_GPU_TOKEN_4")
@@ -583,3 +586,74 @@ def test_the_space_and_the_worker_are_valid_python():
         path = ROOT / "tools" / "gpu" / name
         assert subprocess.run([sys.executable, "-m", "py_compile", str(path)]).returncode == 0, name
     assert subprocess.run(["bash", "-n", str(ROOT / "tools" / "cloud-gpu" / "setup_cloud_gpu.sh")]).returncode == 0
+
+
+def test_huggingface_fails_over_across_backup_spaces(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANCHOR_HF_SPACE", "u1/space-a")
+    monkeypatch.setenv("HF_TOKEN", "hf_tok1")
+    monkeypatch.setenv("ANCHOR_HF_SPACE_2", "u2/space-b")
+    monkeypatch.setenv("HF_TOKEN_2", "hf_tok2")
+    space = cloud_gpu.HuggingFace()
+    space.poll_s = 0
+    stages = {"u1/space-a": "RUNTIME_ERROR", "u2/space-b": "RUNNING"}
+    monkeypatch.setattr(space, "_stage", lambda sp=None, tok=None: stages[sp])
+    space.check()  # backup space is healthy even though primary is RUNTIME_ERROR
+
+    stages["u1/space-a"] = "RUNNING"
+    tried = []
+
+    def fake_run(cmd, *, env=None, **kwargs):
+        sp = (env or {}).get("ANCHOR_HF_SPACE")
+        tok = (env or {}).get("HF_TOKEN")
+        tried.append((sp, tok))
+        if sp == "u1/space-a":
+            return subprocess.CompletedProcess(cmd, 1, "", "ZeroGPU daily quota exceeded")
+        Path(cmd[-1]).write_bytes(WAV)
+        return subprocess.CompletedProcess(cmd, 0, '{"gpu": "ZeroGPU Backup"}\n', "")
+
+    monkeypatch.setattr(cloud_gpu.subprocess, "run", fake_run)
+    stats = space.render({"request": {"seed": 1}}, tmp_path / "raw.wav")
+    assert tried == [("u1/space-a", "hf_tok1"), ("u2/space-b", "hf_tok2")]
+    assert stats["gpu"] == "ZeroGPU Backup" and stats["failover"] is True
+    assert (tmp_path / "raw.wav").read_bytes() == WAV
+
+
+def test_kaggle_fails_over_across_backup_accounts(monkeypatch, tmp_path):
+    monkeypatch.setenv("KAGGLE_USERNAME", "acct1")
+    monkeypatch.setenv("KAGGLE_KEY", "KGAT_1")
+    monkeypatch.setenv("KAGGLE_USERNAME_2", "acct2")
+    monkeypatch.setenv("KAGGLE_KEY_2", "KGAT_2")
+    k = cloud_gpu.Kaggle()
+    k.poll_s = 0
+    seen_tokens = []
+
+    def fake_cli(self, *args, timeout=600):
+        tok = getattr(self, "_active_token", None)
+        seen_tokens.append((tok, args[:2]))
+        if args[:2] == ("quota", "--format"):
+            if tok == "KGAT_1":
+                return '[{"resource": "GPU", "remaining": "0.00h"}]'
+            return '[{"resource": "GPU", "remaining": "28.5h"}]'
+        if args[:2] == ("datasets", "status"):
+            return "ready"
+        if args[:2] == ("kernels", "push"):
+            if tok == "KGAT_1":
+                raise ProviderDown("weekly GPU quota exceeded")
+            return "pushed"
+        if args[:2] == ("kernels", "status"):
+            return 'has status "KernelWorkerStatus.COMPLETE"'
+        if args[:2] == ("kernels", "output"):
+            folder = Path(args[4])
+            folder.mkdir()
+            (folder / "take.wav").write_bytes(WAV)
+            (folder / "stats.json").write_text('{"gpu": "Tesla T4 Backup"}')
+        return ""
+
+    monkeypatch.setattr(cloud_gpu.Kaggle, "_cli", fake_cli)
+    k.check()  # acct2 has 28.5h even though acct1 has 0.00h
+    stats = k.render({"request": {"seed": 42}}, tmp_path / "raw.wav")
+    assert stats["gpu"] == "Tesla T4 Backup" and stats["failover"] is True
+    assert (tmp_path / "raw.wav").read_bytes() == WAV
+    assert any(tok == "KGAT_1" and cmd == ("kernels", "push") for tok, cmd in seen_tokens)
+    assert any(tok == "KGAT_2" and cmd == ("kernels", "push") for tok, cmd in seen_tokens)
+

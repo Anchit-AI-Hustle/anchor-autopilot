@@ -45,70 +45,160 @@ def _get_json(url: str, token: str = "", timeout_s: float = 10.0) -> dict:
         return json.loads(resp.read())
 
 
+def hf_endpoints() -> list[tuple[str, str]]:
+    """Configured Hugging Face ZeroGPU Spaces as (space_id, token) pairs, primary first then backups.
+
+    Reads ANCHOR_HF_SPACE + HF_TOKEN and optional indexed backups ANCHOR_HF_SPACE_2.._3
+    (with optional HF_TOKEN_2.._3, falling back to HF_TOKEN).
+    """
+    default_tok = env("HF_TOKEN", "").strip()
+    pairs: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def add(raw_space: str, raw_token: str) -> None:
+        space = raw_space.strip()
+        token = raw_token.strip()
+        if space and token and space not in seen:
+            seen.add(space)
+            pairs.append((space, token))
+
+    add(env("ANCHOR_HF_SPACE", ""), default_tok)
+    for idx in (2, 3):
+        add(env(f"ANCHOR_HF_SPACE_{idx}", ""), env(f"HF_TOKEN_{idx}", "") or default_tok)
+    return pairs
+
+
 class HuggingFace:
-    """The private ZeroGPU Space tools/gpu/space, on the account's free daily GPU minutes. How many
-    are left is only known when a take is refused."""
+    """One or more private ZeroGPU Spaces (tools/gpu/space), on each account's free daily GPU minutes.
+    When backup Spaces are configured (ANCHOR_HF_SPACE_2/_3), check() passes if any Space is healthy
+    and render() fails over across Spaces automatically before handing off to Kaggle."""
 
     name = "huggingface"
     needs = ("HF_TOKEN", "ANCHOR_HF_SPACE")
+    token_vars = ("HF_TOKEN", "HF_TOKEN_2", "HF_TOKEN_3", "ANCHOR_HF_SPACE_2", "ANCHOR_HF_SPACE_3")
     # a Space that slept or was just updated downloads the models before it runs
     on_its_way = ("SLEEPING", "BUILDING", "APP_STARTING", "RUNNING_BUILDING", "RUNNING_APP_STARTING")
     wake_s = 1500
     timeout_s = 1200
     poll_s = 20
 
-    def _stage(self) -> str:
-        return _get_json(f"https://huggingface.co/api/spaces/{env('ANCHOR_HF_SPACE')}/runtime",
-                         env("HF_TOKEN")).get("stage") or "unknown"
+    def _stage(self, space: str | None = None, token: str | None = None) -> str:
+        sp = space or env("ANCHOR_HF_SPACE")
+        tok = token or env("HF_TOKEN")
+        return _get_json(f"https://huggingface.co/api/spaces/{sp}/runtime", tok).get("stage") or "unknown"
+
+    def _call_stage(self, space: str, token: str, single: bool) -> str:
+        return self._stage() if single else self._stage(space, token)
 
     def check(self) -> None:
-        stage = self._stage()
-        if stage != "RUNNING" and stage not in self.on_its_way:
-            raise ProviderDown(f"the Space is {stage}")
+        eps = hf_endpoints()
+        if len(eps) <= 1:
+            stage = self._stage()
+            if stage != "RUNNING" and stage not in self.on_its_way:
+                raise ProviderDown(f"the Space is {stage}")
+            return
+        errors = []
+        for sp, tok in eps:
+            try:
+                stage = self._stage(sp, tok)
+                if stage == "RUNNING" or stage in self.on_its_way:
+                    return
+                errors.append(f"{sp}: {stage}")
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{sp}: {str(exc)[:120]}")
+        raise ProviderDown("; ".join(errors))
 
-    def _wake(self) -> None:
+    def _wake(self, space: str | None = None, token: str | None = None, single: bool = True) -> None:
+        sp = space or env("ANCHOR_HF_SPACE")
+        tok = token or env("HF_TOKEN")
         deadline = time.monotonic() + self.wake_s
-        while (stage := self._stage()) != "RUNNING":
+        while (stage := self._call_stage(sp, tok, single)) != "RUNNING":
             if stage not in self.on_its_way or time.monotonic() > deadline:
                 raise ProviderDown(f"the Space is {stage}")
             if stage == "SLEEPING":         # any visit starts it
-                host = env("ANCHOR_HF_SPACE").lower().replace("/", "-").replace("_", "-").replace(".", "-")
+                host = sp.lower().replace("/", "-").replace("_", "-").replace(".", "-")
                 req = urllib.request.Request(f"https://{host}.hf.space/",
-                                             headers={"Authorization": f"Bearer {env('HF_TOKEN')}"})
+                                             headers={"Authorization": f"Bearer {tok}"})
                 try:
                     urllib.request.urlopen(req, timeout=30).close()
                 except OSError:
                     pass                    # it answers with an error until it is up
             time.sleep(self.poll_s)
 
-    def render(self, payload: dict, out: Path) -> dict:
-        self._wake()
+    def _render_one(self, space: str, token: str, payload: dict, out: Path, single: bool) -> dict:
+        self._wake(space, token, single=single)
+        run_env = os.environ.copy()
+        if space:
+            run_env["ANCHOR_HF_SPACE"] = space
+        if token:
+            run_env["HF_TOKEN"] = token
         with tempfile.TemporaryDirectory() as tmp:
             sent = Path(tmp) / "payload.json"
             sent.write_text(json.dumps(payload))
             try:
                 done = subprocess.run([sys.executable, "-m", "anchor.hf_call", str(sent), str(out.resolve())],
-                                      cwd=ROOT, capture_output=True, text=True, timeout=self.timeout_s)
+                                      cwd=ROOT, env=run_env, capture_output=True, text=True, timeout=self.timeout_s)
             except subprocess.TimeoutExpired as exc:
                 raise ProviderDown(f"no answer in {self.timeout_s}s") from exc
         if done.returncode != 0:
             raise ProviderDown((done.stderr.strip().splitlines() or ["the call failed"])[-1][-300:])
         return json.loads(done.stdout.strip().splitlines()[-1])
 
+    def render(self, payload: dict, out: Path) -> dict:
+        eps = hf_endpoints()
+        if len(eps) <= 1:
+            sp, tok = eps[0] if eps else (env("ANCHOR_HF_SPACE", ""), env("HF_TOKEN", ""))
+            return self._render_one(sp, tok, payload, out, single=True)
+        errors = []
+        for idx, (sp, tok) in enumerate(eps):
+            try:
+                stats = self._render_one(sp, tok, payload, out, single=False)
+                if idx > 0:
+                    stats["failover"] = True
+                return stats
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"{sp}: {str(exc)[:120]}")
+                log(f"cloud gpu huggingface: Space #{idx + 1} failed, trying backup Space: {exc}")
+        raise ProviderDown("; ".join(errors))
+
+
+def kaggle_accounts() -> list[tuple[str, str]]:
+    """Configured Kaggle accounts as (username, token) pairs, primary first then backups.
+
+    Reads KAGGLE_USERNAME + (KAGGLE_API_TOKEN or KAGGLE_KEY) and optional indexed backups
+    KAGGLE_USERNAME_2.._3 + KAGGLE_KEY_2.._3.
+    """
+    pairs: list[tuple[str, str]] = []
+    seen: set[str] = set()
+
+    def add(raw_user: str, raw_key: str) -> None:
+        user = raw_user.strip()
+        key = raw_key.strip()
+        if user and key and user not in seen:
+            seen.add(user)
+            pairs.append((user, key))
+
+    add(env("KAGGLE_USERNAME", ""), env("KAGGLE_API_TOKEN", "") or env("KAGGLE_KEY", ""))
+    for idx in (2, 3):
+        add(env(f"KAGGLE_USERNAME_{idx}", ""), env(f"KAGGLE_KEY_{idx}", ""))
+    return pairs
+
 
 class Kaggle:
-    """One private notebook run a take. Kaggle's terms allow personal, non-commercial use only."""
+    """One private notebook run a take across primary and backup Kaggle accounts.
+    Kaggle's terms allow personal, non-commercial use only."""
 
     name = "kaggle"
     needs = ("KAGGLE_USERNAME", "KAGGLE_KEY")
-    token_vars = ("KAGGLE_API_TOKEN",)
+    token_vars = ("KAGGLE_API_TOKEN", "KAGGLE_KEY", "KAGGLE_KEY_2", "KAGGLE_KEY_3",
+                  "KAGGLE_USERNAME_2", "KAGGLE_USERNAME_3")
     poll_s = 30
     timeout_s = 3600
 
     def _cli(self, *args: str, timeout: int = 600) -> str:
         run_env = os.environ.copy()
-        token = env("KAGGLE_API_TOKEN", "") or env("KAGGLE_KEY", "")
-        if token and not run_env.get("KAGGLE_API_TOKEN"):
+        token = getattr(self, "_active_token", None) or env("KAGGLE_API_TOKEN", "") or env("KAGGLE_KEY", "")
+        if token:
             run_env["KAGGLE_API_TOKEN"] = token
         done = subprocess.run(["kaggle", *args], env=run_env, capture_output=True, text=True, timeout=timeout)
         text = (done.stdout + done.stderr).strip()
@@ -116,11 +206,32 @@ class Kaggle:
             raise ProviderDown(text[-300:] or f"kaggle {args[0]} failed")
         return text
 
-    def check(self) -> None:
+    def _check_one(self) -> None:
         rows = json.loads(self._cli("quota", "--format", "json"))
         left = next(float(r["remaining"].rstrip("h")) for r in rows if r["resource"] == "GPU")
         if left < 0.5:
             raise ProviderDown("this week's GPU hours are used")
+
+    def check(self) -> None:
+        accounts = kaggle_accounts()
+        if len(accounts) <= 1:
+            self._active_token = accounts[0][1] if accounts else None
+            try:
+                self._check_one()
+            finally:
+                self._active_token = None
+            return
+        errors = []
+        for idx, (_user, tok) in enumerate(accounts):
+            self._active_token = tok
+            try:
+                self._check_one()
+                return
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"account #{idx + 1}: {str(exc)[:120]}")
+            finally:
+                self._active_token = None
+        raise ProviderDown("; ".join(errors))
 
     def _upload_backing(self, user: str, src_name: str, src_b64: str, seed: int) -> tuple[str, str]:
         """Upload the producer's backing track to a single rolling private Kaggle dataset so the
@@ -143,19 +254,22 @@ class Kaggle:
     def _model_dataset(self, user: str) -> str | None:
         """Mount the private cached model dataset (<user>/anchor-models) when it exists so Kaggle
         notebooks skip the ~34-min Hugging Face download."""
-        if hasattr(self, "_cached_model_ds"):
-            return self._cached_model_ds
+        cache = getattr(self, "_cached_model_ds_by_user", None)
+        if cache is None:
+            cache = {}
+            self._cached_model_ds_by_user = cache
+        if user in cache:
+            return cache[user]
         ds_id = env("KAGGLE_MODEL_DATASET", "").strip() or f"{user}/anchor-models"
         try:
             st = self._cli("datasets", "status", ds_id, timeout=30).lower()
             found = ds_id if ("ready" in st or st == "ready") else None
         except (ProviderDown, subprocess.SubprocessError):
             found = None
-        self._cached_model_ds = found
+        cache[user] = found
         return found
 
-    def render(self, payload: dict, out: Path) -> dict:
-        user = env("KAGGLE_USERNAME")
+    def _render_account(self, user: str, payload: dict, out: Path) -> dict:
         seed = payload["request"]["seed"]
         kernel = f"{user}/anchor-take-{seed}"
         kernel_payload = dict(payload)
@@ -207,6 +321,30 @@ class Kaggle:
         except (ProviderDown, subprocess.SubprocessError) as exc:
             log(f"kaggle: the finished notebook {kernel} was not removed: {exc}")
         return stats
+
+    def render(self, payload: dict, out: Path) -> dict:
+        accounts = kaggle_accounts()
+        if len(accounts) <= 1:
+            user = accounts[0][0] if accounts else env("KAGGLE_USERNAME")
+            self._active_token = accounts[0][1] if accounts else None
+            try:
+                return self._render_account(user, payload, out)
+            finally:
+                self._active_token = None
+        errors = []
+        for idx, (user, tok) in enumerate(accounts):
+            self._active_token = tok
+            try:
+                stats = self._render_account(user, payload, out)
+                if idx > 0:
+                    stats["failover"] = True
+                return stats
+            except Exception as exc:  # noqa: BLE001
+                errors.append(f"account #{idx + 1}: {str(exc)[:120]}")
+                log(f"cloud gpu kaggle: account #{idx + 1} failed, trying backup Kaggle account: {exc}")
+            finally:
+                self._active_token = None
+        raise ProviderDown("; ".join(errors))
 
 
 def kernel_source(payload: dict) -> str:
@@ -344,6 +482,10 @@ def why(provider, exc: BaseException) -> str:
 
 
 def _missing_keys(provider) -> list[str]:
+    if isinstance(provider, HuggingFace):
+        return [] if hf_endpoints() else [n for n in provider.needs if not env(n, "")]
+    if isinstance(provider, Kaggle):
+        return [] if kaggle_accounts() else [n for n in provider.needs if not env(n, "")]
     if isinstance(provider, Worker):
         missing = []
         if not worker_endpoints():

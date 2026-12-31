@@ -30,3 +30,18 @@ def test_the_engine_gets_the_short_caption_and_a_long_one_is_stopped_before_the_
     eng = AceStepCpp(bin_dir="x", models_dir="x", dit_model="m", lm_model=None)
     assert eng.request(b)["caption"] == b["engine_caption"] != b["caption"]
     assert any("engine prompt" in w for w in pipeline.preflight(p, {**b, "engine_caption": "x" * 600}))
+
+
+def test_bpm_is_clamped_to_140_300_and_caption_includes_subgenre_and_key():
+    p = load_profile()
+    eng = AceStepCpp(bin_dir="x", models_dir="x", dit_model="m", lm_model=None)
+    for lane in p.active_lanes:
+        b = make_brief(p, "2026-12-31", [], 0, lane_id=lane.id)
+        assert 140 <= b["bpm"] <= 300
+        assert f"{b['bpm']} BPM" in b["engine_caption"]
+        assert b["key"] in b["engine_caption"]
+        assert "Elements:" in b["caption"]
+    sample = make_brief(p, "2026-12-31", [], 0, lane_id="hardtech")
+    assert eng.request({**sample, "bpm": 90})["bpm"] == 140
+    assert eng.request({**sample, "bpm": 350})["bpm"] == 300
+
