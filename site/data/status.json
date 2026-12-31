@@ -1,12 +1,12 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-31-2",
-    "title": "Moonlight Mutiny",
-    "finished_at": "2026-12-31T06:55:39Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52915288073",
-    "error": null
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2026-12-31-3",
+    "title": null,
+    "error": "dropout of 14.5s inside the track; title sung wrong, not standard English: heckler; title sung wrong, not standard English: outpace; too few section changes (section_changes 7, limit 7.1); too many dropouts mended (5, max 2)",
+    "finished_at": "2026-12-31T12:42:38Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/52951305855"
   },
   "next_post_at": "2026-12-31T21:30:00Z",
   "streak": 1,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T06:55:39Z",
+  "updated_at": "2026-12-31T12:42:38Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
