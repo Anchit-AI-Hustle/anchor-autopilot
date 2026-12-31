@@ -218,13 +218,20 @@ leads = ["screeching rawstyle lead", "hoover synth lead", "detuned supersaw stab
   "pitched rave piano stabs", "wide trance supersaw lead", "laser zap lead", "gritty reese lead",
   "bright brass stab lead", "chopped vocal chop lead", "zaag-kick screech lead",
   "bouncy donk bass stab lead", "pitched euro-rave vocal chop lead",
-  "euphoric hard-trance supersaw lead", "sharp hardstyle rave stab lead"]
+  "euphoric hard-trance supersaw lead", "sharp hardstyle rave stab lead",
+  "hypnotic hardware 303 acid lead with live filter glides",
+  "cathedral choir stab and soaring trance supersaw lead",
+  "intimate voice-memo vocal chop over warm swelling piano chords",
+  "cheeky bouncy rave synth hook with crisp portamento"]
 # 2026-11-12: 14 of 29 takes failed "not hard tech" (kick and bass too light or too clean), so
 # every bass and kit here says distorted, saturated and heavy
 basses = ["distorted rumble bass on every off-beat after the kick", "saturated reverse bass into every kick",
   "overdriven off-beat saw bass", "distorted rolling mid bass", "distorted hoover bass stabs on the off-beat",
   "overdriven acid 303 bass in sixteenths", "bouncy jumpstyle donk bass on every off-beat",
-  "zaag-distorted gated kick bass", "punchy euro-rave reverse bass"]
+  "zaag-distorted gated kick bass", "punchy euro-rave reverse bass",
+  "massive bouncing festival reverse bass locked to a deep sub rumble",
+  "rolling live-jam 303 acid bassline with resonant accents and slides",
+  "surgical warehouse kick-rumble sub with cheeky off-beat bounce stabs"]
 drums = ["pounding distorted kick, rumbling tail, off-beat open hats",
   "distorted rawstyle kick, reverse tail, snare rolls",
   "saturated hard groove kick, swung congas, clipped percussion",
@@ -233,60 +240,96 @@ drums = ["pounding distorted kick, rumbling tail, off-beat open hats",
   "distorted hyper kick, rolling hats, snare builds",
   "clipped Dutch beuk kick, gated punch, crisp off-beat open hats",
   "rawstyle kick-roll barrage, zaag tail, tight snare builds",
-  "bouncy jumpstyle four-on-the-floor kick, snapped claps, rolling hats"]
+  "bouncy jumpstyle four-on-the-floor kick, snapped claps, rolling hats",
+  "surgical peak-time warehouse kick, evolving 8-bar percussion fills, crisp off-beat hats",
+  "bouncing festival hard-techno kick, dramatic 2-beat silence drop, snappy rave claps"]
 melodies = ["a two-note call and response hook", "a rising arpeggio in triplets", "an octave-jumping hook",
   "a syncopated stabbing riff", "a sing-along five-note hook", "a falling riff that lands on the downbeat",
-  "a cheeky bouncy jumpstyle riff", "a euphoric hands-up hard-trance anthem hook"]
+  "a cheeky bouncy jumpstyle riff", "a euphoric hands-up hard-trance anthem hook",
+  "a hypnotic evolving 303 acid motif that opens bar by bar",
+  "an emotional swelling piano-and-vocal-chop motif that lifts into a huge drop"]
 chords = ["euphoric rave chords", "bold power chords", "glowing open fifths", "bright uplifting chords",
-  "big trance chords that lift at the end"]
+  "big trance chords that lift at the end",
+  "cathedral choral pads swelling into a euphoric hands-up release",
+  "warm intimate piano chords opening into wide festival supersaws"]
 
 [music.palette.psy]
 leads = ["squelchy 303 acid lead", "twisting FM psy lead", "phased resonant sweep lead", "acid arpeggio lead",
   "flanged alien zap lead", "bubbling resonant sequence", "glassy FM bell lead", "wobbling formant lead",
-  "screaming TB-303 acid lead with high resonance", "hypnotic euro-trance acid pluck lead"]
+  "screaming TB-303 acid lead with high resonance", "hypnotic euro-trance acid pluck lead",
+  "epic festival psytrance arpeggio lead with tribal vocal chant hooks",
+  "soaring psychedelic modal synth lead with lush delay throws"]
 basses = ["rolling psytrance bass, three sixteenths per kick", "galloping triplet psy bass",
   "squelchy acid 303 bass with slides", "rolling FM bass locked to the kick", "rolling off-beat psytech bass",
-  "squelchy acid 303 bass with rapid glide slides"]
+  "squelchy acid 303 bass with rapid glide slides",
+  "razor-tight festival triplet psytrance bassline galloping cleanly under the kick",
+  "rolling 16th-note sub-bass gallop with crisp phase-locked transient punch"]
 drums = ["tight psy kick, swung off-beat hats, shaker sixteenths",
   "punchy psy kick, crisp sixteenth hats, tribal toms",
   "deep psytech kick, snappy claps, rolling bongos",
   "full-on psy kick, rising noise sweeps, snare rolls",
-  "minimal psy kick, clicky percussion, reversed cymbals"]
+  "minimal psy kick, clicky percussion, reversed cymbals",
+  "massive festival psytrance kick, tribal tom builds, 2-beat silence before the drop"]
 melodies = ["a spiralling sequence that climbs each bar", "a hypnotic three-note riff that slowly opens its filter",
   "a call and response between the acid line and the lead", "a phased sixteenth-note sequence that morphs",
-  "a rising arpeggio in triplets", "a question and answer melody between lead and bass"]
+  "a rising arpeggio in triplets", "a question and answer melody between lead and bass",
+  "an anthemic tribal-chant call and response that explodes into a triplet drop"]
 chords = ["dreamy suspended chords", "glowing open fifths", "shimmering modal pad drones",
-  "phrygian chords that lift to major", "bright psychedelic major chords"]
+  "phrygian chords that lift to major", "bright psychedelic major chords",
+  "cinematic festival choir pads lifting into a euphoric psytrance release"]
 
 [music.palette.rap]
 leads = ["catchy whistle synth hook", "brass stab hook", "plucky detuned saw hook", "chopped vocal chop hook",
   "talkbox synth hook", "pitched rave piano stabs", "funky clav synth hook", "squelchy acid hook",
-  "distorted acid-trap cowbell and 303 hook", "punchy rave-rap brass stab hook"]
+  "distorted acid-trap cowbell and 303 hook", "punchy rave-rap brass stab hook",
+  "cinematic orchestral string stabs and haunting choir swells",
+  "psychedelic spatial synth bells with pitched ad-lib echoes",
+  "warm melodic electric guitar pluck over airy atmospheric pads"]
 basses = ["bouncing off-beat rolling bass", "gliding 808 bass under the kick", "rubber sub bass under the rap",
-  "rolling acid bass", "punchy saw stab bass", "clipped acid-trap 808 bass under the kick"]
+  "rolling acid bass", "punchy saw stab bass", "clipped acid-trap 808 bass under the kick",
+  "deep gliding melodic 808 sub with clean punchy kick pocket",
+  "hypnotic sparse sub-808 bounce leaving huge pocket space for the flow"]
 drums = ["punchy techno kick, trap hi-hat rolls",
   "four-on-the-floor kick, cracking backbeat snare, swung hats",
   "hard tech kick, chopped breakbeat fills, off-beat open hats",
   "pounding kick, 808 snare, shaker loop, rolling hats",
   "bouncy kick, rimshots, open hat skips",
-  "distorted four-on-the-floor rave kick fused with rapid trap hi-hat rolls"]
+  "distorted four-on-the-floor rave kick fused with rapid trap hi-hat rolls",
+  "crisp snapping snare, rapid triplet hi-hat rolls, dramatic acapella beat-drop pauses",
+  "booming cinematic percussion hits, tight kick, double-time pocket switches"]
 melodies = ["a short catchy hook between the rap lines", "a two-note call and response hook",
-  "a syncopated stabbing riff", "a sing-along five-note hook", "a rolling hook that never lets go"]
-chords = ["bright uplifting chords", "warm feel-good chords", "bold power chords", "playful major chords with a twist"]
+  "a syncopated stabbing riff", "a sing-along five-note hook", "a rolling hook that never lets go",
+  "an emotional melodic sung-rap hook over airy chords",
+  "a tense cinematic string motif that builds into an explosive chorus"]
+chords = ["bright uplifting chords", "warm feel-good chords", "bold power chords", "playful major chords with a twist",
+  "cinematic orchestral string chords with rising tension",
+  "psychedelic wide reverb synth pads with dramatic mid-song beat switch"]
 
 [music.palette.hiphop]
 leads = ["squelchy acid synth riff", "psychedelic phased synth lead", "chopped piano stabs", "bright bell lead",
-  "warm Rhodes keys", "breathy flute loop", "funky clav riff", "brass stab hook"]
+  "warm Rhodes keys", "breathy flute loop", "funky clav riff", "brass stab hook",
+  "warm vinyl-dusted soul chord chops and honest storytelling pocket",
+  "heartfelt melodic electric guitar plucks with airy vocal atmosphere",
+  "sparse hypnotic bell motif with crisp pocket space",
+  "cinematic strings and haunting choir swells under raw rap bars"]
 basses = ["long gliding 808 bass", "deep sub bass following the kick", "funky slap synth bass",
-  "warm rubbery bassline", "distorted 808 bass"]
+  "warm rubbery bassline", "distorted 808 bass",
+  "deep psychedelic gliding 808 bass with crisp sub slides",
+  "warm live-feeling upright sub bassline locked to swung boom-bap drums"]
 drums = ["boom bap drums: punchy kick, cracking backbeat snare, swung hats",
   "trap drums: booming 808 kick, clap on three, rolling triplet hats",
   "head-nod boom bap, rimshots, scratched fills",
   "bouncy West Coast drums, handclaps, tambourine",
-  "trap drums, triplet hat rolls, snare rolls"]
+  "trap drums, triplet hat rolls, snare rolls",
+  "live-feeling swung boom-bap drums, crisp snare crack, organic pocket",
+  "modern trap bounce: deep 808 kick, triplet hi-hat rolls, mid-song beat switch"]
 melodies = ["a laid-back looping riff", "a two-note call and response hook", "a slow wide melody over the beat",
-  "a pentatonic riff that loops with a twist", "a short sampled-sounding loop"]
-chords = ["warm soulful seventh chords", "sunny soul chords", "dreamy suspended chords", "playful major chords with a twist"]
+  "a pentatonic riff that loops with a twist", "a short sampled-sounding loop",
+  "an emotional melodic sung-rap chorus over warm guitar plucks",
+  "a soulful chopped sample motif with dramatic acapella punchline drops"]
+chords = ["warm soulful seventh chords", "sunny soul chords", "dreamy suspended chords", "playful major chords with a twist",
+  "warm vinyl-dusted soul chords with organic Rhodes depth",
+  "cinematic orchestral chords swelling into an anthemic hook"]
 
 
 # Each genre's own voice: theme-led writing, distinct delivery, and section-specific vocal roles.
