@@ -7,8 +7,89 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2027-01-01T01:21:35Z",
+  "updated_at": "2027-01-01T04:11:25Z",
   "drops": [
+    {
+      "id": "2027-01-01",
+      "date": "2027-01-01",
+      "title": "My Heart Came Running",
+      "lane": "allgenres",
+      "lane_name": "Multi-Genre Techno",
+      "bpm": 185,
+      "key": "A minor",
+      "family": "chrome",
+      "family_name": "Chrome",
+      "duration_s": 197,
+      "short_s": 45,
+      "cover": "covers/2027-01-01.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2027-01-01",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2027-01-01-my-heart-came-running-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-short.mp4",
+      "youtube_url": "https://youtu.be/LoryuRNIxpE",
+      "buffer_post_id": "LoryuRNIxpE",
+      "status": "public",
+      "post_at": "2027-01-01T04:11:14Z",
+      "qc": {
+        "bpm_est": 185.0,
+        "lufs": -14.1,
+        "warnings": [],
+        "passing_takes": 1,
+        "required_passing_takes": 1,
+        "lyric_coverage": 0.84,
+        "lyric_checked": true,
+        "attempt_count": 3
+      },
+      "art_source": "sound",
+      "created_at": "2027-01-01T02:15:32Z",
+      "genre_line": "Multi-Genre Techno, Hard Techno, Acid Techno",
+      "style_line": "Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno, Industrial Techno",
+      "error": null,
+      "accent": "#d7e0ea",
+      "caption": "hard, acid, psychedelic, warehouse and industrial techno in one track, heavy deep kick, rolling bouncing off-beat bass, squelching 303 acid line, metal percussion, concrete room reverb, short chanted hook. Five kinds of techno as one track. Mood: hard and hypnotic, a new sound every eight bars, ending in a full-room peak, the story: I had promised to feel nothing ever again. Feel: hard, hypnotic and trippy, raw and euphoric, never dark. 187 BPM, C# minor, heavy deep kick with a rumbling tail, the kick on every beat, rolling off-beat bass, sharp open hats on every off-beat, a metal hit on two and four, steel pipe percussion, the 303 in eighth notes with slides, one acid phrase per bar, hard industrial stabs answer in the breakdown and join the last drop; four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop. Instruments: heavy deep kick with a rumbling tail, sharp off-beat hats, steel pipe hits, rolling off-beat bass, squelching resonant 303 lead playing a 303 riff with slides that opens its filter each bar over one raw minor stab; Elements: steel pipe percussion intro, noise risers build, phaser sweeps breakdown; tabla and sitar trade the drop. Vocals: female voice, natural English, every word clear, a chanted hook, drops instrumental. Production: A huge concrete room around a dry kick, the 303 centred, delays wide; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: Arrangement: intro -> build -> drop -> breakdown -> drop -> build -> drop -> outro; energy curve 55% -> 82% -> 100% -> 72% -> 100% -> 92% -> 100% -> 45%.",
+      "seed": 521530050,
+      "visual_world": "pop art",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 50,
+        "render_s": 53.0,
+        "threads": null,
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "guidance": 4.6,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\n\n[Verse]\nI told my heart to stay outside\n\n[Build-Up]\nMy heart came running\nMy heart came running, I could not hold it back\n\n[Drop]\nRun to me\n\n[Breakdown]\nAnd there was no one else around\n\n[Drop]\nRun to me\n\n[Build-Up]\nMy heart came running\nMy heart came running, and I let it go\n\n[Drop]\nRun to me\n\n[Outro]\nHello\n",
+      "youtube_full_url": "https://youtu.be/LoryuRNIxpE",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://youtu.be/Df2CypLbsPM",
+      "buffer_short_post_id": "Df2CypLbsPM",
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "theme": "my-heart-came-running",
+      "sound": {
+        "lead": "screaming distorted 303 lead",
+        "bass": "rolling off-beat bass",
+        "drums": "heavy distorted kick with a rumbling tail, sharp off-beat hats, steel pipe hits",
+        "melody": "a 303 riff with slides that opens its filter each bar",
+        "chords": "one raw minor stab"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "theme_name": "My Heart Came Running",
+      "theme_idea": "I had promised to feel nothing ever again, and then you looked up from across the floor",
+      "form": "vibe",
+      "shape": "twice",
+      "groove_variant": "four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop",
+      "arrangement": "club",
+      "instrumental": false,
+      "room": null,
+      "best_of_required": 1
+    },
     {
       "id": "2026-12-31-4",
       "date": "2026-12-31",
@@ -11165,7 +11246,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-31T23:37:20Z",
+    "checked_at": "2027-01-01T04:11:27Z",
     "total": 38,
     "postable": 25,
     "families": 15,
@@ -11271,8 +11352,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Crossing The Threshold | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11375,8 +11456,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Project Mayhem | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11469,8 +11550,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Silent Transmission | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11573,8 +11654,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 156,
           "youtube_title": "Project Mayhem Part 2 | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 2. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 2. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11667,8 +11748,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Crossing The Threshold | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11761,8 +11842,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 154,
           "youtube_title": "Stay With Me | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11855,8 +11936,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Where It Begins | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11949,8 +12030,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Robot Love | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12043,8 +12124,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Pocket Of Matches | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12137,8 +12218,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 154,
           "youtube_title": "Stay With Me | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12231,8 +12312,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Pocket Of Matches | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12335,8 +12416,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 156,
           "youtube_title": "Project Mayhem Part 1 | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 1. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 1. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12429,8 +12510,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Where It Begins | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12523,8 +12604,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Robot Love | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12627,8 +12708,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Project Mayhem | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12721,8 +12802,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "New Beginnings | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12820,8 +12901,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "Concrete Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12918,8 +12999,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "Squelch and Screech | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13022,8 +13103,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "New Beginnings | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13116,8 +13197,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Then Do It | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nThen Do It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nThen Do It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13210,8 +13291,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Silent Transmission | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13303,8 +13384,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Do It | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nDo It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nDo It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13397,8 +13478,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 160,
           "youtube_title": "Let’s Fucking Go! | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13491,8 +13572,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 160,
           "youtube_title": "Let’s Fucking Go! | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13585,8 +13666,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Signal Detected | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSignal Detected. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSignal Detected. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13679,8 +13760,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "DANCING WITH DEMONS | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -13772,8 +13853,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "First Contact | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nFirst Contact. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nFirst Contact. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13860,8 +13941,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "Red Dust Warning | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRed Dust Warning. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRed Dust Warning. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -13948,8 +14029,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 155,
           "youtube_title": "Pressure Spiral | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nPressure Spiral. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nPressure Spiral. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14042,8 +14123,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "DANCING WITH DEMONS | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14135,8 +14216,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Raw Rage | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14222,8 +14303,8 @@
           "lane_name": "Hard Rap",
           "bpm": 165,
           "youtube_title": "Concrete Pulse | ANCHOR",
-          "description": "Hard Rap. An ANCHOR original, free download below.\n\nConcrete Pulse. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Hard Rap. An ANCHOR original, free download below.\n\nConcrete Pulse. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14316,8 +14397,8 @@
           "lane_name": "Rap",
           "bpm": 150,
           "youtube_title": "Backseat Lottery | ANCHOR",
-          "description": "Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14410,8 +14491,8 @@
           "lane_name": "Hip-Hop",
           "bpm": 149,
           "youtube_title": "Backseat Lottery | ANCHOR",
-          "description": "Hip-Hop. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hiphop #rap #trap",
-          "hashtags": "#hiphop #rap #trap",
+          "description": "Hip-Hop. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, deep work, and quiet momentum.\n© 2027 ANCHOR\n\n#hiphop #rap #trap #anchormusic",
+          "hashtags": "#hiphop #rap #trap #anchormusic",
           "style": "motion"
         }
       },
@@ -14503,8 +14584,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "Raw Rage | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14590,8 +14671,8 @@
           "lane_name": "Hard Techno",
           "bpm": 96,
           "youtube_title": "Your Open Hand | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nYour Open Hand. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nYour Open Hand. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14683,8 +14764,8 @@
           "lane_name": "Hard Techno",
           "bpm": 111,
           "youtube_title": "Fresh Start Groove | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14776,8 +14857,8 @@
           "lane_name": "Hard Techno",
           "bpm": 111,
           "youtube_title": "Fresh Start Groove | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       }
