@@ -178,7 +178,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2027-01-02-roll-call-at-midnight-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/xrG63G6RtfA",
           "post_id": "xrG63G6RtfA",
           "due_at": null,
@@ -187,7 +187,7 @@
         {
           "target": "youtube_short",
           "file": "ANCHOR-2027-01-02-roll-call-at-midnight-short.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/Gm5ifZapqZ8",
           "post_id": "Gm5ifZapqZ8",
           "due_at": null,
@@ -552,7 +552,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2027-01-01-my-heart-came-running-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/LoryuRNIxpE",
           "post_id": "LoryuRNIxpE",
           "due_at": null,
@@ -561,7 +561,7 @@
         {
           "target": "youtube_short",
           "file": "ANCHOR-2027-01-01-my-heart-came-running-short.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/Df2CypLbsPM",
           "post_id": "Df2CypLbsPM",
           "due_at": null,
@@ -57569,7 +57569,7 @@
         {
           "target": "youtube_short",
           "file": "Let's F*cking Go short 9:16",
-          "status": "removed by YouTube (Community Guidelines)",
+          "status": "error",
           "url": "https://youtu.be/9doanufUnZk",
           "post_id": "6aa7108e1f8cf810a11d79ee",
           "due_at": null,
@@ -57790,7 +57790,7 @@
         {
           "target": "youtube_short",
           "file": "Where It Begins short 9:16",
-          "status": "live",
+          "status": "sent",
           "url": "https://youtu.be/JcU1YRpd9_U",
           "post_id": "6aa7b5f066bb98bb3f6ef28f",
           "due_at": null,
@@ -58010,7 +58010,7 @@
         {
           "target": "youtube_short",
           "file": "Robot Love short 9:16",
-          "status": "live",
+          "status": "sent",
           "url": "https://youtu.be/mvIMp8LqgTY",
           "post_id": "6aa7b5bf3fea5f80b4e18f20",
           "due_at": null,
@@ -58230,7 +58230,7 @@
         {
           "target": "youtube_short",
           "file": "Stay With Me short 9:16",
-          "status": "live",
+          "status": "sent",
           "url": "https://youtu.be/-E9qHH9MhTQ",
           "post_id": "6aa7b590ba0c45f3d2a54ddc",
           "due_at": null,
@@ -58451,7 +58451,7 @@
         {
           "target": "youtube_short",
           "file": "Silent Transmission short 9:16",
-          "status": "live",
+          "status": "sent",
           "url": "https://youtu.be/lHGYpSHK_BY",
           "post_id": "6aa7b56269e95292296cce50",
           "due_at": null,
@@ -58671,7 +58671,7 @@
         {
           "target": "youtube_short",
           "file": "Then Do It short 9:16",
-          "status": "live",
+          "status": "sent",
           "url": "https://youtu.be/MoTQ0lp6pz4",
           "post_id": "6aa7b53360c11f90a1c7d269",
           "due_at": null,
@@ -59246,5 +59246,5 @@
       "note": null
     }
   ],
-  "updated_at": "2027-01-01T08:05:23Z"
+  "updated_at": "2027-01-01T08:05:51Z"
 }
