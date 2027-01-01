@@ -169,23 +169,75 @@ def preview_copy(body: str, limit: int = 140) -> str:
     return two if len(two) <= limit else sentences[0]
 
 
+_BEST_FOR = {
+    "hardtech": "Late-night drives, heavy gym sets, deep focus",
+    "psy": "Late-night sessions, long drives, deep focus",
+    "rap": "Workouts, deep focus, high-output sprints",
+    "hiphop": "Late-night drives, deep work, quiet momentum",
+}
+
+_COMMENT_PROMPTS = (
+    "Headphones or speakers — where are you playing {title}?",
+    "Built {title} to hit straight out of the gate. Did the first drop or the back half land harder?",
+    "Playing {title} for late-night focus, a night drive, or the gym?",
+    "Drop the timestamp where {title} hits hardest for you.",
+    "Rate the groove on {title} from 1 to 10 — should the next ANCHOR release go darker or faster?",
+)
+
+
+def engagement_comment(brief: dict, lane: Lane | None = None) -> str:
+    """Deterministic, natural top-level question to spark early comments on each upload."""
+    title = genre_free_title(str(brief.get("title") or "this one")) or "this one"
+    idx = sum(ord(ch) for ch in title) % len(_COMMENT_PROMPTS)
+    return _COMMENT_PROMPTS[idx].format(title=title)
+
+
+def _fmt_ts(sec: float) -> str:
+    s = max(0, int(round(sec)))
+    return f"{s // 60}:{s % 60:02d}"
+
+
+def chapters_block(brief: dict) -> str:
+    """YouTube timeline chapters for 4+ minute uploads when arc timings are available."""
+    if float(brief.get("duration_s") or 0) < 240:
+        return ""
+    arc = brief.get("arc") or {}
+    drops = [float(x) for x in (arc.get("drops") or []) if float(x) >= 20]
+    breaks = [float(x) for x in (arc.get("breakdowns") or []) if float(x) >= 25]
+    points: list[tuple[float, str]] = [(0.0, "Intro")]
+    if drops:
+        points.append((drops[0], "Main Drop"))
+    if breaks and (not drops or breaks[0] > drops[0] + 15):
+        points.append((breaks[0], "Breakdown"))
+    if len(drops) > 1 and drops[-1] > points[-1][0] + 15:
+        points.append((drops[-1], "Final Release"))
+    if len(points) < 3:
+        return ""
+    points.sort(key=lambda item: item[0])
+    return "\n".join(f"{_fmt_ts(t)} {label}" for t, label in points)
+
+
 def description(profile: Profile, brief: dict, platform: str = "youtube") -> str:
     """Direct, humanized description built for YouTube Search (SEO) and answer engines (AEO):
-    genre lead line, track story/vibe, listening context, links, copyright, and 3-4 hashtags.
+    genre lead line, track story/vibe, structured AEO block, binge-session links, copyright,
+    and strictly 3-4 specific hashtags.
 
-    ``platform``: ``youtube`` (the full track), ``short`` (the 45 s preview: shorter copy, a
+    ``platform``: ``youtube`` (the full track), ``short`` (the 24 s drop hook: shorter copy, a
     pointer to the full track, #shorts) or ``instagram`` (the Reel caption)."""
     yt, name = profile.youtube, profile.artist["name"]
     lane = profile.lane(brief["lane"])
     site = profile.artist["site_url"].removeprefix("https://").rstrip("/")
     playlist = yt.get("playlist_url", "")
+    mix_url = yt.get("mix_url", "")
     copy = brief.get("copy") or {}
     body = copy.get("body") or vibe_copy(brief)
     year = (brief.get("date") or datetime.now(timezone.utc).date().isoformat())[:4]
     rights = f"© {year} {name}"
     group = lane.group or "hardtech"
-    context = _LISTENING_CONTEXT.get(group, "Built for late-night drives, deep focus, and clean momentum.")
-    line = f"{genre_phrase(lane)}. An {name} original, free download below."
+    genre = genre_phrase(lane)
+    best_for = _BEST_FOR.get(group, "Late-night drives, deep focus, gym sets")
+    aeo = f"Sound: {genre}\nBest for: {best_for}\nProject: {name}"
+    line = f"{genre}. An {name} original, free download below."
     idea = (brief.get("theme_idea") or "").strip()
     if idea:
         idea_clean = idea[0].upper() + idea[1:] if len(idea) > 1 else idea.upper()
@@ -197,15 +249,21 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
         insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
         tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.casefold())
         ig_cta = f"Save this for your next session and follow @{handle.lstrip('@')} for new drops." if handle else "Save this for your next session."
-        caption = "\n".join([line, "", body, "", context, ig_cta, free, rights, "", tags])
+        caption = "\n".join([line, "", body, "", aeo, ig_cta, free, rights, "", tags])
         return re.sub(r"\bplaylist\b", "catalogue", caption, flags=re.IGNORECASE)
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]
+    if mix_url and platform == "youtube":
+        links.insert(0, f"Full mix: {mix_url}")
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")
         links = [f"Full track: {full}", *links]
         tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#anchormusic", "#shorts"]))
         short_cta = "Follow @AT_ANCHOR for more underground cuts. Full track linked above."
-        return "\n".join([line, "", preview_copy(body), "", *links, context, short_cta, rights, "", tags])
+        return "\n".join([line, "", preview_copy(body), "", *links, aeo, short_cta, rights, "", tags])
+    chapters = chapters_block(brief)
+    parts = [line, "", body]
+    if chapters:
+        parts += ["", chapters]
     tags = copy.get("hashtags") or " ".join(group_hashtags)
-    yt_cta = "Subscribe to @AT_ANCHOR for new cuts - drop a comment with where you are listening from."
-    return "\n".join([line, "", body, "", *links, context, yt_cta, rights, "", tags])
+    parts += ["", *links, aeo, rights, "", tags]
+    return "\n".join(parts)

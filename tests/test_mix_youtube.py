@@ -37,6 +37,8 @@ class FakeGoogle:
             return 200, {}, b"{}"
         if "/playlistItems" in url:
             return 200, {}, b'{"id":"pli"}'
+        if "/commentThreads" in url:
+            return 200, {}, b'{"id":"cmt1"}'
         if "/videos" in url and method == "GET":
             return 200, {}, json.dumps({"items": [{"status": {"privacyStatus": "public", "publishAt": None}, "statistics": {"viewCount": "7"}}]}).encode()
         raise AssertionError(f"unexpected call {method} {url}")
