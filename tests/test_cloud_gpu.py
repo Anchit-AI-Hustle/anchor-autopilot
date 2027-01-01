@@ -507,11 +507,22 @@ case "$*" in *"issue list"*) ;; *) echo "$@" >> {calls};; esac
 def test_gpus_that_run_out_part_way_hand_the_slot_to_the_cpu(tmp_path):
     out = {"why": ["no cloud GPU is free: huggingface: quota used"], "no_gpu": True}
     assert run_hold(tmp_path, held=out) == "workflow run daily.yml --ref main -f renderer=cpu\n"
-    assert run_hold(tmp_path, held=out, seen_age=60, renderer="cloud_gpu") == "workflow run daily.yml --ref main -f renderer=mac\n"
+    assert run_hold(tmp_path, held=out, seen_age=60, renderer="cloud_gpu") == "workflow run daily.yml --ref main -f renderer=mac -f handoff=true\n"
     assert run_hold(tmp_path, held=out, seen_age=60, renderer="mac") == "workflow run daily.yml --ref main -f renderer=cpu\n"
     assert run_hold(tmp_path, held=out, seen_age=3600, renderer="cloud_gpu") == "workflow run daily.yml --ref main -f renderer=cpu\n"
     assert "held by its own checks" in run_hold(tmp_path, held=out, want="huggingface"), "a service asked for by name: no CPU"
     assert "held by its own checks" in run_hold(tmp_path, held={"why": ["silence"]})
+
+
+def test_a_mac_that_took_over_from_the_gpus_still_falls_back_to_the_cpu():
+    """A run handed to the Mac must not end there when the Mac never takes the song; one started by
+    hand for the Mac alone still waits for it. The next song starts again from the cloud GPUs."""
+    import yaml
+    jobs = yaml.safe_load(WF)["jobs"]
+    for job in ("mac-watch", "mac-alive", "make", "hold-alert"):
+        wants = [step["env"]["WANT"] for step in jobs[job]["steps"] if "WANT" in step.get("env", {})]
+        assert wants == ["${{ inputs.handoff && 'auto' || inputs.renderer || 'auto' }}"], job
+    assert "inputs.renderer != 'cpu' && !inputs.handoff && inputs.renderer || 'auto'" in WF
 
 
 def test_every_model_a_renderer_asks_for_is_downloaded_there(monkeypatch, worker):

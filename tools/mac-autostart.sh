@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start the next songs on the Mac the moment there is room, and post each one as soon as it is
+# Start the next song from the Mac the moment there is room, and post each one as soon as it is
 # made (Anchit, 2026-11-14: "ensure all new songs are uploaded as soon as they are created").
 # GitHub starts the scheduled daily runs hours late (2026-11-14: the 08:37 UTC run had not begun
 # at 10:30), so the Mac's own heartbeat (every 5 min, launchd) starts a posting run itself when:
@@ -9,6 +9,9 @@
 #   - today still needs songs and the quota has room (python -m anchor plan-drops)
 #   - the last daily run started 5 min ago or more, and fewer than 16 were started here today
 #   - one song a run (the first one the day still needs), so each song posts as soon as it passes
+# The song renders wherever the workflow's own order puts it: cloud GPUs, then this Mac, then the
+# CPU. Asked for the Mac alone, 28 runs from 2026-12-26 to 12-31 were cancelled, each holding later
+# runs back for about 20 minutes, because the Mac reported in but never took the song.
 # Started with Anchit's own gh login, so the release step works (bot-started runs get 403).
 # Pause: touch ~/anchor-gpu/autostart.off   Log: ~/anchor-gpu/autostart.log
 set -u
@@ -50,7 +53,7 @@ DROPS="$(cd "$DIR" && "$PY" -m anchor plan-drops 2>"$BASE/autostart-plan.txt")" 
 # one song a run: a run posts its song the moment that song passes, instead of waiting for the
 # whole day's batch (2026-11-21: four songs in one run meant nothing went up for hours)
 FIRST="$(echo "$DROPS" | "$PY" -c 'import json,sys;print(json.load(sys.stdin)[0])')" || exit 0
-if gh workflow run daily.yml -R "$REPO" --ref main -f renderer=mac -f date="$FIRST" >/dev/null 2>&1; then
+if gh workflow run daily.yml -R "$REPO" --ref main -f renderer=auto -f date="$FIRST" >/dev/null 2>&1; then
   echo $((N + 1)) > "$COUNT"
   log "started a posting run for $FIRST of $DROPS ($(tail -n 1 "$BASE/autostart-plan.txt"))"
 else

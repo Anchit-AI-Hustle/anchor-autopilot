@@ -21,7 +21,7 @@ def where_script() -> str:
     return textwrap.dedent("\n".join(lines))
 
 
-def pick(tmp_path, *, age, event, hour, want="auto"):
+def pick(tmp_path, *, age, event, hour, want="auto", handoff="false"):
     out = tmp_path / "out.txt"
     out.write_text("")
     import time
@@ -31,7 +31,7 @@ def pick(tmp_path, *, age, event, hour, want="auto"):
     bindir.mkdir(exist_ok=True)
     (bindir / "date").write_text(f'#!/bin/bash\nif [ "$2" = "+%H" ]; then echo {hour:02d}; else /bin/date "$@"; fi\n')
     (bindir / "date").chmod(0o755)
-    env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "SEEN": seen, "WANT": want,
+    env = {**os.environ, "PATH": f"{bindir}:{os.environ['PATH']}", "SEEN": seen, "WANT": want, "HANDOFF": handoff,
            "EVENT": event, "GITHUB_OUTPUT": str(out)}
     subprocess.run(["bash", "-e", "-c", where_script()], env=env, check=True, capture_output=True)
     return dict(line.split("=", 1) for line in out.read_text().splitlines())["renderer"]
@@ -55,6 +55,13 @@ def test_explicit_renderers_are_honoured(tmp_path):
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="cpu") == "cpu"
     assert "options: [auto, huggingface, kaggle, worker, mac, cpu]" in WF.read_text()
     assert pick(tmp_path, age=60, event="workflow_dispatch", hour=9, want="kaggle") == "wait", "no Kaggle keys here"
+
+
+def test_a_handed_over_song_goes_to_the_cpu_when_the_mac_has_gone(tmp_path):
+    gone = dict(age=1201, event="workflow_dispatch", hour=9, want="mac")
+    assert pick(tmp_path, **gone, handoff="true") == "cpu"
+    assert pick(tmp_path, **gone) == "wait", "started by hand for the Mac alone: it waits"
+    assert pick(tmp_path, **{**gone, "age": 60}, handoff="true") == "mac"
 
 
 def test_a_waiting_run_plans_no_songs():
