@@ -2,7 +2,7 @@
 full-length renders and the three-post publish payload (full track, Short, Reel)."""
 import base64
 import json
-from datetime import date
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import numpy as np
@@ -156,7 +156,8 @@ def test_seo_title_description_and_tags_carry_the_lane_and_tempo():
     assert "#hardtechno" in ig and "playlist" not in ig and len(ig) <= 2200
     tg = tags(p, lane, b["bpm"])
     genre = lane.genre_line.split(",")[0].strip().lower()
-    assert f"{b['bpm']} bpm" in tg and f"{b['bpm']} bpm {genre}" in tg and len(tg) == len(set(tg)) and f"{genre} 2026" in tg
+    year = datetime.now(timezone.utc).year
+    assert f"{b['bpm']} bpm" in tg and f"{b['bpm']} bpm {genre}" in tg and len(tg) == len(set(tg)) and f"{genre} {year}" in tg
 
 
 # ----------------------------------------------------------------- uniqueness
