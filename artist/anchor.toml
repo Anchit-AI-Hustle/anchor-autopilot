@@ -1268,16 +1268,16 @@ shorts_via = "buffer"
 # Instagram is hashtag-driven and allows 30; YouTube effectively ignores past the first few.
 instagram_hashtags = ['#hardtechno', '#acidtechno', '#technomusic', '#psytechno',
   '#hardbounce', '#peaktimetechno', '#rawtechno', '#undergroundtechno', '#technoreel',
-  '#electronicmusic', '#aimusic', '#newmusic', '#technolovers', '#rave', '#clubmusic',
-  '#technodaily', '#psychedelictechno', '#anchortechno']
-hashtags = ["#aimusic", "#newmusic", "#originalmusic"]
-base_tags = ["ANCHOR", "AI music", "original music", "music video", "independent music"]
+  '#electronicmusic', '#newmusic', '#technolovers', '#rave', '#clubmusic',
+  '#technodaily', '#psychedelictechno', '#anchormusic']
+hashtags = ["#electronicmusic", "#newmusic", "#anchormusic"]
+base_tags = ["ANCHOR", "ANCHOR music", "original music", "independent music", "underground electronic"]
 
 [youtube.hashtags_by_group]
-hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno"]
-psy = ["#psychedelictechno", "#psytechno", "#acidtechno"]
-rap = ["#rap", "#rapmusic", "#hiphop"]
-hiphop = ["#hiphop", "#rap", "#trap"]
+hardtech = ["#hardtechno", "#industrialtechno", "#acidtechno", "#anchormusic"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#anchormusic"]
+rap = ["#rap", "#rapmusic", "#hiphop", "#anchormusic"]
+hiphop = ["#hiphop", "#rap", "#trap", "#anchormusic"]
 
 [youtube.tags_by_group]
 hardtech = ["hard techno", "industrial techno", "acid techno", "hardgroove", "rave music"]
@@ -1286,10 +1286,10 @@ rap = ["rap", "hip hop", "trap", "alternative rap", "storytelling rap"]
 hiphop = ["hip hop", "hip-hop", "rap", "trap", "boom bap"]
 
 [youtube.instagram_hashtags_by_group]
-hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#aimusic", "#newmusic", "#rave", "#clubmusic"]
-psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#hypnotictechno", "#rave", "#electronicmusic", "#aimusic", "#newmusic", "#anchormusic"]
-rap = ["#rap", "#rapmusic", "#hiphop", "#trap", "#storytellingrap", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
-hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#aimusic", "#newmusic", "#originalmusic", "#anchormusic"]
+hardtech = ["#hardtechno", "#acidtechno", "#technomusic", "#hardbounce", "#peaktimetechno", "#rawtechno", "#undergroundtechno", "#electronicmusic", "#newmusic", "#rave", "#clubmusic", "#anchormusic"]
+psy = ["#psychedelictechno", "#psytechno", "#acidtechno", "#hypnotictechno", "#rave", "#electronicmusic", "#newmusic", "#anchormusic"]
+rap = ["#rap", "#rapmusic", "#hiphop", "#trap", "#storytellingrap", "#newmusic", "#originalmusic", "#anchormusic"]
+hiphop = ["#hiphop", "#rap", "#trap", "#boombap", "#hiphopmusic", "#westcoast", "#newmusic", "#originalmusic", "#anchormusic"]
 
 [visual]
 # One family per drop, rotated so no family repeats within 3 days.

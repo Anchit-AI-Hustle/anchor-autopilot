@@ -84,8 +84,7 @@ def describe(drop: dict, kind: str) -> str:
         f"{drop['style_line']}.",
         "",
         f"Stream or download the full track, free: {SITE_URL}",
-        "A new ANCHOR track every day.",
-        "Made with AI-assisted music tools.",
+        "Built for late-night drives, workouts, and deep focus.",
         "",
         tags,
     ])

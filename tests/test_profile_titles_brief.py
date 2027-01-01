@@ -174,7 +174,7 @@ def test_brief_description_and_bounds():
     lane = p.lane(b["lane"])
     expected_tags = (p.youtube.get("hashtags_by_group") or {}).get(lane.group or "hardtech", [])
     assert expected_tags and any(tag in b["description"] for tag in expected_tags), (lane.id, b["description"])
-    assert "AI use disclosed" in b["description"]
+    assert "ai " not in b["description"].lower() and "#aimusic" not in b["description"].lower()
     assert len(b["youtube_title"]) <= 100
 
 

@@ -550,7 +550,7 @@ def test_every_short_links_to_the_full_track():
     assert spec < link, "genre and tempo, then the way in"
     assert profile.youtube["playlist_url"] in lines[link]
     assert profile.artist["site_url"].removeprefix("https://").rstrip("/") in lines[link + 1]
-    assert any("AI use disclosed" in l for l in lines) and any(l.startswith("© ") for l in lines)
+    assert not any("ai " in l.lower() or "#aimusic" in l.lower() for l in lines) and any(l.startswith("© ") for l in lines)
 
 
 def test_the_copy_never_promises_a_track_that_is_already_out():

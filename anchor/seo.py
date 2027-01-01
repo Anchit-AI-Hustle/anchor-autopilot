@@ -121,6 +121,14 @@ def youtube_title(title: str, lane: Lane | None = None, bpm: int | None = None, 
     return name[:MAX_TITLE]
 
 
+_LISTENING_CONTEXT = {
+    "hardtech": "Built for late-night drives, heavy gym sets, and deep focus.",
+    "psy": "Built for late-night sessions, long drives, and deep focus.",
+    "rap": "Built for late-night focus, workouts, and high-output sessions.",
+    "hiphop": "Built for late-night drives, deep work, and quiet momentum.",
+}
+
+
 def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
     """Search tags follow the actual lane; never append techno tags to rap or hip-hop."""
     yt = profile.youtube
@@ -129,7 +137,7 @@ def tags(profile: Profile, lane: Lane, bpm: int) -> list[str]:
     year = datetime.now(timezone.utc).year
     genre = genre_phrase(lane).lower()
     return list(dict.fromkeys([*lane.tags, *specific, *yt.get("base_tags", []),
-                               genre, f"{int(bpm)} bpm", f"{int(bpm)} bpm {genre}", f"{genre} {year}", "AI-generated music", "ANCHOR music"]))
+                               genre, f"{int(bpm)} bpm", f"{int(bpm)} bpm {genre}", f"{genre} {year}", "ANCHOR music"]))
 
 
 def vibe_copy(brief: dict) -> str:
@@ -162,9 +170,8 @@ def preview_copy(body: str, limit: int = 140) -> str:
 
 
 def description(profile: Profile, brief: dict, platform: str = "youtube") -> str:
-    """Three short lines of copy, then a tight footer: genre · BPM · artist, the playlist, the
-    site and Instagram on one line, the AI disclosure, the © line, three hashtags. Short on
-    purpose: a phone shows two lines above the fold.
+    """Direct, humanized description built for YouTube Search (SEO) and answer engines (AEO):
+    genre lead line, track story/vibe, listening context, links, copyright, and 3-4 hashtags.
 
     ``platform``: ``youtube`` (the full track), ``short`` (the 45 s preview: shorter copy, a
     pointer to the full track, #shorts) or ``instagram`` (the Reel caption)."""
@@ -176,29 +183,26 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     body = copy.get("body") or vibe_copy(brief)
     year = (brief.get("date") or datetime.now(timezone.utc).date().isoformat())[:4]
     rights = f"© {year} {name}"
-    cadence = "Made with AI music tools and my own hours. AI use disclosed."
-    # the first line is the one YouTube shows under the title and the one search reads:
-    # the genre phrase, the tempo, the artist, then the vibe copy below it
+    group = lane.group or "hardtech"
+    context = _LISTENING_CONTEXT.get(group, "Built for late-night drives, deep focus, and clean momentum.")
     line = f"{genre_phrase(lane)}. An {name} original, free download below."
-    # what the song is about (its theme, artist/themes.toml) opens the copy, under the search line
     idea = (brief.get("theme_idea") or "").strip()
     if idea:
         idea_clean = idea[0].upper() + idea[1:] if len(idea) > 1 else idea.upper()
         body = f"The story: {idea_clean.rstrip('.')}.\n\n{body}"
     handle = profile.artist.get("instagram_handle")
-    free = f"Free download: {site}" + (f" · IG @{handle.lstrip('@')}" if handle else "")
-    group = lane.group or "hardtech"
+    free = f"Free download: {site}" + (f" | IG @{handle.lstrip('@')}" if handle else "")
     group_hashtags = (yt.get("hashtags_by_group") or {}).get(group, yt.get("hashtags", []))
     if platform == "instagram":
         insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
         tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.casefold())
-        caption = "\n".join([line, "", body, "", free, cadence, rights, "", tags])
+        caption = "\n".join([line, "", body, "", context, free, rights, "", tags])
         return re.sub(r"\bplaylist\b", "catalogue", caption, flags=re.IGNORECASE)
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")
         links = [f"Full track: {full}", *links]
         tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#shorts"]))
-        return "\n".join([line, "", preview_copy(body), "", *links, cadence, rights, "", tags])
+        return "\n".join([line, "", preview_copy(body), "", *links, context, rights, "", tags])
     tags = copy.get("hashtags") or " ".join(group_hashtags)
-    return "\n".join([line, "", body, "", *links, cadence, rights, "", tags])
+    return "\n".join([line, "", body, "", *links, context, rights, "", tags])

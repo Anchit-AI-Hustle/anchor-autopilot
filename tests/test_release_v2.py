@@ -151,7 +151,7 @@ def test_seo_title_description_and_tags_carry_the_lane_and_tempo():
     assert vibe[0].isupper() and vibe.endswith(".") and "BPM" not in vibe                                            # then the vibe
     story_lead = b["theme_idea"][:1].upper() + b["theme_idea"][1:]
     assert vibe.startswith(f"The story: {story_lead}."), "what the song is about opens the copy"
-    assert "playlist?list=PLSA3gW62zSYE" in d and "AI use disclosed" in d and len(d) < 700
+    assert "playlist?list=PLSA3gW62zSYE" in d and "ai " not in d.lower() and "#aimusic" not in d.lower() and len(d) < 700
     ig = description(p, b, "instagram")
     assert "#hardtechno" in ig and "playlist" not in ig and len(ig) <= 2200
     tg = tags(p, lane, b["bpm"])
