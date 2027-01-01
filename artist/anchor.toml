@@ -63,7 +63,7 @@ engines = ["acestep_cpp"]
 elevenlabs_model = "music_v2_5"
 duration_s = 190          # full track length when no range is set (tests, queued tracks)
 duration_range_s = [185, 215]   # the day's length is drawn from here, and its arrangement shape from music.SHAPES
-short_s = 45              # YouTube Short = the strongest 45 s of the track
+short_s = 24              # YouTube Short = the hardest 24 s drop hook (15-25 s high-completion window)
 # sft, not turbo: the turbo DiT is distilled to 8 steps and silently clamps CFG to 1.0,
 # so the caption barely steers it - an "acid" brief came out as generic techno. The sft
 # DiT honours guidance, at 32-50 steps (model card), which is what makes the genre land.
@@ -1249,6 +1249,7 @@ adjectives = ["Molten", "Kinetic", "Heavy", "Feral", "Radiant", "Deep", "Raw", "
 [youtube]
 title = "{title}"
 playlist_url = "https://www.youtube.com/playlist?list=PLSA3gW62zSYE"
+mix_url = "https://youtu.be/r2g_KV7cP0c"
 category_id = "10"        # Music
 privacy = "public"
 ai_generated = true       # YouTube "AI use" disclosure: always on

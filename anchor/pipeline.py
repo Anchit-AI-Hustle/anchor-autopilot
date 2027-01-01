@@ -760,7 +760,7 @@ def finish(profile: Profile, brief: dict, raw: Path, stats_audio: dict, stats: d
     mended_spans = (attempts_log[-1].get("mended_spans") or ()) if attempts_log else ()
     start, length = best_window(master_audio, int(brief["bpm"]), float(brief["short_s"]), avoid_spans=mended_spans)
     short_wav = out_dir / "short.wav"
-    cut(master_wav, short_wav, start, length)
+    cut(master_wav, short_wav, start, length, fade_in=0.02)
     # the Short pulses on the beat, so lock it to the beat grid of this cut
     beat_offset = beat_phase(decode(short_wav).mean(axis=1), float(brief["bpm"]))
 
@@ -1396,8 +1396,11 @@ def publish_youtube_api(profile: Profile, drop_dir: Path, meta: dict, brief: dic
             result["youtube"] = {"post_id": full["id"], "status": full["status"], "due_at": full["publish_at"],
                                  "external_link": full["url"], "via": "youtube_api"}
             thumb = drop_dir / files["thumbnail"] if files.get("thumbnail") else None
+            from .seo import engagement_comment
+            lane_obj = profile.lane(brief["lane"]) if brief.get("lane") else None
             for step, fn in (("thumbnail", lambda: api.set_thumbnail(full["id"], thumb) if thumb and thumb.exists() else None),
-                             ("playlist", lambda: api.add_to_playlist(full["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None)):
+                             ("playlist", lambda: api.add_to_playlist(full["id"], playlist_id(yt.get("playlist_url"))) if playlist_id(yt.get("playlist_url")) else None),
+                             ("comment", lambda: api.post_comment(full["id"], engagement_comment(brief, lane_obj)) if hasattr(api, "post_comment") else None)):
                 try:
                     fn()
                 except YouTubeError as exc:      # cosmetic legs: logged, never a failed drop

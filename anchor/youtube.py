@@ -199,6 +199,15 @@ class YouTube:
                    {"snippet": {"playlistId": playlist_id, "resourceId": {"kind": "youtube#video", "videoId": video_id}}})
         log(f"youtube: {video_id} added to playlist {playlist_id}")
 
+    def post_comment(self, video_id: str, text: str) -> str:
+        """Post a top-level engagement comment on a newly uploaded video (50 quota units)."""
+        data = self._json("POST", "commentThreads", {"part": "snippet"}, {
+            "snippet": {"videoId": video_id, "topLevelComment": {"snippet": {"textOriginal": clean_text(text)[:1000]}}}
+        })
+        cid = str(data.get("id") or "")
+        log(f"youtube: posted comment {cid} on {video_id}")
+        return cid
+
     def playlists(self, channel_id: str) -> list[dict]:
         """The channel's own playlists: id and title."""
         out, token = [], None
