@@ -344,10 +344,11 @@ def main() -> int:
     buffer = None
     channel = None
     buffer_key = env("BUFFER_API_KEY", "")
+    youtube_channel_id = profile.artist["youtube_channel_id"]
     if buffer_key:
         try:
             buffer = Buffer(buffer_key)
-            channel = buffer.youtube_channel(profile.youtube["channel_id"], env("BUFFER_CHANNEL_ID", ""))
+            channel = buffer.youtube_channel(youtube_channel_id, env("BUFFER_CHANNEL_ID", ""))
         except Exception as exc:
             print(f"Buffer unavailable: {type(exc).__name__}: {exc}", file=sys.stderr)
 
@@ -356,7 +357,7 @@ def main() -> int:
     if youtube_configured():
         try:
             api = YouTube()
-            videos = api.channel_videos(profile.youtube["channel_id"])
+            videos = api.channel_videos(youtube_channel_id)
         except Exception as exc:
             print(f"YouTube API unavailable: {type(exc).__name__}: {exc}", file=sys.stderr)
             api = None
