@@ -2,16 +2,16 @@
   "last_run": {
     "result": "ok",
     "stage": "done",
-    "drop_id": "2027-01-01",
-    "title": "My Heart Came Running",
-    "finished_at": "2027-01-01T04:11:25Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53086411690",
+    "drop_id": "2027-01-02-3",
+    "title": "Roll Call At Midnight",
+    "finished_at": "2027-01-01T08:05:23Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53086789041",
     "error": null
   },
-  "next_post_at": "2027-01-01T19:30:00Z",
+  "next_post_at": "2027-01-02T23:00:00Z",
   "streak": 1,
   "totals": {
-    "drops": 168
+    "drops": 169
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2027-01-01T04:11:25Z",
+  "updated_at": "2027-01-01T08:05:23Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
@@ -30,16 +30,16 @@
     "guidance": 4.6,
     "provider": "huggingface",
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, [Insufficient Permissions]",
-    "lm_ms": 10076,
-    "dit_ms": 26610,
-    "vae_ms": 2121,
-    "gpu_s": 48.8,
-    "ready_s": 2.1,
-    "total_s": 53.0,
+    "lm_ms": 11857,
+    "dit_ms": 36990,
+    "vae_ms": 2638,
+    "gpu_s": 61.6,
+    "ready_s": 2.0,
+    "total_s": 65.7,
     "skipped_providers": {
       "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)"
     },
-    "ref_audio": "ANCHOR-2026-09-13-project-mayhem.mp3"
+    "ref_audio": "ANCHOR-2026-11-07-outrun-your-shadow.mp3"
   },
   "last_delivery_backfill": {
     "finished_at": "2026-12-31T23:37:44Z",
