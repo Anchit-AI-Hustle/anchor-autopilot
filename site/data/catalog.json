@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2027-01-01T01:07:45Z",
+  "updated_at": "2027-01-01T01:21:35Z",
   "drops": [
     {
       "id": "2026-12-31-4",
@@ -10869,8 +10869,8 @@
       "short_status": "error",
       "short_buffer_failed": true,
       "short_error": "Buffer create failed: BufferError: createPost rejected: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
-      "short_retry_count": 1,
-      "short_checked_at": "2027-01-01T01:07:45Z"
+      "short_retry_count": 2,
+      "short_checked_at": "2027-01-01T01:21:35Z"
     },
     {
       "id": "2026-09-08",
