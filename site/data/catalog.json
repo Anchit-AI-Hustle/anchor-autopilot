@@ -7,8 +7,172 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2027-01-01T01:21:35Z",
+  "updated_at": "2027-01-01T08:06:31Z",
   "drops": [
+    {
+      "id": "2027-01-02-3",
+      "date": "2027-01-02",
+      "title": "Roll Call At Midnight",
+      "lane": "raptechno",
+      "lane_name": "Hard Rap",
+      "bpm": 166,
+      "key": "A minor",
+      "family": "void",
+      "family_name": "Void",
+      "duration_s": 216.87,
+      "short_s": 45,
+      "cover": "covers/2027-01-02-3.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-02-3/ANCHOR-2027-01-02-roll-call-at-midnight.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2027-01-02-3",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2027-01-02-roll-call-at-midnight-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-02-3/ANCHOR-2027-01-02-roll-call-at-midnight-short.mp4",
+      "youtube_url": "https://youtu.be/xrG63G6RtfA",
+      "buffer_post_id": "xrG63G6RtfA",
+      "status": "sent",
+      "post_at": "2027-01-01T08:04:59Z",
+      "qc": {
+        "bpm_est": 166.0,
+        "lufs": -14.03,
+        "warnings": [
+          "craft: no breakdown (needs 8 s at least 8 dB under the peak; the channel's top record has two)"
+        ],
+        "passing_takes": 1,
+        "required_passing_takes": 1,
+        "lyric_coverage": 0.93,
+        "lyric_checked": true,
+        "attempt_count": 5
+      },
+      "art_source": "sound",
+      "created_at": "2027-01-01T02:34:00Z",
+      "genre_line": "Hard Rap, Techno Rap, Hard Techno",
+      "style_line": "Hard Rap, Techno Rap, Hard Techno, Rave Rap",
+      "error": null,
+      "accent": "#f2f2f2",
+      "caption": "hard rap over hard techno, the kick under every verse, deep rumble bass bouncing on the off-beat, hard industrial stabs. Mid-2020s hard techno rap. Mood: tense and focused bars, exploding into a hook the crowd sings back, the story: at midnight the MC calls the roll of everyone who made it through. Feel: hungry, defiant and hard-hitting, never dark. 166 BPM, A major, heavy deep kick with a rumbling tail, the kick on every beat, deep rumble bass bouncing on every off-beat, sharp open hats on every off-beat, claps on two and four as the rap's backbeat, one stab riff per bar; double-time hi-hat bursts over a sparse half-time kick-snare pocket, bass drops between bars, rap locked to the kick, one short line per half-time bar at 83 BPM, six to eight syllables, a breath after each line. Instruments: deep kick, off-beat hats, snare rolls, deep rolling mid bass, hard industrial stab playing a hard stab hook that answers each line over single-note stabs, no chords; Elements: hard industrial stabs intro, noise risers build, vocal ad-lib echoes breakdown; bansuri breakdown, sitar and tabla drop. Vocals: booming male MC with a drill sergeant snap, gritty rhythmic flow, natural breath and pocket, confident delivery, every word clear and on the beat, natural English, the title chanted as the hook; the drops are kick and bass with one shouted chant. Production: Loud and clear, deep kick dominant, rap dry and centred, stabs wide; club master, rap loud and clear over a tight low end, not boomy. Arrangement: Arrangement: intro -> build -> drop -> breakdown -> build -> drop -> breakdown -> drop -> outro; energy curve 55% -> 82% -> 100% -> 72% -> 92% -> 100% -> 72% -> 100% -> 45%.",
+      "seed": 253301328,
+      "visual_world": "kaleidoscope",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 50,
+        "render_s": 65.7,
+        "threads": null,
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "guidance": 4.6,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-02-3/ANCHOR-2027-01-02-roll-call-at-midnight-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-02-3/ANCHOR-2027-01-02-roll-call-at-midnight-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\nLights down, hands up\nanswer when I call you\nthis is roll call at midnight\n\n[Verse 1]\nEverybody who walked\nin tonight with a weight\non the back and a crack in the voice\nSound off\nand the room throws it back like a wave\nwe are here\nand still came to the floor\nwith a hole in the chest\nAnswer up\nand a hand in the front goes up slow\nthen a hundred\nthen all of the rest\n\n[Hook]\nRoll call at midnight\nWho's here? We're here\n\n[Drop]\nHere\n\n[Verse 2]\nEverybody with scars\nthat they hide in the daylight\nthe ones that they cover with sleeves\nLet me hear it\nthe sleeves are rolled up\nand the arms are all up\nwith the names of the living\nand every last one of you's on it\nSo stamp it and shout it\nand sweat it and mean it\nand nobody here is a ghost\nso own it\n\n[Hook]\nRoll call at midnight\nSound off, we're here\n\n[Drop]\nHere\n\n[Outro]\nLights up\nStill here\n",
+      "youtube_full_url": "https://youtu.be/xrG63G6RtfA",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://youtu.be/Gm5ifZapqZ8",
+      "buffer_short_post_id": "Gm5ifZapqZ8",
+      "short_status": "sent",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "theme": "roll-call-at-midnight",
+      "sound": {
+        "lead": "hard industrial stab",
+        "bass": "distorted rolling mid bass",
+        "drums": "distorted kick, off-beat hats, snare rolls",
+        "melody": "a hard stab hook that answers each line",
+        "chords": "single-note stabs, no chords"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "theme_name": "Roll Call At Midnight",
+      "theme_idea": "at midnight the MC calls the roll of everyone who made it through to the floor, and every voice answers until the whole room is shouting that it is here",
+      "form": "dialogue",
+      "shape": "classic",
+      "groove_variant": "double-time hi-hat bursts over a sparse half-time kick-snare pocket, bass drops between bars",
+      "arrangement": "song",
+      "instrumental": false,
+      "room": null,
+      "best_of_required": 1
+    },
+    {
+      "id": "2027-01-01",
+      "date": "2027-01-01",
+      "title": "My Heart Came Running",
+      "lane": "allgenres",
+      "lane_name": "Multi-Genre Techno",
+      "bpm": 185,
+      "key": "A minor",
+      "family": "chrome",
+      "family_name": "Chrome",
+      "duration_s": 197,
+      "short_s": 45,
+      "cover": "covers/2027-01-01.jpg",
+      "audio_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running.mp3",
+      "release_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/tag/drop-2027-01-01",
+      "short_url": "https://anchit-ai-hustle.github.io/anchor-autopilot/media/ANCHOR-2027-01-01-my-heart-came-running-short.mp4",
+      "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-short.mp4",
+      "youtube_url": "https://youtu.be/LoryuRNIxpE",
+      "buffer_post_id": "LoryuRNIxpE",
+      "status": "sent",
+      "post_at": "2027-01-01T04:11:14Z",
+      "qc": {
+        "bpm_est": 185.0,
+        "lufs": -14.1,
+        "warnings": [],
+        "passing_takes": 1,
+        "required_passing_takes": 1,
+        "lyric_coverage": 0.84,
+        "lyric_checked": true,
+        "attempt_count": 3
+      },
+      "art_source": "sound",
+      "created_at": "2027-01-01T02:15:32Z",
+      "genre_line": "Multi-Genre Techno, Hard Techno, Acid Techno",
+      "style_line": "Hard Techno, Acid Techno, Psychedelic Techno, Warehouse Techno, Industrial Techno",
+      "error": null,
+      "accent": "#d7e0ea",
+      "caption": "hard, acid, psychedelic, warehouse and industrial techno in one track, heavy deep kick, rolling bouncing off-beat bass, squelching 303 acid line, metal percussion, concrete room reverb, short chanted hook. Five kinds of techno as one track. Mood: hard and hypnotic, a new sound every eight bars, ending in a full-room peak, the story: I had promised to feel nothing ever again. Feel: hard, hypnotic and trippy, raw and euphoric, never dark. 187 BPM, C# minor, heavy deep kick with a rumbling tail, the kick on every beat, rolling off-beat bass, sharp open hats on every off-beat, a metal hit on two and four, steel pipe percussion, the 303 in eighth notes with slides, one acid phrase per bar, hard industrial stabs answer in the breakdown and join the last drop; four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop. Instruments: heavy deep kick with a rumbling tail, sharp off-beat hats, steel pipe hits, rolling off-beat bass, squelching resonant 303 lead playing a 303 riff with slides that opens its filter each bar over one raw minor stab; Elements: steel pipe percussion intro, noise risers build, phaser sweeps breakdown; tabla and sitar trade the drop. Vocals: female voice, natural English, every word clear, a chanted hook, drops instrumental. Production: A huge concrete room around a dry kick, the 303 centred, delays wide; club master, kick and bass tight and controlled, mids and highs clear, stabs and hats cutting through, not boomy. Arrangement: Arrangement: intro -> build -> drop -> breakdown -> drop -> build -> drop -> outro; energy curve 55% -> 82% -> 100% -> 72% -> 100% -> 92% -> 100% -> 45%.",
+      "seed": 521530050,
+      "visual_world": "pop art",
+      "engine": {
+        "name": "acestep_cpp",
+        "steps": 50,
+        "render_s": 53.0,
+        "threads": null,
+        "model": "acestep-v15-xl-sft-Q8_0.gguf",
+        "guidance": 4.6,
+        "source_file": null
+      },
+      "instagram_url": null,
+      "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-full-169.mp4",
+      "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-01/ANCHOR-2027-01-01-my-heart-came-running-full-916.mp4",
+      "hook": null,
+      "lyrics": "[Intro]\n\n[Verse]\nI told my heart to stay outside\n\n[Build-Up]\nMy heart came running\nMy heart came running, I could not hold it back\n\n[Drop]\nRun to me\n\n[Breakdown]\nAnd there was no one else around\n\n[Drop]\nRun to me\n\n[Build-Up]\nMy heart came running\nMy heart came running, and I let it go\n\n[Drop]\nRun to me\n\n[Outro]\nHello\n",
+      "youtube_full_url": "https://youtu.be/LoryuRNIxpE",
+      "youtube_via": "youtube_api",
+      "youtube_short_url": "https://youtu.be/Df2CypLbsPM",
+      "buffer_short_post_id": "Df2CypLbsPM",
+      "short_status": "sent",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "theme": "my-heart-came-running",
+      "sound": {
+        "lead": "screaming distorted 303 lead",
+        "bass": "rolling off-beat bass",
+        "drums": "heavy distorted kick with a rumbling tail, sharp off-beat hats, steel pipe hits",
+        "melody": "a 303 riff with slides that opens its filter each bar",
+        "chords": "one raw minor stab"
+      },
+      "instagram_status": "not connected",
+      "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
+      "theme_name": "My Heart Came Running",
+      "theme_idea": "I had promised to feel nothing ever again, and then you looked up from across the floor",
+      "form": "vibe",
+      "shape": "twice",
+      "groove_variant": "four-on-floor stomp, reverse-bass eighth-note pump, snare-roll ramps every 16 bars, one-bar vacuum before the drop",
+      "arrangement": "club",
+      "instrumental": false,
+      "room": null,
+      "best_of_required": 1
+    },
     {
       "id": "2026-12-31-4",
       "date": "2026-12-31",
@@ -1530,8 +1694,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:44Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:31Z"
     },
     {
       "id": "2026-12-16-2",
@@ -1599,8 +1764,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:44Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:30Z"
     },
     {
       "id": "2026-12-16",
@@ -1878,8 +2044,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:44Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:29Z"
     },
     {
       "id": "2026-12-13-2",
@@ -2366,8 +2533,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:44Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:29Z"
     },
     {
       "id": "2026-12-08-5",
@@ -3492,8 +3660,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:44Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:28Z"
     },
     {
       "id": "2026-11-29-3",
@@ -3565,8 +3734,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:27Z"
     },
     {
       "id": "2026-11-29-2",
@@ -3985,8 +4155,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:27Z"
     },
     {
       "id": "2026-11-26",
@@ -4197,8 +4368,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:26Z"
     },
     {
       "id": "2026-11-23",
@@ -4270,8 +4442,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:25Z"
     },
     {
       "id": "2026-11-22-2",
@@ -4485,8 +4658,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:24Z"
     },
     {
       "id": "2026-11-21",
@@ -4542,10 +4716,10 @@
       "lyrics": null,
       "youtube_full_url": "https://youtu.be/QxfcMAfWbl4",
       "youtube_via": "youtube_api",
-      "youtube_short_url": null,
+      "youtube_short_url": "https://youtu.be/OHvhLcO4OdM",
       "buffer_short_post_id": "6b020faf0247969092037d8f",
-      "short_status": "error",
-      "short_via": "buffer",
+      "short_status": "public",
+      "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "fingerprints-on-the-lightning",
       "sound": {
@@ -4557,8 +4731,10 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "This post would go over this channel's daily posting limit, so it wasn't published. To publish it, retry it on another day, or schedule fewer posts a day for this channel.",
-      "short_checked_at": "2026-12-31T23:37:43Z"
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:24Z",
+      "delivery_backfill_at": "2027-01-01T08:06:24Z"
     },
     {
       "id": "2026-11-20-2",
@@ -9581,7 +9757,13 @@
       "full_video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-23/ANCHOR-2026-10-23-sector-furnace-full-169.mp4",
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-23/ANCHOR-2026-10-23-sector-furnace-full-916.mp4",
       "hook": null,
-      "lyrics": null
+      "lyrics": null,
+      "youtube_short_url": "https://youtu.be/d2n8GbmQ1Uo",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:18Z"
     },
     {
       "id": "2026-10-21",
@@ -9633,7 +9815,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-21/ANCHOR-2026-10-21-comet-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=X9QExkHGv1c"
+      "youtube_full_url": "https://www.youtube.com/watch?v=X9QExkHGv1c",
+      "youtube_short_url": "https://youtu.be/aObrRZ-_5T8",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:18Z"
     },
     {
       "id": "2026-10-19",
@@ -9683,7 +9871,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-19/ANCHOR-2026-10-19-hyper-turbine-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=ZZ0Kkc5ffK4"
+      "youtube_full_url": "https://www.youtube.com/watch?v=ZZ0Kkc5ffK4",
+      "youtube_short_url": "https://youtu.be/10bWk0pHvy0",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:18Z"
     },
     {
       "id": "2026-10-17",
@@ -9735,7 +9929,16 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-17/ANCHOR-2026-10-17-sonic-reactor-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=xOLQspEBqic"
+      "youtube_full_url": "https://www.youtube.com/watch?v=xOLQspEBqic",
+      "youtube_short_url": "https://youtu.be/5TKi-hSCJ58",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:18Z",
+      "delivery_backfill_at": "2027-01-01T08:06:18Z"
     },
     {
       "id": "2026-10-16",
@@ -9788,7 +9991,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-16/ANCHOR-2026-10-16-supersonic-current-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=44u-IjIQaW4"
+      "youtube_full_url": "https://www.youtube.com/watch?v=44u-IjIQaW4",
+      "youtube_short_url": "https://youtu.be/ko2eD1Bt5-U",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-13",
@@ -9838,7 +10047,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-13/ANCHOR-2026-10-13-heavy-carbon-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=QIPY1Y02Ylg"
+      "youtube_full_url": "https://www.youtube.com/watch?v=QIPY1Y02Ylg",
+      "youtube_short_url": "https://youtu.be/2BesUf3i3PI",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-12",
@@ -9890,7 +10105,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-12/ANCHOR-2026-10-12-chamber-piston-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=eughYejQE3E"
+      "youtube_full_url": "https://www.youtube.com/watch?v=eughYejQE3E",
+      "youtube_short_url": "https://youtu.be/2W0tBrygjKc",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-10",
@@ -9940,7 +10161,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-10/ANCHOR-2026-10-10-liquid-cipher-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=P9QemkeNaUQ"
+      "youtube_full_url": "https://www.youtube.com/watch?v=P9QemkeNaUQ",
+      "youtube_short_url": "https://youtu.be/pVARktr-yp8",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-09",
@@ -9993,7 +10220,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-09/ANCHOR-2026-10-09-transmit-spiral-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=LZCfgssUrRQ"
+      "youtube_full_url": "https://www.youtube.com/watch?v=LZCfgssUrRQ",
+      "youtube_short_url": "https://youtu.be/h4Zdpz4TIV0",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-08",
@@ -10047,7 +10280,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-08/ANCHOR-2026-10-08-lift-off-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=FCzjk1aLAtw"
+      "youtube_full_url": "https://www.youtube.com/watch?v=FCzjk1aLAtw",
+      "youtube_short_url": "https://youtu.be/zRSu22b-n7A",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-05",
@@ -10099,7 +10338,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-05/ANCHOR-2026-10-05-turbo-grid-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=cJ7giocxlvU"
+      "youtube_full_url": "https://www.youtube.com/watch?v=cJ7giocxlvU",
+      "youtube_short_url": "https://youtu.be/-3iSrbkpzVE",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-10-04",
@@ -10151,7 +10396,13 @@
       "reel_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2026-10-04/ANCHOR-2026-10-04-move-faster-full-916.mp4",
       "hook": null,
       "lyrics": null,
-      "youtube_full_url": "https://www.youtube.com/watch?v=8P7KKxc3rjo"
+      "youtube_full_url": "https://www.youtube.com/watch?v=8P7KKxc3rjo",
+      "youtube_short_url": "https://youtu.be/3QTQp7q5KPE",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-28",
@@ -10198,7 +10449,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=scNryYmUFb0"
+      "youtube_full_url": "https://www.youtube.com/watch?v=scNryYmUFb0",
+      "youtube_short_url": "https://youtu.be/H7xEJ9rht5U",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-27",
@@ -10243,7 +10500,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=_5NcG4LeWzk"
+      "youtube_full_url": "https://www.youtube.com/watch?v=_5NcG4LeWzk",
+      "youtube_short_url": "https://youtu.be/INKAdxY9zSA",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-26",
@@ -10290,7 +10553,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=Khgrv1vy_7M"
+      "youtube_full_url": "https://www.youtube.com/watch?v=Khgrv1vy_7M",
+      "youtube_short_url": "https://youtu.be/Bx9dp5QlptY",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-25",
@@ -10337,7 +10606,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=qgM0xoW3-no"
+      "youtube_full_url": "https://www.youtube.com/watch?v=qgM0xoW3-no",
+      "youtube_short_url": "https://youtu.be/eHOg3yspHHU",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-24",
@@ -10383,7 +10658,16 @@
         "model": "acestep-v15-sft-Q8_0.gguf",
         "guidance": 5.0,
         "source_file": null
-      }
+      },
+      "youtube_short_url": "https://youtu.be/oT7JIJAU17s",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:15Z",
+      "delivery_backfill_at": "2027-01-01T08:06:15Z"
     },
     {
       "id": "2026-09-22",
@@ -10429,7 +10713,16 @@
         "model": "acestep-v15-sft-Q8_0.gguf",
         "guidance": 5.0,
         "source_file": null
-      }
+      },
+      "youtube_short_url": "https://youtu.be/vpjlK3I29Vg",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:12Z",
+      "delivery_backfill_at": "2027-01-01T08:06:12Z"
     },
     {
       "id": "2026-09-20",
@@ -10480,7 +10773,13 @@
           "arrangement extended with a breakdown",
           "finishing pass tone 0.88, width 0.78"
         ]
-      }
+      },
+      "youtube_short_url": "https://youtu.be/Y4OZbHAi2mc",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:08Z"
     },
     {
       "id": "2026-09-19",
@@ -10525,7 +10824,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=u6RY7hG7464"
+      "youtube_full_url": "https://www.youtube.com/watch?v=u6RY7hG7464",
+      "youtube_short_url": "https://youtu.be/JIdq5wX6XvE",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:08Z"
     },
     {
       "id": "2026-09-18",
@@ -10570,7 +10875,13 @@
         "guidance": 5.0,
         "source_file": null
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=pHMWh6-BLvA"
+      "youtube_full_url": "https://www.youtube.com/watch?v=pHMWh6-BLvA",
+      "youtube_short_url": "https://youtu.be/oqYVZh7_b9U",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:08Z"
     },
     {
       "id": "2026-09-15",
@@ -10615,13 +10926,19 @@
         "guidance": 5.0,
         "source_file": null
       },
+      "youtube_full_url": "https://www.youtube.com/watch?v=22daVf0Cp4c",
       "version": {
         "built_at": "2026-09-29T08:29:24Z",
         "notes": [
           "finishing pass tone 0.85, width 0.0"
         ]
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=22daVf0Cp4c"
+      "youtube_short_url": "https://youtu.be/vezK0w3nmx8",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:06:08Z"
     },
     {
       "id": "2026-09-14",
@@ -10666,8 +10983,15 @@
         "guidance": null,
         "source_file": "23-crossing-the-threshold-324147b3.m4a"
       },
-      "art_coverprint": "0908021719050e12090e110a0e120a1519101b1c0f272a123d3d2325272000020800000000010200000100020208060441411775502292572d8857278553268c54316d4e1d834d1c5b3a1884552b93592f6e3e226b35156b3b1a4c2a130907034644075a39116e3e185e321280542282511a4e350e6035187c5f1b9a7625714122885e269d6d435a2d154b2a120a0704120e050302030e11000a0b0c5b5e22878b00828205525403191a00494a09a3a5177475006e6f3559574d000000130d07110c05241d06191102322a2a29230c585204827f07dddb05d2ce20504b04504c00dcd6098c87009992454d45400300004e4907413d0129211c2c24220d07000500050e07073d3804b7b137fef66bdad70d6b6704dad608b5b300c6be5b1b1521231e052e2b085d5a234f4c005a57065d59062f2a0000000009030089842bfff86cdbda07797607e1dd04d1ce06645e17787800767221706951676137272204211e02837e378882320c0700080400999337ffff599f9d00a09c09d9db1cb1b124e3df0df1ee09bcbb2084801537300500000516101ba1978759523d050101262200beb65d8d8936898922d0d018cdca04b0ad57cccc05cfcb01545400626304241e0403000009030c90858f312c190e090e8d8944948d69737100c2be03d0ce088b8b2c60566d95900fffff0adbdb0ca39f0f332d061511004d4448756c6c161115534e0dada4656e6b08b0ac04ddda0e958e5b534a51443b54a29d1acec9129a9523aaa70f807d373b33301f18160e08042f2a00ada561736f18a4a100d4d00cada66d4841446c6265040000bab606d4d409a5a5238b8638615b27322e050f090b282300aea65d716c1e9a9600dbd80cb8b25c50484f544d46322c29585315fffd02a1a100958f35807b204f4b09060109332f00aaa25f716d17a19e00d6d30db0ad16827c6f534e5096924b888340b3ae28a0a00c67623a6461081e1a0b090503262209736c525b58068c8804aaa70c6566166d6e236c67505f595d605b666f6c317d7b0e48470d2d2b03161408110f001b1717413d2f3c3a006462066f6d09",
-      "art_thumbprint": "040501060602070803080903090a040a0a040b0b040e0e070e0e080d0c050f0f05101007100f070c0b06060604030303251507301c0b371f0c3c230c3f260d45280e4a291148281239240b3624063c2209381f092618072317072214081a0e07241305281406321f07301d08331e093b250d462c10482e0f3a280f281c072d1b062b1804251c05231b07261908211507010001212309543e16663f1d5f3e1a734d24583f19513317553c1b734f2a5a361e5835214d28152d18080f10032220030f0d011c1804251b0624170630241e675b10756c058b82098077146b6110918506988c1c77693f23191d0d09001d1b001816002420012d29083531233632122d2a02383408423f0075711ac0bc40cdcc1fa5a400c8c60aafaa3536321751500c151305777510b9b70c9b972f5551121d19032a24136a624b27221f1e1b05bab546b0ac35918f0cdedf119593144a461d3b3812868438a19c3da9a410c8c8077f7c0f342e072521136b61652c262925200d9e975e726e19c5c203949106141300767401999536534a66463d4a736e07d6d20cc4c3128784305a54252d2711090300948d3e7f7930b7b3008d8a0d0000006c6a059e9b177a755259534f544f459b9631b1b0096f6c295b58101e1a080b070267613f615d189b970074710a030204363128393709706e0a9693129f9c1a78761763610b696702363200141101201e001b180b2621164842322e2a1b0f0c0a130f0d2b2528403a2e57540395920098940055520d7775048c8a044643075251114a47211c1719130f120f0c0b08060215120e3b353a251f22090501302c027e7b018d8a00858400908f0952520d504e0e5d592825220f222000110f030604020f0d0a221e1f2f2b281f1c0f1c180e3e3b08827f009a97007877004d4d005b580a464221312e073634000f0e030503011f1c1c1c19192f2d23403f2144411a46431d52501a6664075a59004747053e3b1724220e2a280018160204030203020018170a201e1323211b2724212c29252e2c282f2d2237360b3d3b003130041d1c05191900111000040301050400040400"
+      "youtube_short_url": "https://youtu.be/NyxgxDUBZUM",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:08Z",
+      "delivery_backfill_at": "2027-01-01T08:06:08Z"
     },
     {
       "id": "2026-09-13",
@@ -10712,14 +11036,21 @@
         "guidance": null,
         "source_file": "14-project-mayhem-f5207246.m4a"
       },
-      "art_coverprint": "3f042029000117000014000032000e4200143b00185f004335000c1500003a00005f00004900002e000324000028040b8b0301a7505ca960689f4644992a2da55460a653579f3a3aa34545a45354a65252a75353a65152a75656a34a498e0401bf083ec2919fd4cac8d7bfbfcfa4acd9babfc8a6a0c35571d7abb6d8d8d1d2afb2cdacacd8c5c0d4bfbfceb7b99e0112e609cba1157d432727693752603a496f344eb5357e841663e427ce8c376e5d2a3a752339d7374cd034335e293657052bae0494f302db40002155003159002e27000ab40074860151d900c8cd00b46d00364b002bc2000ffe00007d000955052fb80547ff06c3af073f7c071e8907257f0710ba073dd6064cd1065fff07a8bf07348c071dca070bff0707d8070ba1051ca30511eb057cff0587c2054c9f0519a605159e0511ea0552d40536f80586ee0566a505118a050df10512ff050bc2050f4d0523b80583ff05f980055250052363053355052cb20578be0579c905b1f805ec4c0528270523b60523ff0509a8050b6b0530920541f705d3db05ab6a052b7805387c05338d0544dc058bb1056bff05fb80055c000500430513fc050af50501700536840533c10591fb05e186054380053a900543890538d5058bcf0582ef05ccd405b81505050b0502c60503ff05047d053f8805388c054eff05ecc005848e0538a7054ca2053db60561e1058cc60581ff05f66c05460005016f0507ff0504b8057689053c7f0535e605b9f205cba90542b9054abe054faa0555e70592bd0566fa05e6aa058c020500240506e30503ed05bb9705468f0539c30575ff05f0ce056fcf0548d70554ac0542e8057ad5057ce905a5f605e22e05150d0507b70514fd04ddad03679a033cb6044bf203d3e903acdc0441ec0552c10549ec0557e70590980559ff05ee8705651f051273052ed107b9b40e87920d3da50c40bc0d7fce0fbbc3094cba043a7605343505158d05575c0533a7058eb405980c0502080503830773840e716c0d35750b2e780d37890e7c66084516030902040300040038042562043941043191047f28041b040400",
-      "art_thumbprint": "0800000c00001a00052100091c000525000d31001b31001c26000d1900001300001100001400001700001900001900002e13133b0f104e20235b2d34602b32652f316a2e33661b1f682125643334572f2f4e2a2a462423391c1b2b13132a14144a3c3c4e2f36512f3752353959353a69343e682e3a761c3b6a253762444b6941435f35364b292d391e21332526352d2d321b2b71091e90464a976f728f51509f57649b60679b3b5296585a90685fa25959a4626095686c955053630407310f182800129a026edb28ba62434981426569414faa407ba3236ce23bd0a7488870364fbc4256ee464283364456021f2d00084e0116810424f700a5b9005480001f7a000c91001ece004ed70068f0008e990020910008fb0000d800047a04173b00046c00205f031a9e0756ff07df98075c6b072770072d9f0654c70771e507b9d607a91307046e071cff070a9e030632000445001f6803347f062fb20580f305d38a053e96054493053cc6057bca057ff805d97e0564000500ac0504c203050000066d0046c00391a9045b8b0431ed04baec04b5c90444dd0555c30552f60585d40588ff05e53f052d2d05079f03170700068a006ab7049bb20b8a8c0a37a40a49c90bb2bd0969a404326a05286a053383054b8c0573ae059511050832031d2d001f9900859201727e034e79033380032e84033786034169012462012772013ea501678301438a015b79016366015a5400438b0076a3008a9e006792003d9b0038a50039aa0036ae003fa70048a9004fbd006ab6006b88004486005e7e006e5b00506c004b92007ca60088a0005ca00039af0038b8003bb3003a9d0039930034a50041ab005f8a004f6a00366200474e004551002574005393007f9c00769d0047a70030b40033b100329700308d002e94002c8c003c7c004956002d38002139002f3600134b002663004c72006278004f7c002c7e002173002058001d41001831001027000f39002037002018000d1c001420000b26000e31001d3d003343003739002223000d1300070901040301010001000100000e00081c001017000d0b0005",
       "version": {
         "built_at": "2026-09-29T08:29:55Z",
         "notes": [
           "fizz tamed on 63% of frames, at most 6.0 dB"
         ]
-      }
+      },
+      "youtube_short_url": "https://youtu.be/n0PFwz84Fo8",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:05Z",
+      "delivery_backfill_at": "2027-01-01T08:06:05Z"
     },
     {
       "id": "2026-09-12",
@@ -10766,8 +11097,15 @@
         "guidance": 5,
         "source_file": null
       },
-      "art_coverprint": "1a13130d36320063600b5654565e5c1c1e1c000808194f4e2758522f5b5a2347485756573d59551d5a50075d4e015c4c1b494417322e26736c34a4a3629e9d6691894675702e665f6998917f93935c8884569a9139a190259784238b7b3b8b7d1b28290065537dbfb1beddd9c4e2e0cae5e3b4c8c76bb4addaebeb5ecbc3a9e4dfb4dbd8ccd9d8c8c5c6b5b4b598b5b03fb9b75ebec3b4cfd7c8d4d3b2d7d6bad8d792d7d45ae1ddbbcdcc84c7c3bbc5c5ddd8d9b3c4c3aad0c97ce1ce7ed7c559dfcc5ceed934edd826eadf24ece228ebde15e9db7ff4f3d0c2cd657da35189927ce0ce9bf4df668c85a8b9b6ffffff0ff2ca03ffd50effe42df7e032d2bc60c6e70effe91bfce38dfff99aeeff76afff7d85fbeee5ffe4dfdf4c494cc5c8c71fe8bf38dcb23d978047a88a40cfb88bbdf33ab9a900fbd121fae8dffbf7e8bae9987df27571e8f4f8ffd7d8d7494a4c3f7865275c4d25897614c39477e3f0b999f49a468209816c2cfff72ef9ebe4f9f49f8d9c685787857d98eff0f0d0d1d41777621775611d4f4430bc8472759abb6eb4b674b731222411a58e00fff140faefeaedeb5452501d19255f5d65f8fbfb17221f2109112362493488693f383a874c6ca16ead443d46312d2a1dc2ad00fff15bfdf5ece3e5383b380f131164626419181935363620865f3f48464e515062374c815b8b5a5160363634333a3817d5bf00fff075fff9efdce131282a0f1d1932292d295041255d4841363b49504e442632583f5f64576c28322d30272a26302d15dac400fbe678fae74bc7ab01ba901d1b1c144733373d3b3d3d3d3c414041343a382b3c5342592c24232c3232204a4020af9015ebbd01ce9d09d6a63ee0bc0c1a1421362e433f41393b3a332f30392e31363439506b7327867013ba9513e1b323d9b11bab8910d8b115f3d6abf4ee131a172222221716163033332b433e195b4c1d967b23bc9e28bd9c1aa284197662113e3415131312605418cfbc1dcabc1312121f2624394a47185c4d10725c1e7e6817705c0c5546223d38181818150d0f0f060810101108000006493e048879",
-      "art_thumbprint": "080c0b00040300060503151607211f0c25221127261629281126260a1f1f161d1d1a1e1e111a19091514030f0d010b09212d2b1f332f2235331a2e2d183934294c473d54523d4e4d2f49472e454329423f23403c1b3934142e2a0e211e031512485150474e4d3f4e4e154b492b57534e5e5c364b49315c59265e59405f5d405755405653314d4922453f253734212222485b5a283b3a08362f4089836fa6a58a9b996976743d746f76a39d649b957a9c986e9f995a9b914b988b366c621e27250a5f5b2d97904acbc181e4dd92e9e587e8e27df0e873e8e5c9d1d76fb0bba6d1d2c2eee2a2bcb5a4d1c993b0aa0c1513214c6423c0ac29f7cf20d5bb22daba4ed3e333cdd215fbda6ffbf5b6cee98e8ee2939eedd5dde5aaaaa98684862f2e2f314a6d2d6f6821635124705a3bbb949a90cac06eb627595410d4be48ffffbee6ed8e6f9252485eb1afb29c999e37383a44436d2e2a382328262371533f59505a3b478d588a60475e2f2d28148a7f0eeedd7afef3909696222b2837504e272329502f4d3823301d4534354841433a3d4036393f2738594f652e3f3a2b433c1d9b8207f3d037f9d32fecc52f8c790a0005391c2c20181e1a25202e2f2f2b453f244f45236b5b288b7a25947c15907518705b1c3f33055b4919ccb940908a0b03032816202915212d23333b374720353318362f1d3832132b26142e2b073f3903514a02524d08413f184a45224542242122180d131d0e1622182636263c2a1f281a15171813141914151414150e242104473e006558006559034f471138321225220e0a0c150e12110d12221a28211b24171818121515121a190e1f1b0a231d072f2503423501463800392c00271e001a140a09090f0f100c1010161f2217292a10302a073a2e024234014b3a004c3a004837033c2f012d23001f18001913001c17010b0903141003211a042d2506362d073a2f053a2e03352a022f2503261e02191402100d02080702040301080700100d000e0b02100d01120e00130e01141004120f060e0d060909030505040404030101020000020101010101010000000101"
+      "youtube_short_url": "https://youtu.be/H0rbSaUcf58",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
+      "short_buffer_failed": true,
+      "short_error": null,
+      "short_retry_count": 1,
+      "short_checked_at": "2027-01-01T08:06:02Z",
+      "delivery_backfill_at": "2027-01-01T08:06:02Z"
     },
     {
       "id": "2026-09-10",
@@ -10812,8 +11150,7 @@
         "guidance": null,
         "source_file": "36-signal-detected-e7f16cd4.m4a"
       },
-      "art_coverprint": "3e3e4623232624252b22213218143e11101a1e1a3f221f422a274829245318181e100f1e1d1a3826243b201e301b173a403f503b3c3c5f5f635e5d69706c986d6c764642737370957b789876729b545455585764706d89706d8e69658c3732681e1e2999999ed6d6d7d2d2d2dddde2dededc7a74adaba8c6cecdd3a6a3c4bab8c7aeabc5acaac0c8c8cccfd1cd7470aa5b5c65b0b1bc82848881809a8e89c161625f7c74bd8279cc817aba736bb7ababbea9a8c68885b28c8b9e7e7e865952985e606a3f4147393c3d706da66559cd423a8d675ad67066ce756ccd7e73e0c3c6d18482b4403b772a274d4c4d5a6e67b718191f3a385c7770c16258bc8076e09794cb7569dfa099e97971c9756ad96b6c7a413b755c569b1f1d394042488880da6056b87971cd8987b37a75be6c63c3cccde86e61d96b63b6453c965c51b97b7c8c4c46816b65aa17162d5758608179d0a3a2c4d8dbead0d6d67c77b93e358d6362817266e1534d95675fba574daf737485605a9d504a871e1d33817eab6b60d0cccfdf7576885657616962b0362e7e232236776be65c54a2756bcd7a70d23235305650936c63c36a5dd17d6dfc6859e33d3d4b21212c111210625ca55049963836547265de443e827a71cf776cdc5148a47367e07264ed7263eb7a6fdc4a429c03040527272f3234382f2773847dce6f6d96695cdb5d52bc7264e67666f77f6eff6f65cd544d9a75729c5251695b54a11617190406012c2f2c50499a877de96459c58275f87363f27364ef857ae473719d413b7b403b6f7877931615297871c30e0f132522465d53af796ce76558d57e6eff7066d2554da2655ac69f9bdd343638433c7f4e488733334608071a7e78c65d50c57665f8806fff6456d35c55a15d56a45a4ebf504c7d6258be938dd82a2b2f463f83635d9f31323c2928419690e06156c26961ae524f774c449159567f37335a5349a3353068494099736eac33333e413c755f5b8e8c8e9e908fb68581c021212d3e3e432f2f32322d5e2c2a413430512e285e221f4037316c47446647475245426c53507478798362617b575478",
-      "art_thumbprint": "0807120d0b1e100f2012102216142818152d15132e12111f0c0d0f09090d0d0b180d0c190b0a140b0a1207060b040407201f2f211e3c38374e4b4a5c4d4b604b49624b486345434f3636363434383c3a4a383745302f3b2b2a352120281111183e3d4e39365742415656555f565467484560514e6759576a535063525063454452403e503c3b4832313a3333392b2b2c3c385c3836525555577a7a7c77768583828e59577267638b827f986e6a885e5e646f6d8782809377759038345b242527332b75403f5c7b7d7d7e7f879b97cb8480ae766fb28d85da928bd29a94d0bbbccf837fb17c7a928484964d488119191d413a81433e775955877a77ad6056c08a85cf7e75d9776ece5c52b9746dbb66667f4e478f15142951526559539310110f3b337d8885bcaaabc58a8c99665db8393658726ac5574f9f685fbf605a9a514f716960bb49418e8479e24840901b1c19443c9033314d14170c1719175d54b0575383675dc45e53bf796ce47366e06a60ca6056bb7970c8625baa423d7a282836443c8d26224f26234d5a52a36b60d27a6ee57669e76459c3776ae7817db8433f6b4741824344521f1e34726cb3221d493b347c4a4196675db259529a514997424061494092363261544b9f62617d302d4a5e5896676878716f966a669b1c1937373077322c69332f6038316f403889433b89453b953f368c4840914640803a3568312e5747456441405523232e121218352f6d3d36813e358f403696473d9f544aac574f9d4a467c4340693732671c18421b18372d2b4923232f0d0d110404062a25592d285a2d275d2f2a603831734c458c57557b32323c1b1b2828254a1e1b3e1e1c392321391010170404050201041d19421d1a3e211e3d2624462e295d3c36754745682a2a350f0f1b201d3e221f3f201d371e1d300d0d1105050608070c12102712102713112916132f1e1a3f27224e2e2c4522222b11101b17162d1b1a2f1918291b1b2615151811111411111707061006060f0807130b0a18100e2116142a18172217171c15151d12111e13121d1110190e0e130e0f100f0f110c0c10",
+      "youtube_full_url": "https://www.youtube.com/watch?v=uM_4JEC03ik",
       "version": {
         "built_at": "2026-09-29T08:30:21Z",
         "notes": [
@@ -10821,7 +11158,12 @@
           "finishing pass tone 0, width 0"
         ]
       },
-      "youtube_full_url": "https://www.youtube.com/watch?v=uM_4JEC03ik"
+      "youtube_short_url": "https://youtu.be/SoCMir5uFxY",
+      "short_status": "sent",
+      "short_via": "existing",
+      "short_buffer_failed": false,
+      "short_error": null,
+      "short_checked_at": "2027-01-01T08:05:58Z"
     },
     {
       "id": "2026-09-09",
@@ -10866,11 +11208,15 @@
         "guidance": null,
         "source_file": "34-let-s-fucking-go-d02466c4.m4a"
       },
-      "short_status": "error",
+      "youtube_short_url": "https://youtu.be/NRJwvcktGMQ",
+      "buffer_short_post_id": null,
+      "short_status": "public",
+      "short_via": "youtube_api",
       "short_buffer_failed": true,
-      "short_error": "Buffer create failed: BufferError: createPost rejected: Automatic publishing to YouTube is not available on the Free plan right now. Use notification scheduling (Notify Me) instead, or upgrade your plan.",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-01T01:21:35Z"
+      "short_error": null,
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-01T08:05:58Z",
+      "delivery_backfill_at": "2027-01-01T08:05:58Z"
     },
     {
       "id": "2026-09-08",
@@ -11165,7 +11511,7 @@
   "catalogue": {
     "handle": "anchor_at",
     "profile_url": "https://suno.com/@anchor_at",
-    "checked_at": "2026-12-31T23:37:20Z",
+    "checked_at": "2027-01-01T04:11:27Z",
     "total": 38,
     "postable": 25,
     "families": 15,
@@ -11271,8 +11617,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Crossing The Threshold | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11375,8 +11721,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Project Mayhem | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11469,8 +11815,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Silent Transmission | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11573,8 +11919,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 156,
           "youtube_title": "Project Mayhem Part 2 | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 2. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 2. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11667,8 +12013,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Crossing The Threshold | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nCrossing The Threshold. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11761,8 +12107,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 154,
           "youtube_title": "Stay With Me | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11855,8 +12201,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Where It Begins | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -11949,8 +12295,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Robot Love | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12043,8 +12389,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Pocket Of Matches | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12137,8 +12483,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 154,
           "youtube_title": "Stay With Me | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nStay With Me. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12231,8 +12577,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Pocket Of Matches | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nPocket Of Matches. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12335,8 +12681,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 156,
           "youtube_title": "Project Mayhem Part 1 | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 1. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem Part 1. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12429,8 +12775,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Where It Begins | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nWhere It Begins. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12523,8 +12869,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Robot Love | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nRobot Love. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12627,8 +12973,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Project Mayhem | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nProject Mayhem. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12721,8 +13067,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "New Beginnings | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12820,8 +13166,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "Concrete Acid | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nConcrete Acid. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -12918,8 +13264,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "Squelch and Screech | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nSquelch and Screech. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13022,8 +13368,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 200,
           "youtube_title": "New Beginnings | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nNew Beginnings. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13116,8 +13462,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Then Do It | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nThen Do It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nThen Do It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13210,8 +13556,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Silent Transmission | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSilent Transmission. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13303,8 +13649,8 @@
           "lane_name": "Industrial Techno",
           "bpm": 165,
           "youtube_title": "Do It | ANCHOR",
-          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nDo It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Industrial Techno. An ANCHOR original, free download below.\n\nDo It. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13397,8 +13743,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 160,
           "youtube_title": "Let’s Fucking Go! | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13491,8 +13837,8 @@
           "lane_name": "Psychedelic Acid",
           "bpm": 160,
           "youtube_title": "Let’s Fucking Go! | ANCHOR",
-          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno",
-          "hashtags": "#psychedelictechno #psytechno #acidtechno",
+          "description": "Psychedelic Acid. An ANCHOR original, free download below.\n\nLet’s Fucking Go!. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night sessions, long drives, and deep focus.\n© 2027 ANCHOR\n\n#psychedelictechno #psytechno #acidtechno #anchormusic",
+          "hashtags": "#psychedelictechno #psytechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13585,8 +13931,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "Signal Detected | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSignal Detected. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nSignal Detected. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13679,8 +14025,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "DANCING WITH DEMONS | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -13772,8 +14118,8 @@
           "lane_name": "Warehouse Techno",
           "bpm": 165,
           "youtube_title": "First Contact | ANCHOR",
-          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nFirst Contact. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Warehouse Techno. An ANCHOR original, free download below.\n\nFirst Contact. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -13860,8 +14206,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "Red Dust Warning | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRed Dust Warning. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRed Dust Warning. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -13948,8 +14294,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 155,
           "youtube_title": "Pressure Spiral | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nPressure Spiral. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nPressure Spiral. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14042,8 +14388,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "DANCING WITH DEMONS | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nDANCING WITH DEMONS. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14135,8 +14481,8 @@
           "lane_name": "Hard Techno",
           "bpm": 170,
           "youtube_title": "Raw Rage | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14222,8 +14568,8 @@
           "lane_name": "Hard Rap",
           "bpm": 165,
           "youtube_title": "Concrete Pulse | ANCHOR",
-          "description": "Hard Rap. An ANCHOR original, free download below.\n\nConcrete Pulse. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Hard Rap. An ANCHOR original, free download below.\n\nConcrete Pulse. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14316,8 +14662,8 @@
           "lane_name": "Rap",
           "bpm": 150,
           "youtube_title": "Backseat Lottery | ANCHOR",
-          "description": "Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Rap. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14410,8 +14756,8 @@
           "lane_name": "Hip-Hop",
           "bpm": 149,
           "youtube_title": "Backseat Lottery | ANCHOR",
-          "description": "Hip-Hop. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hiphop #rap #trap",
-          "hashtags": "#hiphop #rap #trap",
+          "description": "Hip-Hop. An ANCHOR original, free download below.\n\nBackseat Lottery. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, deep work, and quiet momentum.\n© 2027 ANCHOR\n\n#hiphop #rap #trap #anchormusic",
+          "hashtags": "#hiphop #rap #trap #anchormusic",
           "style": "motion"
         }
       },
@@ -14503,8 +14849,8 @@
           "lane_name": "Psychedelic Hard Rap",
           "bpm": 150,
           "youtube_title": "Raw Rage | ANCHOR",
-          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#rap #rapmusic #hiphop",
-          "hashtags": "#rap #rapmusic #hiphop",
+          "description": "Psychedelic Hard Rap. An ANCHOR original, free download below.\n\nRaw Rage. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night focus, workouts, and high-output sessions.\n© 2027 ANCHOR\n\n#rap #rapmusic #hiphop #anchormusic",
+          "hashtags": "#rap #rapmusic #hiphop #anchormusic",
           "style": "motion"
         }
       },
@@ -14590,8 +14936,8 @@
           "lane_name": "Hard Techno",
           "bpm": 96,
           "youtube_title": "Your Open Hand | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nYour Open Hand. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nYour Open Hand. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14683,8 +15029,8 @@
           "lane_name": "Hard Techno",
           "bpm": 111,
           "youtube_title": "Fresh Start Groove | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       },
@@ -14776,8 +15122,8 @@
           "lane_name": "Hard Techno",
           "bpm": 111,
           "youtube_title": "Fresh Start Groove | ANCHOR",
-          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com · IG @anchor_at2803\nMade with AI music tools and my own hours. AI use disclosed.\n© 2026 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno",
-          "hashtags": "#hardtechno #industrialtechno #acidtechno",
+          "description": "Hard Techno. An ANCHOR original, free download below.\n\nFresh Start Groove. Nothing soft in it.\n\nAll tracks: https://www.youtube.com/playlist?list=PLSA3gW62zSYE\nFree download: anchor.anchit-tandon.com | IG @anchor_at2803\nBuilt for late-night drives, heavy gym sets, and deep focus.\n© 2027 ANCHOR\n\n#hardtechno #industrialtechno #acidtechno #anchormusic",
+          "hashtags": "#hardtechno #industrialtechno #acidtechno #anchormusic",
           "style": "motion"
         }
       }

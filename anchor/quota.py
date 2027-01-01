@@ -74,12 +74,24 @@ def from_uploads(uploads: dict | None) -> list[dict]:
 
 def used(drops: list[dict], now: datetime) -> int:
     start = day_start(now)
+    end = now + timedelta(hours=1)
     total = 0
     for d in drops:
-        w = _when(d)
+        backfill = _parse(d.get("delivery_backfill_at"))
+        orig = _parse(d.get("post_at")) or _parse(d.get("created_at"))
+        if backfill and orig and orig < start:
+            # Old drop backfilled today: charge only what was backfilled today, never
+            # re-charging the original full video from an earlier quota day.
+            w = now if backfill > now else backfill
+            if start <= w <= end:
+                full_today = d.get("full_backfill_via") == "youtube_api"
+                short_today = d.get("short_via") == "youtube_api" and not full_today
+                total += (COST_BUFFER_SHORT if full_today else 0) + (UPLOAD if short_today else 0)
+            continue
+        w = backfill or orig
         if w and w > now:            # scheduled to go public later: it was uploaded already
             w = now
-        if w and start <= w <= now + timedelta(hours=1):
+        if w and start <= w <= end:
             total += cost(d)
     return total
 

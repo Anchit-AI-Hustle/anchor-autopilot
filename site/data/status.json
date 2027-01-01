@@ -1,17 +1,17 @@
 {
   "last_run": {
-    "result": "held",
-    "stage": "song gate",
-    "drop_id": "2027-01-01",
-    "title": null,
-    "error": "not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 3.07, limit 2.72); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 3.48, limit 2.72); not hard tech: the kick and bass are too light (low_end_share 0.54, limit 0.62); sounds like released drop 2026-10-26 (envelope 0.66, spectral sequence 0.57); the sound barely changes from start to end (sound_movement 0.099, limit 0.1296)",
-    "finished_at": "2027-01-01T00:51:52Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53062811790"
+    "result": "ok",
+    "stage": "done",
+    "drop_id": "2027-01-02-3",
+    "title": "Roll Call At Midnight",
+    "finished_at": "2027-01-01T08:05:23Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53086789041",
+    "error": null
   },
-  "next_post_at": "2026-12-31T23:45:00Z",
+  "next_post_at": "2027-01-02T23:00:00Z",
   "streak": 1,
   "totals": {
-    "drops": 167
+    "drops": 169
   },
   "schedule": {
     "post_time_utc": "17:30",
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2027-01-01T00:51:52Z",
+  "updated_at": "2027-01-01T08:06:31Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
@@ -30,24 +30,25 @@
     "guidance": 4.6,
     "provider": "huggingface",
     "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, [Insufficient Permissions]",
-    "lm_ms": 10228,
-    "dit_ms": 26808,
-    "vae_ms": 2099,
-    "gpu_s": 44.3,
-    "ready_s": 1.9,
-    "total_s": 50.0,
+    "lm_ms": 11857,
+    "dit_ms": 36990,
+    "vae_ms": 2638,
+    "gpu_s": 61.6,
+    "ready_s": 2.0,
+    "total_s": 65.7,
     "skipped_providers": {
       "worker": "not set up (ANCHOR_CLOUD_GPU_URL, ANCHOR_CLOUD_GPU_TOKEN)"
-    }
+    },
+    "ref_audio": "ANCHOR-2026-11-07-outrun-your-shadow.mp3"
   },
   "last_delivery_backfill": {
-    "finished_at": "2026-12-31T23:37:44Z",
+    "finished_at": "2027-01-01T08:06:31Z",
     "shorts": {
-      "checked": 43,
-      "created": 0,
-      "recovered": 0,
+      "checked": 38,
+      "created": 8,
+      "recovered": 20,
       "pending": 0,
-      "failed": 43
+      "failed": 10
     },
     "full": {
       "checked": 0,
@@ -57,6 +58,6 @@
       "skipped_quota": 0
     },
     "buffer_available": true,
-    "youtube_api_available": false
+    "youtube_api_available": true
   }
 }
