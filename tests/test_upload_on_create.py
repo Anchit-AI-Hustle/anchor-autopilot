@@ -46,9 +46,9 @@ def _run(tmp_path, *, runs, plan='["2026-11-14-2"]', hm="1031", count=None, off=
 OLD = [{"status": "completed", "createdAt": "2026-11-14T09:27:56Z"}]
 
 
-def test_starts_a_posting_run_on_the_mac_when_songs_are_due(tmp_path):
+def test_starts_a_posting_run_when_songs_are_due(tmp_path):
     out = _run(tmp_path, runs=OLD)
-    assert "workflow run daily.yml" in out and "renderer=mac" in out
+    assert "workflow run daily.yml" in out and "renderer=auto" in out, "cloud GPUs first, not the Mac alone"
     assert "dry_run" not in out and "date=2026-11-14-2" in out, "one song a run: the first one the day still needs"
     assert (tmp_path / "gpu" / "autostart-2026-11-14.count").read_text().strip() == "1"
 

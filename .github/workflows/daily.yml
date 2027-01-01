@@ -32,6 +32,10 @@ on:
         type: choice
         options: [auto, huggingface, kaggle, worker, mac, cpu]
         default: auto
+      handoff:
+        description: "Set by the workflow itself when the cloud GPUs ran out and the Mac takes over: if the Mac fails too, GitHub's CPU renders"
+        type: boolean
+        default: false
       from_run:
         description: "Post songs an earlier run already made: that run's id (its make jobs passed, a later step failed). Nothing is rendered again"
         required: false
@@ -191,6 +195,7 @@ jobs:
         id: where
         env:
           WANT: ${{ inputs.renderer || 'auto' }}
+          HANDOFF: ${{ inputs.handoff || false }}
           SEEN: ${{ vars.ANCHOR_MAC_SEEN }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
@@ -227,6 +232,10 @@ jobs:
               echo 'runs_on=["self-hosted","macOS","ARM64","anchor-gpu"]' >> "$GITHUB_OUTPUT"
               echo "renderer=mac" >> "$GITHUB_OUTPUT"
               echo "::notice::Rendering on Mac GPU (heartbeat ${MAC_AGE}s ago)"
+            elif [ "${HANDOFF:-false}" = true ]; then   # the cloud GPUs ran out and the Mac has gone too
+              echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
+              echo "renderer=cpu" >> "$GITHUB_OUTPUT"
+              echo "::warning::The Mac went away before taking over; rendering on GitHub's optimised CPU"
             else
               echo 'runs_on="ubuntu-24.04"' >> "$GITHUB_OUTPUT"
               echo "renderer=wait" >> "$GITHUB_OUTPUT"
@@ -267,7 +276,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          WANT: ${{ inputs.renderer || 'auto' }}
+          WANT: ${{ inputs.handoff && 'auto' || inputs.renderer || 'auto' }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force || false }}
           DRY: ${{ inputs.dry_run || false }}
@@ -304,7 +313,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ github.run_id }}
-          WANT: ${{ inputs.renderer || 'auto' }}
+          WANT: ${{ inputs.handoff && 'auto' || inputs.renderer || 'auto' }}
           DATE: ${{ inputs.date }}
           FORCE: ${{ inputs.force || false }}
           # a render-only batch handed to the CPU stays render-only (2026-11-30: tomorrow's songs,
@@ -567,7 +576,7 @@ jobs:
         env:
           DATE: ${{ steps.day.outputs.date }}
           NOQ: ${{ steps.day.outputs.noq }}
-          WANT: ${{ inputs.renderer || 'auto' }}
+          WANT: ${{ inputs.handoff && 'auto' || inputs.renderer || 'auto' }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           HF_TOKEN_2: ${{ secrets.HF_TOKEN_2 }}
           HF_TOKEN_3: ${{ secrets.HF_TOKEN_3 }}
@@ -1025,7 +1034,7 @@ jobs:
           if [ "$COUNT" -gt 0 ]; then
             BRANCH="${GITHUB_REF_NAME:-main}"
             echo "::notice::Continuous pipeline: $COUNT slot(s) still open today ($NEXT); starting next song now."
-            gh workflow run daily.yml --ref "$BRANCH" -f renderer="${{ inputs.renderer != 'cpu' && inputs.renderer || 'auto' }}"
+            gh workflow run daily.yml --ref "$BRANCH" -f renderer="${{ inputs.renderer != 'cpu' && !inputs.handoff && inputs.renderer || 'auto' }}"
           else
             echo "::notice::All slots for today are complete."
           fi
@@ -1079,7 +1088,7 @@ jobs:
           PLAN_RESULT: ${{ needs.plan.result }}
           MAKE_RESULT: ${{ needs.make.result }}
           PAGES_RESULT: ${{ needs.pages.result }}
-          WANT: ${{ inputs.renderer || 'auto' }}
+          WANT: ${{ inputs.handoff && 'auto' || inputs.renderer || 'auto' }}
           RENDERER: ${{ needs.plan.outputs.renderer }}
           SEEN: ${{ vars.ANCHOR_MAC_SEEN }}
         run: |
@@ -1092,7 +1101,7 @@ jobs:
             fi
             if [ "$MAC_FRESH" = 1 ]; then
               echo "::warning::Every cloud GPU ran out; Mac GPU heartbeat is fresh (${MAC_AGE}s ago), handing off to Mac GPU"
-              gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=mac && exit 0
+              gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=mac -f handoff=true && exit 0
             fi
             echo "::warning::Every cloud GPU ran out; starting a run on GitHub's CPU"
             gh workflow run daily.yml --ref "${GITHUB_REF_NAME:-main}" -f renderer=cpu && exit 0

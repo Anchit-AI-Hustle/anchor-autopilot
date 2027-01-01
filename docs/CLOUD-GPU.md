@@ -3,7 +3,7 @@
 Songs render automatically in priority order so continuous generation never stalls:
 
 1. **Free Cloud GPUs** (`huggingface` → `kaggle` → `worker` pool). Each take goes to the first healthy service; if one runs out of quota or errors mid-render, the take fails over to the next.
-2. **Mac GPU** (when `ANCHOR_MAC_SEEN` heartbeat is fresh, ≤ 20 min). Runs the 4B XL SFT + 4B XL base + 4B LM models on Metal. If the Mac is on battery/hot or goes to sleep mid-song on an `auto` run, it hands off cleanly to GitHub's optimised CPU.
+2. **Mac GPU** (when `ANCHOR_MAC_SEEN` heartbeat is fresh, ≤ 20 min). Runs the 4B XL SFT + 4B XL base + 4B LM models on Metal. If the Mac is on battery/hot or goes to sleep mid-song on an `auto` run, it hands off cleanly to GitHub's optimised CPU. The Mac can also start runs itself (`tools/mac-autostart.sh`); those use this same order.
 3. **Optimised GitHub CPU** (`-DGGML_NATIVE=ON`, 2B SFT + 2B base + 0.6B LM). Always-on fallback when no cloud GPU or awake Mac is available.
 
 | Order | Service | GPU | Free allowance | Needs |
