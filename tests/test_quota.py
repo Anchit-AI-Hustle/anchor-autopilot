@@ -34,6 +34,16 @@ def test_spend_counts_only_todays_quota_day():
     assert quota.used(drops, NOW) == 1700 + 3300
 
 
+def test_old_drop_short_backfill_charges_only_short_upload_today():
+    old = {
+        "id": "2026-09-10", "date": "2026-09-10", "status": "public",
+        "youtube_via": "youtube_api", "short_via": "youtube_api",
+        "post_at": "2026-09-10T18:00:00Z",
+        "delivery_backfill_at": "2026-10-25T10:15:00Z",
+    }
+    assert quota.used([old], NOW) == quota.UPLOAD
+
+
 def test_five_songs_a_day_while_shorts_go_through_buffer():
     drops, made = [], []
     for n, hour in enumerate((10, 13, 16, 19, 22, 23), start=1):

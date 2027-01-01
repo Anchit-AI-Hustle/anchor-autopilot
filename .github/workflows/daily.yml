@@ -886,6 +886,10 @@ jobs:
           WHATSAPP_TO: ${{ secrets.WHATSAPP_TO }}
           WHATSAPP_WEBHOOK_URL: ${{ secrets.WHATSAPP_WEBHOOK_URL }}
         run: |
+          if [ -z "$WHATSAPP_WEBHOOK_URL" ] && { [ -z "$WHATSAPP_TOKEN" ] || [ -z "$WHATSAPP_PHONE_NUMBER_ID" ] || [ -z "$WHATSAPP_TO" ]; }; then
+            echo "::notice::WhatsApp review skipped (WHATSAPP_* secrets not configured)."
+            exit 0
+          fi
           REVIEW_FAILED=0
           for DATE in $MADE; do
             [ ! -f "build/$DATE/whatsapp_submitted" ] || continue

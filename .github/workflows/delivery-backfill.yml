@@ -2,8 +2,9 @@ name: YouTube delivery repair
 
 on:
   schedule:
-    # Run after the YouTube quota reset, then poll Buffer again later in the day.
-    - cron: "7 8 * * *"
+    # Run near the end of the Pacific quota day (leftover quota) and mid-day for Buffer polling,
+    # so new daily drops always get first priority after the 08:00 UTC reset.
+    - cron: "7 6 * * *"
     - cron: "7 20 * * *"
   workflow_dispatch:
     inputs:
