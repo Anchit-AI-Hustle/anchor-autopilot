@@ -24,11 +24,15 @@ from anchor.config import CATALOG_PATH, load_profile, env
 from anchor.pipeline import catalog_release_blockers
 from anchor.publish import Buffer, BufferError, verify_media_url
 from anchor.util import iso, read_json, utcnow, write_json
-from anchor.youtube import YouTube, configured as youtube_configured
+from anchor.youtube import YouTube, configured as youtube_configured, playlist_id as youtube_playlist_id
 
 
 def now_iso() -> str:
     return iso(utcnow())
+
+
+def quota_budget(profile) -> int:
+    return int(profile.youtube.get("daily_quota_budget", 8000))
 
 
 def brief_for(profile, drop: dict) -> tuple[object, dict]:
@@ -208,8 +212,9 @@ def backfill_shorts(profile, cat: dict, *, maximum: int, buffer: Buffer | None,
 
         # Buffer is unavailable or rejected the media: use the official API only when budget remains.
         if api is not None:
+            budget = quota_budget(profile)
             spend = quota_spend(cat, now)
-            if spend + quota.COST_BUFFER_SHORT <= quota.BUDGET:
+            if spend + quota.COST_BUFFER_SHORT <= budget:
                 try:
                     with tempfile.TemporaryDirectory(prefix="anchor-short-") as tmp:
                         path = media_download(drop["video_url"], Path(tmp) / "short.mp4")
@@ -238,7 +243,7 @@ def backfill_shorts(profile, cat: dict, *, maximum: int, buffer: Buffer | None,
                     summary["failed"] += 1
             else:
                 drop["short_status"] = "error"
-                drop["short_error"] = f"YouTube quota guard: {spend}+{quota.COST_BUFFER_SHORT}>{quota.BUDGET}"
+                drop["short_error"] = f"YouTube quota guard: {spend}+{quota.COST_BUFFER_SHORT}>{budget}"
                 drop["short_checked_at"] = now_iso()
                 persist(cat, drop)
                 summary["failed"] += 1
@@ -281,7 +286,7 @@ def backfill_full(profile, cat: dict, *, maximum: int, api: YouTube | None,
             continue
 
         spend = quota_spend(cat, now)
-        if spend + quota.COST_BUFFER_SHORT > quota.BUDGET:
+        if spend + quota.COST_BUFFER_SHORT > quota_budget(profile):
             summary["skipped_quota"] += 1
             continue
         try:
@@ -304,7 +309,7 @@ def backfill_full(profile, cat: dict, *, maximum: int, api: YouTube | None,
                     api.set_thumbnail(video_id, cover)
                 except Exception:
                     pass
-            playlist = profile.youtube.get("playlist_id")
+            playlist = youtube_playlist_id(profile.youtube.get("playlist_url")) or profile.youtube.get("playlist_id")
             if playlist:
                 try:
                     api.add_to_playlist(video_id, str(playlist))

@@ -42,3 +42,54 @@ def test_no_workflow_has_escaped_github_expressions():
     wf_dir = pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows"
     bad = [p.name for p in sorted(wf_dir.glob("*.yml")) if "\\${{" in p.read_text()]
     assert bad == []
+
+
+def test_backfill_shorts_and_full_use_profile_quota_budget(monkeypatch, tmp_path):
+    profile = bd.load_profile()
+    uploaded = []
+    playlists = []
+
+    class FakeApi:
+        def upload(self, path, *, title, **kw):
+            uploaded.append((path.name, title))
+            vid = f"vid{len(uploaded)}"
+            return {"id": vid, "url": f"https://youtu.be/{vid}", "status": "public"}
+
+        def set_thumbnail(self, vid, cover):
+            pass
+
+        def add_to_playlist(self, vid, pl):
+            playlists.append((vid, pl))
+
+    def fake_download(url, dst):
+        dst.write_bytes(b"mp4")
+        return dst
+
+    monkeypatch.setattr(bd, "CATALOG_PATH", tmp_path / "catalog.json")
+    monkeypatch.setattr(bd, "persist", lambda cat, drop: None)
+    monkeypatch.setattr(bd, "media_download", fake_download)
+    monkeypatch.setattr(bd, "quota_spend", lambda cat, now: 0)
+
+    short_drop = {
+        "id": "2026-12-01", "date": "2026-12-01", "title": "Short Test",
+        "lane": "industrial", "bpm": 152, "status": "public",
+        "video_url": "https://example.com/short.mp4",
+        "youtube_url": "https://youtu.be/full1",
+        "short_status": "error", "short_error": "Buffer daily limit",
+    }
+    full_drop = {
+        "id": "2026-12-02", "date": "2026-12-02", "title": "Full Test",
+        "lane": "industrial", "bpm": 152, "status": "error",
+        "full_video_url": "https://example.com/full.mp4",
+        "video_url": "https://example.com/short.mp4",
+    }
+    cat = {"drops": [short_drop, full_drop]}
+    now = bd.utcnow()
+
+    sres = bd.backfill_shorts(profile, cat, maximum=1, buffer=None, channel=None, api=FakeApi(), videos=[], now=now)
+    assert sres["created"] == 1 and short_drop["youtube_short_url"] == "https://youtu.be/vid1"
+
+    fres = bd.backfill_full(profile, cat, maximum=1, api=FakeApi(), videos=[], now=now)
+    assert fres["uploaded"] == 1 and full_drop["youtube_url"] == "https://youtu.be/vid2"
+    assert playlists == [("vid2", "PLSA3gW62zSYE")]
+
