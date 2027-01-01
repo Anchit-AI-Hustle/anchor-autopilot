@@ -138,9 +138,10 @@ def words(profile: Profile, chapters: list[dict], period: str, vol: int, duratio
              f"{'The month' if period == 'month' else 'The week'} in one set, climbing in tempo and in key. Free downloads of every track below.", "",
              "Tracklist"]
     lines += [f"{stamp(c['start_s'])} {c['title']} ({c['bpm']} BPM)" for c in chapters]
-    lines += ["", f"All tracks: {yt.get('playlist_url', site)}", f"Free download: {site} · IG @{profile.artist.get('instagram_handle', '').lstrip('@')}",
-              "Made with AI music tools and my own hours. AI use disclosed.", f"© {year} {name}", "",
-              " ".join(dict.fromkeys(["#hardtechno", "#technomix", *[f"#{p.lower().replace(' ', '')}" for p in phrases[:2]]]))]
+    lines += ["", f"All tracks: {yt.get('playlist_url', site)}", f"Free download: {site} | IG @{profile.artist.get('instagram_handle', '').lstrip('@')}",
+              "Built for late-night drives, heavy gym sets, and deep focus. Subscribe to @AT_ANCHOR and drop your favorite timestamp in the comments.",
+              f"© {year} {name}", "",
+              " ".join(dict.fromkeys(["#hardtechno", "#technomix", *[f"#{p.lower().replace(' ', '')}" for p in phrases[:2]], "#anchormusic"]))]
     tags = list(dict.fromkeys([f"{lead.lower()} mix", "hard techno mix", f"techno mix {year}", f"hard techno mix {year}",
                                "industrial techno", "dark techno mix", "rave music", "berlin techno", "peak time techno",
                                *[genre_phrase(l).lower() for l in lanes if l], *yt.get("base_tags", [])]))

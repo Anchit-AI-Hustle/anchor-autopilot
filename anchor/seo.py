@@ -196,13 +196,16 @@ def description(profile: Profile, brief: dict, platform: str = "youtube") -> str
     if platform == "instagram":
         insta = (yt.get("instagram_hashtags_by_group") or {}).get(group, yt.get("instagram_hashtags", []))
         tags = " ".join(tag for tag in dict.fromkeys([*group_hashtags, *insta]) if "playlist" not in tag.casefold())
-        caption = "\n".join([line, "", body, "", context, free, rights, "", tags])
+        ig_cta = f"Save this for your next session and follow @{handle.lstrip('@')} for new drops." if handle else "Save this for your next session."
+        caption = "\n".join([line, "", body, "", context, ig_cta, free, rights, "", tags])
         return re.sub(r"\bplaylist\b", "catalogue", caption, flags=re.IGNORECASE)
     links = [f"All tracks: {playlist}" if playlist else f"Full catalogue: {site}", free]
     if platform == "short":
         full = brief.get("full_video_url") or (profile.artist.get("youtube_url", "").rstrip("/") + "/videos")
         links = [f"Full track: {full}", *links]
-        tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#shorts"]))
-        return "\n".join([line, "", preview_copy(body), "", *links, context, rights, "", tags])
+        tags = " ".join(dict.fromkeys([*group_hashtags[:2], "#anchormusic", "#shorts"]))
+        short_cta = "Follow @AT_ANCHOR for more underground cuts. Full track linked above."
+        return "\n".join([line, "", preview_copy(body), "", *links, context, short_cta, rights, "", tags])
     tags = copy.get("hashtags") or " ".join(group_hashtags)
-    return "\n".join([line, "", body, "", *links, context, rights, "", tags])
+    yt_cta = "Subscribe to @AT_ANCHOR for new cuts - drop a comment with where you are listening from."
+    return "\n".join([line, "", body, "", *links, context, yt_cta, rights, "", tags])

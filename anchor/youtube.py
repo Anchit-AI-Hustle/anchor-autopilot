@@ -31,7 +31,7 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"
 AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 API = "https://www.googleapis.com/youtube/v3"
 UPLOAD = "https://www.googleapis.com/upload/youtube/v3"
-SCOPE = "https://www.googleapis.com/auth/youtube"
+SCOPE = "https://www.googleapis.com/auth/youtube.force-ssl"
 # Google retired the copy-the-code redirect in 2023; a desktop client now gets the code on a
 # loopback address, so ``youtube-auth`` listens on one for a moment
 REDIRECT = "http://127.0.0.1:{port}/"

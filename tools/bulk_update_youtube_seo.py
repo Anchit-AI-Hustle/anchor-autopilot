@@ -637,6 +637,110 @@ def render_description(template: str, mix_url: str | None, chapters_text: str | 
     return clean_text(text)
 
 
+_AI_LINE_RE = re.compile(
+    r"(?i)(made with ai\b|ai[- ]generated|ai[- ]assisted|ai use disclosed|#aimusic\b)"
+)
+_AI_TAG_RE = re.compile(r"(?i)(^ai$|\bai\s*music\b|ai[- ]generated|ai[- ]assisted|\baimusic\b)")
+_BOILERPLATE_RE = re.compile(r"(?i)\bhard,\s*dry,\s*and\s*in\s*no\s*hurry\.\s*")
+_ISO_DURATION_RE = re.compile(r"^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$")
+
+
+def duration_seconds(iso_duration: str | None) -> int:
+    if not iso_duration:
+        return 0
+    m = _ISO_DURATION_RE.match(iso_duration)
+    if not m:
+        return 0
+    h, mins, s = (int(x or 0) for x in m.groups())
+    return h * 3600 + mins * 60 + s
+
+
+def is_short_video(video: dict[str, Any]) -> bool:
+    dur = duration_seconds(video.get("duration"))
+    if 0 < dur <= 65:
+        return True
+    desc = (video.get("description") or "").lower()
+    tags = [t.lower() for t in (video.get("tags") or [])]
+    return "#shorts" in desc or "shorts" in tags
+
+
+def scrub_description_and_tags(video: dict[str, Any]) -> tuple[str, list[str], bool]:
+    """Strip AI mentions and stale boilerplate from any video or Short, add a clean
+    follow/engagement CTA, and ensure #anchormusic is present. Returns (desc, tags, changed)."""
+    orig_desc = video.get("description") or ""
+    orig_tags = list(video.get("tags") or [])
+    short = is_short_video(video)
+
+    cleaned_lines: list[str] = []
+    for raw_line in orig_desc.splitlines():
+        line = raw_line
+        if _AI_LINE_RE.search(line):
+            tokens = line.split()
+            if tokens and all(tok.startswith("#") for tok in tokens):
+                kept_tags = [tok for tok in tokens if not _AI_LINE_RE.search(tok)]
+                if kept_tags:
+                    cleaned_lines.append(" ".join(kept_tags))
+            continue
+        line = _BOILERPLATE_RE.sub("", line).rstrip()
+        cleaned_lines.append(line)
+
+    desc = "\n".join(cleaned_lines)
+    desc = re.sub(r"\n{3,}", "\n\n", desc).strip()
+
+    lower_desc = desc.lower()
+    has_cta = any(
+        phrase in lower_desc
+        for phrase in ("@at_anchor", "subscribe", "drop a comment", "follow @")
+    )
+    if not has_cta:
+        cta = (
+            "Follow @AT_ANCHOR for more underground cuts. Drop a comment if this hit."
+            if short
+            else "Built for late-night drives, heavy gym sets, and deep focus. Subscribe to @AT_ANCHOR for new cuts."
+        )
+        lines = desc.splitlines()
+        if lines and lines[-1].strip().startswith("#"):
+            hash_line = lines.pop()
+            body = "\n".join(lines).rstrip()
+            desc = f"{body}\n\n{cta}\n\n{hash_line}" if body else f"{cta}\n\n{hash_line}"
+        else:
+            desc = f"{desc}\n\n{cta}" if desc else cta
+
+    lines = desc.splitlines()
+    if lines and lines[-1].strip().startswith("#"):
+        existing_hashes = [h for h in lines[-1].split() if h.startswith("#") and not _AI_LINE_RE.search(h)]
+        lower_hashes = {h.lower() for h in existing_hashes}
+        if "#anchormusic" not in lower_hashes:
+            existing_hashes.append("#anchormusic")
+            lower_hashes.add("#anchormusic")
+        if short and "#shorts" not in lower_hashes:
+            existing_hashes.append("#shorts")
+        if len(existing_hashes) > 4:
+            must_keep = [h for h in existing_hashes if h.lower() in ("#anchormusic", "#shorts")]
+            others = [h for h in existing_hashes if h.lower() not in ("#anchormusic", "#shorts")]
+            existing_hashes = [*others[: max(0, 4 - len(must_keep))], *must_keep]
+        lines[-1] = " ".join(existing_hashes)
+        desc = "\n".join(lines)
+    else:
+        default_hashes = "#hardtechno #anchormusic #shorts" if short else "#electronicmusic #undergroundtechno #anchormusic"
+        desc = f"{desc}\n\n{default_hashes}".strip()
+
+    desc = re.sub(r"\n{3,}", "\n\n", desc).strip()
+    desc = clean_text(desc)
+
+    new_tags = [t for t in orig_tags if not _AI_TAG_RE.search(t)]
+    if not any(t.lower() == "anchor" for t in new_tags):
+        new_tags.append("ANCHOR")
+    if not any(t.lower() == "anchor music" for t in new_tags):
+        new_tags.append("ANCHOR music")
+    if short and not any(t.lower() == "shorts" for t in new_tags):
+        new_tags.append("shorts")
+    new_tags = clean_tags(new_tags)
+
+    changed = (desc != clean_text(orig_desc)) or (new_tags != clean_tags(orig_tags))
+    return desc, new_tags, changed
+
+
 def post_comment(yt: YouTube, video_id: str, text: str) -> str:
     resp = yt._json(
         "POST",
@@ -652,9 +756,37 @@ def post_comment(yt: YouTube, video_id: str, text: str) -> str:
     return resp.get("id", "")
 
 
+def print_channel_audit(videos: list[dict[str, Any]]) -> None:
+    shorts = [v for v in videos if is_short_video(v)]
+    fulls = [v for v in videos if not is_short_video(v)]
+    ai_hits = [
+        v for v in videos
+        if _AI_LINE_RE.search(v.get("description") or "")
+        or any(_AI_TAG_RE.search(t) for t in (v.get("tags") or []))
+    ]
+    print(f"Channel Audit: {len(videos)} total ({len(fulls)} full videos, {len(shorts)} Shorts).")
+    print(f"Videos still containing AI text/tags: {len(ai_hits)}")
+    top = sorted(videos, key=lambda v: (v.get("view", 0), v.get("like", 0)), reverse=True)[:5]
+    if top:
+        print("Top 5 videos by views:")
+        for v in top:
+            kind = "Short" if is_short_video(v) else "Full"
+            print(
+                f"  - [{kind}] {v.get('title', '')} | "
+                f"views={v.get('view', 0)}, likes={v.get('like', 0)}, comments={v.get('comment', 0)}"
+            )
+    print()
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Bulk-update ANCHOR YouTube metadata using anchor-autopilot's stdlib YouTube client."
+    )
+    parser.add_argument(
+        "--mode",
+        choices=("pack", "scrub", "all"),
+        default="pack",
+        help="pack = 22 flagship tracks; scrub = strip AI text & add CTAs across all channel videos/Shorts; all = both.",
     )
     parser.add_argument(
         "--chapters-json",
@@ -666,13 +798,13 @@ def parse_args() -> argparse.Namespace:
         "--only",
         type=str,
         default="",
-        help="Comma-separated list of track names to update (e.g. 'Comet,Lost').",
+        help="Comma-separated list of track names to update (pack mode, e.g. 'Comet,Lost').",
     )
     parser.add_argument(
         "--limit",
         type=int,
         default=0,
-        help="Max number of videos to update in this run (0 = no limit).",
+        help="Max number of videos to update in this run (0 = default: all in pack mode, 120 in scrub mode).",
     )
     parser.add_argument(
         "--apply",
@@ -682,7 +814,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--post-comments",
         action="store_true",
-        help="Post the engagement comment on each updated video (requires --apply).",
+        help="Post the engagement comment on each updated pack video (requires --apply and youtube.force-ssl scope).",
     )
     return parser.parse_args()
 
@@ -714,6 +846,7 @@ def main() -> None:
 
     videos = yt.channel_videos(channel_id)
     print(f"Found {len(videos)} uploaded videos on channel {channel_id}.\n")
+    print_channel_audit(videos)
 
     mix_url: str | None = None
     for track in TRACK_PACK:
@@ -726,56 +859,108 @@ def main() -> None:
 
     matched = 0
     updated = 0
+    comments_posted = 0
+    comment_scope_warned = False
     unmatched: list[str] = []
+    touched_ids: set[str] = set()
 
-    for track in TRACK_PACK:
-        key = normalize_text(track["match_key"])
-        if only_filter and key not in only_filter:
-            continue
+    if args.mode in ("pack", "all"):
+        pack_limit = args.limit if (args.mode == "pack" and args.limit) else 0
+        for track in TRACK_PACK:
+            key = normalize_text(track["match_key"])
+            if only_filter and key not in only_filter:
+                continue
 
-        video = match_video(track, videos)
-        if not video:
-            unmatched.append(track["match_key"])
-            continue
+            full_candidates = [v for v in videos if not is_short_video(v)]
+            video = match_video(track, full_candidates) or match_video(track, videos)
+            if not video:
+                unmatched.append(track["match_key"])
+                continue
 
-        matched += 1
-        if args.limit and matched > args.limit:
-            break
+            matched += 1
+            if pack_limit and matched > pack_limit:
+                break
 
-        video_id = video["id"]
-        new_title = clean_text(track["title"])
-        new_desc = render_description(
-            track["description"],
-            mix_url=mix_url,
-            chapters_text=chapters_map.get(key),
+            video_id = video["id"]
+            touched_ids.add(video_id)
+            new_title = clean_text(track["title"])
+            new_desc = render_description(
+                track["description"],
+                mix_url=mix_url,
+                chapters_text=chapters_map.get(key),
+            )
+            new_tags = clean_tags(track["tags"])
+
+            print(f"[PACK {video_id}] ({video.get('privacy', '?')}, views={video.get('view', 0)})")
+            print(f"  OLD TITLE: {video.get('title', '')}")
+            print(f"  NEW TITLE: {new_title}")
+            print(f"  TAGS ({len(new_tags)}): {', '.join(new_tags)}")
+
+            if not args.apply:
+                print("  MODE: DRY-RUN (pass --apply to write changes)\n")
+                continue
+
+            yt.update_video(video, title=new_title, description=new_desc, tags=new_tags)
+            updated += 1
+            print("  STATUS: UPDATED")
+
+            if args.post_comments and track.get("comment") and not comment_scope_warned:
+                try:
+                    cid = post_comment(yt, video_id, track["comment"])
+                    comments_posted += 1
+                    print(f"  COMMENT POSTED ({cid}) - pin in Studio: https://studio.youtube.com/video/{video_id}/comments")
+                except YouTubeError as exc:
+                    if "403" in str(exc) or "SCOPE" in str(exc):
+                        comment_scope_warned = True
+                        print(
+                            "  WARNING: Skipping comments (YT_REFRESH_TOKEN lacks youtube.force-ssl scope). "
+                            "Re-run `python3 -m anchor youtube-auth` to enable automated comments."
+                        )
+                    else:
+                        print(f"  WARNING: Comment failed for {video_id}: {exc}")
+            print()
+
+    if args.mode in ("scrub", "all"):
+        scrub_limit = args.limit if args.limit else 120
+        scrub_candidates = 0
+        scrub_updated = 0
+        ordered = sorted(videos, key=lambda v: (v.get("view", 0), v.get("published", "")), reverse=True)
+        for video in ordered:
+            vid = video["id"]
+            if vid in touched_ids or video.get("privacy") == "private":
+                continue
+            new_desc, new_tags, changed = scrub_description_and_tags(video)
+            if not changed:
+                continue
+            scrub_candidates += 1
+            if scrub_candidates > scrub_limit:
+                continue
+
+            kind = "SHORT" if is_short_video(video) else "FULL"
+            print(f"[SCRUB {kind} {vid}] views={video.get('view', 0)} | {video.get('title', '')}")
+            if not args.apply:
+                print("  MODE: DRY-RUN (would strip AI mentions / add follow CTA & #anchormusic)")
+                continue
+
+            yt.update_video(video, title=clean_text(video.get("title", "")), description=new_desc, tags=new_tags)
+            scrub_updated += 1
+            updated += 1
+            print("  STATUS: SCRUBBED")
+
+        remaining = max(0, scrub_candidates - scrub_limit)
+        print(
+            f"\nScrub summary: {scrub_candidates} needed cleanup, "
+            f"{scrub_updated if args.apply else min(scrub_candidates, scrub_limit)} "
+            f"{'updated' if args.apply else 'queued in this batch'}, {remaining} remaining for next batch."
         )
-        new_tags = clean_tags(track["tags"])
 
-        print(f"[{video_id}] ({video.get('privacy', '?')}, views={video.get('view', 0)})")
-        print(f"  OLD TITLE: {video.get('title', '')}")
-        print(f"  NEW TITLE: {new_title}")
-        print(f"  TAGS ({len(new_tags)}): {', '.join(new_tags)}")
-
-        if not args.apply:
-            print("  MODE: DRY-RUN (pass --apply to write changes)\n")
-            continue
-
-        yt.update_video(video, title=new_title, description=new_desc, tags=new_tags)
-        updated += 1
-        print("  STATUS: UPDATED")
-
-        if args.post_comments and track.get("comment"):
-            cid = post_comment(yt, video_id, track["comment"])
-            print(f"  COMMENT POSTED ({cid}) - pin in Studio: https://studio.youtube.com/video/{video_id}/comments")
-        print()
-
-    mode = "LIVE APPLY" if args.apply else "DRY-RUN"
-    print(f"Done ({mode}). Matched: {matched}, Updated: {updated}.")
+    mode_label = f"LIVE APPLY ({args.mode})" if args.apply else f"DRY-RUN ({args.mode})"
+    print(f"\nDone ({mode_label}). Pack matched: {matched}, Total updated: {updated}, Comments posted: {comments_posted}.")
     if args.apply:
-        est_units = updated * 50 + (updated * 50 if args.post_comments else 0)
+        est_units = updated * 50 + comments_posted * 50
         print(f"Estimated YouTube API write quota used: ~{est_units} units.")
     if unmatched:
-        print(f"Unmatched tracks ({len(unmatched)}): {', '.join(unmatched)}")
+        print(f"Unmatched pack tracks ({len(unmatched)}): {', '.join(unmatched)}")
 
 
 if __name__ == "__main__":
