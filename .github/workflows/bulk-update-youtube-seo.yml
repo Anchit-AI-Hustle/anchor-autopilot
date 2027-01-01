@@ -1,0 +1,65 @@
+name: Bulk update ANCHOR YouTube SEO, AEO, and tags
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Push live updates to YouTube (leave unchecked for dry-run)"
+        type: boolean
+        default: false
+      post_comments:
+        description: "Also post engagement comments on updated videos (requires apply)"
+        type: boolean
+        default: false
+      only:
+        description: "Optional comma-separated track names (e.g. Comet,Lost)"
+        type: string
+        default: ""
+      limit:
+        description: "Optional max videos to update (0 = all matched)"
+        type: string
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  bulk-update-seo:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run ANCHOR YouTube SEO bulk updater
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          if [ -z "$YT_CLIENT_ID" ] || [ -z "$YT_CLIENT_SECRET" ] || [ -z "$YT_REFRESH_TOKEN" ]; then
+            echo "::error::YT_CLIENT_ID, YT_CLIENT_SECRET, and YT_REFRESH_TOKEN secrets must be set."
+            exit 1
+          fi
+          FLAGS=()
+          if [ "${{ inputs.apply }}" = "true" ]; then
+            FLAGS+=(--apply)
+          fi
+          if [ "${{ inputs.post_comments }}" = "true" ]; then
+            FLAGS+=(--post-comments)
+          fi
+          if [ -n "${{ inputs.only }}" ]; then
+            FLAGS+=(--only "${{ inputs.only }}")
+          fi
+          if [ -n "${{ inputs.limit }}" ] && [ "${{ inputs.limit }}" != "0" ]; then
+            FLAGS+=(--limit "${{ inputs.limit }}")
+          fi
+          python3 tools/bulk_update_youtube_seo.py "${FLAGS[@]}" | tee bulk_seo_output.txt
+          {
+            echo "### ANCHOR YouTube SEO Bulk Update"
+            echo ""
+            echo '```text'
+            cat bulk_seo_output.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

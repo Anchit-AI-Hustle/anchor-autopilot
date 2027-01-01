@@ -1,12 +1,7 @@
 name: Remove genre labels from all song titles
 
-# Correct titles in place, preserve descriptions, tags, video IDs and engagement.
+# Manual only: daily schedule disabled so SEO titles updated by bulk-update-youtube-seo.yml are not reverted.
 on:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/retitle.yml']
-  schedule:
-    - cron: "37 9 * * *"   # daily quota-bounded migration and enforcement
   workflow_dispatch:
     inputs:
       dry_run:
