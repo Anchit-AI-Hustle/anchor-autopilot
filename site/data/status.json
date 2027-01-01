@@ -1,12 +1,12 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2026-12-31-4",
-    "title": "Party Hats On Everyone",
-    "finished_at": "2026-12-31T23:37:19Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53051041988",
-    "error": null
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2027-01-01",
+    "title": null,
+    "error": "not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 3.07, limit 2.72); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 3.48, limit 2.72); not hard tech: the kick and bass are too light (low_end_share 0.54, limit 0.62); sounds like released drop 2026-10-26 (envelope 0.66, spectral sequence 0.57); the sound barely changes from start to end (sound_movement 0.099, limit 0.1296)",
+    "finished_at": "2027-01-01T00:51:52Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53062811790"
   },
   "next_post_at": "2026-12-31T23:45:00Z",
   "streak": 1,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2026-12-31T23:37:44Z",
+  "updated_at": "2027-01-01T00:51:52Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
