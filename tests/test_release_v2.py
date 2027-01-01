@@ -224,7 +224,7 @@ def test_dry_run_publish_writes_the_three_payloads_full_short_and_reel(tmp_path)
     assert full["text"] == b["description"] and short["text"] == b["description_short"] != b["description"]
     # the Short is the preview: shorter words, a pointer to the full track, #shorts, no second notification
     def body(text):   # the record's words: after the search line, before the links
-        return text.split("\n\n", 1)[1].split("\n\nFull track:")[0].split("\n\nAll tracks:")[0]
+        return text.split("\n\n", 1)[1].split("\n\nFull track:")[0].split("\n\nFull mix:")[0].split("\n\nAll tracks:")[0]
     assert len(body(short["text"])) <= len(body(full["text"])) <= 320
     assert short["text"].split("\n")[0] == full["text"].split("\n")[0]        # the same search line leads both
     assert "Full track: https://www.youtube.com/@AT_ANCHOR/videos" in short["text"] and short["text"].endswith("#shorts")
