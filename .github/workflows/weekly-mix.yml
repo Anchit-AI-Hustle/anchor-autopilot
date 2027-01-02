@@ -36,6 +36,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     strategy:
+      fail-fast: false
       max-parallel: 1
       matrix:
         period: [week, month]
@@ -62,10 +63,17 @@ jobs:
           [ -z "$DATE" ] && DATE="$(date -u +%F)"
           echo "date=$DATE" >> "$GITHUB_OUTPUT"
           DOM=$((10#$(date -u -d "$DATE" +%d)))
+          TARGET="$DATE"
+          if [ "$PERIOD" = "month" ]; then
+            TARGET="$(date -u -d "$DATE -$DOM days" +%F)"
+          fi
+          COUNT="$(python -c "import sys; from anchor import catalog, mix; from anchor.config import CATALOG_PATH, load_profile; print(len(mix.pick_tracks(catalog.load(CATALOG_PATH, load_profile()), sys.argv[1], sys.argv[2])))" "$TARGET" "$PERIOD")"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.period }}" != "$PERIOD" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::dispatch asked for ${{ inputs.period }}, this is $PERIOD"
           elif [ "$PERIOD" = "month" ] && [ "${{ github.event_name }}" = "schedule" ] && [ "$DOM" -gt 7 ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::not the first Sunday of the month; no monthly mix today"
+          elif [ "$COUNT" -lt 3 ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"; echo "::notice::only $COUNT released track(s) in the $PERIOD ending $TARGET; a mix needs three — skipping"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -78,6 +86,7 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: |
+          set -o pipefail
           if [ "$PERIOD" = "month" ]; then
             # the month that ended before this Sunday
             DATE="$(date -u -d "$DATE -$((10#$(date -u -d "$DATE" +%d))) days" +%F)"
