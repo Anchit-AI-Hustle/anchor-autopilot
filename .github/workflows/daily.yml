@@ -111,7 +111,7 @@ jobs:
         run: |
           if [ -n "${{ inputs.date }}" ]; then
             # one id or several, comma separated (Anchit, 2026-11-09: "complete right now")
-            DROPS="$(python -c "import json,sys;print(json.dumps([d.strip() for d in sys.argv[1].split(',') if d.strip()]))" "${{ inputs.date }}")"
+            DROPS="$(python -c "import json,re,sys; raw=sys.argv[1]; toks=[t.strip().strip('()[]\"\' ') for t in raw.split(',') if t.strip().strip('()[]\"\' ')]; valid=list(dict.fromkeys(t for t in toks if re.fullmatch(r'\d{4}-\d{2}-\d{2}(?:-[2-9])?', t))); bad=[t for t in toks if t not in valid]; (bad and print(f'::warning::Ignoring invalid drop id(s) {bad}; expected YYYY-MM-DD or YYYY-MM-DD-N (N 2-9)', file=sys.stderr)); (not valid and (print(f'::error::No valid drop id in date input {raw!r}; expected YYYY-MM-DD or YYYY-MM-DD-N (N 2-9), or leave blank.', file=sys.stderr) or sys.exit(1))); print(json.dumps(valid))" "${{ inputs.date }}")"
           else
             # every song today still needs, as many as the YouTube quota budget has room for
             DROPS="$(python -m anchor plan-drops 2>plan.txt)"

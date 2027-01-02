@@ -93,3 +93,20 @@ def test_backfill_shorts_and_full_use_profile_quota_budget(monkeypatch, tmp_path
     assert fres["uploaded"] == 1 and full_drop["youtube_url"] == "https://youtu.be/vid2"
     assert playlists == [("vid2", "PLSA3gW62zSYE")]
 
+
+def test_all_workflows_valid_yaml_and_weekly_mix_guards():
+    wf_dir = pathlib.Path(__file__).resolve().parents[1] / ".github" / "workflows"
+    try:
+        import yaml
+    except ImportError:
+        yaml = None
+    if yaml is not None:
+        for p in sorted(wf_dir.glob("*.yml")):
+            doc = yaml.safe_load(p.read_text())
+            assert isinstance(doc, dict) and "jobs" in doc, p.name
+    wmix = (wf_dir / "weekly-mix.yml").read_text()
+    assert "fail-fast: false" in wmix and "set -o pipefail" in wmix and "pick_tracks" in wmix
+    daily = (wf_dir / "daily.yml").read_text()
+    assert "No valid drop id in date input" in daily
+
+
