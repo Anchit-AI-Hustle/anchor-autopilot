@@ -194,8 +194,8 @@ def render(cover: Path, title: str, sub: str, out: Path, style: str, flip: bool 
         box = (80, 80, 880, H - 80) if not flip else (W - 880, 80, W - 80, H - 80)
         _title(img, title, sub, box, sub_ink=main, align=side, big=250)
     elif style == "band":
-        img = _fill(art, W, H).convert("RGBA")
-        y0, y1 = (560, 980) if not flip else (100, 520)
+        img = ImageOps.mirror(_fill(art, W, H)).convert("RGBA")
+        y0, y1 = (60, 480) if not flip else (560, 980)
         ImageDraw.Draw(img).rectangle([0, y0, W, y1], fill=main)
         ink = (10, 10, 12) if _lum(main) > 110 else (255, 255, 255)
         _title(img, title, sub, (90, y0 + 6, W - 90, y1 - 6), ink=ink, sub_ink=ink, align="centre", big=250)
