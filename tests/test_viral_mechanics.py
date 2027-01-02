@@ -20,9 +20,15 @@ def test_description_includes_structured_aeo_block_and_mix_link():
 
 
 def test_chapters_block_emitted_only_for_four_minute_tracks():
-    short_brief = {"duration_s": 190, "arc": {"drops": [48.0, 130.0], "breakdowns": [95.0]}}
+    short_brief = {"duration_s": 190, "arc": {"drops": [{"at": 48.0, "rise_db": 5.0}], "breakdowns": [{"start": 95.0, "end": 110.0, "depth_db": -8.0}]}}
     assert seo.chapters_block(short_brief) == ""
-    long_brief = {"duration_s": 260, "arc": {"drops": [55.0, 175.0], "breakdowns": [120.0]}}
+    long_brief = {
+        "duration_s": 260,
+        "arc": {
+            "drops": [{"at": 55.0, "rise_db": 6.1}, {"at": 175.0, "rise_db": 5.4}],
+            "breakdowns": [{"start": 120.0, "end": 140.0, "depth_db": -9.2}],
+        },
+    }
     ch = seo.chapters_block(long_brief)
     assert ch.startswith("0:00 Intro") and "0:55 Main Drop" in ch and "2:00 Breakdown" in ch and "2:55 Final Release" in ch
 
