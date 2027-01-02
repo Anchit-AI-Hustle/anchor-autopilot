@@ -1,12 +1,10 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2027-01-02-3",
-    "title": "Roll Call At Midnight",
-    "finished_at": "2027-01-01T08:05:23Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53086789041",
-    "error": null
+    "result": "cancelled",
+    "stage": "make",
+    "error": "The make stage was cancelled. Open the run log for details.",
+    "finished_at": "2027-01-02T08:32:13Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53270482140"
   },
   "next_post_at": "2027-01-02T23:00:00Z",
   "streak": 1,
@@ -22,7 +20,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2027-01-02T01:11:07Z",
+  "updated_at": "2027-01-02T08:32:13Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
