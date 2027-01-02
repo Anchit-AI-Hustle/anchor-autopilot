@@ -340,11 +340,11 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
         "whisper": lambda i: quiet_lines[i] if i < len(quiet_lines) else quiet_lines[-1],
         "whisper2": lambda i: build,
         "chant": lambda i: (
-            f"{shout.capitalize()}!\n{chant}! {chant}!" if shape == "early" else
-            f"{chant}!\n{shout.capitalize()}!\n{chant}!" if shape == "peak" else
-            f"{chant}!\n{shout.capitalize()}! {shout.capitalize()}!" if shape == "twice" else
-            f"{chant}! {chant}!\n{shout.capitalize()}! {shout.capitalize()}!"),
-        "shout": lambda i: mc[-1] if mc else f"{shout.capitalize()}! {shout.capitalize()}!",
+            f"{sung[0]}\n{chant}" if shape == "early" else
+            f"{chant}\n{sung[1]}" if shape == "peak" else
+            f"{sung[1]}\n{chant}\n{shout.capitalize()}" if shape == "twice" else
+            f"{chant}\n{sung[0]}\n{sung[2]}"),
+        "shout": lambda i: mc[-1] if mc else f"{sung[1]}\n{chant}",
     }
     voices = VOICE
     if mode == "rap":
@@ -550,7 +550,8 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
                            textures: tuple[str, ...], mood: str, story: str,
                            special: str, energy_type: str, shape: str,
                            mix_short: str, players: str = "",
-                           subgenre: str = "", key: str = "") -> str:
+                           subgenre: str = "", key: str = "",
+                           drop_style: str = "") -> str:
     """Write the caption ACE-Step actually reads, natively for 512 characters.
 
     Packs genre, subgenre/style, BPM & key, beat/groove, hook & sounds, audio elements,
@@ -573,16 +574,17 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
     style_clause = f"Style: {songbook.short(subgenre, 28)}" if subgenre else ""
     elements = f"Elements: {songbook.short(', '.join(textures[:2]), 32)}" if textures else ""
     energy = {
-        "rave": "intimate intro, explosive drop, breathing breakdown",
-        "peak": "rising build, peak drop, breakdown, massive finale",
+        "rave": "intimate intro, breathing breakdown",
+        "peak": "rising build, breakdown, massive finale",
         "minimal": "hypnotic pulse, spacious breakdown, controlled peak",
-    }.get(energy_type, "intimate intro, explosive drop, breathing breakdown")
+    }.get(energy_type, "intimate intro, breathing breakdown")
     shape_cue = {
         "classic": "second drop",
         "early": "early first drop, second drop",
         "peak": "late breakdown, final drop",
         "twice": "second drop, transformed melodic reprise",
     }.get(shape, "second drop")
+    drop_cue = songbook.short(drop_style, 24) if drop_style else "explosive drop"
     parts = [
         genre,
         tempo_key,
@@ -591,7 +593,7 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
         players,
         songbook.short(voice_short, 84),
         f"Mood: {songbook.short(mood, 38)}" if mood else "",
-        f"Energy arc: {energy}, {shape_cue}",
+        f"Energy arc: {energy}, {drop_cue}, {shape_cue}",
         f"Special moment: {songbook.short(special, 44 if rap else 48)}" if special else "",
     ]
     story_clause = f"Story: {songbook.short(story, 44)}" if story else ""
@@ -601,9 +603,29 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
 
 
 
+DROP_STYLES = (
+    "acid 303 switch-up",
+    "half-time bass impact",
+    "rolling hardgroove drop",
+    "melodic synth climax",
+    "fake-out silence slam",
+    "warehouse kick-rumble",
+    "psychedelic arp cascade",
+)
+
+
+def _join_drop_cue(energy: str, shape_cue: str, drop_style: str) -> str:
+    return f"Energy arc: {energy}, {shape_cue}" + (f"; Drop: {songbook.short(drop_style, 46)}" if drop_style else "")
+
+
+def _engine_caption_tail(parts, optional):
+    return _join_engine_caption(parts, optional=optional)
+
+
 def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int, shape: str = "classic",
                   story: str = "", sound: dict | None = None, vocals: str | None = None,
-                  groove_variant: str | None = None, energy_type: str = "rave", key: str = "") -> dict:
+                  groove_variant: str | None = None, energy_type: str = "rave", key: str = "",
+                  drop_style: str | None = None) -> dict:
     """The producer's brief, written the way a strong Suno/ACE-Step prompt is written.
 
     Nine layers, in this order, then compressed into prose: genre -> era/aesthetic -> mood
@@ -736,14 +758,18 @@ def compose_style(profile: Profile, lane: Lane, r, *, bpm: int, duration_s: int,
         sub_parts = [p.strip() for p in (*lane.genre_line.split(",")[1:], *(lane.style_line or "").split(","))
                      if p.strip() and p.strip().lower() != genre.lower()]
         subgenre = ", ".join(list(dict.fromkeys(sub_parts))[:2])
+        chosen_drop = drop_style or random.Random(f"drop:{lane.id}:{bpm}:{shape}:{mood}").choice(DROP_STYLES)
         engine_caption = _native_engine_caption(
             genre=genre, bpm=bpm, groove=groove_variant or groove, timing=timing,
             voice_short=voice_short, sound=sound, textures=textures, mood=mood,
             story=story, special=special, energy_type=energy_type, shape=shape,
-            mix_short=mix_short, players=players, subgenre=subgenre, key=key)
+            mix_short=mix_short, players=players, subgenre=subgenre, key=key,
+            drop_style=chosen_drop)
+    else_drop = drop_style or random.Random(f"drop:{lane.id}:{bpm}:{shape}:{mood}").choice(DROP_STYLES)
     engine_caption = songbook.short(undistorted(engine_caption), ENGINE_CAPTION_MAX)
     return {"caption": caption, "engine_caption": engine_caption, "lyrics": structure(duration_s, textures, shape),
-            "textures": [undistorted(t) for t in textures], "mood": undistorted(mood), "special": undistorted(special), "groove_variant": groove_variant}
+            "textures": [undistorted(t) for t in textures], "mood": undistorted(mood), "special": undistorted(special),
+            "groove_variant": groove_variant, "drop_style": undistorted(else_drop)}
 
 
 def describe(profile: Profile, brief: dict, platform: str = "youtube") -> dict:

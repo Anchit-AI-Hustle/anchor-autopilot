@@ -85,7 +85,7 @@ keys = ["F minor", "G minor", "A minor", "D minor", "E minor", "C minor", "B min
 # Whispers and chants (Anchit, 2026-10-04): words are whispered in the quiet sections and
 # shouted as short crowd chants in the drops (brief.vocal_sheet writes them under each
 # section of the lyrics sheet). Never a sung melody.
-vocals = "Vocals: {singer}, natural English, real breaths, short sung lines in the quiet parts, the crowd sings the title in the drops"
+vocals = "Vocals: {singer}, natural English, real breaths, expressive melodic chorus with dynamic phrasing, drops instrumental"
 # What the channel's best records share (measured 2026-09-23): the kick's click and the bass's
 # harmonics carry on a phone speaker, the textures are wide while kick and sub stay centred,
 # and the record falls away and comes back rather than holding one level.
@@ -93,9 +93,9 @@ mastering = "club master, lead and chords loud over the drums, sub audible on ph
 melody_target = 0.80          # gentle nudge above 0.7937 floor without squashing techno drums (2026-12-02)
 max_drum_cut_db = 2.5
 low_fix_drum_cut_db = 1.0     # small extra cut only if low-end trim pushes melody_share below target
-# Timbre reference must match the genre's BPM and drums (2026-12-02: kindness-needs-truth is a 90 BPM
-# sung rap ballad and ruined 166+ BPM hardtech takes; psy has no psy ref yet so renders cleanly unconditioned)
-ref_groups = { hardtech = ["project-mayhem"], psy = [], rap = ["outrun-your-shadow", "move-before-thunder"] }
+# Timbre reference left empty for hardtech/psy so every take generates an original drop groove
+# instead of cloning a single track (project-mayhem) on every even attempt.
+ref_groups = { hardtech = [], psy = [], rap = ["outrun-your-shadow", "move-before-thunder"] }
 # Bouncy, fun and psychedelic, never dark (Anchit, 2026-10-04): gloom and stiffness are
 # named in the negative so the LM steers away from them.
 feel = "bouncy, fun and psychedelic, never dark"

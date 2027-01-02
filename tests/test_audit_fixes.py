@@ -302,7 +302,7 @@ def test_audio_dsp_refs_cot_biquad_and_best_window():
     # 1. Clean genre-true ref_groups: no 90 BPM sung rap ballad in hardtech, no mismatched refs in psy
     rg = p.music["ref_groups"]
     assert "kindness-needs-truth" not in rg["hardtech"]
-    assert rg["hardtech"] == ["project-mayhem"]
+    assert rg["hardtech"] == []
     assert rg["psy"] == []
 
     # 2. Gentle mixbalance limits synced in anchor.toml (no 6 dB drum destruction)

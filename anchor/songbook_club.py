@@ -26,8 +26,16 @@ import re
 
 from .songbook import Song, bare_tags, sections, short
 
-CLUB_MAX_WORDS = 95
+CLUB_MAX_WORDS = 105
 WHOLE_MAX_WORDS = 145          # a song marked ``whole``: about a minute and a half of singing
+
+_CLUB_VOCAL_STYLES = (
+    "melodic sung chorus with natural phrasing and dynamic lift",
+    "expressive sung hook with warm harmonies in the chorus",
+    "intimate verse phrasing opening into a soaring melodic chorus",
+    "rhythmic call-and-response hook with clean sung melody",
+    "raw emotive vocal delivery with real breaths and lyrical chorus",
+)
 
 
 def _kind(tag: str) -> str:
@@ -134,7 +142,8 @@ def _bars(lines: list[str]) -> list[str]:
 
 
 def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
-    """A concise, story-led club edit with a shape-specific hook/drop sequence.
+    """A concise, story-led club edit with real multi-line [Chorus] hooks and instrumental [Drop]
+    sections so ACE-Step sings expressive choruses instead of chanting one line over every drop.
 
     A song marked ``whole`` is already short, with its drops left to the music, so it is sung as
     written: cut to one line a section, I Came Alone lost everything that happens in it."""
@@ -143,16 +152,13 @@ def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
     secs = sections(song.lyrics)
     verses = [lines for tag, lines in secs if _kind(tag).startswith("verse") and lines]
     hooks = [lines for tag, lines in secs if _kind(tag).startswith(("chorus", "hook", "final")) and lines]
-    scene = (_first(secs, "intro") or (verses[0] if verses else []))[:1]
-    hook = _hook_of(song, hooks[0] if hooks else [])
-    last_hook = _hook_of(song, hooks[-1] if hooks else [])
-    drops = [lines for tag, lines in secs if _kind(tag).startswith("drop") and lines]
-    drop1 = chant(next((ln for lines in drops for ln in lines), ""), 6) or f"{song.title}!"
-    drop2 = chant(next((ln for lines in reversed(drops) for ln in reversed(lines)), ""), 6) or drop1
+    scene = (_first(secs, "intro") or (verses[0] if verses else []))[:2]
+    hook = _hook_of(song, hooks[0] if hooks else [], n=4)
+    last_hook = _hook_of(song, hooks[-1] if hooks else [], n=4)
     bridge = _first(secs, "bridge")
-    turn = _budget(bridge, 24) if bridge else (verses[-1][-1:] if verses else [])
+    turn = _budget(bridge, 24) if bridge else (verses[-1][-2:] if verses else [])
     outro_lines = _first(secs, "outro")
-    outro = [ln for ln in outro_lines[-1:] if len(ln.split()) <= 5]
+    outro = [ln for ln in outro_lines[-1:] if len(ln.split()) <= 6]
     if not outro and outro_lines:
         closing = chant(outro_lines[-1], 6)
         outro = [closing or song.title]
@@ -161,49 +167,51 @@ def club_cut(song: Song, group: str = "", shape: str = "classic") -> str:
         blocks = {
             "intro": ("Intro", []),
             "verse": ("Verse", _bars(scene)),
-            "build1": ("Build-Up", h1),
-            "drop1": ("Drop", [drop1]),
+            "chorus1": ("Chorus", h1),
+            "drop1": ("Drop", []),
             "breakdown": ("Breakdown", _bars(t_lines)),
-            "build2": ("Build-Up", h2),
-            "drop2": ("Drop", [drop2]),
+            "chorus2": ("Chorus", h2),
+            "drop2": ("Drop", []),
             "outro": ("Outro", outro),
         }
         orders = {
-            "classic": ("intro", "verse", "build1", "drop1", "breakdown", "build2", "drop2", "outro"),
-            "early": ("intro", "verse", "drop1", "breakdown", "build2", "drop2", "outro"),
-            "peak": ("intro", "verse", "build1", "drop1", "drop2", "breakdown", "build2", "drop2", "outro"),
-            "twice": ("intro", "verse", "build1", "drop1", "breakdown", "drop2", "build2", "drop2", "outro"),
+            "classic": ("intro", "verse", "chorus1", "drop1", "breakdown", "chorus2", "drop2", "outro"),
+            "early": ("intro", "verse", "drop1", "breakdown", "chorus1", "drop2", "outro"),
+            "peak": ("intro", "verse", "chorus1", "drop1", "breakdown", "chorus2", "drop2", "outro"),
+            "twice": ("intro", "verse", "chorus1", "drop1", "breakdown", "drop2", "chorus2", "outro"),
         }
         parts = [blocks[k] for k in orders.get(shape, orders["classic"])]
         return bare_tags("\n\n".join(f"[{tag}]\n" + "\n".join(lines) if lines else f"[{tag}]"
                                      for tag, lines in parts))
 
     text = _render(hook, turn, last_hook)
-    if sung_words(text) > CLUB_MAX_WORDS and len(last_hook) > 1:
-        last_hook = _hook_of(song, hooks[-1] if hooks else [], 1)
-        text = _render(hook, turn, last_hook)
-    if sung_words(text) > CLUB_MAX_WORDS and len(hook) > 1:
-        hook = _hook_of(song, hooks[0] if hooks else [], 1)
-        text = _render(hook, turn, last_hook)
+    for limit in (3, 2, 1):
+        if sung_words(text) <= CLUB_MAX_WORDS:
+            break
+        if len(last_hook) > limit:
+            last_hook = _hook_of(song, hooks[-1] if hooks else [], limit)
+            text = _render(hook, turn, last_hook)
+        if sung_words(text) > CLUB_MAX_WORDS and len(hook) > limit:
+            hook = _hook_of(song, hooks[0] if hooks else [], limit)
+            text = _render(hook, turn, last_hook)
     if sung_words(text) > CLUB_MAX_WORDS and bridge:
         turn = _budget(bridge, 14)
         text = _render(hook, turn, last_hook)
     return text
 
 
-
 def club_vocals_line(song: Song, room: int = 44) -> str:
-    """The caption's vocal layer for a club cut. Only who shouts (a man or a woman): the songbook's
-    singer ("big female soul belter with a festival ...") was written for a sung song and was cut
-    mid-phrase to fit, which sent broken words and the wrong kind of voice to the model."""
+    """The caption's vocal layer for a club cut, rotating expressive sung styles per song so
+    every track does not repeat the same flat chant delivery."""
     if song.whole:
         return ("Vocals: " + short(song.voice, max(40, room + 40)) + ", natural English, every word clear, "
                 "tells it like it happened, drops instrumental")
     who = "female" if re.search(r"\b(female|woman|women|girl|soprano|alto|contralto)\b", song.voice.lower()) else "male"
+    idx = sum(ord(c) for c in (song.id or song.title)) % len(_CLUB_VOCAL_STYLES)
+    delivery = _CLUB_VOCAL_STYLES[idx]
     if room < 36:
-        return f"Vocals: {who} voice, natural English, every word clear, a chanted hook, drops instrumental"
-    return (f"Vocals: {who} voice, natural English, every word clear, one line that sets the scene, a chanted hook, "
-            "one line in the breakdown, long instrumental passages, intro and drops instrumental")
+        return f"Vocals: expressive {who} voice, natural English, every word clear, melodic sung chorus, drops instrumental"
+    return f"Vocals: expressive {who} voice, natural English, every word clear, {delivery}, drops instrumental"
 
 
 def sung_words(sheet: str) -> int:

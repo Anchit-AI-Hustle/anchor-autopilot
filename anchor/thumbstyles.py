@@ -170,17 +170,18 @@ def render(cover: Path, title: str, sub: str, out: Path, style: str, flip: bool 
         img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 150)))
         _title(img, title, sub, (120, 110, W - 120, H - 110), align="centre", stroke=tuple(int(c * 0.55) for c in main), sub_ink=main, big=340)
     elif style == "disc":
-        img = Image.new("RGBA", (W, H), (*tuple(int(c * 0.42) for c in main), 255))
+        img = Image.new("RGBA", (W, H), (*tuple(int(c * 0.72) for c in second), 255))
         d = 940
         disc = _fill(art, d, d)
         mask = Image.new("L", (d, d), 0)
         ImageDraw.Draw(mask).ellipse([0, 0, d, d], fill=255)
         cx = W - d - 70 if not flip else 70
-        ImageDraw.Draw(img).ellipse([cx - 16, 70 - 16, cx + d + 16, 70 + d + 16], fill=second)
+        ImageDraw.Draw(img).ellipse([cx - 16, 70 - 16, cx + d + 16, 70 + d + 16], fill=dark)
         img.paste(disc, (cx, 70), mask)
         ImageDraw.Draw(img).ellipse([cx + d // 2 - 46, 70 + d // 2 - 46, cx + d // 2 + 46, 70 + d // 2 + 46], fill=dark)
         box = (80, 80, cx - 60, H - 80) if not flip else (cx + d + 60, 80, W - 80, H - 80)
-        _title(img, title, sub, box, sub_ink=second, big=260)
+        ink = (10, 10, 12) if _lum(tuple(int(c * 0.72) for c in second)) > 125 else (255, 255, 255)
+        _title(img, title, sub, box, ink=ink, sub_ink=dark if ink[0] < 50 else main, big=260)
     elif style == "diagonal":
         flip = not flip                      # the slanted panel sits where the disc design has its record
         side = "right" if flip else "left"
@@ -194,8 +195,8 @@ def render(cover: Path, title: str, sub: str, out: Path, style: str, flip: bool 
         box = (80, 80, 880, H - 80) if not flip else (W - 880, 80, W - 80, H - 80)
         _title(img, title, sub, box, sub_ink=main, align=side, big=250)
     elif style == "band":
-        img = _fill(art, W, H).convert("RGBA")
-        y0, y1 = (560, 980) if not flip else (100, 520)
+        img = ImageOps.mirror(_fill(art, W, H)).convert("RGBA")
+        y0, y1 = (60, 480) if not flip else (560, 980)
         ImageDraw.Draw(img).rectangle([0, y0, W, y1], fill=main)
         ink = (10, 10, 12) if _lum(main) > 110 else (255, 255, 255)
         _title(img, title, sub, (90, y0 + 6, W - 90, y1 - 6), ink=ink, sub_ink=ink, align="centre", big=250)
