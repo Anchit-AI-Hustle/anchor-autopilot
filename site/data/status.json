@@ -4,9 +4,9 @@
     "stage": "song gate",
     "drop_id": "2027-01-02-2",
     "title": null,
-    "error": "no real drops or quiet parts (loud_quiet_range_db 4.03 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 5.41 dB, limit 6.76); no real drops or quiet parts (loud_quiet_range_db 6.25 dB, limit 6.76); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 2.82, limit 2.72); not hard tech: the kick and bass are thin, with nothing between the hits (low_end_crest 2.9, limit 2.72)",
-    "finished_at": "2027-01-02T11:02:05Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53284706050"
+    "error": "no part sounds different from the rest (one loop start to finish) (most_different_parts -0.226, limit -0.2545); sounds like noise more than notes (noise_score 0.0553, limit 0.0462); sounds like released drop legacy-time-to-peak (envelope 0.62, spectral sequence 0.16); the sound barely changes from start to end (sound_movement 0.12, limit 0.1296); too few section changes (section_changes 5, limit 7.1)",
+    "finished_at": "2027-01-02T11:23:33Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53288407431"
   },
   "next_post_at": "2027-01-02T19:30:00Z",
   "streak": 3,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2027-01-02T11:02:05Z",
+  "updated_at": "2027-01-02T11:23:33Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
