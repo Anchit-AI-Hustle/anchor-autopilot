@@ -42,15 +42,15 @@ def test_the_club_cut_is_mostly_music():
     song = _club_song()
     sheet = songbook_club.club_cut(song, "psy")
     tags = re.findall(r"^\[([^\]]+)\]$", sheet, re.M)
-    assert tags == ["Intro", "Verse", "Build-Up", "Drop", "Breakdown", "Build-Up", "Drop", "Outro"]
+    assert tags == ["Intro", "Verse", "Chorus", "Drop", "Breakdown", "Chorus", "Drop", "Outro"]
     words = songbook_club.sung_words(sheet)
-    assert words <= 95 and words <= songbook.words(song) * 0.4, (words, songbook.words(song))
-    # each drop carries one short shout, never a verse (an empty section can render as silence)
+    assert words <= songbook_club.CLUB_MAX_WORDS and words <= songbook.words(song) * 0.55, (words, songbook.words(song))
+    # drops are pure instrumental (no robotic single-line chant over the drop)
     drops = re.findall(r"\[Drop\]\n([^\[]*)", sheet)
-    assert len(drops) == 2 and all(1 <= len(d.split()) <= 6 for d in drops), drops
-    # the name the lyric check listens for is sung in the build-up
-    build = re.search(r"\[Build-Up\]\n([^\[]*)", sheet).group(1).lower()
-    assert any(w in build for w in songbook_club._title_words(song.title))
+    assert len(drops) == 2 and all(not d.strip() for d in drops), drops
+    # the name the lyric check listens for is sung in the chorus
+    chorus = re.search(r"\[Chorus\]\n([^\[]*)", sheet).group(1).lower()
+    assert any(w in chorus for w in songbook_club._title_words(song.title))
 
 
 def _sung(text):
@@ -62,9 +62,8 @@ def _flat(text):
 
 
 def test_every_club_cut_tells_the_songs_story_in_its_own_lines():
-    """Anchit, 2026-11-30: "no logic in the song themes and song lyrics". The chants-only cut sang
-    the title five times and one loose phrase under a description that promised a story. Every
-    line is now the writer's, whole, in the order the story runs: scene, hook, turn, last hook."""
+    """Anchit, 2026-11-30: "no logic in the song themes and song lyrics". Every line is the
+    writer's, whole, in the order the story runs: scene, melodic chorus, turn, evolved chorus."""
     for song in songbook.load():
         if song.whole or not set(song.groups) & {"hardtech", "psy"}:
             continue                        # a whole song is sung as written: the test below
@@ -73,20 +72,17 @@ def test_every_club_cut_tells_the_songs_story_in_its_own_lines():
         secs = dict()
         for tag, body in re.findall(r"^\[([^\]]+)\]\n((?:(?!\[).*\n?)*)", sheet, re.M):
             secs.setdefault(tag, []).append(body)
-        # the intro is music; one line sets the scene; the breakdown is the turn
         assert sheet.startswith("[Intro]\n\n[Verse]\n"), song.id
         assert _sung(secs["Verse"][0]) and _sung(secs["Breakdown"][0]), song.id
-        # nothing is sung that the writer did not write, and no sentence is cut off: each section's
-        # words are found in the song as one unbroken run
         for tag in ("Verse", "Breakdown"):
             assert _flat(secs[tag][0]) in whole, (song.id, tag, secs[tag][0])
-        for body in secs["Build-Up"]:
+        for body in secs["Chorus"]:
             for line in _sung(body):
                 assert _flat(line) in whole, (song.id, line)
-        assert 20 <= songbook_club.sung_words(sheet) <= 95, (song.id, songbook_club.sung_words(sheet))
+        assert 20 <= songbook_club.sung_words(sheet) <= songbook_club.CLUB_MAX_WORDS, (song.id, songbook_club.sung_words(sheet))
         voice = songbook_club.club_vocals_line(song)
         assert voice.startswith(("Vocals: male voice, natural English,", "Vocals: female voice, natural English,"))
-        assert "a chanted hook" in voice and "every word clear" in voice
+        assert "drops instrumental" in voice and "every word clear" in voice and "a chanted hook" not in voice
 
 
 def test_a_song_written_as_a_short_story_reaches_the_singer_whole():
@@ -112,7 +108,7 @@ def test_the_last_hook_is_the_one_where_the_words_have_changed():
     sheet = songbook_club.club_cut(song, "hardtech")
     assert sheet.index("Talk is smoke, and I'm choking on mine") < sheet.index("I point at the smoke") \
         < sheet.index("Talk is smoke, so I'm lighting the fire")
-    assert "[Drop]\nLess talk" in sheet and sheet.rstrip().endswith("[Outro]\nGo")
+    assert "[Drop]\n\n[Breakdown]" in sheet and sheet.rstrip().endswith("[Outro]\nGo")
 
 
 def test_an_argument_keeps_both_voices_and_a_last_verse_its_ending():
@@ -142,7 +138,7 @@ def test_chant_lanes_get_the_club_cut_and_rap_keeps_its_verses():
         if b["arrangement"] in ("club", "song"):
             seen.setdefault(b["genre_group"], set()).add(b["arrangement"])
             if b["arrangement"] == "club":
-                assert ("tells it like it happened" if songbook.find(b["theme"]).whole else "a chanted hook") in b["caption"] and "drops instrumental" in b["caption"]
+                assert "drops instrumental" in b["caption"] and "a chanted hook" not in b["caption"]
                 assert len(b["caption"]) < 1700
     for g in ("hardtech", "psy"):
         if g in seen:
