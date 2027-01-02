@@ -340,11 +340,11 @@ def vocal_sheet(profile: Profile, title: str, duration_s: int, textures: tuple[s
         "whisper": lambda i: quiet_lines[i] if i < len(quiet_lines) else quiet_lines[-1],
         "whisper2": lambda i: build,
         "chant": lambda i: (
-            f"{sung[0]}\n{title}" if shape == "early" else
-            f"{title}\n{sung[1]}" if shape == "peak" else
-            f"{sung[1]}\n{title}\n{shout.capitalize()}" if shape == "twice" else
-            f"{title}\n{sung[0]}\n{sung[2]}"),
-        "shout": lambda i: mc[-1] if mc else f"{sung[1]}\n{title}",
+            f"{sung[0]}\n{chant}" if shape == "early" else
+            f"{chant}\n{sung[1]}" if shape == "peak" else
+            f"{sung[1]}\n{chant}\n{shout.capitalize()}" if shape == "twice" else
+            f"{chant}\n{sung[0]}\n{sung[2]}"),
+        "shout": lambda i: mc[-1] if mc else f"{sung[1]}\n{chant}",
     }
     voices = VOICE
     if mode == "rap":
@@ -584,7 +584,7 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
         "peak": "late breakdown, final drop",
         "twice": "second drop, transformed melodic reprise",
     }.get(shape, "second drop")
-    drop_cue = songbook.short(drop_style, 46) if drop_style else "explosive drop"
+    drop_cue = songbook.short(drop_style, 24) if drop_style else "explosive drop"
     parts = [
         genre,
         tempo_key,
@@ -604,13 +604,13 @@ def _native_engine_caption(*, genre: str, bpm: int, groove: str, timing: str,
 
 
 DROP_STYLES = (
-    "acid 303 switch-up drop with resonant filter sweep",
-    "half-time sub-bass impact drop breaking into full-speed groove",
-    "rolling hardgroove percussion drop with syncopated tom bounce",
-    "euphoric melodic synth-lead climax drop over punchy kick",
-    "fake-out silence drop slamming into distorted bassline",
-    "stripped warehouse kick-and-rumble drop building layers every 4 bars",
-    "psychedelic arpeggio cascade drop with wide stereo lift",
+    "acid 303 switch-up",
+    "half-time bass impact",
+    "rolling hardgroove drop",
+    "melodic synth climax",
+    "fake-out silence slam",
+    "warehouse kick-rumble",
+    "psychedelic arp cascade",
 )
 
 

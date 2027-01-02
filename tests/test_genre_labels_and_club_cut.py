@@ -81,7 +81,7 @@ def test_every_club_cut_tells_the_songs_story_in_its_own_lines():
                 assert _flat(line) in whole, (song.id, line)
         assert 20 <= songbook_club.sung_words(sheet) <= songbook_club.CLUB_MAX_WORDS, (song.id, songbook_club.sung_words(sheet))
         voice = songbook_club.club_vocals_line(song)
-        assert voice.startswith(("Vocals: male voice, natural English,", "Vocals: female voice, natural English,"))
+        assert voice.startswith(("Vocals: expressive male voice, natural English,", "Vocals: expressive female voice, natural English,"))
         assert "drops instrumental" in voice and "every word clear" in voice and "a chanted hook" not in voice
 
 

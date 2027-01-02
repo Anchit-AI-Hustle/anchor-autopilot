@@ -26,7 +26,7 @@ import re
 
 from .songbook import Song, bare_tags, sections, short
 
-CLUB_MAX_WORDS = 130
+CLUB_MAX_WORDS = 105
 WHOLE_MAX_WORDS = 145          # a song marked ``whole``: about a minute and a half of singing
 
 _CLUB_VOCAL_STYLES = (
@@ -210,8 +210,8 @@ def club_vocals_line(song: Song, room: int = 44) -> str:
     idx = sum(ord(c) for c in (song.id or song.title)) % len(_CLUB_VOCAL_STYLES)
     delivery = _CLUB_VOCAL_STYLES[idx]
     if room < 36:
-        return f"Vocals: {who} voice, natural English, every word clear, melodic sung chorus, drops instrumental"
-    return f"Vocals: {who} voice, natural English, every word clear, {delivery}, drops instrumental"
+        return f"Vocals: expressive {who} voice, natural English, every word clear, melodic sung chorus, drops instrumental"
+    return f"Vocals: expressive {who} voice, natural English, every word clear, {delivery}, drops instrumental"
 
 
 def sung_words(sheet: str) -> int:
