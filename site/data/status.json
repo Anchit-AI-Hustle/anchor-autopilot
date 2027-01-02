@@ -1,12 +1,12 @@
 {
   "last_run": {
-    "result": "ok",
-    "stage": "done",
-    "drop_id": "2027-01-02",
-    "title": "Old Crew Reunion",
-    "finished_at": "2027-01-02T09:49:22Z",
-    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53276748068",
-    "error": null
+    "result": "held",
+    "stage": "song gate",
+    "drop_id": "2027-01-02-2",
+    "title": null,
+    "error": "no real drops or quiet parts (loud_quiet_range_db 4.83 dB, limit 6.76); sounds like released drop 2026-09-15 (envelope 0.73, spectral sequence 0.49); title sung wrong, not standard English: ollie; title sung wrong, not standard English: sledge; title sung wrong, not standard English: toaster",
+    "finished_at": "2027-01-02T10:26:51Z",
+    "run_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/actions/runs/53280976813"
   },
   "next_post_at": "2027-01-02T19:30:00Z",
   "streak": 3,
@@ -22,7 +22,7 @@
       "23:45"
     ]
   },
-  "updated_at": "2027-01-02T09:49:22Z",
+  "updated_at": "2027-01-02T10:26:51Z",
   "engine": {
     "engine": "acestep_cpp",
     "model": "acestep-v15-xl-sft-Q8_0.gguf",
