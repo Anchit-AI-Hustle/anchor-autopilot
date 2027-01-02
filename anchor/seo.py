@@ -197,13 +197,20 @@ def _fmt_ts(sec: float) -> str:
     return f"{s // 60}:{s % 60:02d}"
 
 
+def _sec(item: object, key: str) -> float | None:
+    if isinstance(item, dict):
+        val = item.get(key)
+        return float(val) if isinstance(val, (int, float)) else None
+    return float(item) if isinstance(item, (int, float)) else None
+
+
 def chapters_block(brief: dict) -> str:
     """YouTube timeline chapters for 4+ minute uploads when arc timings are available."""
     if float(brief.get("duration_s") or 0) < 240:
         return ""
     arc = brief.get("arc") or {}
-    drops = [float(x) for x in (arc.get("drops") or []) if float(x) >= 20]
-    breaks = [float(x) for x in (arc.get("breakdowns") or []) if float(x) >= 25]
+    drops = sorted(t for x in (arc.get("drops") or []) if (t := _sec(x, "at")) is not None and t >= 20)
+    breaks = sorted(t for x in (arc.get("breakdowns") or []) if (t := _sec(x, "start")) is not None and t >= 25)
     points: list[tuple[float, str]] = [(0.0, "Intro")]
     if drops:
         points.append((drops[0], "Main Drop"))
