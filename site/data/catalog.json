@@ -7,7 +7,7 @@
     "tagline": "Official tracks and releases by ANCHOR",
     "bio": "Hard techno, hard tech, acid and psychedelic bounce, plus rave rap and hip hop crossovers, with whispers, chants and verses. One new track every day."
   },
-  "updated_at": "2027-01-02T12:04:49Z",
+  "updated_at": "2027-01-02T13:31:45Z",
   "drops": [
     {
       "id": "2027-01-02-3",
@@ -111,7 +111,7 @@
       "video_url": "https://github.com/Anchit-AI-Hustle/anchor-autopilot/releases/download/drop-2027-01-02-2/ANCHOR-2027-01-02-friends-by-sunrise-short.mp4",
       "youtube_url": "https://youtu.be/tQFJXe1l66E",
       "buffer_post_id": "tQFJXe1l66E",
-      "status": "public",
+      "status": "sent",
       "post_at": "2027-01-02T12:04:31Z",
       "qc": {
         "bpm_est": 173.1,
@@ -152,7 +152,7 @@
       "youtube_via": "youtube_api",
       "youtube_short_url": "https://youtu.be/QmFxniGqe8E",
       "buffer_short_post_id": "QmFxniGqe8E",
-      "short_status": "public",
+      "short_status": "sent",
       "short_via": "youtube_api",
       "short_buffer_failed": true,
       "theme": "strangers-to-friends",
@@ -1862,9 +1862,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:07Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:45Z"
     },
     {
       "id": "2026-12-16-2",
@@ -1932,9 +1932,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:07Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:44Z"
     },
     {
       "id": "2026-12-16",
@@ -2212,9 +2212,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:06Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:43Z"
     },
     {
       "id": "2026-12-13-2",
@@ -2701,9 +2701,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:05Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:43Z"
     },
     {
       "id": "2026-12-08-5",
@@ -3828,9 +3828,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:05Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:42Z"
     },
     {
       "id": "2026-11-29-3",
@@ -3902,9 +3902,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:04Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:41Z"
     },
     {
       "id": "2026-11-29-2",
@@ -4323,9 +4323,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:03Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:41Z"
     },
     {
       "id": "2026-11-26",
@@ -4536,9 +4536,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:03Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:40Z"
     },
     {
       "id": "2026-11-23",
@@ -4610,9 +4610,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:02Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:39Z"
     },
     {
       "id": "2026-11-22-2",
@@ -4826,9 +4826,9 @@
       },
       "instagram_status": "not connected",
       "instagram_error": "createPost rejected: Instagram personal profile channels require notification scheduling. Use notification scheduling instead.",
-      "short_error": "YouTube quota guard: 16100+1700>8000",
-      "short_retry_count": 2,
-      "short_checked_at": "2027-01-02T01:11:01Z"
+      "short_error": "YouTube quota guard: 6600+1700>8000",
+      "short_retry_count": 3,
+      "short_checked_at": "2027-01-02T13:31:38Z"
     },
     {
       "id": "2026-11-21",

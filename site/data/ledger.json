@@ -561,7 +561,7 @@
         {
           "target": "youtube_full",
           "file": "ANCHOR-2027-01-02-friends-by-sunrise-full-169.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/tQFJXe1l66E",
           "post_id": "tQFJXe1l66E",
           "due_at": null,
@@ -570,7 +570,7 @@
         {
           "target": "youtube_short",
           "file": "ANCHOR-2027-01-02-friends-by-sunrise-short.mp4",
-          "status": "public",
+          "status": "sent",
           "url": "https://youtu.be/QmFxniGqe8E",
           "post_id": "QmFxniGqe8E",
           "due_at": null,
@@ -60051,5 +60051,5 @@
       "note": null
     }
   ],
-  "updated_at": "2027-01-02T12:04:49Z"
+  "updated_at": "2027-01-02T13:31:33Z"
 }
